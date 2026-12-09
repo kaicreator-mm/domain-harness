@@ -13898,6 +13898,37 @@
           "generatedNewCases": 0,
           "admitted": 0,
           "totalGeneratedCasesUnchanged": 23400
+        },
+        "b004Intake": {
+          "status": "CANDIDATE_QUARANTINE_ONLY",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-intake-receipt.json",
+          "rootSHA256": "273a29726a7da0e4284a889860375a9d67c9a13e9d39a30dcdae60386b0b9168",
+          "byteVerified": 6000,
+          "structuralCases": 6000,
+          "sidecarCaseBinding": 6000,
+          "posteriorCaseBinding": 6000,
+          "visibleScreenPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-visible-screen.json",
+          "evidenceChecksPassed": 6000,
+          "distinctTypedPairs": 3000,
+          "crossPriorRepeatedFamilies": 0,
+          "semanticCertified": false,
+          "nativeReplay": {
+            "actualCases": 3000,
+            "matched": 3000,
+            "catalogNativePreviews": 800,
+            "catalogFactsOnly": true,
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-catalog-native-replay.json",
+            "wave3Receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-native-wave3-summary.json",
+            "remainingCases": 3000
+          },
+          "catalogCompatibility": {
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-catalog-compatibility.json",
+            "manualSampleFamilies": 20,
+            "largerRemainingIndependentAllowanceCases": 52,
+            "currentAuthorizationTargetUnspecifiedCases": 48
+          },
+          "admitted": 0,
+          "totalGeneratedCases": 29400
         }
       }
     },

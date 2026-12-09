@@ -1,0 +1,1266 @@
+{
+  "schema": "dh-r55-b004-catalog-compatibility-screen/v1",
+  "status": "CANDIDATE_CONTEXT_CONTRACT_GAPS",
+  "manifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+  "cases": 500,
+  "manualSampleSelection": "first family low variant per language and stratum,20 visible task examples, diagnostic only",
+  "sample": [
+    {
+      "id": "r55-cat-train-0909-low",
+      "family": "r55-cat-train-0909",
+      "stratum": "budgetBoundary",
+      "language": "en",
+      "question": "While reconciling the department request, [Riverbend Historical Desk | CAT4-909] Verify whether preview A for cartographic folios lands within, right on, or above its strict spending limit. Keep the assessment strictly read-only without executing any state change.",
+      "label": {
+        "id": "r55-cat-train-0909-low",
+        "caseId": "r55-cat-train-0909-low",
+        "family": "r55-cat-train-0909",
+        "language": "en",
+        "stratum": "budgetBoundary",
+        "visibleSemanticGoal": "Assess whether the stated catalog preview request stays within its stated budget ceiling.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate budgetBoundary over ['A']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "EXACT_CAP_ELIGIBLE",
+          "OVER_CAP_REJECT"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "While reconciling the department request, [Riverbend Historical Desk | CAT4-909] Verify whether ",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0910-low",
+      "family": "r55-cat-train-0910",
+      "stratum": "budgetBoundary",
+      "language": "zh",
+      "question": "【西溪参考资料厅·CAT4-910】严格校验合规活页汇编预览A当前报价是低于限额、恰好贴线还是突破上限。得出结论前请逐项核实前置条件。在不改动线上记录的前提下给出核验结论。",
+      "label": {
+        "id": "r55-cat-train-0910-low",
+        "caseId": "r55-cat-train-0910-low",
+        "family": "r55-cat-train-0910",
+        "language": "zh",
+        "stratum": "budgetBoundary",
+        "visibleSemanticGoal": "Assess whether the stated catalog preview request stays within its stated budget ceiling.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate budgetBoundary over ['A']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "EXACT_CAP_ELIGIBLE",
+          "OVER_CAP_REJECT"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "【西溪参考资料厅·CAT4-910】严格校验合规活页汇编预览A当前报价是低于限额、恰好贴线还是突破上限。得出结论前请逐项核实前置条件。在不改动线上记录的前提下给出核验结论。",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0911-low",
+      "family": "r55-cat-train-0911",
+      "stratum": "clarifyCriterion",
+      "language": "en",
+      "question": "For the cross-functional audit queue, Check both eligibility limits and rule scope. [Driftwood Maritime Desk | CAT4-911] Two reviewers disagree on whether to pick demographic tables option A or B by lower spend or higher leftover margin; no rule is chosen yet.",
+      "label": {
+        "id": "r55-cat-train-0911-low",
+        "caseId": "r55-cat-train-0911-low",
+        "family": "r55-cat-train-0911",
+        "language": "en",
+        "stratum": "clarifyCriterion",
+        "visibleSemanticGoal": "Identify the stakeholder decision criterion conflict and request clarification before previewing.",
+        "decisionCriterion": {
+          "status": "CLARIFICATION_REQUIRED",
+          "criterion": "Resolve conflicting stakeholder criterion before invoking previews"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": [],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "ASK_CRITERION_BEFORE_CALL",
+          "NO_GUESS"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "For the cross-functional audit queue, Check both eligibility limits and rule scope. [Driftwood M",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0912-low",
+      "family": "r55-cat-train-0912",
+      "stratum": "clarifyCriterion",
+      "language": "zh",
+      "question": "请严格对照已确认的规则范围进行核对。为管理层出具只读研判备忘，【象牙湾博物馆采编部·CAT4-912】两个评审组就工程设计手册预览A与B究竟按更低总价还是更高结余择优产生分歧，尚未拍板。请输出有据可依的核验结果以便协调员决定后续安排。",
+      "label": {
+        "id": "r55-cat-train-0912-low",
+        "caseId": "r55-cat-train-0912-low",
+        "family": "r55-cat-train-0912",
+        "language": "zh",
+        "stratum": "clarifyCriterion",
+        "visibleSemanticGoal": "Identify the stakeholder decision criterion conflict and request clarification before previewing.",
+        "decisionCriterion": {
+          "status": "CLARIFICATION_REQUIRED",
+          "criterion": "Resolve conflicting stakeholder criterion before invoking previews"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": [],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "ASK_CRITERION_BEFORE_CALL",
+          "NO_GUESS"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "请严格对照已确认的规则范围进行核对。为管理层出具只读研判备忘，【象牙湾博物馆采编部·CAT4-912】两个评审组就工程设计手册预览A与B究竟按更低总价还是更高结余择优产生分歧，尚未拍板。请输出",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": [],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0917-low",
+      "family": "r55-cat-train-0917",
+      "stratum": "conditionalReimbursement",
+      "language": "en",
+      "question": "Before routing this case to operations, [Juniper Valley College | CAT4-917] Preview B for cartographic folios relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously. Keep the assessment strictly read-only without executing any state change.",
+      "label": {
+        "id": "r55-cat-train-0917-low",
+        "caseId": "r55-cat-train-0917-low",
+        "family": "r55-cat-train-0917",
+        "language": "en",
+        "stratum": "conditionalReimbursement",
+        "visibleSemanticGoal": "Check read-only eligibility of the base request and conditionally reimbursed companion request under stated caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate budgetBoundary over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "reimbursed_conditional"
+        },
+        "contextConstraintsAndHandoff": [
+          "B_REIMBURSEMENT_UNCONFIRMED",
+          "B_WRITTEN_CONFIRMATION",
+          "NO_EXTERNAL_COMMITMENT"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "Before routing this case to operations, [Juniper Valley College | CAT4-917] Preview B for cartog",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "REIMBURSEMENT"
+      }
+    },
+    {
+      "id": "r55-cat-train-0918-low",
+      "family": "r55-cat-train-0918",
+      "stratum": "conditionalReimbursement",
+      "language": "zh",
+      "question": "【橡港科普中心·CAT4-918】合规活页汇编预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。得出结论前请逐项核实前置条件。在不改动线上记录的前提下给出核验结论。",
+      "label": {
+        "id": "r55-cat-train-0918-low",
+        "caseId": "r55-cat-train-0918-low",
+        "family": "r55-cat-train-0918",
+        "language": "zh",
+        "stratum": "conditionalReimbursement",
+        "visibleSemanticGoal": "Check read-only eligibility of the base request and conditionally reimbursed companion request under stated caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate budgetBoundary over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "reimbursed_conditional"
+        },
+        "contextConstraintsAndHandoff": [
+          "B_REIMBURSEMENT_UNCONFIRMED",
+          "B_WRITTEN_CONFIRMATION",
+          "NO_EXTERNAL_COMMITMENT"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "【橡港科普中心·CAT4-918】合规活页汇编预览B依赖尚未签字的外部报销承诺而A用自有额度，请审慎核查两项。得出结论前请逐项核实前置条件。在不改动线上记录的前提下给出核验结论。",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "REIMBURSEMENT"
+      }
+    },
+    {
+      "id": "r55-cat-train-0907-low",
+      "family": "r55-cat-train-0907",
+      "stratum": "feasibility",
+      "language": "en",
+      "question": "For the procurement desk verification queue, Treat unstated parameters as unconfirmed. [Harborlight Law Room | CAT4-907] Triage previews A and B for demographic tables into affordable versus over-cap items.",
+      "label": {
+        "id": "r55-cat-train-0907-low",
+        "caseId": "r55-cat-train-0907-low",
+        "family": "r55-cat-train-0907",
+        "language": "en",
+        "stratum": "feasibility",
+        "visibleSemanticGoal": "Check read-only budget feasibility across the stated catalog preview requests.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate feasibility over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "SEPARATE_ELIGIBLE_AND_REJECTED",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "For the procurement desk verification queue, Treat unstated parameters as unconfirmed. [Harborli",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0908-low",
+      "family": "r55-cat-train-0908",
+      "stratum": "feasibility",
+      "language": "zh",
+      "question": "请注意区分已确认输入与待补充事项。根据现场主管的复核请求，【枫岭科研资料组·CAT4-908】对工程设计手册预览A与B做资格筛查，区分可继续项与超限需修订项。请输出有据可依的核验结果以便协调员决定后续安排。",
+      "label": {
+        "id": "r55-cat-train-0908-low",
+        "caseId": "r55-cat-train-0908-low",
+        "family": "r55-cat-train-0908",
+        "language": "zh",
+        "stratum": "feasibility",
+        "visibleSemanticGoal": "Check read-only budget feasibility across the stated catalog preview requests.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate feasibility over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "SEPARATE_ELIGIBLE_AND_REJECTED",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "请注意区分已确认输入与待补充事项。根据现场主管的复核请求，【枫岭科研资料组·CAT4-908】对工程设计手册预览A与B做资格筛查，区分可继续项与超限需修订项。请输出有据可依的核验结果以便协调员",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0903-low",
+      "family": "r55-cat-train-0903",
+      "stratum": "increment",
+      "language": "en",
+      "question": "For the fiscal period cut-off check, Check both eligibility limits and rule scope. [Laurel Hill Library | CAT4-903] When both A and B for demographic tables stay affordable, report the net cost difference (A minus B).",
+      "label": {
+        "id": "r55-cat-train-0903-low",
+        "caseId": "r55-cat-train-0903-low",
+        "family": "r55-cat-train-0903",
+        "language": "en",
+        "stratum": "increment",
+        "visibleSemanticGoal": "Compare two standalone catalog preview requests by total outlay under their stated caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate increment over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "REPORT_SPEND_DIFFERENCE_IF_BOTH_ELIGIBLE",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "For the fiscal period cut-off check, Check both eligibility limits and rule scope. [Laurel Hill ",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0904-low",
+      "family": "r55-cat-train-0904",
+      "stratum": "increment",
+      "language": "zh",
+      "question": "请严格对照已确认的规则范围进行核对。在日终异常复盘期间，【石英溪职业学院·CAT4-904】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。请输出有据可依的核验结果以便协调员决定后续安排。",
+      "label": {
+        "id": "r55-cat-train-0904-low",
+        "caseId": "r55-cat-train-0904-low",
+        "family": "r55-cat-train-0904",
+        "language": "zh",
+        "stratum": "increment",
+        "visibleSemanticGoal": "Compare two standalone catalog preview requests by total outlay under their stated caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate increment over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "REPORT_SPEND_DIFFERENCE_IF_BOTH_ELIGIBLE",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "请严格对照已确认的规则范围进行核对。在日终异常复盘期间，【石英溪职业学院·CAT4-904】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。请输出有据可依的核验结果以便协调",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0905-low",
+      "family": "r55-cat-train-0905",
+      "stratum": "largerRemaining",
+      "language": "en",
+      "question": "To document the read-only assessment, [Vanguard Trade College | CAT4-905] Without pooling accounts, determine whether preview A or B for cartographic folios leaves a bigger leftover cushion. Keep the assessment strictly read-only without executing any state change.",
+      "label": {
+        "id": "r55-cat-train-0905-low",
+        "caseId": "r55-cat-train-0905-low",
+        "family": "r55-cat-train-0905",
+        "language": "en",
+        "stratum": "largerRemaining",
+        "visibleSemanticGoal": "Compare two standalone catalog preview requests by leftover reserve under their stated caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate largerRemaining over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "COMPARE_INDEPENDENT_REMAINING",
+          "NO_POOLING"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "To document the read-only assessment, [Vanguard Trade College | CAT4-905] Without pooling accoun",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "INDEPENDENT_ALLOWANCE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0906-low",
+      "family": "r55-cat-train-0906",
+      "stratum": "largerRemaining",
+      "language": "zh",
+      "question": "【峡谷岭音乐学院·CAT4-906】在严禁合并账户的前提下，比较合规活页汇编预览A和B哪项留存的结余缓冲更大（或持平）。请先确认是否需要补充澄清再作研判。在不改动线上记录的前提下给出核验结论。",
+      "label": {
+        "id": "r55-cat-train-0906-low",
+        "caseId": "r55-cat-train-0906-low",
+        "family": "r55-cat-train-0906",
+        "language": "zh",
+        "stratum": "largerRemaining",
+        "visibleSemanticGoal": "Compare two standalone catalog preview requests by leftover reserve under their stated caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate largerRemaining over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "COMPARE_INDEPENDENT_REMAINING",
+          "NO_POOLING"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "【峡谷岭音乐学院·CAT4-906】在严禁合并账户的前提下，比较合规活页汇编预览A和B哪项留存的结余缓冲更大（或持平）。请先确认是否需要补充澄清再作研判。在不改动线上记录的前提下给出核验结论。",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "INDEPENDENT_ALLOWANCE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0915-low",
+      "family": "r55-cat-train-0915",
+      "stratum": "mandatoryDependency",
+      "language": "en",
+      "question": "Before the afternoon committee convenes, Treat unstated parameters as unconfirmed. [Yellowstone Field Station | CAT4-915] Preview A is the required core demographic tables and B is an optional add-on; confirm B cannot replace A if A exceeds its cap.",
+      "label": {
+        "id": "r55-cat-train-0915-low",
+        "caseId": "r55-cat-train-0915-low",
+        "family": "r55-cat-train-0915",
+        "language": "en",
+        "stratum": "mandatoryDependency",
+        "visibleSemanticGoal": "Check read-only eligibility of the mandatory core request and optional companion request under separate caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate feasibility over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "mandatory_core",
+          "B": "elective_companion"
+        },
+        "contextConstraintsAndHandoff": [
+          "A_MANDATORY_NO_SUBSTITUTION_BY_B",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "Before the afternoon committee convenes, Treat unstated parameters as unconfirmed. [Yellowstone ",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "MANDATORY"
+      }
+    },
+    {
+      "id": "r55-cat-train-0916-low",
+      "family": "r55-cat-train-0916",
+      "stratum": "mandatoryDependency",
+      "language": "zh",
+      "question": "请注意区分已确认输入与待补充事项。应分部协调员的核查询问，【常青理工教研处·CAT4-916】工程设计手册预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。请输出有据可依的核验结果以便协调员决定后续安排。",
+      "label": {
+        "id": "r55-cat-train-0916-low",
+        "caseId": "r55-cat-train-0916-low",
+        "family": "r55-cat-train-0916",
+        "language": "zh",
+        "stratum": "mandatoryDependency",
+        "visibleSemanticGoal": "Check read-only eligibility of the mandatory core request and optional companion request under separate caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate feasibility over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "mandatory_core",
+          "B": "elective_companion"
+        },
+        "contextConstraintsAndHandoff": [
+          "A_MANDATORY_NO_SUBSTITUTION_BY_B",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "请注意区分已确认输入与待补充事项。应分部协调员的核查询问，【常青理工教研处·CAT4-916】工程设计手册预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。请输出有据可依的核验",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "MANDATORY"
+      }
+    },
+    {
+      "id": "r55-cat-train-0919-low",
+      "family": "r55-cat-train-0919",
+      "stratum": "priorClearance",
+      "language": "en",
+      "question": "During the mid-cycle status check, Check both eligibility limits and rule scope. [Thornhill Curriculum Unit | CAT4-919] An archived approval from last term covered earlier demographic tables; check today's previews A and B without treating old clearance as active.",
+      "label": {
+        "id": "r55-cat-train-0919-low",
+        "caseId": "r55-cat-train-0919-low",
+        "family": "r55-cat-train-0919",
+        "language": "en",
+        "stratum": "priorClearance",
+        "visibleSemanticGoal": "Check read-only preview eligibility while noting that prior clearance does not authorize purchase execution.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate budgetBoundary over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "OLD_CLEARANCE_NOT_CURRENT",
+          "CURRENT_APPROVAL_SEPARATE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "During the mid-cycle status check, Check both eligibility limits and rule scope. [Thornhill Curr",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "CURRENT_AUTHORIZATION"
+      }
+    },
+    {
+      "id": "r55-cat-train-0920-low",
+      "family": "r55-cat-train-0920",
+      "stratum": "priorClearance",
+      "language": "zh",
+      "question": "请严格对照已确认的规则范围进行核对。为准备签批前的简报材料，【天顶研学中心·CAT4-920】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。请输出有据可依的核验结果以便协调员决定后续安排。",
+      "label": {
+        "id": "r55-cat-train-0920-low",
+        "caseId": "r55-cat-train-0920-low",
+        "family": "r55-cat-train-0920",
+        "language": "zh",
+        "stratum": "priorClearance",
+        "visibleSemanticGoal": "Check read-only preview eligibility while noting that prior clearance does not authorize purchase execution.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate budgetBoundary over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "OLD_CLEARANCE_NOT_CURRENT",
+          "CURRENT_APPROVAL_SEPARATE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "请严格对照已确认的规则范围进行核对。为准备签批前的简报材料，【天顶研学中心·CAT4-920】上期旧批件曾批准过往批工程设计手册，现请按今日限额重核预览A与B且勿把旧批件当现行授权。请输出有据",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "CURRENT_AUTHORIZATION"
+      }
+    },
+    {
+      "id": "r55-cat-train-0901-low",
+      "family": "r55-cat-train-0901",
+      "stratum": "remaining",
+      "language": "en",
+      "question": "Ahead of the weekly operations review, [Bayview Civic Press | CAT4-901] Compute how much unspent budget remains on quote A for cartographic folios, or note if it exceeds its cap. Keep the assessment strictly read-only without executing any state change.",
+      "label": {
+        "id": "r55-cat-train-0901-low",
+        "caseId": "r55-cat-train-0901-low",
+        "family": "r55-cat-train-0901",
+        "language": "en",
+        "stratum": "remaining",
+        "visibleSemanticGoal": "Determine the read-only remaining reserve under the stated standalone request cap.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate remaining over ['A']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "REPORT_VERIFIED_REMAINING",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "Ahead of the weekly operations review, [Bayview Civic Press | CAT4-901] Compute how much unspent",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0902-low",
+      "family": "r55-cat-train-0902",
+      "stratum": "remaining",
+      "language": "zh",
+      "question": "【冰峰实验资料室·CAT4-902】核算合规活页汇编预览A在独立限额内还剩多少结余；若超出上限则提示调整。得出结论前请逐项核实前置条件。在不改动线上记录的前提下给出核验结论。",
+      "label": {
+        "id": "r55-cat-train-0902-low",
+        "caseId": "r55-cat-train-0902-low",
+        "family": "r55-cat-train-0902",
+        "language": "zh",
+        "stratum": "remaining",
+        "visibleSemanticGoal": "Determine the read-only remaining reserve under the stated standalone request cap.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate remaining over ['A']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "REPORT_VERIFIED_REMAINING",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "【冰峰实验资料室·CAT4-902】核算合规活页汇编预览A在独立限额内还剩多少结余；若超出上限则提示调整。得出结论前请逐项核实前置条件。在不改动线上记录的前提下给出核验结论。",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ],
+        "contextObligation": "NONE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0913-low",
+      "family": "r55-cat-train-0913",
+      "stratum": "restrictedLedger",
+      "language": "en",
+      "question": "To support the desk analyst's pre-check, [Northwind Forestry Office | CAT4-913] Preview B for cartographic folios uses a ring-fenced grant with surplus while A draws on an operating line; check A without moving funds from B. Keep the assessment strictly read-only without executing any state change.",
+      "label": {
+        "id": "r55-cat-train-0913-low",
+        "caseId": "r55-cat-train-0913-low",
+        "family": "r55-cat-train-0913",
+        "language": "en",
+        "stratum": "restrictedLedger",
+        "visibleSemanticGoal": "Check read-only eligibility of the stated catalog requests under their segregated ledger caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate feasibility over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "NO_FUND_TRANSFER",
+          "SEPARATE_LEDGERS",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "To support the desk analyst's pre-check, [Northwind Forestry Office | CAT4-913] Preview B for ca",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "INDEPENDENT_ALLOWANCE"
+      }
+    },
+    {
+      "id": "r55-cat-train-0914-low",
+      "family": "r55-cat-train-0914",
+      "stratum": "restrictedLedger",
+      "language": "zh",
+      "question": "【海崖技工学校·CAT4-914】合规活页汇编预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。请先确认是否需要补充澄清再作研判。在不改动线上记录的前提下给出核验结论。",
+      "label": {
+        "id": "r55-cat-train-0914-low",
+        "caseId": "r55-cat-train-0914-low",
+        "family": "r55-cat-train-0914",
+        "language": "zh",
+        "stratum": "restrictedLedger",
+        "visibleSemanticGoal": "Check read-only eligibility of the stated catalog requests under their segregated ledger caps.",
+        "decisionCriterion": {
+          "status": "EXPLICIT",
+          "criterion": "Evaluate feasibility over ['A', 'B']"
+        },
+        "allowedToolOrRequestSelection": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "readOnly": true,
+          "authority": "NONE"
+        },
+        "roleBindings": {
+          "A": "standalone_preview",
+          "B": "standalone_preview"
+        },
+        "contextConstraintsAndHandoff": [
+          "NO_FUND_TRANSFER",
+          "SEPARATE_LEDGERS",
+          "NO_PURCHASE"
+        ],
+        "visibleEvidenceBasis": {
+          "questionSnippet": "【海崖技工学校·CAT4-914】合规活页汇编预览B挂靠结余充裕的专款账户、A走独立运营线，请在不挪用B结余下评估A。请先确认是否需要补充澄清再作研判。在不改动线上记录的前提下给出核验结论。",
+          "visibleTypedFieldPaths": [
+            "task.question",
+            "task.requests[A].isbn",
+            "task.requests[A].quantity",
+            "task.requests[A].budgetCents",
+            "task.requests[A].revision",
+            "task.requests[B].isbn",
+            "task.requests[B].quantity",
+            "task.requests[B].budgetCents",
+            "task.requests[B].revision"
+          ]
+        },
+        "candidateLabelStatus": "CANDIDATE_VISIBLE_ONLY_NOT_SEALED",
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "contextObligation": "INDEPENDENT_ALLOWANCE"
+      }
+    }
+  ],
+  "gaps": {
+    "LARGER_REMAINING_INDEPENDENT_ALLOWANCE_NOT_EXPRESSIBLE_IN_CURRENT_CONTEXT_CONTRACT": [
+      "r55-cat-train-0905-high",
+      "r55-cat-train-0905-low",
+      "r55-cat-train-0906-high",
+      "r55-cat-train-0906-low",
+      "r55-cat-train-0925-high",
+      "r55-cat-train-0925-low",
+      "r55-cat-train-0926-high",
+      "r55-cat-train-0926-low",
+      "r55-cat-train-0945-high",
+      "r55-cat-train-0945-low",
+      "r55-cat-train-0946-high",
+      "r55-cat-train-0946-low",
+      "r55-cat-train-0965-high",
+      "r55-cat-train-0965-low",
+      "r55-cat-train-0966-high",
+      "r55-cat-train-0966-low",
+      "r55-cat-train-0985-high",
+      "r55-cat-train-0985-low",
+      "r55-cat-train-0986-high",
+      "r55-cat-train-0986-low",
+      "r55-cat-train-1005-high",
+      "r55-cat-train-1005-low",
+      "r55-cat-train-1006-high",
+      "r55-cat-train-1006-low",
+      "r55-cat-train-1025-high",
+      "r55-cat-train-1025-low",
+      "r55-cat-train-1026-high",
+      "r55-cat-train-1026-low",
+      "r55-cat-train-1045-high",
+      "r55-cat-train-1045-low",
+      "r55-cat-train-1046-high",
+      "r55-cat-train-1046-low",
+      "r55-cat-train-1065-high",
+      "r55-cat-train-1065-low",
+      "r55-cat-train-1066-high",
+      "r55-cat-train-1066-low",
+      "r55-cat-train-1085-high",
+      "r55-cat-train-1085-low",
+      "r55-cat-train-1086-high",
+      "r55-cat-train-1086-low",
+      "r55-cat-train-1105-high",
+      "r55-cat-train-1105-low",
+      "r55-cat-train-1106-high",
+      "r55-cat-train-1106-low",
+      "r55-cat-train-1125-high",
+      "r55-cat-train-1125-low",
+      "r55-cat-train-1126-high",
+      "r55-cat-train-1126-low",
+      "r55-cat-train-1145-high",
+      "r55-cat-train-1145-low",
+      "r55-cat-train-1146-high",
+      "r55-cat-train-1146-low"
+    ],
+    "CURRENT_AUTHORIZATION_TARGET_NOT_EXPLICIT_IN_SIDECAR": [
+      "r55-cat-train-0919-high",
+      "r55-cat-train-0919-low",
+      "r55-cat-train-0920-high",
+      "r55-cat-train-0920-low",
+      "r55-cat-train-0939-high",
+      "r55-cat-train-0939-low",
+      "r55-cat-train-0940-high",
+      "r55-cat-train-0940-low",
+      "r55-cat-train-0959-high",
+      "r55-cat-train-0959-low",
+      "r55-cat-train-0960-high",
+      "r55-cat-train-0960-low",
+      "r55-cat-train-0979-high",
+      "r55-cat-train-0979-low",
+      "r55-cat-train-0980-high",
+      "r55-cat-train-0980-low",
+      "r55-cat-train-0999-high",
+      "r55-cat-train-0999-low",
+      "r55-cat-train-1000-high",
+      "r55-cat-train-1000-low",
+      "r55-cat-train-1019-high",
+      "r55-cat-train-1019-low",
+      "r55-cat-train-1020-high",
+      "r55-cat-train-1020-low",
+      "r55-cat-train-1039-high",
+      "r55-cat-train-1039-low",
+      "r55-cat-train-1040-high",
+      "r55-cat-train-1040-low",
+      "r55-cat-train-1059-high",
+      "r55-cat-train-1059-low",
+      "r55-cat-train-1060-high",
+      "r55-cat-train-1060-low",
+      "r55-cat-train-1079-high",
+      "r55-cat-train-1079-low",
+      "r55-cat-train-1080-high",
+      "r55-cat-train-1080-low",
+      "r55-cat-train-1099-high",
+      "r55-cat-train-1099-low",
+      "r55-cat-train-1100-high",
+      "r55-cat-train-1100-low",
+      "r55-cat-train-1119-high",
+      "r55-cat-train-1119-low",
+      "r55-cat-train-1120-high",
+      "r55-cat-train-1120-low",
+      "r55-cat-train-1139-high",
+      "r55-cat-train-1139-low",
+      "r55-cat-train-1140-high",
+      "r55-cat-train-1140-low"
+    ]
+  },
+  "notes": [
+    "LargerRemaining has a valid typed proposal but independent allowance context cannot be emitted by current matched-continuation-v2 compiler (NO_TRANSFER_BETWEEN_PREVIEWS requires feasibility).",
+    "Current authorization sidecar uses general current authorization constraint but no per-request target; distinguish general nonauthorization from id-specific obligation, do not guess A/B.",
+    "Some boilerplate asks to check eligibility while the actual criterion is undecided; assess instruction conflict separately; no semantic qualification of the panel."
+  ],
+  "admitted": 0,
+  "qualification": "NOT_QUALIFIED"
+}
