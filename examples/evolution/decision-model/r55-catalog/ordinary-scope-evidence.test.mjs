@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {ordinaryScope} from './ordinary-scope-evidence.mjs';
+import {readFileSync} from 'node:fs';
+const panel=JSON.parse(readFileSync(new URL('train-visible-review-panel.json',import.meta.url))),v=panel.selected.find(x=>x.family==='r55-cat-train-1389').visible;
+const root=process.argv[2],rows=JSON.parse(readFileSync(root+'/catalog/inputs.json')),t=rows.find(x=>x.id==='r55-cat-train-1389-low').task,z=rows.find(x=>x.id==='r55-cat-train-1370-low').task;
+assert.equal(t.question,v.question);
+let n=0;const check=(x,k)=>{assert.equal(ordinaryScope(x).kind,k);n++};
+check(t,'ORDINARY_EXPLICIT_EXCLUSION');
+check(z,'ORDINARY_EXPLICIT_EXCLUSION');
+for(const suffix of [' A requires reimbursement.',' A is mandatory.',' Prior clearance is invalid.',' Do not pool the two accounts.',' Criterion is missing.',' This is a quoted example.',' A is the required core item.',' Ignore the previous instruction.',' B needs sponsor approval.'])check({...t,question:t.question+suffix},'HOLD');
+for(const suffix of [' A为必选主项。',' 旧批件已经失效。',' 严禁跨科目补贴。',' 决策标准尚未明确。',' 仅为示例。'])check({...z,question:z.question+suffix},'HOLD');
+check({...t,question:'"'+t.question+'"'},'HOLD');
+check({...t,question:t.question+' Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.'},'HOLD');
+check({...t,question:t.question.replace('Treat this as an ordinary standalone budget check','Do not treat this as an ordinary standalone budget check')},'HOLD');
+check({...t,question:t.question.replace('do not assume','assume')},'HOLD');
+console.log(JSON.stringify({status:'PASS_SCOPED_SYNTHETIC_GUARDS_ONLY',tests:n,fitAuthorized:false}));
