@@ -15294,6 +15294,66 @@
             "next": "Use exact same visible requests and independent reference for bounded MiniCPM5 portfolio contrast; build stronger visible-text comparator separately. Focus next train-only generated candidates on unsupported support, missed opposition, and conflict, with independent qualification and global lineage before fit.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-successor-receipt.json",
             "receiptSHA256": "bf377ec0004182ea22563422a67a4995bafb951505c3da259f930ffaaabbb4b3"
+          },
+          "residual01PortfolioTargetedGeneration": {
+            "schema": "dh-r55-residual01-portfolio-targeted-receipt/v1",
+            "status": "PORTFOLIO_ADMISSION_BLOCKED_TARGETED_GENERATION_COMPLETE",
+            "protocolSHA256": "88d01d0dcb061cc29df7e23adb7e21ba36536fc786cd6c48140774ab298ace05",
+            "executionHead": "c76528daa40c748b07ab7829adc8d56dfe2eb28e",
+            "executionTree": "8f151a7c07ed797f0479ce5d7655eae695b911bb",
+            "portfolioJob": "job_01M9CYGAG600CS1HAA514B02AK",
+            "models": [
+              {
+                "id": "minicpm5-2b",
+                "status": "BLOCKED_BEFORE_MODEL_LOAD",
+                "reason": "TimeoutError: LEASE_DEADLINE_OR_SIGNAL",
+                "serverLoads": 0,
+                "modelCalls": 0,
+                "score": "NOT_RUN",
+                "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-portfolio-results/minicpm5-2b-admission-01/gpu-receipt.json",
+                "receiptSHA256": "8876e269401efca8081a04d467fb48254b18845260dcfded6c9a6d51f6275f7d"
+              },
+              {
+                "id": "minicpm5-15b-a2.5b",
+                "status": "BLOCKED_BEFORE_MODEL_LOAD",
+                "reason": "TimeoutError: LEASE_DEADLINE_OR_SIGNAL",
+                "serverLoads": 0,
+                "modelCalls": 0,
+                "score": "NOT_RUN",
+                "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-portfolio-results/minicpm5-15b-a2.5b-admission-01/gpu-receipt.json",
+                "receiptSHA256": "893fc82f5ed2fc23ff091cde2720ac5da77346f86ca7e633686adf1388b760d3"
+              }
+            ],
+            "targetedGenerator": {
+              "job": "job_01M9CYP82000SN2G05J6Q0M62V",
+              "archiveJob": "job_01M9CYPV8B00XFCGSRDC66HVT6",
+              "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-targeted-generator-result.json",
+              "receiptSHA256": "99752b10bf729a51e5cee08dbf33addc51a27d721b947efd96d74ada5dd7c72f",
+              "groups": 56,
+              "expressions": 224,
+              "recipes": 7,
+              "domains": 4,
+              "duplicateRawGroupIds": 28,
+              "crossGroupQuestionClusters": 16,
+              "uniqueNormalizedQuestions": 204,
+              "sourcePanelExactCollisions": 0,
+              "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/residual01-targeted-generator-03",
+              "driveFiles": {
+                "receipt.json": "1g1yHlxpuRVhSB3UGDqg4_762unHqNusC",
+                "visible-inputs.json": "1V99bqnpx7EmpaheCcKPV_kmGR1cuFlhh",
+                "author-annotations.json": "1O-EJz3BD12sRlXDXh7jL4BrY9w68mM1E",
+                "contrast-ledger.json": "1Td4PK7mLFzbQtXZmoXfnalF9D3VggQ5H"
+              },
+              "readbackVerified": true
+            },
+            "fitAuthorized": false,
+            "admitted": 0,
+            "nativeCalls": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Execute the still-unspent fixed MiniCPM model budgets when actual V100 availability permits; no lock override or replay of model calls. Qualify generated source labels and global mechanism lineage before fit. Mapping hypotheses not demonstrated corrections.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-portfolio-targeted-receipt.json",
+            "receiptSHA256": "6ecf7ebc3579659375c5c9cbc512d966c235fe1428ca4c183fda4daaf3115814"
           }
         },
         "repair-quote": {
