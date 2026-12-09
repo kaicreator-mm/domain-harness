@@ -14436,6 +14436,55 @@
             "fixturePath": "examples/evolution/decision-model/r55-catalog/visible-evidence-request-fixtures.json",
             "fixtureSHA256": "c2c043d285b6e247b935ab0e54af9907f793f61102c86bf327f635852bd87254",
             "next": "Native model grammar/runtime and actual semantic assessment not verified. Do not treat synthetic responses as model results or fit data."
+          },
+          "visibleEvidenceNativeDiagnostic": {
+            "status": "COMPLETE_ACTUAL_ANNOTATION_UNVERIFIED",
+            "executionHead": "fc031da048dd5a510a41e23d24a57429802f2f8e",
+            "executionJob": "job_01M9CHKTKA008YH9Y94WR1ADMC",
+            "assessmentJob": "job_01M9CHPA2A00Y046NH8AXF2MYF",
+            "protocolSHA256": "9692c82e4bf1a71df3005042324866ac6957cc09a9e36f292b825442f1e34c1f",
+            "journalSHA256": "ddbf8c70e8fbf790052dc3fc3337ba53b93fd849ec8d7eb7ca4bc747aa01a2f8",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/visible-evidence-native-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/visible-evidence-native-protocol.json",
+            "rawReceiptDirectory": "examples/evolution/decision-model/r55-catalog/visible-evidence-native-results/gemma-4-12b/",
+            "summary": {
+              "plannedFamilies": 40,
+              "fixedAsk": 6,
+              "applicable": 34,
+              "attempts": 34,
+              "responses": 34,
+              "bound": 27,
+              "statuses": {
+                "BOUND_UNVERIFIED": 27,
+                "INVALID_ANNOTATION": 7
+              },
+              "assessments": {
+                "UNRESOLVED": 25,
+                "CONFLICT": 2
+              },
+              "supportedPriorCandidateDisagreement": 0,
+              "supportedPriorCandidateAgreement": 0,
+              "knownRangeFamilies": 6,
+              "allKnownRangesOverlapped": 5
+            },
+            "invalidCauses": {
+              "supportedWithOpposingEvidence": 4,
+              "overlappingPolarity": 3
+            },
+            "gpu": {
+              "wallSeconds": 43.95868522601086,
+              "peakMiB": 7997,
+              "finalMiB": 0
+            },
+            "fitUpdates": 0,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "semanticCertified": false,
+            "dispatchAllowed": false,
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "limits": "Same previously observed B006 train families, fixed proposal and claim. Native model annotation and structural binding only. Prior candidate labels and known witness overlaps are not independent semantic truth. No semantic acceptance, native dispatch, Dev/heldout or training.",
+            "next": "Negative evidence annotation result. Separate span polarity selection from deterministic assessment consistency; do not auto-correct or rescore this run. Obtain qualified span-level candidate labels from existing QA assignment and use matched research diagnostic to distinguish interface contradiction from semantic residual. No fit, Dev or production dispatch."
           }
         },
         "repair-quote": {
