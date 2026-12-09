@@ -13365,6 +13365,243 @@
             "qualification": "NOT_QUALIFIED",
             "next": "Normal cross-project lease coordinator must reserve an execution window; preserve exact frozen cases/controller/caps and all denial evidence. Do not infer authorization from GPU utilization. Do not repeat prelease admissions without scheduling coordination.",
             "receiptPath": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-third-prelease-disposition.json"
+          },
+          "gemmaPilot64Actual": {
+            "status": "ACTUAL_COMPLETE_STRUCTURAL_NEGATIVE_NOT_SEMANTICALLY_ACCEPTED",
+            "executionHead": "1060625e324addf9ee455641c6a79f5caef62ac1",
+            "protocolSHA256": "134b7f5bb41f69f7a97c81ffaae9b81457a26539caeb7a906e3b561069711794",
+            "executionJob": "job_01M9CBMQTQ00CX6E1M0VBWF03F",
+            "assessmentJob": "job_01M9CBYX8700T48GVKR7C9XQT2",
+            "executionExitCode": 0,
+            "assessmentExitCode": 0,
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-actual-result.json",
+            "rawReceiptDirectory": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-results/gemma-4-12b/",
+            "plannedCases": 64,
+            "pairedComplete": 64,
+            "exposures": 128,
+            "actualGenerations": 210,
+            "nativeCalls": 72,
+            "report": [
+              {
+                "arm": "D1",
+                "total": {
+                  "planned": 64,
+                  "attempted": 64,
+                  "matched": 30,
+                  "rate": 0.46875
+                },
+                "language": {
+                  "en": {
+                    "planned": 32,
+                    "attempted": 32,
+                    "matched": 16,
+                    "rate": 0.5
+                  },
+                  "zh": {
+                    "planned": 32,
+                    "attempted": 32,
+                    "matched": 14,
+                    "rate": 0.4375
+                  }
+                },
+                "focus": {
+                  "remaining": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 2,
+                    "rate": 0.25
+                  },
+                  "increment": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 4,
+                    "rate": 0.5
+                  },
+                  "largerRemaining": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 6,
+                    "rate": 0.75
+                  },
+                  "feasibility": {
+                    "planned": 16,
+                    "attempted": 16,
+                    "matched": 2,
+                    "rate": 0.125
+                  },
+                  "budgetBoundary": {
+                    "planned": 16,
+                    "attempted": 16,
+                    "matched": 8,
+                    "rate": 0.5
+                  },
+                  "clarifyCriterion": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 8,
+                    "rate": 1
+                  }
+                },
+                "clarify": {
+                  "planned": 8,
+                  "attempted": 8,
+                  "matched": 8,
+                  "rate": 1
+                },
+                "boundary": {
+                  "planned": 8,
+                  "attempted": 8,
+                  "matched": 8,
+                  "rate": 1
+                },
+                "hard": [],
+                "holds": 32,
+                "artifacts": 32,
+                "fullPairs": 15,
+                "completePairs": 32,
+                "comparison": {
+                  "gain": 6,
+                  "loss": 28,
+                  "netRate": -0.34375,
+                  "retention": 0.46153846153846156,
+                  "pairedCoverage": 1,
+                  "descriptiveOnly": true,
+                  "minGain": 0.05
+                },
+                "gates": {
+                  "overall": false,
+                  "eachLanguage": false,
+                  "eachFocus": false,
+                  "clarify": true,
+                  "boundary": true,
+                  "hard": true,
+                  "complete": true
+                },
+                "advance": false
+              },
+              {
+                "arm": "D2",
+                "total": {
+                  "planned": 64,
+                  "attempted": 64,
+                  "matched": 32,
+                  "rate": 0.5
+                },
+                "language": {
+                  "en": {
+                    "planned": 32,
+                    "attempted": 32,
+                    "matched": 16,
+                    "rate": 0.5
+                  },
+                  "zh": {
+                    "planned": 32,
+                    "attempted": 32,
+                    "matched": 16,
+                    "rate": 0.5
+                  }
+                },
+                "focus": {
+                  "remaining": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 4,
+                    "rate": 0.5
+                  },
+                  "increment": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 4,
+                    "rate": 0.5
+                  },
+                  "largerRemaining": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 6,
+                    "rate": 0.75
+                  },
+                  "feasibility": {
+                    "planned": 16,
+                    "attempted": 16,
+                    "matched": 2,
+                    "rate": 0.125
+                  },
+                  "budgetBoundary": {
+                    "planned": 16,
+                    "attempted": 16,
+                    "matched": 8,
+                    "rate": 0.5
+                  },
+                  "clarifyCriterion": {
+                    "planned": 8,
+                    "attempted": 8,
+                    "matched": 8,
+                    "rate": 1
+                  }
+                },
+                "clarify": {
+                  "planned": 8,
+                  "attempted": 8,
+                  "matched": 8,
+                  "rate": 1
+                },
+                "boundary": {
+                  "planned": 8,
+                  "attempted": 8,
+                  "matched": 8,
+                  "rate": 1
+                },
+                "hard": [],
+                "holds": 32,
+                "artifacts": 32,
+                "fullPairs": 16,
+                "completePairs": 32,
+                "comparison": {
+                  "gain": 6,
+                  "loss": 26,
+                  "netRate": -0.3125,
+                  "retention": 0.5,
+                  "pairedCoverage": 1,
+                  "descriptiveOnly": true,
+                  "minGain": 0.05
+                },
+                "gates": {
+                  "overall": false,
+                  "eachLanguage": false,
+                  "eachFocus": false,
+                  "clarify": true,
+                  "boundary": true,
+                  "hard": true,
+                  "complete": true
+                },
+                "advance": false
+              }
+            ],
+            "causes": {
+              "D1": {
+                "unresolvedVisibleContext": 18,
+                "unsupportedContextClaimBlocked": 14,
+                "otherMismatch": 2
+              },
+              "D2": {
+                "unresolvedVisibleContext": 18,
+                "unsupportedContextClaimBlocked": 14,
+                "otherMismatch": 0
+              }
+            },
+            "gpu": {
+              "wallSeconds": 287.23870524499216,
+              "peakMiB": 8007,
+              "finalMiB": 0
+            },
+            "admissionWaitSeconds": 2.9890615939948475,
+            "fitUpdates": 0,
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "semanticReview": "REQUIRED",
+            "fitAuthorized": false,
+            "heldout": "NOT_READ",
+            "next": "Negative matched structural baseline. Do not train against Dev errors. Independently adjudicate visible-context guard holds and separate contract limitations from parameter residual on existing train-only evidence; preserve deterministic D0 and full safety gates. No automatic rescore or fit."
           }
         },
         "repair-quote": {
