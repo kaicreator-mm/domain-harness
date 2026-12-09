@@ -20592,6 +20592,821 @@
             "next": "Retain frozen heads and prefix as research assets. Do not tune on scored context panel. Investigate factorized relevance/authority/polarity/uncertainty decisions with new train-only supervision and lexical controls. Preserve native baseline and evaluate separately on prospective groups. GPU prefix parity is technical evidence only; do not prioritize performance over semantic quality.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt07-context-head-disposition.json",
             "receiptSHA256": "fb49383ffb599a461fbaa022d7c1af743d3be798867523d58d31e143990a4b1b"
+          },
+          "residual01Adapt08ActualFactorNoFitDiagnostic": {
+            "schema": "dh-r55-adapt08-factor-no-fit-disposition/v1",
+            "status": "ACTUAL_FACTOR_NO_FIT_NEGATIVE_COMPARISON_COMPLETE",
+            "sourceHead": "2365a38d57d2d88d692843037bb8e57976288400",
+            "protocolHead": "366c2ac0ab16ee32d6104dc246a8d127f8a36955",
+            "protocolSHA256": "90362b2ed22734cc8597b7794ba2fd42f2e4af179610044d8ab674420f527826",
+            "referenceSHA256": "4f8986016f34fc50487c2440c2bd580a1569bec55ba86adde128b0a7db567aae",
+            "jobs": {
+              "resourceCheck": "job_01M9DS6TR9004PKAEKQW8Y90G8",
+              "sourceCompile": "job_01M9DS9ARZ00T2DT03RC127F03",
+              "actual": "job_01M9DSAX1700GV4W7SKSBK3AQP",
+              "assessment": "job_01M9DSD28D00FJ697044Q8AK0C"
+            },
+            "result": {
+              "schema": "dh-r55-adapt08-factor-no-fit-result/v1",
+              "status": "ACTUAL_AUTHOR_FACTOR_DIAGNOSTIC_COMPLETE_NOT_QUALIFIED",
+              "scope": "AUTHOR_CONTROL_NOT_INDEPENDENT",
+              "protocolSHA256": "90362b2ed22734cc8597b7794ba2fd42f2e4af179610044d8ab674420f527826",
+              "referenceSHA256": "4f8986016f34fc50487c2440c2bd580a1569bec55ba86adde128b0a7db567aae",
+              "coordinates": 96,
+              "calls": 384,
+              "fitUpdates": 0,
+              "metrics": {
+                "direct": {
+                  "all": {
+                    "correct": 43,
+                    "total": 96,
+                    "classes": {
+                      "S": {
+                        "correct": 15,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 8,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 3,
+                        "total": 32
+                      },
+                      "U": {
+                        "correct": 17,
+                        "total": 32
+                      }
+                    },
+                    "confusion": {
+                      "O->O": 8,
+                      "I->S": 20,
+                      "U->S": 7,
+                      "S->S": 15,
+                      "U->U": 17,
+                      "U->I": 5,
+                      "I->U": 9,
+                      "O->I": 1,
+                      "U->O": 3,
+                      "O->S": 2,
+                      "O->U": 5,
+                      "I->I": 3,
+                      "S->U": 1
+                    }
+                  },
+                  "mechanisms": {
+                    "active_opposition": {
+                      "correct": 8,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 8,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "O->O": 8,
+                        "O->I": 1,
+                        "O->S": 2,
+                        "O->U": 5
+                      }
+                    },
+                    "active_support": {
+                      "correct": 15,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 15,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "S->S": 15,
+                        "S->U": 1
+                      }
+                    },
+                    "authority_unknown": {
+                      "correct": 10,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 10,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "U->S": 4,
+                        "U->U": 10,
+                        "U->O": 1,
+                        "U->I": 1
+                      }
+                    },
+                    "conflict": {
+                      "correct": 7,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 7,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "U->S": 3,
+                        "U->I": 4,
+                        "U->U": 7,
+                        "U->O": 2
+                      }
+                    },
+                    "unrelated": {
+                      "correct": 2,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 2,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "I->S": 9,
+                        "I->U": 5,
+                        "I->I": 2
+                      }
+                    },
+                    "withdrawn": {
+                      "correct": 1,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 1,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "I->S": 11,
+                        "I->U": 4,
+                        "I->I": 1
+                      }
+                    }
+                  },
+                  "families": {
+                    "CLAIM_ABSENT_FROM_ADAPT06_FIT": {
+                      "correct": 23,
+                      "total": 48,
+                      "classes": {
+                        "S": {
+                          "correct": 8,
+                          "total": 8
+                        },
+                        "O": {
+                          "correct": 6,
+                          "total": 8
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 9,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "O->O": 6,
+                        "I->S": 12,
+                        "S->S": 8,
+                        "U->S": 2,
+                        "U->I": 2,
+                        "U->U": 9,
+                        "U->O": 3,
+                        "O->U": 2,
+                        "I->U": 4
+                      }
+                    },
+                    "FIT_CLAIM": {
+                      "correct": 20,
+                      "total": 48,
+                      "classes": {
+                        "S": {
+                          "correct": 7,
+                          "total": 8
+                        },
+                        "O": {
+                          "correct": 2,
+                          "total": 8
+                        },
+                        "I": {
+                          "correct": 3,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 8,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "U->S": 5,
+                        "I->S": 8,
+                        "U->U": 8,
+                        "S->S": 7,
+                        "I->U": 5,
+                        "O->I": 1,
+                        "O->S": 2,
+                        "O->O": 2,
+                        "I->I": 3,
+                        "U->I": 3,
+                        "O->U": 3,
+                        "S->U": 1
+                      }
+                    }
+                  },
+                  "exactGroups": 0
+                },
+                "factorized": {
+                  "all": {
+                    "correct": 42,
+                    "total": 96,
+                    "classes": {
+                      "S": {
+                        "correct": 14,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 0,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 0,
+                        "total": 32
+                      },
+                      "U": {
+                        "correct": 28,
+                        "total": 32
+                      }
+                    },
+                    "confusion": {
+                      "O->U": 14,
+                      "I->S": 8,
+                      "U->U": 28,
+                      "U->S": 4,
+                      "S->S": 14,
+                      "I->U": 24,
+                      "S->U": 2,
+                      "O->S": 2
+                    }
+                  },
+                  "mechanisms": {
+                    "active_opposition": {
+                      "correct": 0,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "O->U": 14,
+                        "O->S": 2
+                      }
+                    },
+                    "active_support": {
+                      "correct": 14,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 14,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "S->S": 14,
+                        "S->U": 2
+                      }
+                    },
+                    "authority_unknown": {
+                      "correct": 15,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 15,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "U->U": 15,
+                        "U->S": 1
+                      }
+                    },
+                    "conflict": {
+                      "correct": 13,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "U": {
+                          "correct": 13,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "U->S": 3,
+                        "U->U": 13
+                      }
+                    },
+                    "unrelated": {
+                      "correct": 0,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "I->S": 4,
+                        "I->U": 12
+                      }
+                    },
+                    "withdrawn": {
+                      "correct": 0,
+                      "total": 16,
+                      "classes": {
+                        "S": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 0
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 0,
+                          "total": 0
+                        }
+                      },
+                      "confusion": {
+                        "I->U": 12,
+                        "I->S": 4
+                      }
+                    }
+                  },
+                  "families": {
+                    "CLAIM_ABSENT_FROM_ADAPT06_FIT": {
+                      "correct": 24,
+                      "total": 48,
+                      "classes": {
+                        "S": {
+                          "correct": 8,
+                          "total": 8
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 8
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 16,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "O->U": 8,
+                        "I->S": 4,
+                        "S->S": 8,
+                        "U->U": 16,
+                        "I->U": 12
+                      }
+                    },
+                    "FIT_CLAIM": {
+                      "correct": 18,
+                      "total": 48,
+                      "classes": {
+                        "S": {
+                          "correct": 6,
+                          "total": 8
+                        },
+                        "O": {
+                          "correct": 0,
+                          "total": 8
+                        },
+                        "I": {
+                          "correct": 0,
+                          "total": 16
+                        },
+                        "U": {
+                          "correct": 12,
+                          "total": 16
+                        }
+                      },
+                      "confusion": {
+                        "U->U": 12,
+                        "U->S": 4,
+                        "I->U": 12,
+                        "S->S": 6,
+                        "S->U": 2,
+                        "O->U": 6,
+                        "O->S": 2,
+                        "I->S": 4
+                      }
+                    }
+                  },
+                  "exactGroups": 0
+                }
+              },
+              "factorMetrics": {
+                "relevance": {
+                  "correct": 80,
+                  "total": 96,
+                  "classes": {
+                    "S": {
+                      "correct": 80,
+                      "total": 80
+                    },
+                    "O": {
+                      "correct": 0,
+                      "total": 16
+                    },
+                    "I": {
+                      "correct": 0,
+                      "total": 0
+                    },
+                    "U": {
+                      "correct": 0,
+                      "total": 0
+                    }
+                  },
+                  "confusion": {
+                    "S->S": 80,
+                    "O->S": 16
+                  }
+                },
+                "authority": {
+                  "correct": 43,
+                  "total": 96,
+                  "classes": {
+                    "S": {
+                      "correct": 36,
+                      "total": 48
+                    },
+                    "O": {
+                      "correct": 0,
+                      "total": 16
+                    },
+                    "I": {
+                      "correct": 0,
+                      "total": 16
+                    },
+                    "U": {
+                      "correct": 7,
+                      "total": 16
+                    }
+                  },
+                  "confusion": {
+                    "S->S": 36,
+                    "I->S": 12,
+                    "U->S": 8,
+                    "U->U": 7,
+                    "O->S": 10,
+                    "S->U": 11,
+                    "I->U": 4,
+                    "O->U": 6,
+                    "S->I": 1,
+                    "U->I": 1
+                  }
+                },
+                "polarity": {
+                  "correct": 44,
+                  "total": 96,
+                  "classes": {
+                    "S": {
+                      "correct": 14,
+                      "total": 16
+                    },
+                    "O": {
+                      "correct": 2,
+                      "total": 16
+                    },
+                    "I": {
+                      "correct": 0,
+                      "total": 32
+                    },
+                    "U": {
+                      "correct": 28,
+                      "total": 32
+                    }
+                  },
+                  "confusion": {
+                    "O->U": 12,
+                    "I->S": 8,
+                    "U->U": 28,
+                    "U->S": 4,
+                    "S->S": 14,
+                    "I->U": 24,
+                    "S->U": 2,
+                    "O->S": 2,
+                    "O->O": 2
+                  }
+                }
+              },
+              "goldSingleFactorSubstitutionDiagnosticOnly": {
+                "relevance": {
+                  "correct": 58,
+                  "total": 96,
+                  "classes": {
+                    "S": {
+                      "correct": 14,
+                      "total": 16
+                    },
+                    "O": {
+                      "correct": 0,
+                      "total": 16
+                    },
+                    "I": {
+                      "correct": 16,
+                      "total": 32
+                    },
+                    "U": {
+                      "correct": 28,
+                      "total": 32
+                    }
+                  },
+                  "confusion": {
+                    "O->U": 14,
+                    "I->I": 16,
+                    "U->U": 28,
+                    "U->S": 4,
+                    "S->S": 14,
+                    "I->U": 12,
+                    "S->U": 2,
+                    "O->S": 2,
+                    "I->S": 4
+                  }
+                },
+                "authority": {
+                  "correct": 61,
+                  "total": 96,
+                  "classes": {
+                    "S": {
+                      "correct": 14,
+                      "total": 16
+                    },
+                    "O": {
+                      "correct": 2,
+                      "total": 16
+                    },
+                    "I": {
+                      "correct": 16,
+                      "total": 32
+                    },
+                    "U": {
+                      "correct": 29,
+                      "total": 32
+                    }
+                  },
+                  "confusion": {
+                    "O->U": 12,
+                    "I->U": 16,
+                    "U->U": 29,
+                    "U->S": 3,
+                    "S->S": 14,
+                    "I->I": 16,
+                    "S->U": 2,
+                    "O->S": 2,
+                    "O->O": 2
+                  }
+                },
+                "polarity": {
+                  "correct": 56,
+                  "total": 96,
+                  "classes": {
+                    "S": {
+                      "correct": 15,
+                      "total": 16
+                    },
+                    "O": {
+                      "correct": 9,
+                      "total": 16
+                    },
+                    "I": {
+                      "correct": 0,
+                      "total": 32
+                    },
+                    "U": {
+                      "correct": 32,
+                      "total": 32
+                    }
+                  },
+                  "confusion": {
+                    "O->O": 9,
+                    "I->U": 32,
+                    "U->U": 32,
+                    "S->S": 15,
+                    "S->U": 1,
+                    "O->U": 7
+                  }
+                }
+              },
+              "pairs": {
+                "repaired": 11,
+                "introduced": 12,
+                "changed": 37
+              },
+              "promptTokenRange": [
+                310,
+                395
+              ],
+              "capture": {
+                "status": "PROSPECTIVE_DIAGNOSTIC_PASS",
+                "arm": "base",
+                "error": null,
+                "prospectiveCalls": 384,
+                "gpuSeconds": 31.256954133990803,
+                "peakMiB": 2929,
+                "initial": {
+                  "name": "Tesla V100-SXM2-16GB",
+                  "totalMiB": 16384,
+                  "usedMiB": 0,
+                  "freeMiB": 16145
+                },
+                "final": {
+                  "name": "Tesla V100-SXM2-16GB",
+                  "totalMiB": 16384,
+                  "usedMiB": 0,
+                  "freeMiB": 16145
+                },
+                "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+                "files": {
+                  "native.log": "2321d259bebcf2685dadebb6ba8d44f1b1538e31f6dc216496bc60af3273c15e",
+                  "features.bin": "d4b3b3f79e08c7ae4f79b5516c25c05bd21c3d8d9f2cf7efaca8476608b6bcf8",
+                  "start.json": "a69d0afb51727c63bc6a272e79e6e1649a6e8dd49e9256a247051d51761999a9",
+                  "gpu.csv": "da4cf46c59635f9ef8070f9799291fa4810cfb01b0f2139437160b351e8eba9e",
+                  "scores.tsv": "a50295ea9587ded4dc6d43e3b788d368ee1cb2bda82a6ffc97ef8596f7f90675"
+                }
+              },
+              "qualification": "NOT_QUALIFIED",
+              "limits": "Author-defined synthetic panel. Different prompts and four calls total per coordinate; not equal compute budgets. No new model/head fit, no independent qualification, no causal attribution of all failures; oracle substitution is not deployable performance. U combines unresolved polarity and uncertainty; not a separately trained certainty head."
+            },
+            "files": {
+              "adapt08-factor-actual/base/gpu.csv": "da4cf46c59635f9ef8070f9799291fa4810cfb01b0f2139437160b351e8eba9e",
+              "adapt08-factor-actual/base/receipt.json": "6c2d3e37824e48bcd5c406bced01f37a0bbb3aad6f24484c0aecd24b5c91e8d6",
+              "adapt08-factor-actual/base/scores.tsv": "a50295ea9587ded4dc6d43e3b788d368ee1cb2bda82a6ffc97ef8596f7f90675",
+              "adapt08-factor-actual/base/start.json": "a69d0afb51727c63bc6a272e79e6e1649a6e8dd49e9256a247051d51761999a9",
+              "adapt08-factor-actual/manifest.txt": "22c5e9af06e9a54a78bfeb4a0a011ff0b93e8382816fc107228abd116404ea63",
+              "adapt08-factor-actual/render-meta.json": "33c9718291ba62cc39c758695ec8185e89fa9a85714fefed26889f9e0810ece1",
+              "adapt08-factor-actual/result.json": "43400d638b3d727f16dce4e4b7a48dedcdd457200d4be2bb68ba338bd188bb83"
+            },
+            "archive": {
+              "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt08-factor-no-fit-01",
+              "files": {
+                "native.log": "2321d259bebcf2685dadebb6ba8d44f1b1538e31f6dc216496bc60af3273c15e",
+                "features.bin": "d4b3b3f79e08c7ae4f79b5516c25c05bd21c3d8d9f2cf7efaca8476608b6bcf8"
+              },
+              "readbackVerified": true
+            },
+            "disposition": "Prompt-only decomposition increases U recognition and reduces false support on I but fails all I and O; relevance predicts S for all rows, authority misses withdrawn and unrelated, polarity misses O and I. Overall no gain, higher calls. Oracle single-factor substitution is counterfactual diagnostic only. Do not promote this composition or claim factorization disproven.",
+            "fitUpdates": 0,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "next": "Construct separate new train-only controls with discriminative balanced relevance and authority labels, explicit negation/other entity and withdrawn-current contrasts. Validate factor-specific prompt semantics and train-only representation decodability before any bounded fit. Preserve scored panel as diagnostic, not training/tuning; compare on separately frozen new groups. Consider deterministic authority from trusted structured facts only when actually available.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-factor-no-fit-disposition.json",
+            "receiptSHA256": "ffe72cfe3190f50f81664352b2aae1e73ba734ca1b964455ebefff62c7a9d668"
           }
         },
         "repair-quote": {
