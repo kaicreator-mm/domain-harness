@@ -1,0 +1,66 @@
+[
+  {
+    "captureId": "T01",
+    "id": "vis-d36f5316e72b",
+    "kind": "train",
+    "key": "train-000",
+    "promptSHA256": "08ff960b069225bd827deae971f4341f43e6c472dd4a0476b9a7f237b0f2c581",
+    "fullSHA256": "542e760e9ee8b79afc63859aefa957c3c38ac14168b66c24a30ea4124276e189"
+  },
+  {
+    "captureId": "T02",
+    "id": "vis-f5de8b49c279",
+    "kind": "train",
+    "key": "train-001",
+    "promptSHA256": "f12460c505d56b0d77adc89b2c5f55c0548e3dc8a6a848210d2448f8986e8ba8",
+    "fullSHA256": "8e9878ea79ad28ec986b9f6a5e51da276dc6c2a619b581411f1cbd79823fa697"
+  },
+  {
+    "captureId": "T03",
+    "id": "vis-dece84a657e4",
+    "kind": "train",
+    "key": "train-002",
+    "promptSHA256": "0f74b23238f480a37429348a0f26ab0af58a661670284e16b36d3b201f3f6520",
+    "fullSHA256": "92b46b53a3e57bfe150e6c39f765082f29f8efb8d77a3f4bfbbb72fce5190ab0"
+  },
+  {
+    "captureId": "T04",
+    "id": "vis-6dee1038326d",
+    "kind": "train",
+    "key": "train-003",
+    "promptSHA256": "ed4dc5f208ab5c5fca6ccfe6ffad2b2bcbd1c1c98ed101294d0f85e60b80931e",
+    "fullSHA256": "e53f96e5ef3abc2ce06d7863da725d775f4609d800527d7becba1147238fd69c"
+  },
+  {
+    "captureId": "T05",
+    "id": "vis-1b740372569f",
+    "kind": "train",
+    "key": "train-048",
+    "promptSHA256": "648b0cd76ed1d0e5362d07ac6bd44b78bfc2914a618bbb0b4d655ade11817f8e",
+    "fullSHA256": "4be0f97952b5700cd553b731ebfd3b7f4f9a7361f40c62c8c61087be2438040d"
+  },
+  {
+    "captureId": "T06",
+    "id": "vis-22ad39cbb761",
+    "kind": "train",
+    "key": "train-049",
+    "promptSHA256": "379994838d96e8b036f0862e271d693916cd2c2f24a5298e03acb88a73ecf767",
+    "fullSHA256": "16d40a267a88bae39e7932871cf74d7ec33e9f3f413c1874d7ff88f08a8010c4"
+  },
+  {
+    "captureId": "T07",
+    "id": "vis-6dd3cc38a81e",
+    "kind": "train",
+    "key": "train-050",
+    "promptSHA256": "08a93cb1a9996e9fba432074e249ea380e9d2514991c024410d7b7eff7414651",
+    "fullSHA256": "f4a29bc5edced5bc45f26c72bcc5ba70c09d3a3d3331a0ccedc16ad15f075b90"
+  },
+  {
+    "captureId": "T08",
+    "id": "vis-c31c0c52fa29",
+    "kind": "train",
+    "key": "train-051",
+    "promptSHA256": "f63ed07ea2b633252468a422df0186f2948fbcd263e729058b5db38b66163d4c",
+    "fullSHA256": "9fb06a5c896d06f74fd3de96b27a48d6ea364f124c846bc1d7842b987c9c4af2"
+  }
+]

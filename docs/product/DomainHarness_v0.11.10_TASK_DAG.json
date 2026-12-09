@@ -15678,6 +15678,89 @@
             "next": "Consume independent train/evaluation vectors separately; determine eligible whole groups and actual bounded fit signal. Freeze model-specific token targets and matched base/adapted evaluation, preserve NO_FIT_NOW until scope-specific fit gate satisfied. Continue unspent MiniCPM runs when V100 actually available.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-handoff-receipt.json",
             "receiptSHA256": "e4dc1a30e576251f3fb9208f5b1c96eb90bdb14d4b25d1a1c3314ebeb08880a3"
+          },
+          "residual01Adapt04SealedSupervisionNativePreflight": {
+            "schema": "dh-r55-adapt04-seal-consumption-and-native-preflight/v1",
+            "status": "INDEPENDENT_TRAIN_REFERENCE_CONSUMED_NATIVE_VOCAB_TARGETS_VALID_CAPTURE_COMPILED",
+            "reviewComment": 7546179628,
+            "reviewVerdict": "ACCEPT_SCOPED_SOURCE_SUPERVISION_AND_WITHIN_FAMILY_EVAL_REFERENCE",
+            "sourceReference": {
+              "trainAccepted": 64,
+              "evalAccepted": 48,
+              "holds": 0,
+              "trainPositions": 1920,
+              "evalPositions": 1690,
+              "trainSHA256": "38bdccef75246d50d7c79d425bb4bb6777020b8cd54a9b0bedb454d5db31a05a",
+              "evalSHA256": "14f7751dd12976d30df9a10169c01e92f116ecd4bc210337130ead656ebba5f4",
+              "evalMetadataOnly": true
+            },
+            "trainCounts": {
+              "I": 1688,
+              "S": 64,
+              "O": 168
+            },
+            "trainAggregates": {
+              "SUPPORTED": 64,
+              "INSUFFICIENT": 408,
+              "UNRESOLVED": 168
+            },
+            "pilot": {
+              "groups": 2,
+              "expressions": 8,
+              "nonIrrelevant": 24,
+              "nativeTargetTokens": 158
+            },
+            "nativePreflight": {
+              "schema": "dh-r55-adapt04-native-token-preflight/v1",
+              "status": "VOCAB_ONLY_TOKEN_BOUNDARY_PASS",
+              "trainRows": 64,
+              "evalVisibleRows": 48,
+              "historicalNativePromptLengthMatched": 47,
+              "historicalNativePromptLengthTotal": 47,
+              "trainPromptRange": [
+                686,
+                725
+              ],
+              "trainFullRange": [
+                706,
+                745
+              ],
+              "totalAssistantTargetTokens": 1256,
+              "pilotExpressions": 8,
+              "pilotTargetTokens": 158,
+              "endCandidateTokenIds": [
+                106
+              ],
+              "templateSHA256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+              "nativeTokensSHA256": "2c7a2ed9c0b0b8482ba4b315b08667def7022aa75e9f57fab125a708fcc0a084",
+              "fitUpdates": 0,
+              "modelCalls": 0,
+              "evalLabelsRead": false,
+              "limits": "Native GGUF vocab-only tokenization; Jinja render independently reconstructed, historical prompt token length parity (not token sequence parity). No logits, training, or inference. EOG candidate must be verified by actual capture before fit."
+            },
+            "jobs": {
+              "reviewReadback": "job_01M9D1EHEJ00EWX8Q7NG6DGZRX",
+              "consume": "job_01M9D1HTF3003EPSRY7FFN0XEA",
+              "nativeTokenizerCompile": "job_01M9D1M5G00095HNA0F4DXAB2T",
+              "nativeTokenization": "job_01M9D1NTNS00TN5ZP6AGXSS7XJ",
+              "captureCompile": "job_01M9D1SQK2001DMHHYCD8BQEX4"
+            },
+            "protocolPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-capture-fit-proposal.json",
+            "protocolSHA256": "f3c729a32a1c4d72ce50746f8f30713ac91f192ce5844a987ae4d11871357bf8",
+            "consumePath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-seal-consume-result.json",
+            "consumeSHA256": "6eff53f01527c0f12080d8941080275342139698b5d124dc017deef1b11f3c25",
+            "capture": "COMPILED_NOT_EXECUTED",
+            "gpuDisposition": "V100 occupied; last observed 9219MiB/54%; vocabulary-only CPU execution, no model weights/decode or GPU dispatch. MiniCPM budgets unspent.",
+            "fitAuthorized": false,
+            "fitUpdates": 0,
+            "newModelCalls": 0,
+            "newNativeCalls": 0,
+            "admitted": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Actual eight-row full-vocabulary native capture and signal check, then scoped fit gate and bounded matched adapter experiment. Evaluation answers not read.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-seal-native-receipt.json",
+            "receiptSHA256": "15a6f16a4f793f4b78b037aeb4040ef69d50ffe9a2c8762e686512dfb599783f"
           }
         },
         "repair-quote": {
