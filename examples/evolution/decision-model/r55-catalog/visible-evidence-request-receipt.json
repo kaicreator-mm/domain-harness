@@ -1,0 +1,19 @@
+{
+  "schema": "dh-visible-evidence-request-receipt/v1",
+  "status": "ACTUAL_OFFLINE_CONTRACT_VERIFIED_NOT_MODEL_EVALUATION",
+  "tests": 18,
+  "families": 40,
+  "requestsBuilt": 34,
+  "fixedAsk": 6,
+  "structuralRoundTrips": 34,
+  "existingHoldFamilies": 92,
+  "existingSpanBindings": 124,
+  "modelCalls": 0,
+  "nativeCalls": 0,
+  "fitUpdates": 0,
+  "admitted": 0,
+  "semanticCertified": false,
+  "dispatchAllowed": false,
+  "fitAuthorized": false,
+  "limits": "Existing fixed actual B006 model proposals/contexts, no model call. Technical synthetic responses are not predictions or supervision. No deployment or GPU dispatch. Original labels and historical evidence unchanged."
+}

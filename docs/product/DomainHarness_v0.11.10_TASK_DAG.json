@@ -14410,6 +14410,32 @@
             "annotationInputPath": "examples/evolution/decision-model/r55-catalog/visible-span-hold-annotation-inputs.json",
             "annotationInputSHA256": "9f5cab539e62ca077658f3f6df67fab4f6221084d0c9f42f9374dfc2192956b0",
             "admitted": 0
+          },
+          "visibleEvidenceRequest": {
+            "schema": "dh-visible-evidence-request-receipt/v1",
+            "status": "ACTUAL_OFFLINE_CONTRACT_VERIFIED_NOT_MODEL_EVALUATION",
+            "tests": 18,
+            "families": 40,
+            "requestsBuilt": 34,
+            "fixedAsk": 6,
+            "structuralRoundTrips": 34,
+            "existingHoldFamilies": 92,
+            "existingSpanBindings": 124,
+            "modelCalls": 0,
+            "nativeCalls": 0,
+            "fitUpdates": 0,
+            "admitted": 0,
+            "semanticCertified": false,
+            "dispatchAllowed": false,
+            "fitAuthorized": false,
+            "limits": "Existing fixed actual B006 model proposals/contexts, no model call. Technical synthetic responses are not predictions or supervision. No deployment or GPU dispatch. Original labels and historical evidence unchanged.",
+            "executionHead": "a7b93b76eefffc1e7f99cb48a75eb5c4575a4a58",
+            "executionJob": "job_01M9CHDDF400HJP8GSFDVWZPSJ",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/visible-evidence-request-receipt.json",
+            "receiptSHA256": "d0c09ee56ab7a0fc4ac8541e4d88776b010e9bf0b80e84f86b226d77458fbc07",
+            "fixturePath": "examples/evolution/decision-model/r55-catalog/visible-evidence-request-fixtures.json",
+            "fixtureSHA256": "c2c043d285b6e247b935ab0e54af9907f793f61102c86bf327f635852bd87254",
+            "next": "Native model grammar/runtime and actual semantic assessment not verified. Do not treat synthetic responses as model results or fit data."
           }
         },
         "repair-quote": {
