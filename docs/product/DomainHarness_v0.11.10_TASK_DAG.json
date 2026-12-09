@@ -14573,6 +14573,59 @@
             "fitAuthorized": false,
             "admitted": 0,
             "limits": "Existing source-only train cases; two hypothesis claims per family, not new source cases. Known literal witness ranges only, unknown spans unlabelled. Template groups are coarse observed patterns, not independent lineage or isolation proof. Existing HOLD retained; no full label qualification, no Dev/heldout, no model results or posterior read."
+          },
+          "polaritySourceIndependentAnnotation": {
+            "status": "ACCEPT_SCOPED_SOURCE_ANNOTATION_ONLY",
+            "reviewComment": 7541442215,
+            "reviewedHead": "bc191f9149bee831330477e29dcad1f554321934",
+            "reviewedTree": "d8938000f2f8c7643e995cbb1dfc2b7b68c7bb95",
+            "reconstructionJob": "job_01M9CMTB1P00375BD78HWADCK2",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/polarity-supervision-independent-adjudication.json",
+            "receiptSHA256": "eb88912e266323fed2821de86c5d33385376abab7d02766ef73f390ec5eef41e",
+            "reviewPath": "examples/evolution/decision-model/r55-catalog/polarity-supervision-independent-review.md",
+            "families": 120,
+            "claims": 240,
+            "spans": 866,
+            "confirmed": 344,
+            "newLabels": 522,
+            "counts": {
+              "SUPPORT": 188,
+              "OPPOSE": 188,
+              "IRRELEVANT": 490,
+              "UNCERTAIN": 0
+            },
+            "sourceLineage": "HOLD_FIT_SPLIT_NOT_ESTABLISHED",
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0
+          },
+          "polarityComplementaryInventory": {
+            "status": "PARTIAL_SOURCE_INVENTORY_NO_FIT_SPLIT",
+            "executionJob": "job_01M9CMXJ5T00QRN4HAB6NJNY5Q",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/polarity-complementary-inventory.json",
+            "receiptSHA256": "580d3fdc0d2da91c626507a8887bc877819e68f13d0c6c5ca2d4311ed432bce7",
+            "authorAnnotationPath": "examples/evolution/decision-model/r55-catalog/polarity-complementary-none-author.json",
+            "authorAnnotationSHA256": "3faddd221962f679fc63e447846ce5c44a075c853e41de136090ec13f8183725",
+            "counts": {
+              "families": 850,
+              "cases": 1700,
+              "mandatoryFamilies": 86,
+              "bOnlyLexicalCandidates": 0,
+              "bothRolePatterns": 16,
+              "ordinaryExclusionCandidates": 136,
+              "clarifyFamilies": 86,
+              "specificAuthLexicalCandidates": 23
+            },
+            "selectedNoneFamilies": 24,
+            "selectedSourceCases": 48,
+            "spanCounts": {
+              "IRRELEVANT": 78,
+              "SUPPORT": 24
+            },
+            "fitAuthorized": false,
+            "admitted": 0,
+            "limits": "Four available exact train-only batches, not complete source inventory. Lexical screen can miss paraphrases, no absence proof. Explicit ordinary exclusion is a candidate only, other spans unlabelled; no claim of independent template split. Criterion ambiguity is not automatically evidence-polarity UNCERTAIN. Specific-auth pattern counts are risk signals, not semantic labels. Existing role/authorization holds unchanged; no model outputs or evaluation labels used.",
+            "next": "Preserve accepted source labels. Independently adjudicate only new NONE candidates; search earlier train-only inventories for B-only and actual uncertainty/specific authorization. Do not treat lexical absence or criterion ambiguity as semantic evidence. No fit until complementary source coverage and actual grouped causal contract are established."
           }
         },
         "repair-quote": {

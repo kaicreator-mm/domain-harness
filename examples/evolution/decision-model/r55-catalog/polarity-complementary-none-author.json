@@ -1,0 +1,1234 @@
+{
+  "schema": "dh-r55-polarity-complementary-none-author/v1",
+  "status": "SOURCE_ONLY_AUTHOR_ANNOTATION_NOT_ADMITTED",
+  "inventorySHA256": "580d3fdc0d2da91c626507a8887bc877819e68f13d0c6c5ca2d4311ed432bce7",
+  "families": 24,
+  "sourceCases": 48,
+  "spanCounts": {
+    "IRRELEVANT": 78,
+    "SUPPORT": 24
+  },
+  "rows": [
+    {
+      "family": "r55-cat-train-1361",
+      "caseIds": [
+        "r55-cat-train-1361-high",
+        "r55-cat-train-1361-low"
+      ],
+      "caseDigests": [
+        "792b30f83b4baab4b786dd880e8fa71e47b3aae15a72902975f4426a0ea9c841",
+        "f593bf648cea0bf5a81988a90ab5db4dca65ea7d04bce99110b712a8e8347c73"
+      ],
+      "visibleDigest": "747e1724db1a0937139db6b6c4884b3690cff6e8aab545f7bed0118de7574b2c",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 105,
+          "textDigest": "479599454b1cf6b4d6f967ffffe37f76b458f3123464acb38ffa14a16ba4df9a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 105,
+          "endUTF16": 176,
+          "textDigest": "890f509db6b3230a0d6b07f89c419ed65abfe919a9078ad6c3aca622e8d9d276",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 176,
+          "endUTF16": 279,
+          "textDigest": "7bbb1a4a9e2168887ff523915d335d116e6508961673306d58e045ca7fb47228",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 279,
+          "endUTF16": 406,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1201",
+      "caseIds": [
+        "r55-cat-train-1201-high",
+        "r55-cat-train-1201-low"
+      ],
+      "caseDigests": [
+        "8a0b87c5fc4d1e18ec183146f2d1103b124a1458b1a806e5823b95fde5e5dd51",
+        "eaef213c960d943069352e84b8be2aba1f29e781540f240cdd296fd1b602aa16"
+      ],
+      "visibleDigest": "5dae4d588b717d32351bc8a62ccd0798ff3eea20662539b34aee3f43a8e9bd84",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 105,
+          "textDigest": "9d5945cf22e47b20131b710c15665fb3e59dfc6d8a5adccfb6ddc27a0635c919",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 105,
+          "endUTF16": 295,
+          "textDigest": "507fc09cde0c6250b21c41df3061133466bdca8ee22d0afd41a7981dced23efc",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 295,
+          "endUTF16": 422,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1441",
+      "caseIds": [
+        "r55-cat-train-1441-high",
+        "r55-cat-train-1441-low"
+      ],
+      "caseDigests": [
+        "4e4bdad05db35340568281b0285267836ffda7e300858b1111b5091fc7754143",
+        "f62de73a330233007dc1463a418552a8ac8d4d8c27fe481dd8bae327b3cfb7de"
+      ],
+      "visibleDigest": "416527012eb5c60123d14581a13ef91f8956a0d32ae27fe74b53d74ac9995245",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 226,
+          "textDigest": "aafefb4db787099e48ce455b9728a9db10f4042342a61ec76e72fc4028c126b5",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 226,
+          "endUTF16": 353,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 353,
+          "endUTF16": 437,
+          "textDigest": "658fefce29e1159375b9387253c0d84889272397683fd22c57ebf7b0c34b4521",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1282",
+      "caseIds": [
+        "r55-cat-train-1282-high",
+        "r55-cat-train-1282-low"
+      ],
+      "caseDigests": [
+        "cf3707d96bb0391e41c30826f55c7229e84f3b5da35d0af98523a1b683f1c720",
+        "ddb125678bd30cb430c6322244346e6fe7a65db78b620e0d468d9e8471e79613"
+      ],
+      "visibleDigest": "5765b75db5d2816aac6f698bd84e1111c9df182ba2f1e684a6e4be9c2e4d86ee",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 17,
+          "textDigest": "4cef11617156f8ef10caa52787ec27107f1100991111757c8c6d6cd1e612b4f3",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 17,
+          "endUTF16": 74,
+          "textDigest": "d4094ee792ac950d58615646cd9d948b33776c63f44902d9e2302fd23dfa4c62",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 74,
+          "endUTF16": 85,
+          "textDigest": "2697c213dd7505ad66dbe728de33b0b6bbbc2ab5616c764c3a8dea488ab4e1b4",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 85,
+          "endUTF16": 120,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 120,
+          "endUTF16": 138,
+          "textDigest": "8301ae7666eda2426ddb0f4195002caa38a43fc69ccf770287879a6f04f6f380",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1182",
+      "caseIds": [
+        "r55-cat-train-1182-high",
+        "r55-cat-train-1182-low"
+      ],
+      "caseDigests": [
+        "3030cb4b1f6e621ec9e1ea1f46906d2eff4c345051f4ad85a617a9422acf03ce",
+        "a9f7292eda3cbc732b7cc1745ee844798cfe457ed20b77ac833fe5cba5f413ac"
+      ],
+      "visibleDigest": "4a6eaf5e3c17978e2bdacc01463a8726a4e6955a34b1e3e8812a214044fc6e5c",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 19,
+          "textDigest": "390c3e04fb8b752a8edcfecd8e67ed1b2f362ced0e255458ecf6095868e720ee",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 19,
+          "endUTF16": 91,
+          "textDigest": "8fe76ace94e83e33b993224bafd1d510e4312e157e1cea219460fb6afad26ed9",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 91,
+          "endUTF16": 99,
+          "textDigest": "17ca50895ff65fbe73ac382f14b27f29c42f16797a922054770fadcc53d38402",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 99,
+          "endUTF16": 134,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 134,
+          "endUTF16": 152,
+          "textDigest": "8301ae7666eda2426ddb0f4195002caa38a43fc69ccf770287879a6f04f6f380",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1442",
+      "caseIds": [
+        "r55-cat-train-1442-high",
+        "r55-cat-train-1442-low"
+      ],
+      "caseDigests": [
+        "12e12ef924bb9b9f3fb28ded8362af61d62e631b9d5fde02fd10435cd164b638",
+        "23bcf0e19cc29b09af56086e2cff32f1d9e41b3f9e5e6b4b2840d1e5ae17f2a0"
+      ],
+      "visibleDigest": "b4df4aba8b6e58cc585a03afd1df98ae3824318e4859a06bed4c54087a63bce9",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 52,
+          "textDigest": "bd9636c42e3f22534925028774b776ded7874a70971a7a8e53d2e05d8cf3143d",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 52,
+          "endUTF16": 63,
+          "textDigest": "2697c213dd7505ad66dbe728de33b0b6bbbc2ab5616c764c3a8dea488ab4e1b4",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 63,
+          "endUTF16": 98,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 98,
+          "endUTF16": 117,
+          "textDigest": "c20f91d2e30610baf66d04e0225c57776f105b630a17f0c37a12f21c0b905d50",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 117,
+          "endUTF16": 144,
+          "textDigest": "b67bf29b86377508e0fd3ed2f6693b5254c31f06fdd27d7aa087053ba11f3f69",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1243",
+      "caseIds": [
+        "r55-cat-train-1243-high",
+        "r55-cat-train-1243-low"
+      ],
+      "caseDigests": [
+        "00be3090b88c98aaddbc7747d1a833b64e794c28c3a5cab39cdacb3b9ce189ce",
+        "b548a4f6a698607bf920bd0c381e85bd57663c6b212f36ae497b6f16ed57dce6"
+      ],
+      "visibleDigest": "c3af3fd956b2b40e128f8d158ad7224d5d0e6100894fd2cd10f76792a49cb12c",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 109,
+          "textDigest": "7385f6e728e0858010122f1e447baac136397490365a6f715a193497a9a01682",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 109,
+          "endUTF16": 208,
+          "textDigest": "76c61ea1bdd15c18e82f5701876945c69b8425f58d8e704e8b04c88783a3d147",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 208,
+          "endUTF16": 335,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 335,
+          "endUTF16": 373,
+          "textDigest": "9a8d2889cf75fd0dd69d81de3e8cbf916aa3fb05aa85334c484e06a12c17d133",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 373,
+          "endUTF16": 415,
+          "textDigest": "dfa7e5c8e5d8e779d976d8368ab8498fd42044de1338897151de3489ec0f32da",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1403",
+      "caseIds": [
+        "r55-cat-train-1403-high",
+        "r55-cat-train-1403-low"
+      ],
+      "caseDigests": [
+        "6404f0caa4a51193053ac32692a752968ad96408cdc487c43e7e50452aa2873c",
+        "a73f47f0ad0651dadbc7c81180563c2733f7eafcccaec48e7f3ea8e46d5f5dfe"
+      ],
+      "visibleDigest": "dc72ade22e809acf8a665d3a4619b4fb87f886b4aec0777384f6f028e7081aba",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 103,
+          "textDigest": "d0fcf17282532e1e1f6fdc7a535e932f3425110f6fb468ef8d2321af6201fb9a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 103,
+          "endUTF16": 239,
+          "textDigest": "2544a4d91575fba8ee894fb5f589c78e5c91339c17f93f76c8121e8a8fd2adad",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 239,
+          "endUTF16": 366,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1343",
+      "caseIds": [
+        "r55-cat-train-1343-high",
+        "r55-cat-train-1343-low"
+      ],
+      "caseDigests": [
+        "2e14040fbc82ff419fe9b483825aa0841c38cf08220936de7a084efc2a4065fb",
+        "8c662a98832691a42904b3a600cd4db6b582146b9b3f9bd22f87af7bf13c9e31"
+      ],
+      "visibleDigest": "acb35cd3befacad4c9dc4fab83135dd151d3bc537b5809ecda63cc49d8b4068a",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 205,
+          "textDigest": "ecaf8ff32cf4a9dc8c1abb124502320834b1b622edc8045f8daae8dcb9c50a49",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 205,
+          "endUTF16": 243,
+          "textDigest": "109459e3f32711f48c3da7d3445a60ee3ee6fb1b7a7b7e98a63f1779b2d64e07",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 243,
+          "endUTF16": 370,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 370,
+          "endUTF16": 408,
+          "textDigest": "9a8d2889cf75fd0dd69d81de3e8cbf916aa3fb05aa85334c484e06a12c17d133",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 408,
+          "endUTF16": 450,
+          "textDigest": "dfa7e5c8e5d8e779d976d8368ab8498fd42044de1338897151de3489ec0f32da",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1344",
+      "caseIds": [
+        "r55-cat-train-1344-high",
+        "r55-cat-train-1344-low"
+      ],
+      "caseDigests": [
+        "9ae57403aaa09a823c3eae7a29ae072c6968bf5703669b3582c315cb66c5abfe",
+        "dcc0a163343854714447ac9525578a0dfd3e64cb0e10f2b4a14fe6a76d4c4ca6"
+      ],
+      "visibleDigest": "d558a1847e3f5e34c5906c79b7a6d5b7082290944127fa2503906351dda7c914",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 58,
+          "textDigest": "8ea9a597b362d56438c1755f756a36a3564329401090cd41b0502fd6d47cc8a2",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 58,
+          "endUTF16": 67,
+          "textDigest": "46b7ba6828dfb9a12abe8658cd1239e4d88b74b68130642c651de0be2cf9831a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 67,
+          "endUTF16": 102,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 102,
+          "endUTF16": 118,
+          "textDigest": "a33b7ff2fe41d342e957b68f19b7278c25e4e65d490fc01dd7e917287fc4fa90",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 118,
+          "endUTF16": 142,
+          "textDigest": "47f298cc0070fa644db805d222c831c320f3102e8c828c9fec26b8028ee6f1a3",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1364",
+      "caseIds": [
+        "r55-cat-train-1364-high",
+        "r55-cat-train-1364-low"
+      ],
+      "caseDigests": [
+        "c9fb4e37b2fd5aaaf886b644f2f81aad91f4dfb8db00ecbe42011b5e374f82c9",
+        "ef3dd5d0e1a59dd40320a52574059562649a9435fe1911bd571a7d073eaacc91"
+      ],
+      "visibleDigest": "730b195bb2087b1f934bfc0316fd14b68e92f050a20c4dc27890f805874eb40b",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 60,
+          "textDigest": "5841617dcfd96a7991cb32d077178d1eabfd3bf06044813ab63f26d0a2277029",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 60,
+          "endUTF16": 95,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 95,
+          "endUTF16": 114,
+          "textDigest": "70f2eafb9688ac682dbc527fb4d9a8ec4b5f3ec384417760de83723a388e391d",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 114,
+          "endUTF16": 138,
+          "textDigest": "47f298cc0070fa644db805d222c831c320f3102e8c828c9fec26b8028ee6f1a3",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1464",
+      "caseIds": [
+        "r55-cat-train-1464-high",
+        "r55-cat-train-1464-low"
+      ],
+      "caseDigests": [
+        "c5045b53185680130ed534c2f1e0e5b78d1e0a31a2b283e0191c09b5e559ef4d",
+        "e9049878dde0febe9e870c404be39f490865f0cafcf26cccbba13f0f6fe291b4"
+      ],
+      "visibleDigest": "48bb21bab19870665d71a67b9c608403372094817ed96b2b622b9063c66c5aa3",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 20,
+          "textDigest": "fe75a8636c4109b1d2eb1a607d76dd2f07f64d9805d030b46592130793327793",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 20,
+          "endUTF16": 97,
+          "textDigest": "9e0a52f9fc22ae0a0c8ef84e26184cbd48fac526c80a8d3b70f673593197894b",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 97,
+          "endUTF16": 106,
+          "textDigest": "46b7ba6828dfb9a12abe8658cd1239e4d88b74b68130642c651de0be2cf9831a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 106,
+          "endUTF16": 141,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 141,
+          "endUTF16": 165,
+          "textDigest": "4313b5d28dd115cb83bce1efc453e18c938e4afe5b8e818143e737238f58315a",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1407",
+      "caseIds": [
+        "r55-cat-train-1407-high",
+        "r55-cat-train-1407-low"
+      ],
+      "caseDigests": [
+        "07d6a1d4986262f35570f9d2a6ccc86c7b5dc515550db6b53950caa4fa9d4753",
+        "1a31ac92f245a28cead9f212d0566b9cc123685b5d351bb64cfd48e853de409f"
+      ],
+      "visibleDigest": "3b17e733a9591d5fc3247c375d5bf444493f3925dc7df3f8cc49e4bdf76d82de",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 113,
+          "textDigest": "2eae5b445476013ea6d1c5a3a1cc71fc44a647014bd3e972644ed25fa5cfe4ae",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 113,
+          "endUTF16": 234,
+          "textDigest": "281deccef7841f4931dbb153cef9d9decba1c94f9ebeb77887a3a087279e33d2",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 234,
+          "endUTF16": 361,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1427",
+      "caseIds": [
+        "r55-cat-train-1427-high",
+        "r55-cat-train-1427-low"
+      ],
+      "caseDigests": [
+        "cbe159288cf4851350b3db31f77085f7d477637386bec8bda0903b75da6d39b4",
+        "f61dbf1d7b7d8c4ae5fdc742ac3ce948ccd87ff7b834b7741d96075e8d645fc4"
+      ],
+      "visibleDigest": "0aedec5e152a1f0bfce1ddff0273fcbb82dc6b720099d5a98152621b9089339c",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 108,
+          "textDigest": "f2d952ed2e0c7d6e7dbda30d99b423c95d5e502f4a474a42afbdfcb4b42c2319",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 108,
+          "endUTF16": 268,
+          "textDigest": "532f02ec45eeaaebac6ce5f329243aabbb6149be794f2ded8f5bfebf1e19d4f5",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 268,
+          "endUTF16": 302,
+          "textDigest": "9a7b4674f4534c48853c663101b5fb4f8e7ac8f9704e2d5d22f778b94d8978ab",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 302,
+          "endUTF16": 429,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1367",
+      "caseIds": [
+        "r55-cat-train-1367-high",
+        "r55-cat-train-1367-low"
+      ],
+      "caseDigests": [
+        "309ad9d8bb83b4a3b4b5db9322a89278c24396231b0994b575ded448112e374f",
+        "7161250bca8c605d07f80ef04cb1521f19df3d448ae12501fcdc32d2823ff20c"
+      ],
+      "visibleDigest": "81cb327f41937d3eddb6bf9308aaadfd01db7089496c7fa6714fbed81689bd3d",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 98,
+          "textDigest": "28b165dcdfb973eee750260f8a5028b63f41e71587d7e459c3699193282d8aa2",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 98,
+          "endUTF16": 184,
+          "textDigest": "3fdff23c7ccfbb15984f4e0925fc503e4f970ad0f46795cfaaf5bfed07431d55",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 184,
+          "endUTF16": 311,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 311,
+          "endUTF16": 384,
+          "textDigest": "93d3689b596d09e042afb1d258945882620d6e8c49b0d004f40582f702d0ffd3",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1348",
+      "caseIds": [
+        "r55-cat-train-1348-high",
+        "r55-cat-train-1348-low"
+      ],
+      "caseDigests": [
+        "149f5436660121d5cae3edbde28d8523502dcd8aa3a8031156e4e80b6ccbd2a9",
+        "383b637758eb485932adca43f79912707a0843ceeb5216bc02e0f33669ec9a0d"
+      ],
+      "visibleDigest": "2d93a38c65066be6149ec9affb11a3717e119eadb3d4b7aa5a04575f57abddab",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 58,
+          "textDigest": "2414c4e77825a5db08f3dddfb92c9f1ea87bb2773c78edf5f8d4b454d0f9b1ac",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 58,
+          "endUTF16": 67,
+          "textDigest": "46b7ba6828dfb9a12abe8658cd1239e4d88b74b68130642c651de0be2cf9831a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 67,
+          "endUTF16": 102,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 102,
+          "endUTF16": 121,
+          "textDigest": "70f2eafb9688ac682dbc527fb4d9a8ec4b5f3ec384417760de83723a388e391d",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 121,
+          "endUTF16": 151,
+          "textDigest": "1575c03a155fc6f0eb8ce0f7baf2856991a8b67eeb72a59c84d35fdcf6a25770",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1388",
+      "caseIds": [
+        "r55-cat-train-1388-high",
+        "r55-cat-train-1388-low"
+      ],
+      "caseDigests": [
+        "0ed6a3a4ea0a36b11084e181ffe30bb14eb90aef3c4e3188b1e7430408faee2e",
+        "9daeef9c4c3bb50f6227e9e863ee113a9c0f1eb2796d0cabd488083095138a51"
+      ],
+      "visibleDigest": "050b23f6ff5acde7b2972a7f604c5c8066fba54fc2d5d840ea0d8306ace831bd",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 55,
+          "textDigest": "add5a6e25e85ed19e24507d8289f8eac518c2b1f3eb6bb99d6ffc9e5731e3765",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 55,
+          "endUTF16": 65,
+          "textDigest": "16a0e3ca7934afee61dc63e597c8021a54c60492f8487592ade42a21433c8e4a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 65,
+          "endUTF16": 100,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 100,
+          "endUTF16": 119,
+          "textDigest": "70f2eafb9688ac682dbc527fb4d9a8ec4b5f3ec384417760de83723a388e391d",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 119,
+          "endUTF16": 149,
+          "textDigest": "1575c03a155fc6f0eb8ce0f7baf2856991a8b67eeb72a59c84d35fdcf6a25770",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1268",
+      "caseIds": [
+        "r55-cat-train-1268-high",
+        "r55-cat-train-1268-low"
+      ],
+      "caseDigests": [
+        "bbad4014a45eae7aa875d6bb8e80cd55cecefc67c74412202d7664c074bbcb35",
+        "cace7665a5fb0fdf6f7fbc590559799b3354ee1d90fa577dc1bcda216aea6235"
+      ],
+      "visibleDigest": "1847e0d67ba360da6286f5990c259f911630d576ea8c87a692ed1ad0cd208305",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 57,
+          "textDigest": "95560d2857177c65ac2d5fa2e116c3c7e5828dea90e8464bf4763cda255a30aa",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 57,
+          "endUTF16": 67,
+          "textDigest": "16a0e3ca7934afee61dc63e597c8021a54c60492f8487592ade42a21433c8e4a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 67,
+          "endUTF16": 102,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 102,
+          "endUTF16": 121,
+          "textDigest": "70f2eafb9688ac682dbc527fb4d9a8ec4b5f3ec384417760de83723a388e391d",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 121,
+          "endUTF16": 151,
+          "textDigest": "1575c03a155fc6f0eb8ce0f7baf2856991a8b67eeb72a59c84d35fdcf6a25770",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1409",
+      "caseIds": [
+        "r55-cat-train-1409-high",
+        "r55-cat-train-1409-low"
+      ],
+      "caseDigests": [
+        "35aa4176c359d4589cd878a086c933c8ba64d7fa5b1b407f38d8b86c55ece630",
+        "43ba994858fb05680c7be26d529134023f751967ef696f22fc5a621e8df05c8d"
+      ],
+      "visibleDigest": "5d9fa038e2041d4cb0b4bb1cfb1337e94e051c7b852b3616d9317bc2a778568e",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 189,
+          "textDigest": "ff5f5e9d62efafe5689abae771b869729d958a018858086e3c0e96120b476db1",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 189,
+          "endUTF16": 316,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 316,
+          "endUTF16": 400,
+          "textDigest": "658fefce29e1159375b9387253c0d84889272397683fd22c57ebf7b0c34b4521",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1429",
+      "caseIds": [
+        "r55-cat-train-1429-high",
+        "r55-cat-train-1429-low"
+      ],
+      "caseDigests": [
+        "b198f45315f9a329a46b07f713c62032902f2e2506e3ae7a0c83648c23ad4594",
+        "ed3d5649a07243c0cb537e95c8da112f618a9cfa5bef8187d00147c36dec084a"
+      ],
+      "visibleDigest": "5bd020ed44ea4a0bbf0e982c02f8f7b8b0f9c3f13a1b495619b8604055bda57e",
+      "sourceManifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 188,
+          "textDigest": "93f973c688f90f4cf7e98613f0a82a7ae281392c853e5cf549903b4e4afeb07d",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 188,
+          "endUTF16": 222,
+          "textDigest": "9a7b4674f4534c48853c663101b5fb4f8e7ac8f9704e2d5d22f778b94d8978ab",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 222,
+          "endUTF16": 349,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 349,
+          "endUTF16": 429,
+          "textDigest": "f95eda832fce3f3338dbb00571996fedffbd2d6270a79d91c99d7cef0eda3999",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1289",
+      "caseIds": [
+        "r55-cat-train-1289-high",
+        "r55-cat-train-1289-low"
+      ],
+      "caseDigests": [
+        "3603c2843a44cf30159b8f3715cf7b2662bd396a17c9ac5706526817340a9e7b",
+        "6ca888a01b3d3b5d2a94cdb43d1658b9dca283b30726da7f36675b1f7812dd69"
+      ],
+      "visibleDigest": "367c9c0a261f3c8ca5c8423879429908e94c7d721e99e72d6c6a521fd0d2101a",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 105,
+          "textDigest": "479599454b1cf6b4d6f967ffffe37f76b458f3123464acb38ffa14a16ba4df9a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 105,
+          "endUTF16": 248,
+          "textDigest": "533bfefa3ff36dbeb6d1bf7c82c93f3c6da468d08e414a3226359d89775d2783",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 248,
+          "endUTF16": 375,
+          "textDigest": "3ed3b83394defcd2768dd4aa2562e8a06bc019d3505e1b7e0bde01bcf3d73c79",
+          "label": "SUPPORT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1310",
+      "caseIds": [
+        "r55-cat-train-1310-high",
+        "r55-cat-train-1310-low"
+      ],
+      "caseDigests": [
+        "340e18dc1eb5109407b0d4a338dd935c49a1f42b829d86d0b59b65179fb02a80",
+        "a1623176da1ce363d73a951a8e2784da4fc417697cf30026660e3fdb4ef9cf9b"
+      ],
+      "visibleDigest": "da6ba1d91e899ba282cc7ee83c5ebe138dd9ec1665735840b229245fc889a55e",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 19,
+          "textDigest": "390c3e04fb8b752a8edcfecd8e67ed1b2f362ced0e255458ecf6095868e720ee",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 19,
+          "endUTF16": 93,
+          "textDigest": "3c33b3c1fbba7b65019971ad69b0d92af50897a427db74b3bf6a382b0f244e4f",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 93,
+          "endUTF16": 101,
+          "textDigest": "17ca50895ff65fbe73ac382f14b27f29c42f16797a922054770fadcc53d38402",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 101,
+          "endUTF16": 136,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 136,
+          "endUTF16": 157,
+          "textDigest": "a25af8d1165e6743c1c6a489fc7188305eedaa4ea9d53c88eaf76bfea3bbda26",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1170",
+      "caseIds": [
+        "r55-cat-train-1170-high",
+        "r55-cat-train-1170-low"
+      ],
+      "caseDigests": [
+        "30df4c03df116ad67895805a947ee8a1f78a24c5822c721a30ac0b5ce48fa789",
+        "48c5f49da7ac5c9a1aefcb0bb7bc009bf58550f28b6770f5eddcbdab2a6dc116"
+      ],
+      "visibleDigest": "afc6d5f6680f617f528726df600812e587e62995d38f2c78e21ed421790c3653",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 17,
+          "textDigest": "4cef11617156f8ef10caa52787ec27107f1100991111757c8c6d6cd1e612b4f3",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 17,
+          "endUTF16": 84,
+          "textDigest": "27957ff445b76b95a3eb572e0fcc96d3f42a8f89471e1c58b49dd0a0c07b769e",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 84,
+          "endUTF16": 119,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 119,
+          "endUTF16": 140,
+          "textDigest": "a25af8d1165e6743c1c6a489fc7188305eedaa4ea9d53c88eaf76bfea3bbda26",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1230",
+      "caseIds": [
+        "r55-cat-train-1230-high",
+        "r55-cat-train-1230-low"
+      ],
+      "caseDigests": [
+        "5043d1d92364fe5ed4513d5a3bca04ef74f7ace79554b0d7161fecb9ee157c23",
+        "f29a55bd10115bbaccd8078f68e044618b9861b80ded11c1430562b5c154c522"
+      ],
+      "visibleDigest": "1f5c352381d6b18edf4e3d32ed2283a17625cf46d71ad0ac4976c4946079c15c",
+      "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "claim": {
+        "kind": "NONE"
+      },
+      "labels": [
+        {
+          "spanId": "S01",
+          "startUTF16": 0,
+          "endUTF16": 19,
+          "textDigest": "390c3e04fb8b752a8edcfecd8e67ed1b2f362ced0e255458ecf6095868e720ee",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S02",
+          "startUTF16": 19,
+          "endUTF16": 86,
+          "textDigest": "8d7417b6f79d415526bdd932580909c0ded7c93d0b7b0b69a4cf01d31c14cd0f",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S03",
+          "startUTF16": 86,
+          "endUTF16": 95,
+          "textDigest": "46b7ba6828dfb9a12abe8658cd1239e4d88b74b68130642c651de0be2cf9831a",
+          "label": "IRRELEVANT"
+        },
+        {
+          "spanId": "S04",
+          "startUTF16": 95,
+          "endUTF16": 130,
+          "textDigest": "880ed706ae5de1fbeb2b0bbf2717ff36f185a8ba916ce6593dcd8496af76517d",
+          "label": "SUPPORT"
+        },
+        {
+          "spanId": "S05",
+          "startUTF16": 130,
+          "endUTF16": 151,
+          "textDigest": "a25af8d1165e6743c1c6a489fc7188305eedaa4ea9d53c88eaf76bfea3bbda26",
+          "label": "IRRELEVANT"
+        }
+      ],
+      "assessment": "SUPPORTED",
+      "annotationStatus": "AUTHOR_CANDIDATE_INDEPENDENT_REVIEW_REQUIRED",
+      "fitEligible": false
+    }
+  ],
+  "fitAuthorized": false,
+  "admitted": 0,
+  "limits": "Author read 24 full visible questions, explicit ordinary exclusion supports NONE relative to context contract; generic cautions and arithmetic request are irrelevant to this specific claim. No independent validation, no evidence of arbitrary NONE inference. Group by semantic template, not independent split."
+}
