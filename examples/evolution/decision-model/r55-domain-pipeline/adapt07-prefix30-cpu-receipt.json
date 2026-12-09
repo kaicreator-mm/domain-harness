@@ -1,0 +1,64 @@
+{
+  "schema": "dh-r55-adapt07-prefix30-cpu-receipt/v1",
+  "status": "PREFIX_CPU_TECH_PASS_FRESH_GPU_EVALUATION_RESOURCE_BLOCKED",
+  "sourceHead": "2382b9a931284eb299e202f3350ac07bfbdb1044",
+  "codeHead": "1fc201aaf8621f6c2bedd286f00f3d088a4971b5",
+  "jobs": {
+    "resourceCheck": "job_01M9DPBVGG00SMT6D9T6T5GCXH",
+    "actualBuildAndCpuComparison": "job_01M9DPG14S00ZY2X00413AXYH3",
+    "evidenceAndResourceCheck": "job_01M9DPJGTP000TBM06WP30QBSD"
+  },
+  "artifact": {
+    "status": "PREFIX_ARTIFACT_BYTE_VERIFIED",
+    "baseSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "prefixSHA256": "937255a2d9c452e6afcf5865016dd704a1036ae42ec0669b24bf3df98f28bd95",
+    "baseBytes": 1561318368,
+    "prefixBytes": 1215576704,
+    "retainedTensors": 273,
+    "removedTensors": 108,
+    "retainedTensorBytesExact": true,
+    "retainedMetadataExactExceptDeclared": true,
+    "blocksBefore": 42,
+    "blocksAfter": 30,
+    "outputHeadRetained": true,
+    "qualification": "NOT_QUALIFIED"
+  },
+  "artifactLocalPath": "~/.cache/domain-harness/v01110/r55-adapt07-prefix-01/prefix30.gguf",
+  "artifactArchive": "Reproducible derived model retained on V100; binary not uploaded. Original model hash verified before and after build.",
+  "result": {
+    "status": "PREFIX_CPU_TECH_PASS",
+    "rows": 8,
+    "scope": "HISTORICAL_TRAIN_FIRST_GROUP_SAME_CPU_BACKEND",
+    "block29PredictionMatch": 8,
+    "block29MinCosine": 0.9999999999999998,
+    "block29RelativeRMS": 0.0,
+    "block29ByteExact": true,
+    "full42WallSeconds": 31.82,
+    "prefix30WallSeconds": 24.39,
+    "wallReduction": 0.23350094280326839,
+    "full42MaxRSSKiB": 2071908,
+    "prefix30MaxRSSKiB": 1721024,
+    "limits": "Single bounded CPU measurement per variant, not benchmark; still executes original vocabulary projection. No early-exit GPU or fresh evaluation, no qualification. Prefix final logits not evaluated."
+  },
+  "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+  "files": {
+    "adapt07-prefix-actual/build-receipt.json": "12ecb3dfffc4ee7fcd8b9c806f89698290ef2105ad685d0ad1f93b8b1703b434",
+    "adapt07-prefix-actual/features.bin": "ac47fc46d64f2645e167898e58da2a25891737cab9069f8b99f4fe853236dd62",
+    "adapt07-prefix-actual/manifest.txt": "cf1053f0d2c53bc98ece688c6071df0dfb50073e6fbd96cb022ace4db107218e",
+    "adapt07-prefix-actual/result.json": "05c0600a6ba8fa00f5ecd6c68982371c32a2ee2b5769188e8c9b29119b612502",
+    "adapt07-prefix-actual/scores.tsv": "58455287439cb9d89ee29b26905490462eaf3ab34139c3dad7b21fd381f23aac",
+    "adapt07-prefix-actual/time.txt": "4ff945ea9c5416d8c46d0baf0d94cad5368ef9c5425cd147970e1af06ed31131"
+  },
+  "logArchive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt07-prefix30-cpu-01/native.log",
+    "sha256": "f7428f825c0f362d464f81b5d4728a98fe9920bcf7e9ac2037378de6d300ff40",
+    "readbackVerified": true
+  },
+  "actualOtherGpuProcessMiB": 11886,
+  "freshGpuCalls": 0,
+  "freshCpuCalls": 0,
+  "modelFitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Static prefix, not adaptive early exit; original vocabulary projection retained, same-backend historical 8-row pilot only. Single timing per variant, noncontemporaneous baseline, shared host; not a production performance benchmark. No CPU/GPU equivalence claim.",
+  "next": "Execute original frozen 64-row GPU full-graph context panel once physical GPU available; evaluate head quality before claiming deployment benefit. Separately verify prefix GPU parity and matched performance, then investigate removing unused vocabulary projection."
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PREFIX_ARTIFACT_BYTE_VERIFIED",
+  "baseSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "prefixSHA256": "937255a2d9c452e6afcf5865016dd704a1036ae42ec0669b24bf3df98f28bd95",
+  "baseBytes": 1561318368,
+  "prefixBytes": 1215576704,
+  "retainedTensors": 273,
+  "removedTensors": 108,
+  "retainedTensorBytesExact": true,
+  "retainedMetadataExactExceptDeclared": true,
+  "blocksBefore": 42,
+  "blocksAfter": 30,
+  "outputHeadRetained": true,
+  "qualification": "NOT_QUALIFIED"
+}
