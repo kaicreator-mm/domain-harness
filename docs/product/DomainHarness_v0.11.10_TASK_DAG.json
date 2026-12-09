@@ -14851,6 +14851,42 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Treat structured gates as deterministic baseline. Preserve all original labels and holds; no automatic native status to semantic label conversion. New auxiliary contrast authoring can test genuine residuals, not re-label deterministic checks."
+          },
+          "residual01CatalogIntake": {
+            "status": "STRUCTURAL_INTAKE_AND_FROZEN_BASELINE_AUTHOR_CANDIDATE_DIAGNOSTIC",
+            "sourceHead": "8ca56323eed8d8bfcc4f896a8a88a5b06dbc51a2",
+            "authorSourceHead": "d0689ef43908db7d58f5dbfc242933d85ebe0073",
+            "executionJob": "job_01M9CRBTA70068WS12JCXTCTS7",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/residual01-catalog-intake-result.json",
+            "receiptSHA256": "c9e08f96b363b6d003653291211c7a4a74777e9d35ddef80597a3ed606a4f0a8",
+            "rootManifestSHA256": "3fd938c348f240d10d6be8a14c004dfe619fe06b5c9cfbd72b34f2323211ddc6",
+            "groups": 120,
+            "families": 480,
+            "bindings": 960,
+            "claimedMechanisms": 30,
+            "authorHeldFamilies": 8,
+            "atomicClaims": 4800,
+            "polaritySpans": 12080,
+            "baseline": {
+              "claims": 1920,
+              "spans": 4832,
+              "exactSpans": 4000,
+              "exactVectors": 1152,
+              "exactAggregates": 1152,
+              "expectedConflict": 8,
+              "retainedConflict": 0,
+              "expectedNonIrrelevant": 832,
+              "matchedNonIrrelevant": 0
+            },
+            "artifactCardinalityRisks": 16,
+            "formalSlotsAdded": 0,
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Independent semantic qualification of actual atomic contrasts and grouped mechanism provenance; hold all incompatible proposals; freeze stronger deterministic comparator and model evaluation before fit. Other-domain return not observed."
           }
         },
         "repair-quote": {
