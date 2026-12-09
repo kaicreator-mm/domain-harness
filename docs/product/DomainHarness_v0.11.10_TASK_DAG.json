@@ -15016,6 +15016,79 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Use separate visible-only diagnostic asset and exact independent reference for bounded no-fit model comparison after protocol/identity/budget checks; no new formal split. Strengthen deterministic comparator on separate source corpus; preserve all reviewer scope and quarantines."
+          },
+          "mechanismGenerator02Intake": {
+            "status": "SOURCE_BOUND_A_CANDIDATES_B_RUNTIME_REPLAY_PASS_NOT_QUALIFIED",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/mechanism-generator02-intake-receipt.json",
+            "receiptSHA256": "bf909cfa1617fb84e2fe0e666b14a55ac10f83f21547b9830b4c6532f11216f8",
+            "a": {
+              "manifestSHA256": "d434a61d2ace0f1c988f18876d22baa9e3857c69347ae4b1ce2c7947a7f9da8e",
+              "mechanisms": 72,
+              "designOnly": 6,
+              "groups": 66,
+              "expressions": 264,
+              "novelty": {
+                "NEW": 47,
+                "HOLD": 7,
+                "NO_RESIDUAL": 8,
+                "REUSED": 4,
+                "CONTRACT_GAP": 6
+              },
+              "classification": {
+                "DM2_CANDIDATE": 39,
+                "DM3_CANDIDATE": 12,
+                "HOLD": 7,
+                "NO_RESIDUAL": 8,
+                "CONTRACT_GAP": 6
+              },
+              "stage": {
+                "PRE_CALL": 216,
+                "POST_OBSERVATION_BRANCH": 48
+              },
+              "parentCount": 13,
+              "changedTyped": {
+                "UNCHANGED": 58,
+                "CHANGED": 8
+              },
+              "riskCounts": {
+                "POST_OBSERVATION_SCHEMA_ONLY_NO_ACTUAL_FACT": 48,
+                "PAIR_BOUNDARY_PARTIAL_ARTIFACT": 6,
+                "CATALOG_ARTIFACT_CARDINALITY": 2,
+                "SAME_PROPOSAL_NOT_PROVEN_RESIDUAL": 10
+              }
+            },
+            "b": {
+              "manifestSHA256": "9e943e1c0e1508e5aefd36313d2521ca7e9d579eaf60d863ffb6acde6d7d4a43",
+              "files": 7,
+              "sourceZipSHA256": "773cc3a30aaad731adc0e3f3b5f455101c2162327a8a8add59eeb4a11ac1cf3c",
+              "nodeVersion": "v24.21.0",
+              "recipes": 10,
+              "groups": 1000,
+              "expressions": 4000,
+              "holdExpressions": 306,
+              "uniqueQuestionsSumPerTier": 3226,
+              "duplicateQuestionClustersSumPerTier": 170,
+              "repeatTypedRequestClustersSumPerTier": 1,
+              "wallMs": 1932.73,
+              "groupsPerSecond": 517.4,
+              "seedSHA256": "e7ad2a62870895cde5c39174eb44b0f245b19b0d7ad6592c6281d00be86293b3",
+              "allThirtyRecipeTierDigestsMatch": true
+            },
+            "testsPassed": 14,
+            "testsTotal": 14,
+            "globalLineage": {
+              "rows": 4000,
+              "uniqueQuestions": 3226,
+              "questionsRepeatedAcrossRecipeTiers": 0,
+              "uniqueDomainHostTypedRequests": 994,
+              "typedRequestsRepeatedAcrossRecipeTiers": 5,
+              "uniqueIds": 4000
+            },
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "next": "Retain B exact source zip as external technical candidate; integrate only after semantic and global lineage checks. A POST_OBSERVATION_BRANCH requires lawful actual observed facts and exact native stage contract; no invented results. Prior independent reference remains next bounded model diagnostic input."
           }
         },
         "repair-quote": {
