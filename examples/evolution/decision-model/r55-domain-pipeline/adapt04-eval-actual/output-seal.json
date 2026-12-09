@@ -1,0 +1,52 @@
+{
+  "protocolSHA256": "61e29263108f4c771b282cc820d5c4568a9ac89570a51b41e0d98dc8e31e3315",
+  "arms": {
+    "base": {
+      "journalSHA256": "7782b0dd8d59b83f92978d42eeccd4cd295743c0bc942a4e022e358a37f4dfb5",
+      "chainHead": "727062759c0ea9dcea54aeafcda027d7bd313912783b22b3983b34a7cc8fdc9a",
+      "receiptSHA256": "7ea84fc8551fe38a63785ca9e6f5815f2f6092682e51d97674e4aea4c0466763",
+      "spent": {
+        "endpointCalls": 193,
+        "modelCalls": 48,
+        "completionTokens": 7680,
+        "promptTokens": 33317,
+        "exposures": 48
+      },
+      "responses": 48,
+      "valid": 48,
+      "stop": null,
+      "gpuSeconds": 61.3817914550018,
+      "peakMiB": 8005,
+      "finalMiB": 0,
+      "state": []
+    },
+    "adapted": {
+      "journalSHA256": "fc13e9f7294758457b7a2cb52b6c9b39976a947e9d6a5ad069159214fb6dac99",
+      "chainHead": "0c96b4ff15054a6bfe46676fb2e594c379a74764d13c9470e6b14752ad370155",
+      "receiptSHA256": "792a15a80e9ef1e04e7a976dd0bfbdef216f1b676d38a53585cb3291eb52f699",
+      "spent": {
+        "endpointCalls": 193,
+        "modelCalls": 48,
+        "completionTokens": 7680,
+        "promptTokens": 33317,
+        "exposures": 48
+      },
+      "responses": 48,
+      "valid": 48,
+      "stop": null,
+      "gpuSeconds": 61.309436155992444,
+      "peakMiB": 8005,
+      "finalMiB": 0,
+      "state": [
+        {
+          "id": 0,
+          "path": "/home/cc/.cache/domain-harness/v01110/r55-adapt04-fit-02/adapter.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        }
+      ]
+    }
+  },
+  "referenceAccess": "NOT_READ_DURING_INFERENCE"
+}
