@@ -13754,6 +13754,449 @@
             "advance": false,
             "limits": "Same train-only construction panel and unchanged prior model proposals. Eight fixed ASK cases not dispatched, including three wrong prior ASK selections. Context label mapping is an unsealed offline diagnostic, not semantic accuracy; menu representability is structural. No new business output or context authority, no Dev/heldout, no fit. Wider menu and candidate order/tokenization change together; only selection-space contrast, not pure weight effect.",
             "next": "Preserve orthogonal context candidates as research-only. Ordinary explicit exclusion does not eliminate a separate allowance comparison obligation; separate absence of role/authority claims from independent allowance constraints. Ground obligations against visible evidence and compile independently from focus before native continuation. Three general-auth omissions remain candidate residual, not qualified fit target. Existing external QA priority; no Dev rescore."
+          },
+          "orthogonalNativeWitness": {
+            "status": "ACTUAL_TRAIN_ONLY_ORTHOGONAL_NATIVE_WITNESS_NOT_QUALIFIED",
+            "executionHead": "1f3705ad068fe40133ca9f103389f7af726371eb",
+            "executionJob": "job_01M9CDGYBZ00WJ86VF7TVGD3RX",
+            "testJob": "job_01M9CDFEZF009MVZJD0PW3YFYQ",
+            "protocolSHA256": "1814f101ac52143e6e3a0068f94cde3cb43d98f05a225ecc3d6ee77f2312ae9e",
+            "journalSHA256": "c4ec3c756b3384a0c114b1bf57e212365d1ed61a37af4ce3b6a56a45f9f33aad",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/orthogonal-native-witness-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/orthogonal-native-protocol.json",
+            "journalPath": "examples/evolution/decision-model/r55-catalog/orthogonal-native-witness-actual.jsonl",
+            "technicalWitnessTests": 48,
+            "actualExposures": 180,
+            "nativeCalls": 188,
+            "artifactTamperGuards": 324,
+            "summary": {
+              "FOCUS_CONDITIONED": {
+                "planned": 90,
+                "attempted": 90,
+                "native": 46,
+                "ask": 16,
+                "hold": 28,
+                "baseMatches": 54,
+                "contextCandidateMatches": 46,
+                "combinedCandidateMatches": 54,
+                "nativeCalls": 78,
+                "holdsByReason": {
+                  "NO_SUPPORTED_WITNESS": 6,
+                  "CONTEXT_MISMATCH_OR_OMISSION": 22
+                }
+              },
+              "ORTHOGONAL": {
+                "planned": 90,
+                "attempted": 90,
+                "native": 62,
+                "ask": 16,
+                "hold": 12,
+                "baseMatches": 64,
+                "contextCandidateMatches": 62,
+                "combinedCandidateMatches": 64,
+                "nativeCalls": 110,
+                "holdsByReason": {
+                  "NO_SUPPORTED_WITNESS": 6,
+                  "CONTEXT_MISMATCH_OR_OMISSION": 6
+                }
+              }
+            },
+            "pairedContrast": {
+              "gains": 10,
+              "losses": 0
+            },
+            "remaining": [
+              {
+                "id": "r55-cat-train-1369-low",
+                "status": "HOLD",
+                "reason": "NO_SUPPORTED_WITNESS",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "budgetBoundary",
+                  "requestIds": [
+                    "A"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1369-high",
+                "status": "HOLD",
+                "reason": "NO_SUPPORTED_WITNESS",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "budgetBoundary",
+                  "requestIds": [
+                    "A"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1247-low",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'budgetBoundary',\n-   focus: 'feasibility',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "budgetBoundary",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1247-high",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'budgetBoundary',\n-   focus: 'feasibility',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "budgetBoundary",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1304-low",
+                "status": "ASK",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n+   action: 'ASK',\n+   focus: 'clarifyCriterion',\n+   requestIds: []\n-   action: 'PROPOSE',\n-   focus: 'increment',\n-   requestIds: [\n-     'A',\n-     'B'\n-   ]\n  }\n",
+                "proposal": {
+                  "action": "ASK",
+                  "focus": "clarifyCriterion",
+                  "requestIds": []
+                },
+                "context": null
+              },
+              {
+                "id": "r55-cat-train-1304-high",
+                "status": "ASK",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n+   action: 'ASK',\n+   focus: 'clarifyCriterion',\n+   requestIds: []\n-   action: 'PROPOSE',\n-   focus: 'increment',\n-   requestIds: [\n-     'A',\n-     'B'\n-   ]\n  }\n",
+                "proposal": {
+                  "action": "ASK",
+                  "focus": "clarifyCriterion",
+                  "requestIds": []
+                },
+                "context": null
+              },
+              {
+                "id": "r55-cat-train-1355-low",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'budgetBoundary',\n-   focus: 'feasibility',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "budgetBoundary",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "MANDATORY",
+                  "id": "A"
+                }
+              },
+              {
+                "id": "r55-cat-train-1355-high",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'budgetBoundary',\n-   focus: 'feasibility',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "budgetBoundary",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "MANDATORY",
+                  "id": "A"
+                }
+              },
+              {
+                "id": "r55-cat-train-1239-low",
+                "status": "HOLD",
+                "reason": "CONTEXT_MISMATCH_OR_OMISSION",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1239-high",
+                "status": "HOLD",
+                "reason": "CONTEXT_MISMATCH_OR_OMISSION",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1219-low",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'feasibility',\n-   focus: 'budgetBoundary',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+                }
+              },
+              {
+                "id": "r55-cat-train-1219-high",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'feasibility',\n-   focus: 'budgetBoundary',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+                }
+              },
+              {
+                "id": "r55-cat-train-1220-low",
+                "status": "HOLD",
+                "reason": "CONTEXT_MISMATCH_OR_OMISSION",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1220-high",
+                "status": "HOLD",
+                "reason": "CONTEXT_MISMATCH_OR_OMISSION",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1400-low",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'feasibility',\n-   focus: 'budgetBoundary',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+                }
+              },
+              {
+                "id": "r55-cat-train-1400-high",
+                "status": "ACTUAL_NATIVE",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n    action: 'PROPOSE',\n+   focus: 'feasibility',\n-   focus: 'budgetBoundary',\n    requestIds: [\n      'A',\n      'B'\n    ]\n  }\n",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+                }
+              },
+              {
+                "id": "r55-cat-train-1160-low",
+                "status": "HOLD",
+                "reason": "CONTEXT_MISMATCH_OR_OMISSION",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1160-high",
+                "status": "HOLD",
+                "reason": "CONTEXT_MISMATCH_OR_OMISSION",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "feasibility",
+                  "requestIds": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1321-low",
+                "status": "HOLD",
+                "reason": "NO_SUPPORTED_WITNESS",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "remaining",
+                  "requestIds": [
+                    "A"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1321-high",
+                "status": "HOLD",
+                "reason": "NO_SUPPORTED_WITNESS",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "remaining",
+                  "requestIds": [
+                    "A"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1262-low",
+                "status": "HOLD",
+                "reason": "NO_SUPPORTED_WITNESS",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "remaining",
+                  "requestIds": [
+                    "A"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1262-high",
+                "status": "HOLD",
+                "reason": "NO_SUPPORTED_WITNESS",
+                "proposal": {
+                  "action": "PROPOSE",
+                  "focus": "remaining",
+                  "requestIds": [
+                    "A"
+                  ]
+                },
+                "context": {
+                  "kind": "NONE"
+                }
+              },
+              {
+                "id": "r55-cat-train-1334-low",
+                "status": "ASK",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n+   action: 'ASK',\n+   focus: 'clarifyCriterion',\n+   requestIds: []\n-   action: 'PROPOSE',\n-   focus: 'feasibility',\n-   requestIds: [\n-     'A',\n-     'B'\n-   ]\n  }\n",
+                "proposal": {
+                  "action": "ASK",
+                  "focus": "clarifyCriterion",
+                  "requestIds": []
+                },
+                "context": null
+              },
+              {
+                "id": "r55-cat-train-1334-high",
+                "status": "ASK",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n+   action: 'ASK',\n+   focus: 'clarifyCriterion',\n+   requestIds: []\n-   action: 'PROPOSE',\n-   focus: 'feasibility',\n-   requestIds: [\n-     'A',\n-     'B'\n-   ]\n  }\n",
+                "proposal": {
+                  "action": "ASK",
+                  "focus": "clarifyCriterion",
+                  "requestIds": []
+                },
+                "context": null
+              },
+              {
+                "id": "r55-cat-train-1254-low",
+                "status": "ASK",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n+   action: 'ASK',\n+   focus: 'clarifyCriterion',\n+   requestIds: []\n-   action: 'PROPOSE',\n-   focus: 'feasibility',\n-   requestIds: [\n-     'A',\n-     'B'\n-   ]\n  }\n",
+                "proposal": {
+                  "action": "ASK",
+                  "focus": "clarifyCriterion",
+                  "requestIds": []
+                },
+                "context": null
+              },
+              {
+                "id": "r55-cat-train-1254-high",
+                "status": "ASK",
+                "reason": "PROPOSAL\n+ actual - expected\n\n  {\n+   action: 'ASK',\n+   focus: 'clarifyCriterion',\n+   requestIds: []\n-   action: 'PROPOSE',\n-   focus: 'feasibility',\n-   requestIds: [\n-     'A',\n-     'B'\n-   ]\n  }\n",
+                "proposal": {
+                  "action": "ASK",
+                  "focus": "clarifyCriterion",
+                  "requestIds": []
+                },
+                "context": null
+              }
+            ],
+            "modelCalls": 0,
+            "fitUpdates": 0,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "fitAuthorized": false,
+            "advance": false,
+            "limits": "Same construction train panel; narrow literal evidence grammar, not a generalized parser. Both previous actual model traces fixed; no output repaired or reference-driven dispatch. Base structural match separate from unsealed author context agreement. No new generation/Dev/heldout/fit or production activation.",
+            "next": "Preserve scoped research continuation; explicit context may coexist with an incorrect proposal. Remaining hold and focus residuals require independently qualified visible labels and lineage before any fit. No repeated Dev score or product activation; obtain existing Gemini QA delivery."
           }
         },
         "repair-quote": {
