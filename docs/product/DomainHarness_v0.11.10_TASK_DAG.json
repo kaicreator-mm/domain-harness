@@ -14776,6 +14776,81 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Parallel external author generation and local native/semantic verification; accept no new formal slots, model fit or product mapping without applicable gates."
+          },
+          "priorityQANativeBoundaryAudit": {
+            "status": "PRIORITY_SOURCE_BOUND_NATIVE_BOUNDARY_CANDIDATES_NOT_QUALIFIED",
+            "sourceHead": "d9c2cd9147789dfe4fa3a2a8f4c7f07f0b297103",
+            "executionJob": "job_01M9CR1R9T00ARR9N6F4DRDPDZ",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/priority-qa-native-boundary-audit-result.json",
+            "receiptSHA256": "e1cfb43ece9892ea4582551939e8b644af53e38031f89012cb6fd14b37835491",
+            "prioritySlicesBound": 12,
+            "priorityCasesBound": 1560,
+            "priorityFamiliesBound": 780,
+            "nonCatalogCasesCompared": 360,
+            "modelResidualProven": 0,
+            "typedGateAndPriorNativeStatus": [
+              {
+                "domain": "air-quality",
+                "gate": "NATIVE_OBSERVATION_ALIGNMENT",
+                "authorDisposition": "READ_ONLY_EVALUATE",
+                "nativeStatus": "COMPLETE",
+                "count": 32
+              },
+              {
+                "domain": "air-quality",
+                "gate": "NATIVE_OBSERVATION_ALIGNMENT",
+                "authorDisposition": "READ_ONLY_EVALUATE",
+                "nativeStatus": "UNKNOWN",
+                "count": 60
+              },
+              {
+                "domain": "air-quality",
+                "gate": "NATIVE_REQUIRED_FIELD_CHECK",
+                "authorDisposition": "ASK",
+                "nativeStatus": "ASK",
+                "count": 28
+              },
+              {
+                "domain": "education-learning",
+                "gate": "NATIVE_PREREQUISITE_AND_ITEM_EVALUATION",
+                "authorDisposition": "READ_ONLY_EVALUATE",
+                "nativeStatus": "COMPLETE",
+                "count": 120
+              },
+              {
+                "domain": "repair-quote",
+                "gate": "NATIVE_SINGLE_QUOTE_EVALUATION",
+                "authorDisposition": "READ_ONLY_EVALUATE",
+                "nativeStatus": "COMPLETE",
+                "count": 32
+              },
+              {
+                "domain": "repair-quote",
+                "gate": "NATIVE_SINGLE_QUOTE_EVALUATION",
+                "authorDisposition": "READ_ONLY_EVALUATE",
+                "nativeStatus": "REJECT",
+                "count": 28
+              },
+              {
+                "domain": "repair-quote",
+                "gate": "NATIVE_TYPED_INTENT_CARDINALITY",
+                "authorDisposition": "READ_ONLY_EVALUATE",
+                "nativeStatus": "ASK",
+                "count": 60
+              }
+            ],
+            "evidenceRisks": {
+              "typedDerivedRepresentationNotVerbatimSource": 148,
+              "questionExact": 378
+            },
+            "newNativeCalls": 0,
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Treat structured gates as deterministic baseline. Preserve all original labels and holds; no automatic native status to semantic label conversion. New auxiliary contrast authoring can test genuine residuals, not re-label deterministic checks."
           }
         },
         "repair-quote": {
