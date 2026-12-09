@@ -14752,6 +14752,30 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Review 64 newly detected technical mapping holds, preserve old 184. Validate remaining source contrast and independent NONE candidates; verify outstanding priority slices. No production mapping or training until semantic and provenance gates pass."
+          },
+          "residualResearchAssignment01": {
+            "status": "LOCAL_SCOPE_AUDIT_AND_AUXILIARY_ASSIGNMENT_READY",
+            "sourceHead": "d0689ef43908db7d58f5dbfc242933d85ebe0073",
+            "auditJob": "job_01M9CQ7RSH00H8CMBYJPP1TE00",
+            "auditReceiptPath": "examples/evolution/decision-model/r55-catalog/projection-hold-scope-audit-result.json",
+            "auditReceiptSHA256": "1a78f0b79879b437344a0f885ef8a9fe4ade1f2eed9608056f74f1372e108f91",
+            "auditCounts": {
+              "SINGLE_NATIVE_CAP_CANDIDATE_NOT_PAIR_CONTEXT": 32,
+              "FOCAL_A_CONTEXT_PAIR_NOT_NATIVE_CALL_SET": 32
+            },
+            "sourceHoldsRetained": 184,
+            "projectionHoldsRetained": 248,
+            "assignmentReceiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-residual-01-assignment-receipt.json",
+            "assignmentReceiptSHA256": "01948e67f4f991f5ffbe3bd6e211628fdea6a1305f9e5f68565d895ee7e22260",
+            "formalSlotsAdded": 0,
+            "fitDisposition": "NO_FIT_NOW",
+            "generatedCases": 0,
+            "admitted": 0,
+            "fitAuthorized": false,
+            "modelCalls": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Parallel external author generation and local native/semantic verification; accept no new formal slots, model fit or product mapping without applicable gates."
           }
         },
         "repair-quote": {
