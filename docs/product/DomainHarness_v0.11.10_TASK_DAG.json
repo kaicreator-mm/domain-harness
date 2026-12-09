@@ -15089,6 +15089,75 @@
             "admitted": 0,
             "modelCalls": 0,
             "next": "Retain B exact source zip as external technical candidate; integrate only after semantic and global lineage checks. A POST_OBSERVATION_BRANCH requires lawful actual observed facts and exact native stage contract; no invented results. Prior independent reference remains next bounded model diagnostic input."
+          },
+          "residual01ModelDiagnostic": {
+            "schema": "dh-r55-residual01-model-diagnostic-receipt/v1",
+            "status": "ACTUAL_PARTIAL_CATALOG_TECHNICAL_STOP_NOT_QUALIFIED",
+            "executionHead": "e35e6110671bf79e2fd8eb531be42039fc3e91ee",
+            "protocolSHA256": "aa3f3e4e67584f5cea607c87207fd46791f34c8b65f68ec28ca81148e1058041",
+            "executionJob": "job_01M9CVVC1C00V211Q67HFSG3EJ",
+            "resultSHA256": "4350fae6a0ad60eebfa44fd6775b6481b5e6623129b57cc5a72e18efb1d5bdb5",
+            "journalSHA256": "2e80349fe99ff78d61957783b073475f419fa0f923258f20beb821c1d34fbd9e",
+            "chainHead": "0c2ba8acbf0ce5e822e55b8840f3222f63ddac3830593e3980c9b5fbd1edd782",
+            "plannedExpressions": 48,
+            "plannedGroups": 12,
+            "plannedClaims": 360,
+            "plannedSpans": 820,
+            "actualResponses": 13,
+            "validExpressions": 13,
+            "stopped": 1,
+            "notRun": 34,
+            "domainsExecuted": [
+              "catalog"
+            ],
+            "stop": "TECHNICAL_FAILURE/TRANSPORT_OR_BUDGET",
+            "failureStage": "Before model-call reservation at expression 14, endpoint reservation 54; underlying cause not recorded",
+            "spent": {
+              "endpointCalls": 54,
+              "modelCalls": 13,
+              "completionTokens": 2080,
+              "promptTokens": 8978,
+              "exposures": 14
+            },
+            "gpu": {
+              "wallSeconds": 29.271004823007388,
+              "peakMiB": 8005,
+              "finalMiB": 0
+            },
+            "resourcePass": true,
+            "fullDenominator": {
+              "spanMatched": 214,
+              "spans": 820,
+              "vectorMatched": 36,
+              "claims": 360,
+              "substantiveMatched": 13,
+              "substantive": 234,
+              "conflictsRetained": 0,
+              "conflicts": 12
+            },
+            "executedOnly": {
+              "spanMatched": 214,
+              "spans": 340,
+              "substantiveMatched": 13,
+              "substantive": 36,
+              "nullMatched": 304
+            },
+            "priorConnectionFailure": "SSH banner timeout; no remote attempt directory/model call before verified recovery",
+            "assessmentReadback": "Seven missing staged source files reconstructed from exact repository SHA256, not claimed as separate remote readbacks; all receipt hashes and journal chain checked",
+            "serverLog": {
+              "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/residual01-gemma4-12b/server.log",
+              "sha256": "367e0d1a486ca9b680f471d416b9b72a9749aec20f4c1caf24573cea5a68fa6f",
+              "readbackVerified": true
+            },
+            "fitAuthorized": false,
+            "admitted": 0,
+            "nativeCalls": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "complete": false,
+            "next": "Diagnose transport endpoint and bounded successor with original budget accounting; do not reuse consumed attempts or claim cross-domain performance; stronger visible-text comparator pending.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-model-diagnostic-receipt.json",
+            "receiptSHA256": "82c8e3470dd05a51b82739b4d8682ff25ac2ac906649f1545e71de496039a6bf"
           }
         },
         "repair-quote": {

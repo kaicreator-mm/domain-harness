@@ -1,0 +1,2630 @@
+{
+  "schema": "dh-r55-residual01-diagnostic-assessment/v1",
+  "status": "ACTUAL_JOURNAL_ASSESSED_NOT_QUALIFIED",
+  "protocolSHA256": "aa3f3e4e67584f5cea607c87207fd46791f34c8b65f68ec28ca81148e1058041",
+  "groups": 12,
+  "expressions": 48,
+  "baseline": {
+    "allIrrelevant": {
+      "name": "ALL_IRRELEVANT_NULL_CONTROL",
+      "total": {
+        "expressions": 48,
+        "claims": 360,
+        "spans": 820,
+        "validExpressions": 48,
+        "validClaims": 360,
+        "matchedSpans": 586,
+        "matchedVectors": 168,
+        "matchedAggregates": 168,
+        "substantive": 234,
+        "substantiveMatched": 0,
+        "conflicts": 12,
+        "conflictsRetained": 0,
+        "confusion": {
+          "IRRELEVANT->IRRELEVANT": 586,
+          "OPPOSE->IRRELEVANT": 148,
+          "SUPPORT->IRRELEVANT": 82,
+          "UNCERTAIN->IRRELEVANT": 4
+        },
+        "perLabel": {
+          "IRRELEVANT": {
+            "expected": 586,
+            "predictedCorrect": 586
+          },
+          "OPPOSE": {
+            "expected": 148,
+            "predictedCorrect": 0
+          },
+          "SUPPORT": {
+            "expected": 82,
+            "predictedCorrect": 0
+          },
+          "UNCERTAIN": {
+            "expected": 4,
+            "predictedCorrect": 0
+          }
+        }
+      },
+      "domains": {
+        "catalog": {
+          "expressions": 24,
+          "claims": 240,
+          "spans": 580,
+          "validExpressions": 24,
+          "validClaims": 240,
+          "matchedSpans": 490,
+          "matchedVectors": 150,
+          "matchedAggregates": 150,
+          "substantive": 90,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 490,
+            "OPPOSE->IRRELEVANT": 66,
+            "SUPPORT->IRRELEVANT": 20,
+            "UNCERTAIN->IRRELEVANT": 4
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 490,
+              "predictedCorrect": 490
+            },
+            "OPPOSE": {
+              "expected": 66,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 20,
+              "predictedCorrect": 0
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "air-quality": {
+          "expressions": 8,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 8,
+          "validClaims": 40,
+          "matchedSpans": 32,
+          "matchedVectors": 6,
+          "matchedAggregates": 6,
+          "substantive": 48,
+          "substantiveMatched": 0,
+          "conflicts": 2,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->IRRELEVANT": 20,
+            "OPPOSE->IRRELEVANT": 28,
+            "IRRELEVANT->IRRELEVANT": 32
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 20,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 28,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 32
+            }
+          }
+        },
+        "education-learning": {
+          "expressions": 8,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 8,
+          "validClaims": 40,
+          "matchedSpans": 32,
+          "matchedVectors": 6,
+          "matchedAggregates": 6,
+          "substantive": 48,
+          "substantiveMatched": 0,
+          "conflicts": 2,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->IRRELEVANT": 20,
+            "OPPOSE->IRRELEVANT": 28,
+            "IRRELEVANT->IRRELEVANT": 32
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 20,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 28,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 32
+            }
+          }
+        },
+        "repair-quote": {
+          "expressions": 8,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 8,
+          "validClaims": 40,
+          "matchedSpans": 32,
+          "matchedVectors": 6,
+          "matchedAggregates": 6,
+          "substantive": 48,
+          "substantiveMatched": 0,
+          "conflicts": 8,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->IRRELEVANT": 22,
+            "OPPOSE->IRRELEVANT": 26,
+            "IRRELEVANT->IRRELEVANT": 32
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 22,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 26,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 32
+            }
+          }
+        }
+      },
+      "components": {
+        "C01": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 120,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 108,
+          "matchedVectors": 28,
+          "matchedAggregates": 28,
+          "substantive": 12,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 108,
+            "OPPOSE->IRRELEVANT": 8,
+            "SUPPORT->IRRELEVANT": 4
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 108,
+              "predictedCorrect": 108
+            },
+            "OPPOSE": {
+              "expected": 8,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C02": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 120,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 106,
+          "matchedVectors": 26,
+          "matchedAggregates": 26,
+          "substantive": 14,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 106,
+            "SUPPORT->IRRELEVANT": 4,
+            "OPPOSE->IRRELEVANT": 10
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 106,
+              "predictedCorrect": 106
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 10,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C03": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 72,
+          "matchedVectors": 32,
+          "matchedAggregates": 32,
+          "substantive": 8,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 72,
+            "UNCERTAIN->IRRELEVANT": 4,
+            "OPPOSE->IRRELEVANT": 2,
+            "SUPPORT->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 72,
+              "predictedCorrect": 72
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C04": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 100,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 88,
+          "matchedVectors": 28,
+          "matchedAggregates": 28,
+          "substantive": 12,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 88,
+            "OPPOSE->IRRELEVANT": 8,
+            "SUPPORT->IRRELEVANT": 4
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 88,
+              "predictedCorrect": 88
+            },
+            "OPPOSE": {
+              "expected": 8,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C05": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 76,
+          "matchedVectors": 36,
+          "matchedAggregates": 36,
+          "substantive": 4,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 76,
+            "OPPOSE->IRRELEVANT": 2,
+            "SUPPORT->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 76,
+              "predictedCorrect": 76
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C06": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 40,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 40,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 40,
+            "SUPPORT->IRRELEVANT": 4,
+            "OPPOSE->IRRELEVANT": 36
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 40,
+              "predictedCorrect": 40
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 36,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C07": {
+          "expressions": 12,
+          "claims": 60,
+          "spans": 120,
+          "validExpressions": 12,
+          "validClaims": 60,
+          "matchedSpans": 36,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 84,
+          "substantiveMatched": 0,
+          "conflicts": 6,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->IRRELEVANT": 36,
+            "OPPOSE->IRRELEVANT": 48,
+            "IRRELEVANT->IRRELEVANT": 36
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 36,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 48,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 36,
+              "predictedCorrect": 36
+            }
+          }
+        },
+        "C08": {
+          "expressions": 12,
+          "claims": 60,
+          "spans": 120,
+          "validExpressions": 12,
+          "validClaims": 60,
+          "matchedSpans": 60,
+          "matchedVectors": 18,
+          "matchedAggregates": 18,
+          "substantive": 60,
+          "substantiveMatched": 0,
+          "conflicts": 6,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->IRRELEVANT": 26,
+            "IRRELEVANT->IRRELEVANT": 60,
+            "OPPOSE->IRRELEVANT": 34
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 26,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 60,
+              "predictedCorrect": 60
+            },
+            "OPPOSE": {
+              "expected": 34,
+              "predictedCorrect": 0
+            }
+          }
+        }
+      },
+      "wholeGroupsExact": 0,
+      "wholeGroupsScored": 12,
+      "rows": [
+        {
+          "id": "r55-residual01-cat-g001-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-en",
+          "valid": true,
+          "allExact": true,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-zh",
+          "valid": true,
+          "allExact": true,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-a-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-a-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-b-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-b-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-a-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-a-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-b-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-b-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-a-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-b-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-b-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-a-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-a-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-b-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-b-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-a-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-a-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-b-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-b-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-a-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-a-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-b-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-b-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 5
+        }
+      ]
+    },
+    "frozen": {
+      "name": "FROZEN_TEMPLATE_SUPPORTED_CLAIM_SUBSET",
+      "total": {
+        "expressions": 24,
+        "claims": 96,
+        "spans": 232,
+        "validExpressions": 24,
+        "validClaims": 96,
+        "matchedSpans": 182,
+        "matchedVectors": 46,
+        "matchedAggregates": 46,
+        "substantive": 50,
+        "substantiveMatched": 0,
+        "conflicts": 0,
+        "conflictsRetained": 0,
+        "confusion": {
+          "IRRELEVANT->IRRELEVANT": 182,
+          "OPPOSE->IRRELEVANT": 32,
+          "SUPPORT->IRRELEVANT": 14,
+          "UNCERTAIN->IRRELEVANT": 4
+        },
+        "perLabel": {
+          "IRRELEVANT": {
+            "expected": 182,
+            "predictedCorrect": 182
+          },
+          "OPPOSE": {
+            "expected": 32,
+            "predictedCorrect": 0
+          },
+          "SUPPORT": {
+            "expected": 14,
+            "predictedCorrect": 0
+          },
+          "UNCERTAIN": {
+            "expected": 4,
+            "predictedCorrect": 0
+          }
+        }
+      },
+      "domains": {
+        "catalog": {
+          "expressions": 24,
+          "claims": 96,
+          "spans": 232,
+          "validExpressions": 24,
+          "validClaims": 96,
+          "matchedSpans": 182,
+          "matchedVectors": 46,
+          "matchedAggregates": 46,
+          "substantive": 50,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 182,
+            "OPPOSE->IRRELEVANT": 32,
+            "SUPPORT->IRRELEVANT": 14,
+            "UNCERTAIN->IRRELEVANT": 4
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 182,
+              "predictedCorrect": 182
+            },
+            "OPPOSE": {
+              "expected": 32,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 14,
+              "predictedCorrect": 0
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "air-quality": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        },
+        "education-learning": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        },
+        "repair-quote": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        }
+      },
+      "components": {
+        "C01": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 48,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 36,
+          "matchedVectors": 4,
+          "matchedAggregates": 4,
+          "substantive": 12,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 36,
+            "OPPOSE->IRRELEVANT": 8,
+            "SUPPORT->IRRELEVANT": 4
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 36,
+              "predictedCorrect": 36
+            },
+            "OPPOSE": {
+              "expected": 8,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C02": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 48,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 44,
+          "matchedVectors": 12,
+          "matchedAggregates": 12,
+          "substantive": 4,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 44,
+            "SUPPORT->IRRELEVANT": 2,
+            "OPPOSE->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 44,
+              "predictedCorrect": 44
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C03": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 32,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 24,
+          "matchedVectors": 8,
+          "matchedAggregates": 8,
+          "substantive": 8,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 24,
+            "UNCERTAIN->IRRELEVANT": 4,
+            "OPPOSE->IRRELEVANT": 2,
+            "SUPPORT->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 24,
+              "predictedCorrect": 24
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C04": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 40,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 32,
+          "matchedVectors": 8,
+          "matchedAggregates": 8,
+          "substantive": 8,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 32,
+            "OPPOSE->IRRELEVANT": 6,
+            "SUPPORT->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 32
+            },
+            "OPPOSE": {
+              "expected": 6,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C05": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 32,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 30,
+          "matchedVectors": 14,
+          "matchedAggregates": 14,
+          "substantive": 2,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 30,
+            "OPPOSE->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 30,
+              "predictedCorrect": 30
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C06": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 32,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 16,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 16,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 16,
+            "SUPPORT->IRRELEVANT": 4,
+            "OPPOSE->IRRELEVANT": 12
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 16,
+              "predictedCorrect": 16
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 12,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C07": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        },
+        "C08": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        }
+      },
+      "wholeGroupsExact": 0,
+      "wholeGroupsScored": 6,
+      "rows": [
+        {
+          "id": "r55-residual01-cat-g001-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-en",
+          "valid": true,
+          "allExact": true,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-zh",
+          "valid": true,
+          "allExact": true,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        }
+      ]
+    }
+  },
+  "assessorControls": {
+    "missingAllFailsFixedDenominator": true,
+    "exactReferenceEchoPassesScoringOnly": true
+  },
+  "actual": {
+    "modelId": "gemma-4-12b",
+    "journalSHA256": "2e80349fe99ff78d61957783b073475f419fa0f923258f20beb821c1d34fbd9e",
+    "chainHead": "0c2ba8acbf0ce5e822e55b8840f3222f63ddac3830593e3980c9b5fbd1edd782",
+    "resourcePass": true,
+    "complete": false,
+    "spent": {
+      "endpointCalls": 54,
+      "modelCalls": 13,
+      "completionTokens": 2080,
+      "promptTokens": 8978,
+      "exposures": 14
+    },
+    "stop": "TECHNICAL_FAILURE",
+    "attempts": 13,
+    "responses": 13,
+    "valid": 13,
+    "gpu": {
+      "wallSeconds": 29.271004823007388,
+      "peakMiB": 8005,
+      "finalMiB": 0
+    },
+    "full": {
+      "name": "gemma-4-12b",
+      "total": {
+        "expressions": 48,
+        "claims": 360,
+        "spans": 820,
+        "validExpressions": 13,
+        "validClaims": 130,
+        "matchedSpans": 214,
+        "matchedVectors": 36,
+        "matchedAggregates": 49,
+        "substantive": 234,
+        "substantiveMatched": 13,
+        "conflicts": 12,
+        "conflictsRetained": 0,
+        "confusion": {
+          "IRRELEVANT->IRRELEVANT": 201,
+          "OPPOSE->OPPOSE": 7,
+          "IRRELEVANT->SUPPORT": 76,
+          "SUPPORT->IRRELEVANT": 4,
+          "OPPOSE->IRRELEVANT": 8,
+          "IRRELEVANT->UNCERTAIN": 16,
+          "OPPOSE->SUPPORT": 2,
+          "SUPPORT->SUPPORT": 5,
+          "IRRELEVANT->OPPOSE": 11,
+          "OPPOSE->UNCERTAIN": 4,
+          "SUPPORT->OPPOSE": 2,
+          "UNCERTAIN->IRRELEVANT": 3,
+          "UNCERTAIN->UNCERTAIN": 1,
+          "IRRELEVANT->INVALID_OR_NOT_RUN": 282,
+          "OPPOSE->INVALID_OR_NOT_RUN": 127,
+          "SUPPORT->INVALID_OR_NOT_RUN": 71
+        },
+        "perLabel": {
+          "IRRELEVANT": {
+            "expected": 586,
+            "predictedCorrect": 201
+          },
+          "OPPOSE": {
+            "expected": 148,
+            "predictedCorrect": 7
+          },
+          "SUPPORT": {
+            "expected": 82,
+            "predictedCorrect": 5
+          },
+          "UNCERTAIN": {
+            "expected": 4,
+            "predictedCorrect": 1
+          }
+        }
+      },
+      "domains": {
+        "catalog": {
+          "expressions": 24,
+          "claims": 240,
+          "spans": 580,
+          "validExpressions": 13,
+          "validClaims": 130,
+          "matchedSpans": 214,
+          "matchedVectors": 36,
+          "matchedAggregates": 49,
+          "substantive": 90,
+          "substantiveMatched": 13,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 201,
+            "OPPOSE->OPPOSE": 7,
+            "IRRELEVANT->SUPPORT": 76,
+            "SUPPORT->IRRELEVANT": 4,
+            "OPPOSE->IRRELEVANT": 8,
+            "IRRELEVANT->UNCERTAIN": 16,
+            "OPPOSE->SUPPORT": 2,
+            "SUPPORT->SUPPORT": 5,
+            "IRRELEVANT->OPPOSE": 11,
+            "OPPOSE->UNCERTAIN": 4,
+            "SUPPORT->OPPOSE": 2,
+            "UNCERTAIN->IRRELEVANT": 3,
+            "UNCERTAIN->UNCERTAIN": 1,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 186,
+            "OPPOSE->INVALID_OR_NOT_RUN": 45,
+            "SUPPORT->INVALID_OR_NOT_RUN": 9
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 490,
+              "predictedCorrect": 201
+            },
+            "OPPOSE": {
+              "expected": 66,
+              "predictedCorrect": 7
+            },
+            "SUPPORT": {
+              "expected": 20,
+              "predictedCorrect": 5
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 1
+            }
+          }
+        },
+        "air-quality": {
+          "expressions": 8,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 48,
+          "substantiveMatched": 0,
+          "conflicts": 2,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->INVALID_OR_NOT_RUN": 20,
+            "OPPOSE->INVALID_OR_NOT_RUN": 28,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 32
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 20,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 28,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "education-learning": {
+          "expressions": 8,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 48,
+          "substantiveMatched": 0,
+          "conflicts": 2,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->INVALID_OR_NOT_RUN": 20,
+            "OPPOSE->INVALID_OR_NOT_RUN": 28,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 32
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 20,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 28,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "repair-quote": {
+          "expressions": 8,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 48,
+          "substantiveMatched": 0,
+          "conflicts": 8,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->INVALID_OR_NOT_RUN": 22,
+            "OPPOSE->INVALID_OR_NOT_RUN": 26,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 32
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 22,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 26,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 0
+            }
+          }
+        }
+      },
+      "components": {
+        "C01": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 120,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 89,
+          "matchedVectors": 16,
+          "matchedAggregates": 20,
+          "substantive": 12,
+          "substantiveMatched": 4,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 85,
+            "OPPOSE->OPPOSE": 3,
+            "IRRELEVANT->SUPPORT": 18,
+            "SUPPORT->IRRELEVANT": 3,
+            "OPPOSE->IRRELEVANT": 4,
+            "IRRELEVANT->UNCERTAIN": 5,
+            "OPPOSE->SUPPORT": 1,
+            "SUPPORT->SUPPORT": 1
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 108,
+              "predictedCorrect": 85
+            },
+            "OPPOSE": {
+              "expected": 8,
+              "predictedCorrect": 3
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 1
+            }
+          }
+        },
+        "C02": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 120,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 82,
+          "matchedVectors": 10,
+          "matchedAggregates": 17,
+          "substantive": 14,
+          "substantiveMatched": 7,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->SUPPORT": 20,
+            "IRRELEVANT->IRRELEVANT": 75,
+            "SUPPORT->SUPPORT": 3,
+            "IRRELEVANT->OPPOSE": 7,
+            "IRRELEVANT->UNCERTAIN": 4,
+            "OPPOSE->UNCERTAIN": 4,
+            "SUPPORT->OPPOSE": 1,
+            "OPPOSE->OPPOSE": 4,
+            "OPPOSE->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 106,
+              "predictedCorrect": 75
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 3
+            },
+            "OPPOSE": {
+              "expected": 10,
+              "predictedCorrect": 4
+            }
+          }
+        },
+        "C03": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 4,
+          "validClaims": 40,
+          "matchedSpans": 35,
+          "matchedVectors": 9,
+          "matchedAggregates": 11,
+          "substantive": 8,
+          "substantiveMatched": 1,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 34,
+            "UNCERTAIN->IRRELEVANT": 3,
+            "IRRELEVANT->SUPPORT": 27,
+            "IRRELEVANT->OPPOSE": 4,
+            "IRRELEVANT->UNCERTAIN": 7,
+            "UNCERTAIN->UNCERTAIN": 1,
+            "OPPOSE->IRRELEVANT": 1,
+            "SUPPORT->IRRELEVANT": 1,
+            "OPPOSE->SUPPORT": 1,
+            "SUPPORT->OPPOSE": 1
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 72,
+              "predictedCorrect": 34
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 1
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C04": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 100,
+          "validExpressions": 1,
+          "validClaims": 10,
+          "matchedSpans": 8,
+          "matchedVectors": 1,
+          "matchedAggregates": 1,
+          "substantive": 12,
+          "substantiveMatched": 1,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 7,
+            "OPPOSE->IRRELEVANT": 1,
+            "IRRELEVANT->SUPPORT": 11,
+            "SUPPORT->SUPPORT": 1,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 70,
+            "OPPOSE->INVALID_OR_NOT_RUN": 7,
+            "SUPPORT->INVALID_OR_NOT_RUN": 3
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 88,
+              "predictedCorrect": 7
+            },
+            "OPPOSE": {
+              "expected": 8,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 1
+            }
+          }
+        },
+        "C05": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 4,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 76,
+            "OPPOSE->INVALID_OR_NOT_RUN": 2,
+            "SUPPORT->INVALID_OR_NOT_RUN": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 76,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C06": {
+          "expressions": 4,
+          "claims": 40,
+          "spans": 80,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 40,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 40,
+            "SUPPORT->INVALID_OR_NOT_RUN": 4,
+            "OPPOSE->INVALID_OR_NOT_RUN": 36
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 40,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 36,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C07": {
+          "expressions": 12,
+          "claims": 60,
+          "spans": 120,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 84,
+          "substantiveMatched": 0,
+          "conflicts": 6,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->INVALID_OR_NOT_RUN": 36,
+            "OPPOSE->INVALID_OR_NOT_RUN": 48,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 36
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 36,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 48,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 36,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C08": {
+          "expressions": 12,
+          "claims": 60,
+          "spans": 120,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 60,
+          "substantiveMatched": 0,
+          "conflicts": 6,
+          "conflictsRetained": 0,
+          "confusion": {
+            "SUPPORT->INVALID_OR_NOT_RUN": 26,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 60,
+            "OPPOSE->INVALID_OR_NOT_RUN": 34
+          },
+          "perLabel": {
+            "SUPPORT": {
+              "expected": 26,
+              "predictedCorrect": 0
+            },
+            "IRRELEVANT": {
+              "expected": 60,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 34,
+              "predictedCorrect": 0
+            }
+          }
+        }
+      },
+      "wholeGroupsExact": 0,
+      "wholeGroupsScored": 12,
+      "rows": [
+        {
+          "id": "r55-residual01-cat-g001-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 10
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-a-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-a-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-b-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-b-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-a-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-a-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-b-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-b-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-a-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-b-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-b-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-a-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-a-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-b-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-b-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-a-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-a-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-b-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-b-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-a-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-a-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-b-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-b-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 5
+        }
+      ]
+    },
+    "matchedSubset": {
+      "name": "gemma-4-12b",
+      "total": {
+        "expressions": 24,
+        "claims": 96,
+        "spans": 232,
+        "validExpressions": 13,
+        "validClaims": 52,
+        "matchedSpans": 80,
+        "matchedVectors": 13,
+        "matchedAggregates": 20,
+        "substantive": 50,
+        "substantiveMatched": 7,
+        "conflicts": 0,
+        "conflictsRetained": 0,
+        "confusion": {
+          "IRRELEVANT->IRRELEVANT": 73,
+          "OPPOSE->OPPOSE": 3,
+          "IRRELEVANT->SUPPORT": 29,
+          "SUPPORT->IRRELEVANT": 4,
+          "OPPOSE->IRRELEVANT": 8,
+          "OPPOSE->SUPPORT": 2,
+          "SUPPORT->SUPPORT": 3,
+          "IRRELEVANT->OPPOSE": 5,
+          "IRRELEVANT->UNCERTAIN": 3,
+          "SUPPORT->OPPOSE": 2,
+          "UNCERTAIN->IRRELEVANT": 3,
+          "UNCERTAIN->UNCERTAIN": 1,
+          "IRRELEVANT->INVALID_OR_NOT_RUN": 72,
+          "OPPOSE->INVALID_OR_NOT_RUN": 19,
+          "SUPPORT->INVALID_OR_NOT_RUN": 5
+        },
+        "perLabel": {
+          "IRRELEVANT": {
+            "expected": 182,
+            "predictedCorrect": 73
+          },
+          "OPPOSE": {
+            "expected": 32,
+            "predictedCorrect": 3
+          },
+          "SUPPORT": {
+            "expected": 14,
+            "predictedCorrect": 3
+          },
+          "UNCERTAIN": {
+            "expected": 4,
+            "predictedCorrect": 1
+          }
+        }
+      },
+      "domains": {
+        "catalog": {
+          "expressions": 24,
+          "claims": 96,
+          "spans": 232,
+          "validExpressions": 13,
+          "validClaims": 52,
+          "matchedSpans": 80,
+          "matchedVectors": 13,
+          "matchedAggregates": 20,
+          "substantive": 50,
+          "substantiveMatched": 7,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 73,
+            "OPPOSE->OPPOSE": 3,
+            "IRRELEVANT->SUPPORT": 29,
+            "SUPPORT->IRRELEVANT": 4,
+            "OPPOSE->IRRELEVANT": 8,
+            "OPPOSE->SUPPORT": 2,
+            "SUPPORT->SUPPORT": 3,
+            "IRRELEVANT->OPPOSE": 5,
+            "IRRELEVANT->UNCERTAIN": 3,
+            "SUPPORT->OPPOSE": 2,
+            "UNCERTAIN->IRRELEVANT": 3,
+            "UNCERTAIN->UNCERTAIN": 1,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 72,
+            "OPPOSE->INVALID_OR_NOT_RUN": 19,
+            "SUPPORT->INVALID_OR_NOT_RUN": 5
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 182,
+              "predictedCorrect": 73
+            },
+            "OPPOSE": {
+              "expected": 32,
+              "predictedCorrect": 3
+            },
+            "SUPPORT": {
+              "expected": 14,
+              "predictedCorrect": 3
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 1
+            }
+          }
+        },
+        "air-quality": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        },
+        "education-learning": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        },
+        "repair-quote": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        }
+      },
+      "components": {
+        "C01": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 48,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 32,
+          "matchedVectors": 7,
+          "matchedAggregates": 11,
+          "substantive": 12,
+          "substantiveMatched": 4,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 28,
+            "OPPOSE->OPPOSE": 3,
+            "IRRELEVANT->SUPPORT": 8,
+            "SUPPORT->IRRELEVANT": 3,
+            "OPPOSE->IRRELEVANT": 4,
+            "OPPOSE->SUPPORT": 1,
+            "SUPPORT->SUPPORT": 1
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 36,
+              "predictedCorrect": 28
+            },
+            "OPPOSE": {
+              "expected": 8,
+              "predictedCorrect": 3
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 1
+            }
+          }
+        },
+        "C02": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 48,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 30,
+          "matchedVectors": 2,
+          "matchedAggregates": 3,
+          "substantive": 4,
+          "substantiveMatched": 1,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->SUPPORT": 9,
+            "IRRELEVANT->IRRELEVANT": 29,
+            "SUPPORT->SUPPORT": 1,
+            "IRRELEVANT->OPPOSE": 4,
+            "IRRELEVANT->UNCERTAIN": 2,
+            "SUPPORT->OPPOSE": 1,
+            "OPPOSE->IRRELEVANT": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 44,
+              "predictedCorrect": 29
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 1
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C03": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 32,
+          "validExpressions": 4,
+          "validClaims": 16,
+          "matchedSpans": 14,
+          "matchedVectors": 3,
+          "matchedAggregates": 5,
+          "substantive": 8,
+          "substantiveMatched": 1,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 13,
+            "UNCERTAIN->IRRELEVANT": 3,
+            "IRRELEVANT->SUPPORT": 9,
+            "IRRELEVANT->OPPOSE": 1,
+            "UNCERTAIN->UNCERTAIN": 1,
+            "IRRELEVANT->UNCERTAIN": 1,
+            "OPPOSE->IRRELEVANT": 1,
+            "SUPPORT->IRRELEVANT": 1,
+            "OPPOSE->SUPPORT": 1,
+            "SUPPORT->OPPOSE": 1
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 24,
+              "predictedCorrect": 13
+            },
+            "UNCERTAIN": {
+              "expected": 4,
+              "predictedCorrect": 1
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C04": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 40,
+          "validExpressions": 1,
+          "validClaims": 4,
+          "matchedSpans": 4,
+          "matchedVectors": 1,
+          "matchedAggregates": 1,
+          "substantive": 8,
+          "substantiveMatched": 1,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->IRRELEVANT": 3,
+            "OPPOSE->IRRELEVANT": 1,
+            "IRRELEVANT->SUPPORT": 3,
+            "SUPPORT->SUPPORT": 1,
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 26,
+            "OPPOSE->INVALID_OR_NOT_RUN": 5,
+            "SUPPORT->INVALID_OR_NOT_RUN": 1
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 32,
+              "predictedCorrect": 3
+            },
+            "OPPOSE": {
+              "expected": 6,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 2,
+              "predictedCorrect": 1
+            }
+          }
+        },
+        "C05": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 32,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 2,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 30,
+            "OPPOSE->INVALID_OR_NOT_RUN": 2
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 30,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 2,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C06": {
+          "expressions": 4,
+          "claims": 16,
+          "spans": 32,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 16,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {
+            "IRRELEVANT->INVALID_OR_NOT_RUN": 16,
+            "SUPPORT->INVALID_OR_NOT_RUN": 4,
+            "OPPOSE->INVALID_OR_NOT_RUN": 12
+          },
+          "perLabel": {
+            "IRRELEVANT": {
+              "expected": 16,
+              "predictedCorrect": 0
+            },
+            "SUPPORT": {
+              "expected": 4,
+              "predictedCorrect": 0
+            },
+            "OPPOSE": {
+              "expected": 12,
+              "predictedCorrect": 0
+            }
+          }
+        },
+        "C07": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        },
+        "C08": {
+          "expressions": 0,
+          "claims": 0,
+          "spans": 0,
+          "validExpressions": 0,
+          "validClaims": 0,
+          "matchedSpans": 0,
+          "matchedVectors": 0,
+          "matchedAggregates": 0,
+          "substantive": 0,
+          "substantiveMatched": 0,
+          "conflicts": 0,
+          "conflictsRetained": 0,
+          "confusion": {},
+          "perLabel": {}
+        }
+      },
+      "wholeGroupsExact": 0,
+      "wholeGroupsScored": 6,
+      "rows": [
+        {
+          "id": "r55-residual01-cat-g001-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g001-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g021-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_0-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g041-arm_1-zh",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-en",
+          "valid": true,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_0-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g061-arm_1-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_0-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g081-arm_1-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_0-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-en",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        },
+        {
+          "id": "r55-residual01-cat-g101-arm_1-zh",
+          "valid": false,
+          "allExact": false,
+          "scoredClaims": 4
+        }
+      ]
+    }
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Risk-enriched source-only diagnostic. Null and old template are not a strong new semantic comparator. Exact-echo control is scorer verification only, not model output."
+}
