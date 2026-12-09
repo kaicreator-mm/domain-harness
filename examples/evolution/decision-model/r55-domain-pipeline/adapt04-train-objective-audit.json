@@ -1,0 +1,245 @@
+{
+  "schema": "dh-r55-adapt04-train-objective-audit/v1",
+  "status": "ACTUAL_TRAIN_ONLY_OBJECTIVE_DISTRIBUTION_AUDIT",
+  "full": {
+    "rows": 64,
+    "labelPositions": 1920,
+    "labels": {
+      "I": 1688,
+      "S": 64,
+      "O": 168
+    },
+    "targetTokens": 1256,
+    "uniqueTokenIds": 17,
+    "mostFrequentTokens": [
+      [
+        4490,
+        760
+      ],
+      [
+        4337,
+        128
+      ],
+      [
+        4119,
+        64
+      ],
+      [
+        1935,
+        64
+      ],
+      [
+        106,
+        64
+      ],
+      [
+        236806,
+        32
+      ],
+      [
+        10121,
+        32
+      ],
+      [
+        36825,
+        16
+      ],
+      [
+        157973,
+        16
+      ],
+      [
+        211814,
+        16
+      ]
+    ],
+    "uniqueTargetStrings": 7,
+    "allIrrelevantSpanStrings": 128,
+    "spanStrings": 192,
+    "byRecipe": {
+      "catalog_explicit_none_vs_caution": {
+        "I": 824,
+        "S": 32,
+        "O": 104
+      },
+      "catalog_role_reversal": {
+        "I": 864,
+        "O": 64,
+        "S": 32
+      }
+    }
+  },
+  "pilot": {
+    "rows": 8,
+    "labelPositions": 240,
+    "labels": {
+      "I": 216,
+      "S": 8,
+      "O": 16
+    },
+    "targetTokens": 158,
+    "uniqueTokenIds": 14,
+    "mostFrequentTokens": [
+      [
+        4490,
+        96
+      ],
+      [
+        4337,
+        16
+      ],
+      [
+        4119,
+        8
+      ],
+      [
+        1935,
+        8
+      ],
+      [
+        106,
+        8
+      ],
+      [
+        236806,
+        4
+      ],
+      [
+        10121,
+        4
+      ],
+      [
+        136750,
+        2
+      ],
+      [
+        36825,
+        2
+      ],
+      [
+        6462,
+        2
+      ]
+    ],
+    "uniqueTargetStrings": 4,
+    "allIrrelevantSpanStrings": 16,
+    "spanStrings": 24,
+    "byRecipe": {
+      "catalog_explicit_none_vs_caution": {
+        "I": 108,
+        "S": 4,
+        "O": 8
+      },
+      "catalog_role_reversal": {
+        "I": 108,
+        "O": 8,
+        "S": 4
+      }
+    }
+  },
+  "tokenLossConcentration": [
+    {
+      "tokenId": 4490,
+      "count": 96,
+      "meanCE": 1.4244200076920128,
+      "totalCE": 136.74432073843323,
+      "top1Correct": 84
+    },
+    {
+      "tokenId": 4337,
+      "count": 16,
+      "meanCE": 1.070029551829719,
+      "totalCE": 17.120472829275503,
+      "top1Correct": 8
+    },
+    {
+      "tokenId": 4119,
+      "count": 8,
+      "meanCE": 8.073349580899803,
+      "totalCE": 64.58679664719843,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 1935,
+      "count": 8,
+      "meanCE": 0.2529954480099596,
+      "totalCE": 2.023963584079677,
+      "top1Correct": 7
+    },
+    {
+      "tokenId": 106,
+      "count": 8,
+      "meanCE": 0.00017833309737778065,
+      "totalCE": 0.0014266647790222452,
+      "top1Correct": 8
+    },
+    {
+      "tokenId": 236806,
+      "count": 4,
+      "meanCE": 9.13294256837489,
+      "totalCE": 36.53177027349956,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 10121,
+      "count": 4,
+      "meanCE": 0.22294613342478048,
+      "totalCE": 0.8917845336991219,
+      "top1Correct": 4
+    },
+    {
+      "tokenId": 136750,
+      "count": 2,
+      "meanCE": 5.107868847926712,
+      "totalCE": 10.215737695853424,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 36825,
+      "count": 2,
+      "meanCE": 18.591909944416606,
+      "totalCE": 37.18381988883321,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 6462,
+      "count": 2,
+      "meanCE": 6.652571903852666,
+      "totalCE": 13.305143807705331,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 236777,
+      "count": 2,
+      "meanCE": 2.106923876415485,
+      "totalCE": 4.21384775283097,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 157973,
+      "count": 2,
+      "meanCE": 9.102737574448675,
+      "totalCE": 18.20547514889735,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 211814,
+      "count": 2,
+      "meanCE": 18.431632258574357,
+      "totalCE": 36.863264517148714,
+      "top1Correct": 0
+    },
+    {
+      "tokenId": 3354,
+      "count": 2,
+      "meanCE": 15.151470200064363,
+      "totalCE": 30.302940400128726,
+      "top1Correct": 0
+    }
+  ],
+  "topFrequencyTokenLossShare": 0.3350010157918257,
+  "sourceSignalSHA256": "097e3a7b7f147e39ce9c66caa922e70cf34da21df5fa3ddda5e3b26dbb56f9a9",
+  "fitUpdates": 0,
+  "evaluationLabelsRead": false,
+  "limits": "Token frequency and teacher-forced CE only; token IDs are not one-to-one evidence labels. No causal attribution to imbalance or new adaptation gain. Next verify exact token-piece to character-position alignment or use per-claim output serialization in a separately frozen prospective experiment."
+}
