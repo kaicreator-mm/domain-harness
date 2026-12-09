@@ -14485,6 +14485,64 @@
             "advance": false,
             "limits": "Same previously observed B006 train families, fixed proposal and claim. Native model annotation and structural binding only. Prior candidate labels and known witness overlaps are not independent semantic truth. No semantic acceptance, native dispatch, Dev/heldout or training.",
             "next": "Negative evidence annotation result. Separate span polarity selection from deterministic assessment consistency; do not auto-correct or rescore this run. Obtain qualified span-level candidate labels from existing QA assignment and use matched research diagnostic to distinguish interface contradiction from semantic residual. No fit, Dev or production dispatch."
+          },
+          "evidencePolarityDiagnostic": {
+            "status": "COMPLETE_ACTUAL_ANNOTATION_UNVERIFIED",
+            "executionHead": "82e27245a4fbb991fce62f792f1f36ff02362149",
+            "executionJob": "job_01M9CKTG9R00TFA7HRRZB1DJ8S",
+            "assessmentJob": "job_01M9CKX13Q002V1NP2Q2SM6RMD",
+            "protocolSHA256": "76116523fc0e7d17d2fa9e17b76446d1018914dec9e7453a8ee756cca81398b4",
+            "journalSHA256": "c1c498c29533d8bb1dbcf4772e8c091ce6cecbf76c5aeeda43c93ece04de184e",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/evidence-polarity-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/evidence-polarity-protocol.json",
+            "rawReceiptDirectory": "examples/evolution/decision-model/r55-catalog/evidence-polarity-results/gemma-4-12b/",
+            "technicalTests": 16,
+            "summary": {
+              "plannedFamilies": 40,
+              "fixedAsk": 6,
+              "applicable": 34,
+              "attempts": 34,
+              "responses": 34,
+              "bound": 34,
+              "statuses": {
+                "BOUND_UNVERIFIED": 34
+              },
+              "assessments": {
+                "SUPPORTED": 20,
+                "INSUFFICIENT": 13,
+                "UNRESOLVED": 1
+              },
+              "supportedPriorCandidateDisagreement": 2,
+              "supportedPriorCandidateAgreement": 18,
+              "knownRangeFamilies": 6,
+              "allKnownRangesOverlapped": 2
+            },
+            "contrast": {
+              "priorBound": 27,
+              "currentBound": 34,
+              "validityGains": 7,
+              "validityLosses": 0,
+              "polarityCounts": {
+                "IRRELEVANT": 104,
+                "SUPPORT": 34,
+                "OPPOSE": 1
+              },
+              "classifiedSpans": 139
+            },
+            "gpu": {
+              "wallSeconds": 40.04940713199903,
+              "peakMiB": 7997,
+              "finalMiB": 0
+            },
+            "fitUpdates": 0,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "semanticCertified": false,
+            "dispatchAllowed": false,
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "limits": "Same previously observed B006 train families, fixed proposal and claim. Ordered polarity vector and deterministic aggregation; prompt and grammar changed together, no pure weight effect. Structural binding only. Prior candidate labels and known witness overlaps are not independent semantic truth. No semantic acceptance, native dispatch, Dev/heldout or training.",
+            "next": "Structural consistency recovered but opposition recall risk remains: only one OPPOSE and zero UNCERTAIN, two supported claims disagree with prior unsealed candidate labels, all-known-range overlap drops5 to2 of6. No semantic superiority claim. Prioritize source-only independently reviewed polarity/role/negation supervision. No automatic rerun, status correction, production dispatch or fit."
           }
         },
         "repair-quote": {
