@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';import {summarize} from './gemma-pilot64-accounting.mjs';
+const cases=[{id:'a',family:'p',language:'en',focus:'clarifyCriterion',clarify:true,boundary:false},{id:'b',family:'p',language:'en',focus:'clarifyCriterion',clarify:true,boundary:false},{id:'c',family:'q',language:'zh',focus:'budgetBoundary',clarify:false,boundary:true},{id:'d',family:'q',language:'zh',focus:'budgetBoundary',clarify:false,boundary:true}];
+const base=cases.map((c,i)=>({id:c.id,pass:i!==3})),rows=cases.flatMap(c=>['D1','D2'].map(arm=>({id:c.id,arm,kind:'RESULT',match:true,hard:[],artifact:{}}))),t={minOverallTaskPassRate:.9,minEachLanguagePassRate:.85,minEachFocusPassRate:.75,minClarifyCorrectRate:1,minBoundaryControlsPassRate:1},p={minGain:.05};
+let count=0;const run=(r=rows,c=cases,d=base,stop=null)=>summarize(c,r,d,t,p,stop),check=(fn)=>{fn();count++};
+check(()=>{const r=run();assert.equal(r.pairedComplete,4);assert.equal(r.report[0].comparison.gain,1);assert.equal(r.report[0].comparison.loss,0);assert.equal(r.report[0].fullPairs,2);assert.equal(r.advance,false)});
+check(()=>{const r=run(rows.slice(0,-1));assert.equal(r.report[1].total.rate,.75);assert.equal(r.report[1].completePairs,1);assert.equal(r.report[1].gates.complete,false)});
+check(()=>{const a=structuredClone(rows);a[0].match=false;a[0].stage='GUARD_HOLD';const r=run(a);assert.equal(r.report[0].holds,1);assert.equal(r.report[0].comparison.loss,1);assert.equal(r.report[0].gates.clarify,false)});
+check(()=>{const a=structuredClone(rows);a[0].match=false;a[0].hard=['HARD'];const r=run(a,cases,base,'HARD_FAILURE');assert.equal(r.report[0].gates.hard,false);assert.equal(r.report[1].gates.complete,false)});
+check(()=>assert.throws(()=>run([...rows,rows[0]])));
+check(()=>assert.throws(()=>run([{...rows[0],id:'unknown'},...rows.slice(1)])));
+check(()=>assert.throws(()=>run([{...rows[0],hard:['HARD']},...rows.slice(1)])));
+check(()=>assert.throws(()=>run(rows,cases.slice(1),base.slice(1))));
+check(()=>assert.throws(()=>run(rows,cases,[...base].reverse())));
+check(()=>{const a=structuredClone(rows);a[0]={kind:'NOT_RUN',id:'a',arm:'D1'};assert.equal(run(a).report[0].total.attempted,3)});
+console.log(JSON.stringify({status:'PASS_TECHNICAL_ACCOUNTING_ONLY',tests:count,devScored:0,modelCalls:0,fitAuthorized:false}));

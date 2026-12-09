@@ -1,0 +1,52 @@
+{
+  "controllerExit": null,
+  "leaseExit": 1,
+  "error": "AssertionError: NO_READY",
+  "remoteAttempt": "/home/cc/.cache/domain-harness/v01110/r55-gemma-pilot64-gemma-4-12b-02",
+  "stagedSHA256": {
+    "gemma-pilot64-gpu-lease.py": "7b9c9ef02004a2ac6919356ed9101f6d468d0e2e444adf82fb4077b844bb4279",
+    "gemma-pilot64-protocol.json": "bf8909a23b4521ba9eaf9edfbdd4b538febfbd60b68cd6d6309c663d70d48873",
+    "native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+    "native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+    "model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+    "m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+    "m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f"
+  },
+  "receipt": {
+    "status": "BLOCKED",
+    "error": "BlockingIOError: [Errno 11] Resource temporarily unavailable",
+    "attempts": 0,
+    "identity": {
+      "architecture": "gemma4_unified",
+      "ggufArchitecture": "gemma4",
+      "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+      "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "bytes": 6975879296,
+      "quantization": "QAT_Q4_0",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "device": "SM70"
+    },
+    "protocolSHA256": "bf8909a23b4521ba9eaf9edfbdd4b538febfbd60b68cd6d6309c663d70d48873",
+    "gpuWallSeconds": null,
+    "peakMiB": null,
+    "headroomMiB": null,
+    "initial": null,
+    "final": null,
+    "residency": null,
+    "baseAfter": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "files": {
+      "m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+      "model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+      "native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+      "native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+      "gemma-pilot64-gpu-lease.py": "7b9c9ef02004a2ac6919356ed9101f6d468d0e2e444adf82fb4077b844bb4279",
+      "m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f",
+      "gemma-pilot64-protocol.json": "bf8909a23b4521ba9eaf9edfbdd4b538febfbd60b68cd6d6309c663d70d48873"
+    },
+    "fitUpdates": 0,
+    "qualification": "NOT_QUALIFIED"
+  },
+  "journalExists": false
+}
