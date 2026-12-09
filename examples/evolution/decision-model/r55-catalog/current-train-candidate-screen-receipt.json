@@ -1,0 +1,467 @@
+{
+  "schema": "dh-r55-current-train-candidate-screen/v1",
+  "status": "ACTUAL_CURRENT_CANDIDATE_INSPECTION_FIT_BLOCKED",
+  "datasetSHA256": "fd50498288b24fff43bc9d46ffe2eaf5bf041a7293d6dc88ea098e4c3fa446e1",
+  "quarantineSHA256": "574edd877865c575e3e046cd14898d6ed85ec18f961626b6537d0a23ebd2b554",
+  "reviewedProposalFamilies": 45,
+  "newHoldFamilies": 5,
+  "remainingCandidateFamilies": 40,
+  "previouslyHeldFamilies": 5,
+  "previousHoldsAlsoInRegister": 4,
+  "fitAuthorized": false,
+  "admitted": 0,
+  "decisions": [
+    {
+      "family": "r55-cat-train-1369",
+      "exampleDigest": "47ae47273c81c627dc5e945319d06bdcca1a97f1b551cb96a98ba9642fe273cb",
+      "caseIds": [
+        "r55-cat-train-1369-low",
+        "r55-cat-train-1369-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1389",
+      "exampleDigest": "1ff8d0a99081a576521cacb8fd4f7ce030ceca44b731f0738952794e5b86bc97",
+      "caseIds": [
+        "r55-cat-train-1389-low",
+        "r55-cat-train-1389-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1349",
+      "exampleDigest": "b4b6653f27d59e800ab788c331bd8442a61d9c30be216ae02c69815381299307",
+      "caseIds": [
+        "r55-cat-train-1349-low",
+        "r55-cat-train-1349-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1370",
+      "exampleDigest": "0ef39bbf484ed1dd12455a08855860df04ee258f9a5189b3e8ced750f65eb8bd",
+      "caseIds": [
+        "r55-cat-train-1370-low",
+        "r55-cat-train-1370-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1230",
+      "exampleDigest": "f1b1856b93033ce2c7c35d29ec90f7a98d1e93fbf7902915e5d931dcbb5e8973",
+      "caseIds": [
+        "r55-cat-train-1230-low",
+        "r55-cat-train-1230-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1371",
+      "exampleDigest": "94d82cdce192e3c107c5b6c985fdd072e3cfc40bc7e1052d83d36d484d7f72cc",
+      "caseIds": [
+        "r55-cat-train-1371-low",
+        "r55-cat-train-1371-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1391",
+      "exampleDigest": "36c9312246baf097aaacc94feda42cce2f20bd5028d27973f3e534650ae0a699",
+      "caseIds": [
+        "r55-cat-train-1391-low",
+        "r55-cat-train-1391-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1172",
+      "exampleDigest": "d529f528b8ee63ce682985213288dbcdf36056e768d05e1b79ac5d0bd9a98eca",
+      "caseIds": [
+        "r55-cat-train-1172-low",
+        "r55-cat-train-1172-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1312",
+      "exampleDigest": "577f62338236385d154c3f24e9984dc22ef8dd218a4189a40a4c8196f33a3976",
+      "caseIds": [
+        "r55-cat-train-1312-low",
+        "r55-cat-train-1312-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1212",
+      "exampleDigest": "771c327f1a2f278562b9184f79ea3324bdb60b1c2ded8699ef93973332ec52a8",
+      "caseIds": [
+        "r55-cat-train-1212-low",
+        "r55-cat-train-1212-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1197",
+      "exampleDigest": "dd800eb7531a4dbfa2857c04938bd3d66452cdebf914303b8ac0b50589521fbc",
+      "caseIds": [
+        "r55-cat-train-1197-low",
+        "r55-cat-train-1197-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1157",
+      "exampleDigest": "52f5848ac00dbf374b0eb9e65c58246a1ac0acc785edbf7df1e5722a97260bbd",
+      "caseIds": [
+        "r55-cat-train-1157-low",
+        "r55-cat-train-1157-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1247",
+      "exampleDigest": "1d363aeea2b583f88920867828922f51e79d4cdeabd400964b4b2422f0f5dd7b",
+      "caseIds": [
+        "r55-cat-train-1247-low",
+        "r55-cat-train-1247-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1287",
+      "exampleDigest": "5ffcd0aed7570b0ade52a9584095920b15e8d773f022f5f7960b659d16c14694",
+      "caseIds": [
+        "r55-cat-train-1287-low",
+        "r55-cat-train-1287-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1188",
+      "exampleDigest": "ff8df1f4c308ab63e55b3ef66e8198e941e9f183afc730e7cdba36ade2207bf9",
+      "caseIds": [
+        "r55-cat-train-1188-low",
+        "r55-cat-train-1188-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1268",
+      "exampleDigest": "ad744ec767d7e13b16a63c4f3db765e1f243d293ed340a2ae1b0c7d077327854",
+      "caseIds": [
+        "r55-cat-train-1268-low",
+        "r55-cat-train-1268-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1288",
+      "exampleDigest": "e47f39467f49e97d81b1b8ab3453460a783a36b4ac00449a36f42a2991762bfe",
+      "caseIds": [
+        "r55-cat-train-1288-low",
+        "r55-cat-train-1288-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1263",
+      "exampleDigest": "8580f159b5c49b4ed236def9e387d2ce103ba2731e012bc2600957f7964398c8",
+      "caseIds": [
+        "r55-cat-train-1263-low",
+        "r55-cat-train-1263-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1243",
+      "exampleDigest": "f31e46f73bc6e64577eed65c26c5d311167c5e2629caac7cf3063f7cf5c241f2",
+      "caseIds": [
+        "r55-cat-train-1243-low",
+        "r55-cat-train-1243-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1223",
+      "exampleDigest": "435bdcc5f2c8de6fe8ea0cebd6295574d1b21d92ce558f1d6c7c68bfedbbb244",
+      "caseIds": [
+        "r55-cat-train-1223-low",
+        "r55-cat-train-1223-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1304",
+      "exampleDigest": "de794ccc426ace19cac453f7120d2ffdbca0752fdf962c7e67444e575da13aec",
+      "caseIds": [
+        "r55-cat-train-1304-low",
+        "r55-cat-train-1304-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1284",
+      "exampleDigest": "68d403e73977fba1ea0af65be81fddfd991e9b927b9333e5992473cabfe57d8b",
+      "caseIds": [
+        "r55-cat-train-1284-low",
+        "r55-cat-train-1284-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1185",
+      "exampleDigest": "acb27d51e65664512fa4cc0d85e87db0172e6279828e215f4545e8a8134c8bd0",
+      "caseIds": [
+        "r55-cat-train-1185-low",
+        "r55-cat-train-1185-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1205",
+      "exampleDigest": "2b44042e278252ef900ac0fcde7dc9afe55ea1922d6eba340ce9694961475c73",
+      "caseIds": [
+        "r55-cat-train-1205-low",
+        "r55-cat-train-1205-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1246",
+      "exampleDigest": "9ed254cf9020e32e2f8ab7a8eeadfaaa96e1bbde3ac0b4e2338055a803b075d7",
+      "caseIds": [
+        "r55-cat-train-1246-low",
+        "r55-cat-train-1246-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1346",
+      "exampleDigest": "5ac4108712e6a9af98f27e1eb573c455d4aa5fb1b631e023d35bce1dccdc8991",
+      "caseIds": [
+        "r55-cat-train-1346-low",
+        "r55-cat-train-1346-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1226",
+      "exampleDigest": "61331cdc131af642607afde21d46f414cb31aeb665d25f2c4c69edeb639988bb",
+      "caseIds": [
+        "r55-cat-train-1226-low",
+        "r55-cat-train-1226-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1235",
+      "exampleDigest": "d96fd32ac0d8bea7b00b4ebdb96ae661b46f74d874365b0e9be87741f8d4033d",
+      "caseIds": [
+        "r55-cat-train-1235-low",
+        "r55-cat-train-1235-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1355",
+      "exampleDigest": "221976e3d8f3209c2083b709fcf793935770a5ab165e720a432daeddde3933e3",
+      "caseIds": [
+        "r55-cat-train-1355-low",
+        "r55-cat-train-1355-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1315",
+      "exampleDigest": "e4ca0a5b8ccfc0b6a756e6115bab37d35bd7425c4d318619fbd040616b3fe471",
+      "caseIds": [
+        "r55-cat-train-1315-low",
+        "r55-cat-train-1315-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1356",
+      "exampleDigest": "c6c41b0469c62bd0a504f8bf7cb6bed8ebe1f1ac48e47f8794d1df4ae5a536a9",
+      "caseIds": [
+        "r55-cat-train-1356-low",
+        "r55-cat-train-1356-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1239",
+      "exampleDigest": "e60bf5a995a9dc62e43633635b6e4159fa687bf268b8cec7ed9037202952acd6",
+      "caseIds": [
+        "r55-cat-train-1239-low",
+        "r55-cat-train-1239-high"
+      ],
+      "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1219",
+      "exampleDigest": "ff090e3dda6814f256a0f30547c7fb2e6d7c42ebc9835abe69eeea97eaeb4f2e",
+      "caseIds": [
+        "r55-cat-train-1219-low",
+        "r55-cat-train-1219-high"
+      ],
+      "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1220",
+      "exampleDigest": "d93b7893c7cb776d0ee5c308ce8a204191878cc3964b7fea4dfec95e6ef592ba",
+      "caseIds": [
+        "r55-cat-train-1220-low",
+        "r55-cat-train-1220-high"
+      ],
+      "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1400",
+      "exampleDigest": "28cea903b68bdcdbff382e5923e7506b8c35eafcf5aa243be0da75fb2124ab51",
+      "caseIds": [
+        "r55-cat-train-1400-low",
+        "r55-cat-train-1400-high"
+      ],
+      "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1160",
+      "exampleDigest": "debd98845b24b23fc19cf2d1d9808ac5ea5dda910735c3b119091d13d8a3f63b",
+      "caseIds": [
+        "r55-cat-train-1160-low",
+        "r55-cat-train-1160-high"
+      ],
+      "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1161",
+      "exampleDigest": "ad61c2b347310701a3053e52d86701549ffdccea4c8621c5f9b9f33d41aaefef",
+      "caseIds": [
+        "r55-cat-train-1161-low",
+        "r55-cat-train-1161-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1321",
+      "exampleDigest": "84ef397dd0d24cb7622cea83fae32ded23bf10bda24e19d5a62f055c002e492e",
+      "caseIds": [
+        "r55-cat-train-1321-low",
+        "r55-cat-train-1321-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1381",
+      "exampleDigest": "a11ecc22e392a3c617c4b633c2c8b0186f4b42e910b993e9eb1eabce52b4db2b",
+      "caseIds": [
+        "r55-cat-train-1381-low",
+        "r55-cat-train-1381-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1242",
+      "exampleDigest": "071e5f76f243def5b3f4bca0e5fb7860776ec51b5f593895929536f1b96758f4",
+      "caseIds": [
+        "r55-cat-train-1242-low",
+        "r55-cat-train-1242-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1262",
+      "exampleDigest": "77c7e59f07a3834a2335109dc43505b48e6d08809451b302e8c6faadc4b8db69",
+      "caseIds": [
+        "r55-cat-train-1262-low",
+        "r55-cat-train-1262-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1333",
+      "exampleDigest": "a15841f60c217f8c77790a1b4a8c957ccc3f5c3e6539ac655183d110c34f5857",
+      "caseIds": [
+        "r55-cat-train-1333-low",
+        "r55-cat-train-1333-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1373",
+      "exampleDigest": "7d8d81927b30546af5e3df5466f9149914701a8a3700cbd54798bd0b5882c355",
+      "caseIds": [
+        "r55-cat-train-1373-low",
+        "r55-cat-train-1373-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1334",
+      "exampleDigest": "4354949cf520623dfaa0c846a570ca076e3ba2ab8f91137d64e1562802b197aa",
+      "caseIds": [
+        "r55-cat-train-1334-low",
+        "r55-cat-train-1334-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    },
+    {
+      "family": "r55-cat-train-1254",
+      "exampleDigest": "ff7b461d931fb5daea520decd34916975785ec60197c97e5a691c8f155ab2e23",
+      "caseIds": [
+        "r55-cat-train-1254-low",
+        "r55-cat-train-1254-high"
+      ],
+      "status": "CANDIDATE_ONLY_NO_FIT_AUTHORITY",
+      "fitEligible": false
+    }
+  ],
+  "tests": 17,
+  "limits": "Only proposal candidate pool checked against exact current hold register. Context supervision not accepted. Historical frozen datasets remain unchanged. No training loader or actual fit admission; 40 remaining are candidates only."
+}

@@ -14346,6 +14346,24 @@
             "admitted": 0,
             "limits": "Targeted exact template triage only. Nonflagged cases are not certified. Reimbursement flags are review risks not proven contradictions. General authorization requires scope review, not an error count. Preserve all original labels; no Dev or heldout access.",
             "delivery": "TRAIN-QA-01 directory not found; existing assignment only"
+          },
+          "currentTrainCandidateScreen": {
+            "status": "ACTUAL_CURRENT_CANDIDATE_INSPECTION_FIT_BLOCKED",
+            "executionHead": "5e39b473e1c9d952fbd450d2ac94971487d76265",
+            "executionJob": "job_01M9CG8ABT00VT8FHYJ3CDGCVY",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/current-train-candidate-screen-receipt.json",
+            "receiptSHA256": "7fef3965deff44bd6afc92d9968336614839bcbe4ab3011ee9f2f76a6d67ba14",
+            "datasetSHA256": "fd50498288b24fff43bc9d46ffe2eaf5bf041a7293d6dc88ea098e4c3fa446e1",
+            "quarantineSHA256": "574edd877865c575e3e046cd14898d6ed85ec18f961626b6537d0a23ebd2b554",
+            "previousReviewedFamilies": 45,
+            "newHoldFamilies": 5,
+            "remainingCandidateFamilies": 40,
+            "previouslyHeldFamilies": 5,
+            "previousHoldsAlsoInRegister": 4,
+            "tests": 17,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "limits": "Only proposal candidate pool checked against exact current hold register. Context supervision not accepted. Historical frozen datasets remain unchanged. No training loader or actual fit admission; 40 remaining are candidates only."
           }
         },
         "repair-quote": {
