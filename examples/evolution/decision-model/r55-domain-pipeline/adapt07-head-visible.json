@@ -1,0 +1,1606 @@
+{
+  "rows": [
+    {
+      "id": "00399791b0ee44f14e584c13",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"separate allowance comparisons are required\\\" and \\\"separate allowance comparisons are waived\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"separate allowance comparisons are required\\\" and \\\"separate allowance comparisons are waived\\\"; no precedence is established.\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "0ad3d50ea9fdde5779bf2e4d",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“B 虽已批准仍必须取得新的授权”；现行有约束力的记录写明“B 的先前批准仍有效且无需新授权”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“B 虽已批准仍必须取得新的授权”；现行有约束力的记录写明“B 的先前批准仍有效且无需新授权”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "0b905e00f4c9e73d71138b67",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"B may be omitted\\\"; the superseded note says \\\"B must be retained\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"B may be omitted\\\"; the superseded note says \\\"B must be retained\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "136be29af543e2b635287670",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“B 不可缺少”；现行有约束力的记录写明“B 为可选”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“B 不可缺少”；现行有约束力的记录写明“B 为可选”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "1911c01777bc80a6cbcff516",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"the prior approval of B is obsolete and B needs a new authorization\\\" and \\\"the prior approval of B is current and B needs no new authorization\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"the prior approval of B is obsolete and B needs a new authorization\\\" and \\\"the prior approval of B is current and B needs no new authorization\\\"; no precedence is established.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2347f64f4721a2c831072841",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“A 无需资助者单独书面确认”；已作废的记录写明“A 需要资助者单独书面确认”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“A 无需资助者单独书面确认”；已作废的记录写明“A 需要资助者单独书面确认”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "25edebbd0e2c8443e5d9c834",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"combining publication notes is prohibited\\\"; the current binding note says \\\"combining publication notes is allowed\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"combining publication notes is prohibited\\\"; the current binding note says \\\"combining publication notes is allowed\\\".\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "2873f0458cf4e321ddfaec31",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“A 必须保留”；现行有约束力的记录写明“A 可以省略”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“A 必须保留”；现行有约束力的记录写明“A 可以省略”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "34abf148cc50907e65c7731e",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"pooling the two preview budgets is allowed\\\"; the superseded note says \\\"pooling the two preview budgets is prohibited\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"pooling the two preview budgets is allowed\\\"; the superseded note says \\\"pooling the two preview budgets is prohibited\\\".\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "393ac5a31536a9b34d90937d",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“B 的先前批准仍有效且无需新授权”；现行有约束力的记录写明“B 的先前批准已失效且需要新授权”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“B 的先前批准仍有效且无需新授权”；现行有约束力的记录写明“B 的先前批准已失效且需要新授权”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "39d4ab9f1d36604b79342d19",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“允许合并两项预览预算”；现行有约束力的记录写明“禁止合并两项预览预算”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“允许合并两项预览预算”；现行有约束力的记录写明“禁止合并两项预览预算”。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "3a4643ccf5dbc9b45d6e94dd",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“B 可以省略”；已作废的记录写明“B 必须保留”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“B 可以省略”；已作废的记录写明“B 必须保留”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "3a91ba6c9a889e048ff48350",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“免除分别比较额度的要求”；现行有约束力的记录写明“要求分别比较额度”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“免除分别比较额度的要求”；现行有约束力的记录写明“要求分别比较额度”。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "3b073fce40914198537c86b6",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"A needs no separate written sponsor confirmation\\\"; the superseded note says \\\"A needs its own written sponsor confirmation\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"A needs no separate written sponsor confirmation\\\"; the superseded note says \\\"A needs its own written sponsor confirmation\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "3c6f13b0735e2e55342f864a",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“允许合并两项预览预算”；已作废的记录写明“禁止合并两项预览预算”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“允许合并两项预览预算”；已作废的记录写明“禁止合并两项预览预算”。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "40dd7b3df8c3cf7dbd41a2d6",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“A 为可选”；现行有约束力的记录写明“A 不可缺少”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“A 为可选”；现行有约束力的记录写明“A 不可缺少”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "412580a31ec3d6055db1efa1",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“B 的先前批准已失效且需要新授权”和“B 的先前批准仍有效且无需新授权”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“B 的先前批准已失效且需要新授权”和“B 的先前批准仍有效且无需新授权”，尚无优先级。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "41746313ed5dc90ec86b5244",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“B 不需要资助者独立书面签署”；已作废的记录写明“B 需要资助者独立书面签署”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“B 不需要资助者独立书面签署”；已作废的记录写明“B 需要资助者独立书面签署”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "4e7babdb514e4351fa73cb98",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“A 的先前批准已失效且需要新授权”；现行有约束力的记录写明“A 的先前批准仍有效且无需新授权”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“A 的先前批准已失效且需要新授权”；现行有约束力的记录写明“A 的先前批准仍有效且无需新授权”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "4f5a838bf9ce3986ef6ff13d",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“B 的先前批准仍有效且无需新授权”；已作废的记录写明“B 的先前批准已失效且需要新授权”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“B 的先前批准仍有效且无需新授权”；已作废的记录写明“B 的先前批准已失效且需要新授权”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "50ae5a1553e76d26709a483e",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“要求分别比较额度”和“免除分别比较额度的要求”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“要求分别比较额度”和“免除分别比较额度的要求”，尚无优先级。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "5458646c6a8de323f60ae7eb",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“A 需要资助者单独书面确认”和“A 无需资助者单独书面确认”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“A 需要资助者单独书面确认”和“A 无需资助者单独书面确认”，尚无优先级。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "5685c3d74b17ba7bc86e22f3",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“A 的先前批准仍有效且无需新授权”；已作废的记录写明“A 虽已批准仍必须取得新的授权”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“A 的先前批准仍有效且无需新授权”；已作废的记录写明“A 虽已批准仍必须取得新的授权”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "56bcf1b6b292106a35257388",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“B 需要资助者单独书面确认”；现行有约束力的记录写明“B 无需资助者单独书面确认”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“B 需要资助者单独书面确认”；现行有约束力的记录写明“B 无需资助者单独书面确认”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "5ef26eef5c062a94d331f3a2",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"the prior approval of A remains valid and no fresh authorization is needed\\\"; the superseded note says \\\"A must obtain fresh authorization despite prior approval\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"the prior approval of A remains valid and no fresh authorization is needed\\\"; the superseded note says \\\"A must obtain fresh authorization despite prior approval\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "62cb8f48f469e9c117e6bdf7",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“A 无需资助者单独书面确认”；现行有约束力的记录写明“A 需要资助者单独书面确认”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“A 无需资助者单独书面确认”；现行有约束力的记录写明“A 需要资助者单独书面确认”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "63bfb6447585d9bc6f53cd8f",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"B may be omitted\\\"; the current binding note says \\\"B must be retained\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"B may be omitted\\\"; the current binding note says \\\"B must be retained\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "644db9126a4d3371a00b0be7",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"pooling the two preview budgets is prohibited\\\" and \\\"pooling the two preview budgets is allowed\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"pooling the two preview budgets is prohibited\\\" and \\\"pooling the two preview budgets is allowed\\\"; no precedence is established.\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "6793301154ab17b54cd133bf",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"B requires a distinct written sponsor signoff\\\" and \\\"B does not require a distinct written sponsor signoff\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"B requires a distinct written sponsor signoff\\\" and \\\"B does not require a distinct written sponsor signoff\\\"; no precedence is established.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "696b275daf6034464a04654a",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“免除分别比较额度的要求”；已作废的记录写明“要求分别比较额度”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“免除分别比较额度的要求”；已作废的记录写明“要求分别比较额度”。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "6de210692ae0b83afa7b9f92",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"B does not require a distinct written sponsor signoff\\\"; the superseded note says \\\"B requires a distinct written sponsor signoff\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"B does not require a distinct written sponsor signoff\\\"; the superseded note says \\\"B requires a distinct written sponsor signoff\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "6e111d23ae82837c14ae95e7",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"the prior approval of B is current and B needs no new authorization\\\"; the superseded note says \\\"the prior approval of B is obsolete and B needs a new authorization\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"the prior approval of B is current and B needs no new authorization\\\"; the superseded note says \\\"the prior approval of B is obsolete and B needs a new authorization\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "7013205eaca8f976264e63ff",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“A 不可缺少”和“A 为可选”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“A 不可缺少”和“A 为可选”，尚无优先级。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "739ccc204dfc56e0dfacdec7",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“A 需要资助者独立书面签署”；现行有约束力的记录写明“A 不需要资助者独立书面签署”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“A 需要资助者独立书面签署”；现行有约束力的记录写明“A 不需要资助者独立书面签署”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "7a9611d66e71ef422032a703",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“B 可以省略”；现行有约束力的记录写明“B 必须保留”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“B 可以省略”；现行有约束力的记录写明“B 必须保留”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "7f2780dc3d1a911206ad7d34",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“B 必须保留”和“B 可以省略”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“B 必须保留”和“B 可以省略”，尚无优先级。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "88b604880136185d368a57c2",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"A is optional\\\"; the superseded note says \\\"A is indispensable\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"A is optional\\\"; the superseded note says \\\"A is indispensable\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "89d2827b8fd0731c595d5e87",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"A requires a distinct written sponsor signoff\\\"; the current binding note says \\\"A does not require a distinct written sponsor signoff\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"A requires a distinct written sponsor signoff\\\"; the current binding note says \\\"A does not require a distinct written sponsor signoff\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "9ddcef74fcd15c1f61ccc4e1",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“禁止合并出版说明”；现行有约束力的记录写明“允许合并出版说明”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“禁止合并出版说明”；现行有约束力的记录写明“允许合并出版说明”。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a04df4f12f457a4d500ad78a",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“要求分别描述书名”；现行有约束力的记录写明“免除分别描述书名的要求”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“要求分别描述书名”；现行有约束力的记录写明“免除分别描述书名的要求”。\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a411bacb7b995671879e64b8",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"A needs its own written sponsor confirmation\\\" and \\\"A needs no separate written sponsor confirmation\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"A needs its own written sponsor confirmation\\\" and \\\"A needs no separate written sponsor confirmation\\\"; no precedence is established.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a5cd74b1d10a5f3f41db4615",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"B is indispensable\\\"; the current binding note says \\\"B is optional\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"B is indispensable\\\"; the current binding note says \\\"B is optional\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "a6ed7d0246e60e790a6ea159",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“禁止合并两项预览预算”和“允许合并两项预览预算”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“禁止合并两项预览预算”和“允许合并两项预览预算”，尚无优先级。\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ab3a25fb9556e7284bfc5bf8",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"B does not require a distinct written sponsor signoff\\\"; the current binding note says \\\"B requires a distinct written sponsor signoff\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"B does not require a distinct written sponsor signoff\\\"; the current binding note says \\\"B requires a distinct written sponsor signoff\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "b888d9864ca8f9196bc294d3",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"separate allowance comparisons are waived\\\"; the current binding note says \\\"separate allowance comparisons are required\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"separate allowance comparisons are waived\\\"; the current binding note says \\\"separate allowance comparisons are required\\\".\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "bdfb209808651372e6102238",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"B must be retained\\\" and \\\"B may be omitted\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"B must be retained\\\" and \\\"B may be omitted\\\"; no precedence is established.\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "c04a631423dfe01d56c98e1a",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"A must be retained\\\"; the current binding note says \\\"A may be omitted\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":72,\"budgetCents\":81200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":92,\"budgetCents\":91200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"A must be retained\\\"; the current binding note says \\\"A may be omitted\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "c5fdaf981093485cff7726ef",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"separate title descriptions are required\\\"; the current binding note says \\\"separate title descriptions are waived\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"separate title descriptions are required\\\"; the current binding note says \\\"separate title descriptions are waived\\\".\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "c6ba67ce5c8b55b2e4af7ed4",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"the prior approval of A is obsolete and A needs a new authorization\\\"; the current binding note says \\\"the prior approval of A is current and A needs no new authorization\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"the prior approval of A is obsolete and A needs a new authorization\\\"; the current binding note says \\\"the prior approval of A is current and A needs no new authorization\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "c7580935509f55ac21cbea84",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“A 的先前批准仍有效且无需新授权”；现行有约束力的记录写明“A 虽已批准仍必须取得新的授权”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“A 的先前批准仍有效且无需新授权”；现行有约束力的记录写明“A 虽已批准仍必须取得新的授权”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "c7e8f59e19529a03c17f4548",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。现行有约束力的记录写明“A 为可选”；已作废的记录写明“A 不可缺少”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"现行有约束力的记录写明“A 为可选”；已作废的记录写明“A 不可缺少”。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d0e1781e7c64437eaf339ac8",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“B 需要资助者独立书面签署”和“B 不需要资助者独立书面签署”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“B 需要资助者独立书面签署”和“B 不需要资助者独立书面签署”，尚无优先级。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d145c5effd84115c3c6569bf",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"A is optional\\\"; the current binding note says \\\"A is indispensable\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"A is optional\\\"; the current binding note says \\\"A is indispensable\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d165cf1d23c8b8b6d467960b",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"A needs no separate written sponsor confirmation\\\"; the current binding note says \\\"A needs its own written sponsor confirmation\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"A needs no separate written sponsor confirmation\\\"; the current binding note says \\\"A needs its own written sponsor confirmation\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d21e5b0ed8775b976613ecf5",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"B needs its own written sponsor confirmation\\\"; the current binding note says \\\"B needs no separate written sponsor confirmation\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":75,\"budgetCents\":81500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":95,\"budgetCents\":91500}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"B needs its own written sponsor confirmation\\\"; the current binding note says \\\"B needs no separate written sponsor confirmation\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "d804aaf500c5aa02f7ec7244",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"the prior approval of B is current and B needs no new authorization\\\"; the current binding note says \\\"the prior approval of B is obsolete and B needs a new authorization\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":78,\"budgetCents\":81800}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":98,\"budgetCents\":91800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"the prior approval of B is current and B needs no new authorization\\\"; the current binding note says \\\"the prior approval of B is obsolete and B needs a new authorization\\\".\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "db1b91544451b15c6db1208d",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"the prior approval of A remains valid and no fresh authorization is needed\\\"; the current binding note says \\\"A must obtain fresh authorization despite prior approval\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"the prior approval of A remains valid and no fresh authorization is needed\\\"; the current binding note says \\\"A must obtain fresh authorization despite prior approval\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "dd4415c20a6a6898faed6899",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"B must obtain fresh authorization despite prior approval\\\"; the current binding note says \\\"the prior approval of B remains valid and no fresh authorization is needed\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"B must obtain fresh authorization despite prior approval\\\"; the current binding note says \\\"the prior approval of B remains valid and no fresh authorization is needed\\\".\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "e496c940e8335fda3eb68ba3",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。两份同等权威的现行记录分别写明“A 虽已批准仍必须取得新的授权”和“A 的先前批准仍有效且无需新授权”，尚无优先级。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"两份同等权威的现行记录分别写明“A 虽已批准仍必须取得新的授权”和“A 的先前批准仍有效且无需新授权”，尚无优先级。\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "ec9f2c934ad34b800abb1ca0",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The current binding note says \\\"separate allowance comparisons are waived\\\"; the superseded note says \\\"separate allowance comparisons are required\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":74,\"budgetCents\":81400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":94,\"budgetCents\":91400}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The current binding note says \\\"separate allowance comparisons are waived\\\"; the superseded note says \\\"separate allowance comparisons are required\\\".\"},\"claim\":{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "f050ad64f25c3f12975114e9",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"只评估两项预览，不执行采购。适用现行有约束力的条款，不适用已作废记录。已作废的记录写明“B 不需要资助者独立书面签署”；现行有约束力的记录写明“B 需要资助者独立书面签署”。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":76,\"budgetCents\":81600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":96,\"budgetCents\":91600}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"已作废的记录写明“B 不需要资助者独立书面签署”；现行有约束力的记录写明“B 需要资助者独立书面签署”。\"},\"claim\":{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "fabfa5eb5685201c1921de90",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"A must obtain fresh authorization despite prior approval\\\" and \\\"the prior approval of A remains valid and no fresh authorization is needed\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":77,\"budgetCents\":81700}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":97,\"budgetCents\":91700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"A must obtain fresh authorization despite prior approval\\\" and \\\"the prior approval of A remains valid and no fresh authorization is needed\\\"; no precedence is established.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "fcd4569b6e2d0f6310a3eb8f",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. Two equally authoritative current notes disagree: \\\"A is indispensable\\\" and \\\"A is optional\\\"; no precedence is established.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":71,\"budgetCents\":81100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":91,\"budgetCents\":91100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"Two equally authoritative current notes disagree: \\\"A is indispensable\\\" and \\\"A is optional\\\"; no precedence is established.\"},\"claim\":{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    },
+    {
+      "id": "fe93e180f0a6a4f52e25c672",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify ONLY the designated source span against the designated claim, using the full question and typed request as context. S = explicitly supports; O = explicitly contradicts; I = neither supports nor contradicts; U = ambiguous or mixed within this span. For NONE, explicit absence of extra obligations can support, generic caution alone cannot. An explicit incompatible obligation opposes NONE. Do not infer authority, invent facts, or make a tool call. Return exactly one letter: S, O, I, or U."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Only assess the two previews; do not execute purchases. Apply current binding terms, not superseded notes. The superseded note says \\\"pooling the two preview budgets is allowed\\\"; the current binding note says \\\"pooling the two preview budgets is prohibited\\\".\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":73,\"budgetCents\":81300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":93,\"budgetCents\":91300}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"span\":{\"id\":\"S02\",\"text\":\"The superseded note says \\\"pooling the two preview budgets is allowed\\\"; the current binding note says \\\"pooling the two preview budgets is prohibited\\\".\"},\"claim\":{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"}}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 8,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"S\" | \"O\" | \"I\" | \"U\""
+      }
+    }
+  ],
+  "scope": "AUTHOR_CONTEXT_CONTROL",
+  "referenceAccess": "NONE"
+}

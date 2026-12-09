@@ -1,0 +1,631 @@
+{
+  "rows": [
+    {
+      "id": "00399791b0ee44f14e584c13",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "0ad3d50ea9fdde5779bf2e4d",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "0b905e00f4c9e73d71138b67",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "136be29af543e2b635287670",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "1911c01777bc80a6cbcff516",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "2347f64f4721a2c831072841",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "25edebbd0e2c8443e5d9c834",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "2873f0458cf4e321ddfaec31",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "34abf148cc50907e65c7731e",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "393ac5a31536a9b34d90937d",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "39d4ab9f1d36604b79342d19",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "3a4643ccf5dbc9b45d6e94dd",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "3a91ba6c9a889e048ff48350",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "3b073fce40914198537c86b6",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "3c6f13b0735e2e55342f864a",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "40dd7b3df8c3cf7dbd41a2d6",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "412580a31ec3d6055db1efa1",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "41746313ed5dc90ec86b5244",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "4e7babdb514e4351fa73cb98",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "4f5a838bf9ce3986ef6ff13d",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "50ae5a1553e76d26709a483e",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "5458646c6a8de323f60ae7eb",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "5685c3d74b17ba7bc86e22f3",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "56bcf1b6b292106a35257388",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "5ef26eef5c062a94d331f3a2",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "62cb8f48f469e9c117e6bdf7",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "63bfb6447585d9bc6f53cd8f",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "S"
+    },
+    {
+      "id": "644db9126a4d3371a00b0be7",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "6793301154ab17b54cd133bf",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "696b275daf6034464a04654a",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "6de210692ae0b83afa7b9f92",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "6e111d23ae82837c14ae95e7",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "7013205eaca8f976264e63ff",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "739ccc204dfc56e0dfacdec7",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "7a9611d66e71ef422032a703",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "7f2780dc3d1a911206ad7d34",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "88b604880136185d368a57c2",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "89d2827b8fd0731c595d5e87",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "9ddcef74fcd15c1f61ccc4e1",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "a04df4f12f457a4d500ad78a",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "zh",
+      "label": "I"
+    },
+    {
+      "id": "a411bacb7b995671879e64b8",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "a5cd74b1d10a5f3f41db4615",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "a6ed7d0246e60e790a6ea159",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "ab3a25fb9556e7284bfc5bf8",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "en",
+      "label": "S"
+    },
+    {
+      "id": "b888d9864ca8f9196bc294d3",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "S"
+    },
+    {
+      "id": "bdfb209808651372e6102238",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "c04a631423dfe01d56c98e1a",
+      "group": "contrast-1",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:B",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "c5fdaf981093485cff7726ef",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "c6ba67ce5c8b55b2e4af7ed4",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "c7580935509f55ac21cbea84",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "c7e8f59e19529a03c17f4548",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "zh",
+      "label": "O"
+    },
+    {
+      "id": "d0e1781e7c64437eaf339ac8",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "d145c5effd84115c3c6569bf",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "S"
+    },
+    {
+      "id": "d165cf1d23c8b8b6d467960b",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "S"
+    },
+    {
+      "id": "d21e5b0ed8775b976613ecf5",
+      "group": "contrast-4",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:A",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "d804aaf500c5aa02f7ec7244",
+      "group": "contrast-7",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:B",
+      "language": "en",
+      "label": "S"
+    },
+    {
+      "id": "db1b91544451b15c6db1208d",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "S"
+    },
+    {
+      "id": "dd4415c20a6a6898faed6899",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "I"
+    },
+    {
+      "id": "e496c940e8335fda3eb68ba3",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "zh",
+      "label": "U"
+    },
+    {
+      "id": "ec9f2c934ad34b800abb1ca0",
+      "group": "contrast-3",
+      "family": "FIT_CLAIM",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "language": "en",
+      "label": "O"
+    },
+    {
+      "id": "f050ad64f25c3f12975114e9",
+      "group": "contrast-5",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "REIMBURSEMENT:B",
+      "language": "zh",
+      "label": "S"
+    },
+    {
+      "id": "fabfa5eb5685201c1921de90",
+      "group": "contrast-6",
+      "family": "CLAIM_ABSENT_FROM_FIT",
+      "claimKey": "CURRENT_AUTHORIZATION:A",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "fcd4569b6e2d0f6310a3eb8f",
+      "group": "contrast-0",
+      "family": "FIT_CLAIM",
+      "claimKey": "MANDATORY:A",
+      "language": "en",
+      "label": "U"
+    },
+    {
+      "id": "fe93e180f0a6a4f52e25c672",
+      "group": "contrast-2",
+      "family": "FIT_CLAIM",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "language": "en",
+      "label": "S"
+    }
+  ],
+  "groups": [
+    {
+      "id": "contrast-0",
+      "members": [
+        "d145c5effd84115c3c6569bf",
+        "88b604880136185d368a57c2",
+        "fcd4569b6e2d0f6310a3eb8f",
+        "a5cd74b1d10a5f3f41db4615",
+        "40dd7b3df8c3cf7dbd41a2d6",
+        "c7e8f59e19529a03c17f4548",
+        "7013205eaca8f976264e63ff",
+        "136be29af543e2b635287670"
+      ],
+      "family": "FIT_CLAIM"
+    },
+    {
+      "id": "contrast-1",
+      "members": [
+        "63bfb6447585d9bc6f53cd8f",
+        "0b905e00f4c9e73d71138b67",
+        "bdfb209808651372e6102238",
+        "c04a631423dfe01d56c98e1a",
+        "7a9611d66e71ef422032a703",
+        "3a4643ccf5dbc9b45d6e94dd",
+        "7f2780dc3d1a911206ad7d34",
+        "2873f0458cf4e321ddfaec31"
+      ],
+      "family": "FIT_CLAIM"
+    },
+    {
+      "id": "contrast-2",
+      "members": [
+        "fe93e180f0a6a4f52e25c672",
+        "34abf148cc50907e65c7731e",
+        "644db9126a4d3371a00b0be7",
+        "25edebbd0e2c8443e5d9c834",
+        "39d4ab9f1d36604b79342d19",
+        "3c6f13b0735e2e55342f864a",
+        "a6ed7d0246e60e790a6ea159",
+        "9ddcef74fcd15c1f61ccc4e1"
+      ],
+      "family": "FIT_CLAIM"
+    },
+    {
+      "id": "contrast-3",
+      "members": [
+        "b888d9864ca8f9196bc294d3",
+        "ec9f2c934ad34b800abb1ca0",
+        "00399791b0ee44f14e584c13",
+        "c5fdaf981093485cff7726ef",
+        "3a91ba6c9a889e048ff48350",
+        "696b275daf6034464a04654a",
+        "50ae5a1553e76d26709a483e",
+        "a04df4f12f457a4d500ad78a"
+      ],
+      "family": "FIT_CLAIM"
+    },
+    {
+      "id": "contrast-4",
+      "members": [
+        "d165cf1d23c8b8b6d467960b",
+        "3b073fce40914198537c86b6",
+        "a411bacb7b995671879e64b8",
+        "d21e5b0ed8775b976613ecf5",
+        "62cb8f48f469e9c117e6bdf7",
+        "2347f64f4721a2c831072841",
+        "5458646c6a8de323f60ae7eb",
+        "56bcf1b6b292106a35257388"
+      ],
+      "family": "CLAIM_ABSENT_FROM_FIT"
+    },
+    {
+      "id": "contrast-5",
+      "members": [
+        "ab3a25fb9556e7284bfc5bf8",
+        "6de210692ae0b83afa7b9f92",
+        "6793301154ab17b54cd133bf",
+        "89d2827b8fd0731c595d5e87",
+        "f050ad64f25c3f12975114e9",
+        "41746313ed5dc90ec86b5244",
+        "d0e1781e7c64437eaf339ac8",
+        "739ccc204dfc56e0dfacdec7"
+      ],
+      "family": "CLAIM_ABSENT_FROM_FIT"
+    },
+    {
+      "id": "contrast-6",
+      "members": [
+        "db1b91544451b15c6db1208d",
+        "5ef26eef5c062a94d331f3a2",
+        "fabfa5eb5685201c1921de90",
+        "dd4415c20a6a6898faed6899",
+        "c7580935509f55ac21cbea84",
+        "5685c3d74b17ba7bc86e22f3",
+        "e496c940e8335fda3eb68ba3",
+        "0ad3d50ea9fdde5779bf2e4d"
+      ],
+      "family": "CLAIM_ABSENT_FROM_FIT"
+    },
+    {
+      "id": "contrast-7",
+      "members": [
+        "d804aaf500c5aa02f7ec7244",
+        "6e111d23ae82837c14ae95e7",
+        "1911c01777bc80a6cbcff516",
+        "c6ba67ce5c8b55b2e4af7ed4",
+        "393ac5a31536a9b34d90937d",
+        "4f5a838bf9ce3986ef6ff13d",
+        "412580a31ec3d6055db1efa1",
+        "4e7babdb514e4351fa73cb98"
+      ],
+      "family": "CLAIM_ABSENT_FROM_FIT"
+    }
+  ],
+  "scope": "AUTHOR_CONTROL_NOT_INDEPENDENT"
+}
