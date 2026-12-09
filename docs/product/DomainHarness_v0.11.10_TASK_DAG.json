@@ -21407,6 +21407,766 @@
             "next": "Construct separate new train-only controls with discriminative balanced relevance and authority labels, explicit negation/other entity and withdrawn-current contrasts. Validate factor-specific prompt semantics and train-only representation decodability before any bounded fit. Preserve scored panel as diagnostic, not training/tuning; compare on separately frozen new groups. Consider deterministic authority from trusted structured facts only when actually available.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-factor-no-fit-disposition.json",
             "receiptSHA256": "ffe72cfe3190f50f81664352b2aae1e73ba734ca1b964455ebefff62c7a9d668"
+          },
+          "residual01Adapt08ActualSharedConditionalTrainProbe": {
+            "schema": "dh-r55-adapt08-shared-train-probe-disposition/v1",
+            "status": "ACTUAL_SHARED_FEATURE_CONDITIONAL_SUPERVISION_PROBE_COMPLETE_NOT_QUALIFIED",
+            "sourceHead": "ea4797fc26e375da12aa36b3f2fe69d9dcfc94a8",
+            "protocolHead": "f3cf7b2c93473c42d246c58b12f63452cf7a6f20",
+            "protocolSHA256": "2b46364e457d234893c22ee6c5bcc535c1c8b823177f1518b91106b0ed90a7ad",
+            "referenceSHA256": "05b2ffcded643f7b5f272aba4026d6f9b736faf8b4c9be70c9e9a2cb042d27fb",
+            "jobs": {
+              "resourceCheck": "job_01M9DT2DP100MFK6J3TTZCC7AZ",
+              "sourceCompile": "job_01M9DT4H1D007Y3GEG2Q42XT7C",
+              "capture": "job_01M9DT61WC00PCYV0NXCEYK0Q9",
+              "probe": "job_01M9DT7VGF00WZQGSB4ZHP5V15"
+            },
+            "scope": {
+              "rows": 192,
+              "groups": 8,
+              "claimFamilies": 5,
+              "relevance": {
+                "RELATED": 96,
+                "UNRELATED": 96
+              },
+              "authority": {
+                "CURRENT": 48,
+                "INACTIVE": 32,
+                "UNKNOWN": 16,
+                "masked": 96
+              },
+              "polarity": {
+                "SUPPORT": 16,
+                "OPPOSE": 16,
+                "UNRESOLVED": 16,
+                "masked": 144
+              },
+              "finalLabels": {
+                "S": 16,
+                "O": 16,
+                "I": 128,
+                "U": 32
+              },
+              "provenance": "New author-constructed training controls; exact/masked question, span and typed request exclusion against enumerated ADAPT04\u201308 sources. Shared templates across folds remain a confound. No prior scored panel fit or formal heldout read."
+            },
+            "result": {
+              "schema": "dh-r55-adapt08-shared-train-probe/v1",
+              "status": "ACTUAL_TRAIN_POOL_SHARED_FACTOR_DIAGNOSTIC_NOT_QUALIFIED",
+              "protocolSHA256": "2b46364e457d234893c22ee6c5bcc535c1c8b823177f1518b91106b0ed90a7ad",
+              "referenceSHA256": "05b2ffcded643f7b5f272aba4026d6f9b736faf8b4c9be70c9e9a2cb042d27fb",
+              "rows": 192,
+              "groups": 8,
+              "claimFamilies": 5,
+              "modelCalls": 192,
+              "baseModelFitUpdates": 0,
+              "native": {
+                "correct": 40,
+                "total": 192,
+                "classes": {
+                  "S": {
+                    "correct": 16,
+                    "total": 16
+                  },
+                  "O": {
+                    "correct": 2,
+                    "total": 16
+                  },
+                  "I": {
+                    "correct": 12,
+                    "total": 128
+                  },
+                  "U": {
+                    "correct": 10,
+                    "total": 32
+                  }
+                },
+                "macroRecall": 0.3828125,
+                "confusion": {
+                  "I->S": 36,
+                  "U->I": 6,
+                  "S->S": 16,
+                  "I->U": 80,
+                  "I->I": 12,
+                  "O->S": 5,
+                  "O->U": 7,
+                  "U->S": 16,
+                  "U->U": 10,
+                  "O->I": 2,
+                  "O->O": 2
+                },
+                "exactGroups": 0
+              },
+              "layers": {
+                "block29": {
+                  "leaveGroupOut": {
+                    "flat": {
+                      "correct": 125,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 16,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 14,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 75,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 20,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.771484375,
+                      "confusion": {
+                        "I->S": 27,
+                        "U->U": 20,
+                        "S->S": 16,
+                        "I->I": 75,
+                        "I->U": 16,
+                        "O->O": 14,
+                        "O->I": 1,
+                        "I->O": 10,
+                        "U->I": 6,
+                        "U->S": 6,
+                        "O->S": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "composed": {
+                      "correct": 139,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 12,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 7,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 104,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 16,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.625,
+                      "confusion": {
+                        "I->U": 22,
+                        "U->I": 16,
+                        "S->S": 12,
+                        "I->I": 104,
+                        "U->U": 16,
+                        "O->O": 7,
+                        "O->I": 8,
+                        "I->S": 1,
+                        "I->O": 1,
+                        "S->I": 1,
+                        "S->U": 3,
+                        "O->S": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "factors": {
+                      "relevance": {
+                        "correct": 128,
+                        "total": 192,
+                        "classes": {
+                          "RELATED": {
+                            "correct": 59,
+                            "total": 96
+                          },
+                          "UNRELATED": {
+                            "correct": 69,
+                            "total": 96
+                          }
+                        },
+                        "macroRecall": 0.6666666666666667,
+                        "confusion": {
+                          "RELATED->RELATED": 59,
+                          "RELATED->UNRELATED": 37,
+                          "UNRELATED->UNRELATED": 69,
+                          "UNRELATED->RELATED": 27
+                        }
+                      },
+                      "authority": {
+                        "correct": 83,
+                        "total": 96,
+                        "classes": {
+                          "CURRENT": {
+                            "correct": 40,
+                            "total": 48
+                          },
+                          "INACTIVE": {
+                            "correct": 28,
+                            "total": 32
+                          },
+                          "UNKNOWN": {
+                            "correct": 15,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.8819444444444445,
+                        "confusion": {
+                          "INACTIVE->UNKNOWN": 4,
+                          "CURRENT->CURRENT": 40,
+                          "INACTIVE->INACTIVE": 28,
+                          "CURRENT->INACTIVE": 5,
+                          "UNKNOWN->UNKNOWN": 15,
+                          "CURRENT->UNKNOWN": 3,
+                          "UNKNOWN->INACTIVE": 1
+                        }
+                      },
+                      "polarity": {
+                        "correct": 47,
+                        "total": 48,
+                        "classes": {
+                          "SUPPORT": {
+                            "correct": 16,
+                            "total": 16
+                          },
+                          "OPPOSE": {
+                            "correct": 15,
+                            "total": 16
+                          },
+                          "UNRESOLVED": {
+                            "correct": 16,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.9791666666666666,
+                        "confusion": {
+                          "UNRESOLVED->UNRESOLVED": 16,
+                          "SUPPORT->SUPPORT": 16,
+                          "OPPOSE->OPPOSE": 15,
+                          "OPPOSE->SUPPORT": 1
+                        }
+                      }
+                    }
+                  },
+                  "leaveClaimFamilyOut": {
+                    "flat": {
+                      "correct": 124,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 16,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 14,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 75,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 19,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.763671875,
+                      "confusion": {
+                        "I->S": 26,
+                        "U->U": 19,
+                        "S->S": 16,
+                        "I->I": 75,
+                        "I->U": 16,
+                        "O->O": 14,
+                        "I->O": 11,
+                        "O->I": 1,
+                        "U->I": 8,
+                        "U->S": 5,
+                        "O->S": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "composed": {
+                      "correct": 139,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 13,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 7,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 104,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 15,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.6328125,
+                      "confusion": {
+                        "I->U": 22,
+                        "U->I": 17,
+                        "S->S": 13,
+                        "I->I": 104,
+                        "U->U": 15,
+                        "O->O": 7,
+                        "O->I": 8,
+                        "I->S": 1,
+                        "I->O": 1,
+                        "S->U": 3,
+                        "O->S": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "factors": {
+                      "relevance": {
+                        "correct": 128,
+                        "total": 192,
+                        "classes": {
+                          "RELATED": {
+                            "correct": 58,
+                            "total": 96
+                          },
+                          "UNRELATED": {
+                            "correct": 70,
+                            "total": 96
+                          }
+                        },
+                        "macroRecall": 0.6666666666666666,
+                        "confusion": {
+                          "RELATED->RELATED": 58,
+                          "RELATED->UNRELATED": 38,
+                          "UNRELATED->UNRELATED": 70,
+                          "UNRELATED->RELATED": 26
+                        }
+                      },
+                      "authority": {
+                        "correct": 84,
+                        "total": 96,
+                        "classes": {
+                          "CURRENT": {
+                            "correct": 41,
+                            "total": 48
+                          },
+                          "INACTIVE": {
+                            "correct": 28,
+                            "total": 32
+                          },
+                          "UNKNOWN": {
+                            "correct": 15,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.8888888888888888,
+                        "confusion": {
+                          "INACTIVE->UNKNOWN": 4,
+                          "CURRENT->CURRENT": 41,
+                          "INACTIVE->INACTIVE": 28,
+                          "CURRENT->INACTIVE": 4,
+                          "UNKNOWN->UNKNOWN": 15,
+                          "CURRENT->UNKNOWN": 3,
+                          "UNKNOWN->INACTIVE": 1
+                        }
+                      },
+                      "polarity": {
+                        "correct": 47,
+                        "total": 48,
+                        "classes": {
+                          "SUPPORT": {
+                            "correct": 16,
+                            "total": 16
+                          },
+                          "OPPOSE": {
+                            "correct": 15,
+                            "total": 16
+                          },
+                          "UNRESOLVED": {
+                            "correct": 16,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.9791666666666666,
+                        "confusion": {
+                          "UNRESOLVED->UNRESOLVED": 16,
+                          "SUPPORT->SUPPORT": 16,
+                          "OPPOSE->OPPOSE": 15,
+                          "OPPOSE->SUPPORT": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "final": {
+                  "leaveGroupOut": {
+                    "flat": {
+                      "correct": 117,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 15,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 14,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 72,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 16,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.71875,
+                      "confusion": {
+                        "I->S": 26,
+                        "U->U": 16,
+                        "S->S": 15,
+                        "I->I": 72,
+                        "I->U": 18,
+                        "O->O": 14,
+                        "O->I": 2,
+                        "I->O": 12,
+                        "U->I": 7,
+                        "U->S": 9,
+                        "S->O": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "composed": {
+                      "correct": 141,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 14,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 9,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 101,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 17,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.689453125,
+                      "confusion": {
+                        "I->U": 20,
+                        "U->U": 17,
+                        "S->S": 14,
+                        "I->I": 101,
+                        "O->O": 9,
+                        "O->I": 7,
+                        "U->I": 15,
+                        "I->S": 4,
+                        "I->O": 3,
+                        "S->I": 1,
+                        "S->O": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "factors": {
+                      "relevance": {
+                        "correct": 132,
+                        "total": 192,
+                        "classes": {
+                          "RELATED": {
+                            "correct": 62,
+                            "total": 96
+                          },
+                          "UNRELATED": {
+                            "correct": 70,
+                            "total": 96
+                          }
+                        },
+                        "macroRecall": 0.6875,
+                        "confusion": {
+                          "RELATED->RELATED": 62,
+                          "UNRELATED->UNRELATED": 70,
+                          "UNRELATED->RELATED": 26,
+                          "RELATED->UNRELATED": 34
+                        }
+                      },
+                      "authority": {
+                        "correct": 80,
+                        "total": 96,
+                        "classes": {
+                          "CURRENT": {
+                            "correct": 40,
+                            "total": 48
+                          },
+                          "INACTIVE": {
+                            "correct": 27,
+                            "total": 32
+                          },
+                          "UNKNOWN": {
+                            "correct": 13,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.8298611111111112,
+                        "confusion": {
+                          "INACTIVE->UNKNOWN": 4,
+                          "CURRENT->CURRENT": 40,
+                          "INACTIVE->INACTIVE": 27,
+                          "CURRENT->INACTIVE": 8,
+                          "INACTIVE->CURRENT": 1,
+                          "UNKNOWN->UNKNOWN": 13,
+                          "UNKNOWN->INACTIVE": 3
+                        }
+                      },
+                      "polarity": {
+                        "correct": 47,
+                        "total": 48,
+                        "classes": {
+                          "SUPPORT": {
+                            "correct": 15,
+                            "total": 16
+                          },
+                          "OPPOSE": {
+                            "correct": 16,
+                            "total": 16
+                          },
+                          "UNRESOLVED": {
+                            "correct": 16,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.9791666666666666,
+                        "confusion": {
+                          "UNRESOLVED->UNRESOLVED": 16,
+                          "SUPPORT->SUPPORT": 15,
+                          "OPPOSE->OPPOSE": 16,
+                          "SUPPORT->OPPOSE": 1
+                        }
+                      }
+                    }
+                  },
+                  "leaveClaimFamilyOut": {
+                    "flat": {
+                      "correct": 120,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 15,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 14,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 75,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 16,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.724609375,
+                      "confusion": {
+                        "I->S": 24,
+                        "U->U": 16,
+                        "S->S": 15,
+                        "I->I": 75,
+                        "I->U": 18,
+                        "O->O": 14,
+                        "O->I": 2,
+                        "I->O": 11,
+                        "U->I": 8,
+                        "U->O": 1,
+                        "U->S": 7,
+                        "S->O": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "composed": {
+                      "correct": 140,
+                      "total": 192,
+                      "classes": {
+                        "S": {
+                          "correct": 14,
+                          "total": 16
+                        },
+                        "O": {
+                          "correct": 9,
+                          "total": 16
+                        },
+                        "I": {
+                          "correct": 101,
+                          "total": 128
+                        },
+                        "U": {
+                          "correct": 16,
+                          "total": 32
+                        }
+                      },
+                      "macroRecall": 0.681640625,
+                      "confusion": {
+                        "I->U": 20,
+                        "U->U": 16,
+                        "S->S": 14,
+                        "I->I": 101,
+                        "O->O": 9,
+                        "O->I": 7,
+                        "U->I": 16,
+                        "I->S": 4,
+                        "I->O": 3,
+                        "S->I": 1,
+                        "S->O": 1
+                      },
+                      "exactGroups": 0
+                    },
+                    "factors": {
+                      "relevance": {
+                        "correct": 127,
+                        "total": 192,
+                        "classes": {
+                          "RELATED": {
+                            "correct": 57,
+                            "total": 96
+                          },
+                          "UNRELATED": {
+                            "correct": 70,
+                            "total": 96
+                          }
+                        },
+                        "macroRecall": 0.6614583333333333,
+                        "confusion": {
+                          "RELATED->RELATED": 57,
+                          "UNRELATED->UNRELATED": 70,
+                          "UNRELATED->RELATED": 26,
+                          "RELATED->UNRELATED": 39
+                        }
+                      },
+                      "authority": {
+                        "correct": 78,
+                        "total": 96,
+                        "classes": {
+                          "CURRENT": {
+                            "correct": 39,
+                            "total": 48
+                          },
+                          "INACTIVE": {
+                            "correct": 27,
+                            "total": 32
+                          },
+                          "UNKNOWN": {
+                            "correct": 12,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.8020833333333334,
+                        "confusion": {
+                          "INACTIVE->UNKNOWN": 4,
+                          "CURRENT->CURRENT": 39,
+                          "INACTIVE->INACTIVE": 27,
+                          "CURRENT->INACTIVE": 9,
+                          "INACTIVE->CURRENT": 1,
+                          "UNKNOWN->UNKNOWN": 12,
+                          "UNKNOWN->INACTIVE": 4
+                        }
+                      },
+                      "polarity": {
+                        "correct": 47,
+                        "total": 48,
+                        "classes": {
+                          "SUPPORT": {
+                            "correct": 15,
+                            "total": 16
+                          },
+                          "OPPOSE": {
+                            "correct": 16,
+                            "total": 16
+                          },
+                          "UNRESOLVED": {
+                            "correct": 16,
+                            "total": 16
+                          }
+                        },
+                        "macroRecall": 0.9791666666666666,
+                        "confusion": {
+                          "UNRESOLVED->UNRESOLVED": 16,
+                          "SUPPORT->SUPPORT": 15,
+                          "OPPOSE->OPPOSE": 16,
+                          "SUPPORT->OPPOSE": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "capture": {
+                "status": "TRAIN_CAPTURE_PASS",
+                "arm": "base",
+                "error": null,
+                "trainCaptureCalls": 192,
+                "gpuSeconds": 16.225757185995462,
+                "peakMiB": 2929,
+                "initial": {
+                  "name": "Tesla V100-SXM2-16GB",
+                  "totalMiB": 16384,
+                  "usedMiB": 0,
+                  "freeMiB": 16145
+                },
+                "final": {
+                  "name": "Tesla V100-SXM2-16GB",
+                  "totalMiB": 16384,
+                  "usedMiB": 0,
+                  "freeMiB": 16145
+                },
+                "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+                "files": {
+                  "native.log": "34c94c906568c866f98b41972416bafb10ab9a09a4203eb2244d43b2eb296701",
+                  "features.bin": "2a41c1b942fe9d47c1c6ac9a654e411284d785e6eec3e173e0752d03c2359416",
+                  "start.json": "7af186f3f212cd0f6268cd3ca72c62431e841e74de96e1c2865c3c5d677b27c7",
+                  "gpu.csv": "2e7feaf2852b6b74500ccec7dbbd8df0e469da6bd160a5b42b14522b7f55e71b",
+                  "scores.tsv": "7b2fa0dfdfcb6f930e9f0bfbbbf1e7e6bd213066c2ca3f06000075a942cacdef"
+                }
+              },
+              "qualification": "NOT_QUALIFIED",
+              "limits": "Author training pool with same status templates across folds. Centroids fit on training folds only; conditional factors exclude masked targets. No independent evaluation, no deployed head selected, no new base-model fit. Raw accuracy affected by class imbalance; report macro recall and all factors."
+            },
+            "files": {
+              "adapt08-shared-actual/base/gpu.csv": "2e7feaf2852b6b74500ccec7dbbd8df0e469da6bd160a5b42b14522b7f55e71b",
+              "adapt08-shared-actual/base/receipt.json": "f2fb57c2536266b57cf7bb4be9f51fa3b80d1879be3356e15d8db5119e3c21c8",
+              "adapt08-shared-actual/base/scores.tsv": "7b2fa0dfdfcb6f930e9f0bfbbbf1e7e6bd213066c2ca3f06000075a942cacdef",
+              "adapt08-shared-actual/base/start.json": "7af186f3f212cd0f6268cd3ca72c62431e841e74de96e1c2865c3c5d677b27c7",
+              "adapt08-shared-actual/manifest.txt": "05232795ca0743b5bffed034e8c17ba0d3ae0e9cdb0238dbd5fedd4509eb2206",
+              "adapt08-shared-actual/render-meta.json": "3e21e982bf56d769623f63ca4673aad84ba301ec0d862791fab3fcdd7d378570",
+              "adapt08-shared-actual/result.json": "d3e12849fe7647d1ee8aef1f21d1e0271ec08a811fdec88cfd690d3f95f42c98"
+            },
+            "archive": {
+              "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt08-shared-train-probe-01",
+              "files": {
+                "native.log": "34c94c906568c866f98b41972416bafb10ab9a09a4203eb2244d43b2eb296701",
+                "features.bin": "2a41c1b942fe9d47c1c6ac9a654e411284d785e6eec3e173e0752d03c2359416"
+              },
+              "readbackVerified": true
+            },
+            "baseModelFitUpdates": 0,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "disposition": "Shared feature conditional heads improve raw match over flat centroid but lower macro recall; all complete groups fail. Strong conditional polarity decodability may be template driven; relevance remains weak; authority masks exclude unrelated rows, polarity masks exclude inactive/unresolved authority. Not a deployable performance or independent generalization claim. No fitted deployment head selected.",
+            "next": "Freeze new train-only claim/span role-swapped relevance and explicit lexical counterexamples, use paired features and compare flat vs conditional heads under matched grouping and class balance. Retain both architectures. Verify new prospective mechanism-diverse controls after training-only choices; do not tune on scored panels. No internal fit escalation until discriminative relevance evidence.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-shared-train-probe-disposition.json",
+            "receiptSHA256": "b38d63adf778ebb0ebedda9265498513f3c958e81f01353587e576df4c7795d3"
           }
         },
         "repair-quote": {
