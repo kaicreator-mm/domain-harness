@@ -1,0 +1,18 @@
+{
+  "schema": "dh-r55-gemma-pilot64-third-prelease-disposition/v1",
+  "status": "THIRD_PRELEASE_DENIAL_ZERO_ATTEMPTS",
+  "executionHead": "7bfbd6ec07fbfcfdedab93a7ce39d24fbb9f7218",
+  "protocolSHA256": "914864d034545e1480bf6234cb1cf8d0ae77ca8aee9564e95bd801b65087d4ad",
+  "dispatchComment": 7538380653,
+  "executionJob": "job_01M9CAMVH9008T9E0Z89T06Y7M",
+  "gpuAttempts": 0,
+  "modelCalls": 0,
+  "devCasesExecuted": 0,
+  "fitUpdates": 0,
+  "baseUnchanged": true,
+  "denialReceiptPath": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-denial-03/gpu-receipt.json",
+  "priorDenials": 2,
+  "rootCauseScope": "EAGAIN in existing dual nonblocking flock acquisition, exact lock identity not reported. Idle GPU/lslocks snapshot insufficient to establish admission. No override, no additional dispatch.",
+  "qualification": "NOT_QUALIFIED",
+  "next": "Normal cross-project lease coordinator must reserve an execution window; preserve exact frozen cases/controller/caps and all denial evidence. Do not infer authorization from GPU utilization. Do not repeat prelease admissions without scheduling coordination."
+}
