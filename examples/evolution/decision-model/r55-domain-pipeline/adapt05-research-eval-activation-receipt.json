@@ -1,0 +1,55 @@
+{
+  "schema": "dh-r55-adapt05-nonstrict-research-activation-receipt/v1",
+  "status": "AUTHORIZED_PROTOCOL_FROZEN_DISPATCH_BLOCKED_SSH_BANNER_TIMEOUT",
+  "sourceHead": "b4673b10bd2954557a83a9ff477210caffdec4d9",
+  "protocolHead": "fac4d5191287aee7d8042f7a234de569dcf21822",
+  "protocolSHA256": "80b6eb5a79d2619b969c09b50802b099fd314d718fe7993c9e26766b9ce9d29c",
+  "authorization": "User explicitly authorized non-strict blind limited research evaluation. No additional fit, no admission, no strict blind seal promotion.",
+  "originalStrictBlindDisposition": "HOLD_PRESERVED",
+  "reference": {
+    "id": "1hCcm3AmdMw-VigpO3Ld6aL9ynliq0UH1",
+    "sha256": "1913a4ccd2fdc1dbea965d0776acceed0a74af049ad82a5e4765e4601a7d8ec1",
+    "reviewReceiptSHA256": "f5ed7d79a0d87739eeb3216e8a9b163a8374a36b7910a0751fde856e651ab009",
+    "originalDisposition": "HOLD",
+    "contentsRead": false,
+    "scope": "NONSTRICT_BLIND_RESEARCH_ONLY"
+  },
+  "fixedScope": {
+    "arms": [
+      "base",
+      "unweighted",
+      "weighted"
+    ],
+    "positionsPerArm": 1850,
+    "totalPlanned": 5550,
+    "gpuSecondsCapPerArm": 300,
+    "loadsPerArm": 1,
+    "retries": 0,
+    "adapters": {
+      "unweighted": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+      "weighted": "30d0e130b7ee27bec1673878e47a11764c8cf7f54e0ef0b32cbc3a982bf2ce3c"
+    }
+  },
+  "jobs": {
+    "initialAssetCheck": "job_01M9DF8W3Y00EA3TQK7KPZQC0K",
+    "frozenDispatchAttempt": "job_01M9DFBYCZ00SRWFDT9Q4TTQXH",
+    "connectionCheck1": "job_01M9DFCP7300J27TXTH1V8X03Z",
+    "listenerAndConnectionCheck": "job_01M9DFDVWG00N4GXTG6HAZQKWG",
+    "ipv4ConnectionCheck": "job_01M9DFFAGP000AJSZW23G9V1X9",
+    "staticChecks": "job_01M9DFGNAD004TQKH3WQCJV6HQ"
+  },
+  "actual": {
+    "lastVerifiedGPU": "0 MiB, 0 percent utilization before connection failure",
+    "lastVerifiedRootFree": "302 GiB",
+    "sshError": "Connection timed out during banner exchange",
+    "listenerPresent": true,
+    "stagingAttempt": "FAILED_BEFORE_SSH_SESSION_ESTABLISHED",
+    "gpuLoadsDispatched": 0,
+    "nativeEvaluationCalls": 0,
+    "newFitUpdates": 0,
+    "referenceContentsRead": false,
+    "serverNetworkConfigurationChanged": false,
+    "qualification": "NOT_QUALIFIED"
+  },
+  "next": "After V100 SSH response restored, verify remote staging directory, stage exact frozen protocol and files, render source-visible requests, execute three arms without reference file on V100. Seal outputs in GitHub before retrieving exact reference. No model tuning or strict seal promotion."
+}
