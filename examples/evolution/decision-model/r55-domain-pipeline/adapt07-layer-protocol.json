@@ -3,7 +3,7 @@
   "sourceHead": "363bc6b285a9c4dfda1bd588abd60c69f2416124",
   "scope": "TRAIN_ONLY_REPRESENTATION_DIAGNOSTIC",
   "pins": {
-    "adapt07-layer-capture.cpp": "1eeba3b3a43b713068e5bd6e2d68fc279eff1eca93a8a2d5ffba3369d0dc746c",
+    "adapt07-layer-capture.cpp": "e6bf71126545c3f9d7f0e9fd84c1216d5de5a32fcc5ec0357d445734c6bfa65a",
     "adapt07-layer-run.py": "785b5d9c1bd95745acc3ce8c32d085af18c51143c75daf12d0dabe7794ede0bf",
     "adapt06-fit-train.json": "2b1ec9213533fa0358ab8cab27054861733b16c38f379b9e0852f34f4e3b4ff0"
   },
@@ -29,5 +29,11 @@
   },
   "probe": "Leave-one-causal-group-out and leave-one-claim-out; fixed nearest centroid with train-only centering, L2 normalization, no tuning; same 96 training rows only. Report all layers, no winner promotion.",
   "fitAuthorized": false,
-  "qualification": "NOT_QUALIFIED"
+  "qualification": "NOT_QUALIFIED",
+  "predecessorAttempt": {
+    "job": "job_01M9DMB0QA0062M05SMWD7AYEQ",
+    "status": "CAPTURE_BLOCKED_OBS_TOKEN_AXIS",
+    "validRows": 0,
+    "correction": "Allow last layer to retain all prompt rows when embedding mode overrides token output selection; verify observed shape and last token parity. No other protocol change."
+  }
 }

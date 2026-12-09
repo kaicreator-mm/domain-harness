@@ -21,6 +21,7 @@ struct Cap {
  const std::vector<std::string> names={"l_out-5","l_out-11","l_out-17","l_out-23","l_out-29","l_out-35","l_out-41"};
  std::map<std::string,std::vector<float>> val;
  size_t nt=0;
+ int row=0;
 };
 static bool observe(ggml_tensor *t,bool ask,void *opaque){
  auto &c=*static_cast<Cap*>(opaque);std::string n=t->name;
@@ -28,8 +29,9 @@ static bool observe(ggml_tensor *t,bool ask,void *opaque){
  if(ask)return want;
  if(!want)return true;
  req(t->type==GGML_TYPE_F32&&t->ne[0]==2048&&t->ne[2]==1&&t->ne[3]==1&&t->nb[0]==4,"OBS_SHAPE");
- req(t->ne[1]==(n=="l_out-41"?1:int64_t(c.nt)),"OBS_TOKEN_AXIS");
+ req(t->ne[1]==int64_t(c.nt)||(n=="l_out-41"&&t->ne[1]==1),"OBS_TOKEN_AXIS");
  req(!c.val.count(n),"OBS_DUPLICATE");
+ if(c.row==0)std::cerr<<"OBS_TENSOR "<<n<<" width="<<t->ne[0]<<" tokens="<<t->ne[1]<<" input_tokens="<<c.nt<<" stride="<<t->nb[1]<<"\n";
  auto &v=c.val[n];v.resize(2048);
  size_t off=(t->ne[1]-1)*t->nb[1];
  req(off+v.size()*4<=ggml_nbytes(t),"OBS_BOUNDS");
@@ -62,7 +64,7 @@ int main(int argc,char **argv){try{
  for(size_t j=t.size();j+1<all.size();j++)req(!llama_vocab_is_eog(v,all[j]),"EARLY_ASSISTANT_EOG");
  for(size_t j=0;j<t.size();j++)tokens<<id<<'\t'<<"prompt"<<'\t'<<j<<'\t'<<t[j]<<'\t'<<llama_vocab_is_eog(v,t[j])<<'\n';
  for(size_t j=0;j<all.size();j++)tokens<<id<<'\t'<<"full"<<'\t'<<j<<'\t'<<all[j]<<'\t'<<llama_vocab_is_eog(v,all[j])<<'\n';
- cap.nt=t.size();cap.val.clear();
+ cap.nt=t.size();cap.row=count;cap.val.clear();
  llama_memory_clear(llama_get_memory(ctx),true);
  auto batch=llama_batch_init(t.size(),0,1);batch.n_tokens=t.size();
  for(size_t i=0;i<t.size();i++){batch.token[i]=t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=(i+1==t.size());}
