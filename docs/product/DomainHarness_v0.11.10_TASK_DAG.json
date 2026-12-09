@@ -14946,6 +14946,76 @@
             "admitted": 0,
             "modelCalls": 0,
             "next": "Execute scoped independent source-only annotation; continue deterministic/model protocol preparation without assigning leaky splits."
+          },
+          "residual01IndependentConsumption": {
+            "status": "INDEPENDENT_REFERENCE_RECONSTRUCTED_SOURCE_BOUND_BASELINE_DIAGNOSTIC_COMPLETE",
+            "sourceHead": "d417104bc93bcc58f9eeed0134760ce38486954b",
+            "reviewComment": 7543387948,
+            "reviewBodySHA256": "0b6a360ecdb20e5d4c09ba75aec4a6cc0e4bccce4b8ecf7c1b0dcd83dd948f28",
+            "executionJob": "job_01M9CTSXTB0021AHBRY9K15E5R",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-independent-consume-result.json",
+            "receiptSHA256": "0b43d4b070fbd6ee754b66abd4899b1ba362f6a6779e364dddd1f065566947f5",
+            "referencePath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-independent-reference.json",
+            "referenceSHA256": "f8dd3fe3df3b4584482cfb7beab636abbfdf5bc668672ad24ffa52845fee6966",
+            "visibleInputPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-visible-model-inputs.json",
+            "visibleInputSHA256": "2555a1672eab73bed1a45b232349f6eaeb88cd715672629e98cc7f7b1f24e5e5",
+            "groups": 66,
+            "expressions": 264,
+            "claims": 2100,
+            "spans": 4880,
+            "labelCounts": {
+              "SUPPORT": 458,
+              "OPPOSE": 904,
+              "IRRELEVANT": 3498,
+              "UNCERTAIN": 20
+            },
+            "aggregateCounts": {
+              "CONFLICT": 64,
+              "UNRESOLVED": 730,
+              "SUPPORTED": 292,
+              "INSUFFICIENT": 1014
+            },
+            "frozenBaseline": {
+              "claims": 624,
+              "spans": 1520,
+              "matchedSpans": 1184,
+              "matchedVectors": 304,
+              "matchedAggregates": 304,
+              "substantive": 336,
+              "substantiveMatched": 0,
+              "conflicts": 2,
+              "conflictsRetained": 0,
+              "confusion": {
+                "IRRELEVANT->IRRELEVANT": 1184,
+                "OPPOSE->IRRELEVANT": 246,
+                "SUPPORT->IRRELEVANT": 78,
+                "UNCERTAIN->IRRELEVANT": 12
+              }
+            },
+            "authorAgreement": {
+              "matchedSpans": 4176,
+              "spans": 4880,
+              "matchedVectors": 1464,
+              "claims": 2100,
+              "matchedAggregates": 1572,
+              "multiDecisions": {
+                "PRE_CALL_ASK->S": 12,
+                "SUBMIT_READ_ONLY_NATIVE->R": 50,
+                "HOLD->X": 8,
+                "PRE_CALL_ASK->A": 16,
+                "PRE_CALL_ASK->C": 14,
+                "HOLD->V": 4,
+                "SUBMIT_READ_ONLY_NATIVE->T": 4
+              }
+            },
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "newNativeCalls": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Use separate visible-only diagnostic asset and exact independent reference for bounded no-fit model comparison after protocol/identity/budget checks; no new formal split. Strengthen deterministic comparator on separate source corpus; preserve all reviewer scope and quarantines."
           }
         },
         "repair-quote": {
