@@ -1,0 +1,7 @@
+{
+  "status": "PASS_STRUCTURAL_ONLY",
+  "tests": 16,
+  "requests": 34,
+  "spans": 139,
+  "fitAuthorized": false
+}
