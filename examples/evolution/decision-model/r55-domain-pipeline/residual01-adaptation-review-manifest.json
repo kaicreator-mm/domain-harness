@@ -1,0 +1,38 @@
+{
+  "schema": "dh-r55-adapt04-independent-source-pack/v1",
+  "train": {
+    "groups": 16,
+    "expressions": 64,
+    "claims": 640,
+    "positions": 1920
+  },
+  "evaluation": {
+    "groups": 12,
+    "expressions": 48,
+    "claims": 480,
+    "positions": 1690
+  },
+  "files": {
+    "train-visible-panel.json": {
+      "sha256": "43919fa7da2e90cf9ded8dbf303e1336ff19000f74fffb5cea5301508ac27077",
+      "bytes": 282291
+    },
+    "train-lineage.json": {
+      "sha256": "368c8fee5a578f71427ff9a1499389758cdb3f9e07f8edd2d943c5bf5d71f014",
+      "bytes": 38601
+    },
+    "evaluation-visible-panel.json": {
+      "sha256": "c5141492d0b2d6bba2d926c3c7545d4e84f5026825cfc363521f94e0208f65d6",
+      "bytes": 216898
+    },
+    "evaluation-lineage.json": {
+      "sha256": "a7aa5f023665cbd4cb8bdd09366bb6b30dea87972eecec910a1047dc758c8ab4",
+      "bytes": 5111
+    },
+    "review-task.md": {
+      "sha256": "107229d2dbe1a9c2a3412ee420664f262fd82b9d49f0ce4f740948a175b896f5",
+      "bytes": 2629
+    }
+  },
+  "fitAuthorized": false
+}

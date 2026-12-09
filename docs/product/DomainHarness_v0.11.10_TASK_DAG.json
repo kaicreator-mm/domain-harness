@@ -15627,6 +15627,57 @@
             "next": "Compare remaining MiniCPM actual outputs under frozen scope when GPU available; prioritize high precision residual and false-support reduction. Separate within-family adaptation evidence from mechanism-disjoint generalization; qualify new train-only source labels and freeze fresh evaluation before any fit. No policy selected for production.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-hybrid-receipt.json",
             "receiptSHA256": "2c9100da96e3416ec8bcf4e56d36c257bb25de6d20311750990b42cf9f311d46"
+          },
+          "residual01Adapt04SourceQualificationHandoff": {
+            "schema": "dh-r55-adapt04-source-qualification-handoff/v1",
+            "status": "ACTUAL_TRAIN_AND_FRESH_EVALUATION_SOURCE_COMPILED_INDEPENDENT_LABELS_PENDING",
+            "sourceHead": "78c0e92683de6e2f3b1e6e1990ed40ce7fb43986",
+            "compileJob": "job_01M9D05RCS00VV2QQ5CCAVS3F5",
+            "freshEvalJob": "job_01M9D07R0T001Z7FPAAZ6H0Q0W",
+            "train": {
+              "groups": 16,
+              "expressions": 64,
+              "claims": 640,
+              "positions": 1920,
+              "mappedAuthorPositions": 384,
+              "unannotatedPositions": 1536,
+              "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-candidate-receipt.json",
+              "receiptSHA256": "17766b96825ef3bd138acea5e089c7f9f11eb42e73534470edc6e3582d1d3dd1"
+            },
+            "evaluation": {
+              "groups": 12,
+              "expressions": 48,
+              "claims": 480,
+              "positions": 1690,
+              "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-evaluation-receipt.json",
+              "receiptSHA256": "166fab9b9016ebd6d64ad53a7fa8c6060b4aae46e8c05d7ccd83a49f72dabadf",
+              "exactAndNumericMaskCollisionWithScannedSources": 0,
+              "typedCollisionWithScannedSources": 0
+            },
+            "sourceReview": {
+              "outputLabel": "DH_V01110_R5_5_ADAPT04_SOURCE_SUPERVISION_AND_FRESH_EVAL_SEAL",
+              "zipId": "1aVOqvlbzOrzUp7Rny1hxPZ9kylK2-BHX",
+              "zipSHA256": "f231d970b533aa5aaabae38070ca4341829a8c657b72382d156a7c251834500a",
+              "manifestPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-review-manifest.json",
+              "manifestSHA256": "b55adbaba33432f3cd57b6c0410698c34ebf3ac27d9282dfdaa011f81a25341f",
+              "taskDriveId": "1G_iwOOz8FHAk3l-jP0bU8UK_pa43BRVY",
+              "returnFolderId": "1Sc4vtjn0kIhaNAOFGRn7nY5qsvadEOn_",
+              "readbackJob": "job_01M9D0BDBP00M9S6RWVGGPYC9E",
+              "privateCandidateReadbackJob": "job_01M9D0C4MJ0012RMYNKC4BRPFV",
+              "privateCandidatePath": "DomainHarness/0.11.10/R5.5/diagnostics/adapt04-candidate-private",
+              "initialUpload": "Timed out after review files uploaded; subsequent remote ZIP readback and private files verification succeeded."
+            },
+            "gpuDisposition": "Occupied during checks; no new dispatch. MiniCPM budgets remain unspent.",
+            "newModelCalls": 0,
+            "newNativeCalls": 0,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "formalSlotsAdded": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Consume independent train/evaluation vectors separately; determine eligible whole groups and actual bounded fit signal. Freeze model-specific token targets and matched base/adapted evaluation, preserve NO_FIT_NOW until scope-specific fit gate satisfied. Continue unspent MiniCPM runs when V100 actually available.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-handoff-receipt.json",
+            "receiptSHA256": "e4dc1a30e576251f3fb9208f5b1c96eb90bdb14d4b25d1a1c3314ebeb08880a3"
           }
         },
         "repair-quote": {
