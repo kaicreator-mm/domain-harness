@@ -14499,6 +14499,57 @@
           "redundantTypedPairFamilies": 743,
           "newBusinessCases": 0,
           "admitted": 0
+        },
+        "b002B003NativeWave": {
+          "schema": "dh-r55-early-batches-native-wave/v1",
+          "status": "ACTUAL_6000_SOURCE_BOUND_NATIVE_REPLAY_MATCH_NOT_SEALED",
+          "executionHead": "d53bbd7fb4e4d505040ff15c45081f74ee95711b",
+          "catalogExecutionJob": "job_01M9CAB93R00A9TP0493DGD2HB",
+          "wave3ExecutionJob": "job_01M9CADP3F003T1704R64E6ZMA",
+          "gpuOccupancyCheck": {
+            "job": "job_01M9CA9KQ400V1RV8B50110QRJ",
+            "usedMiB": 11233,
+            "utilizationPercent": 94,
+            "sharedLeaseHeld": true,
+            "otherProjectRunning": true
+          },
+          "batches": [
+            {
+              "batch": "b002",
+              "originalCases": 6000,
+              "replayedCases": 3000,
+              "matchedCases": 3000,
+              "remainingCases": 3000,
+              "catalogPreviewCalls": 800,
+              "catalogFactsOnly": true,
+              "catalogReceipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-batch-002-fix-r2-catalog-native-replay.json",
+              "wave3Receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-native-wave3-summary.json",
+              "admitted": 0
+            },
+            {
+              "batch": "b003",
+              "originalCases": 6000,
+              "replayedCases": 3000,
+              "matchedCases": 3000,
+              "remainingCases": 3000,
+              "catalogPreviewCalls": 800,
+              "catalogFactsOnly": true,
+              "catalogReceipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-batch-003-fix-catalog-native-replay.json",
+              "wave3Receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-wave3-summary.json",
+              "admitted": 0
+            }
+          ],
+          "actualCases": 6000,
+          "matchedCases": 6000,
+          "catalogPreviews": 1600,
+          "remainingB002B003NativeCases": 6000,
+          "modelCalls": 0,
+          "fitUpdates": 0,
+          "admitted": 0,
+          "semanticCertified": false,
+          "limits": "Reference-supplied proposal or typed request; native reference facts/status/reason comparison only. No independent semantic qualification or model score. Temp CPU replay only; no GPU dispatch; no changes to train slots.",
+          "totalGeneratedCases": 37800,
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-b003-native-wave-receipt.json"
         }
       }
     },
