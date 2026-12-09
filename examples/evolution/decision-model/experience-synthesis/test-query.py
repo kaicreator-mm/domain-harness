@@ -3,12 +3,15 @@ p=pathlib.Path(__file__).resolve().parent
 s=importlib.util.spec_from_file_location('query',p/'query.py');q=importlib.util.module_from_spec(s);s.loader.exec_module(q)
 class Tests(unittest.TestCase):
  def test_query(self):self.assertTrue(any(x['id']=='R55-09' for x in q.search('输入合同','R5.5')))
+ def test_delta(self):
+  self.assertTrue(any(r['id']=='R55-18' for r in q.search('条件监督','R5.5')))
+  self.assertEqual(len(q.all_records()),32)
  def test_unknown(self):self.assertEqual(q.search('NO_SUCH_EXPERIENCE_9981'),[])
  def test_version(self):self.assertTrue(all(x['version']=='R5.5' for x in q.search('模型','R5.5')))
  def test_empty(self):
   with self.assertRaises(ValueError):q.search(' ')
  def test_no_authorization(self):
-  for r in q.read('methodology-catalog.json')['records']:
+  for r in q.all_records():
    for a in (False,True):self.assertEqual(q.reuse(r,a)['authorization'],'NONE')
  def test_tamper(self):
   i=q.read('source-index.json');head=i['sourceHead'];p=i['sourceDag']['path'];d=q.json.loads(q.git_read(head,p))

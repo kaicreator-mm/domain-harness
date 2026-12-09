@@ -34,11 +34,30 @@ def verify():
   assert all(r[k] for k in ['id','trigger','observedEvidenceSummary','method','applicability','contraindications','action','invalidation','evidenceRefs'])
   for ref in r['evidenceRefs']:verify_ref(ref,head,p,d)
  assert len({r['id'] for r in c['records']})==len(c['records'])
- return {'status':'SOURCE_IDENTITY_AND_STRUCTURE_PASS_NOT_SEMANTIC_QUALIFICATION','sourceHead':head,'versions':len(i['versions']),'documents':len(i['documents']),'sections':sum(len(a['sections']) for a in i['documents']),'steps':len(i['steps']),'assets':len(i['assets']),'curatedRecords':len(c['records']),'curatedRefs':sum(len(r['evidenceRefs']) for r in c['records']),'executionAuthorized':False}
+ records=all_records()
+ return {'totalCuratedRecords':len(records),'deltaRecords':len(records)-len(c['records']),'totalCuratedRefs':sum(len(r['evidenceRefs']) for r in records),'status':'SOURCE_IDENTITY_AND_STRUCTURE_PASS_NOT_SEMANTIC_QUALIFICATION','sourceHead':head,'versions':len(i['versions']),'documents':len(i['documents']),'sections':sum(len(a['sections']) for a in i['documents']),'steps':len(i['steps']),'assets':len(i['assets']),'curatedRecords':len(c['records']),'curatedRefs':sum(len(r['evidenceRefs']) for r in c['records']),'executionAuthorized':False}
+def all_records():
+ c=read('methodology-catalog.json')
+ rows=list(c['records'])
+ dag_path=read('source-index.json')['sourceDag']['path']
+ for file in sorted((H/'deltas').glob('*.json')):
+  delta=json.loads(file.read_bytes())
+  if delta['schema']!='dh-methodology-delta/v1':raise ValueError('DELTA_SCHEMA')
+  for r in delta['records']:
+   if r['authorization']!='NONE' or r['status']!='HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT':raise ValueError('DELTA_AUTHORIZATION')
+   if not all(r[k] for k in ['id','trigger','observedEvidenceSummary','method','applicability','contraindications','action','invalidation','evidenceRefs']):raise ValueError('DELTA_FIELDS')
+   for ref in r['evidenceRefs']:
+    head=ref['sourceHead']
+    if len(head)!=40 or any(x not in '0123456789abcdef' for x in head):raise ValueError('DELTA_HEAD')
+    dag=json.loads(git_read(head,dag_path)) if 'pointer' in ref else None
+    verify_ref(ref,head,dag_path,dag)
+   rows.append(r)
+ if len({r['id'] for r in rows})!=len(rows):raise ValueError('DUPLICATE_ID')
+ return rows
 def search(query,version=None):
  q=query.casefold().strip()
  if not q:raise ValueError('EMPTY_QUERY')
- return [r for r in read('methodology-catalog.json')['records'] if (not version or r['version']==version) and q in json.dumps(r,ensure_ascii=False).casefold()]
+ return [r for r in all_records() if (not version or r['version']==version) and q in json.dumps(r,ensure_ascii=False).casefold()]
 def reuse(record,scope_audited=False):
  # A synthesis can recommend a method, never provide current dispatch, qualification or asset reuse.
  return {'id':record['id'],'decision':'METHOD_CANDIDATE_REQUIRES_EXISTING_EXPERIENCE_CONTRACT' if scope_audited else 'REQUIRES_SCOPE_AUDIT','authorization':'NONE','next':record['action'],'limits':record['contraindications']}
@@ -53,7 +72,7 @@ if __name__=='__main__':
   if len(matches)!=1:raise SystemExit('UNKNOWN_STEP')
   d=json.loads(git_read(i['sourceHead'],i['sourceDag']['path']));v=value_at(d,x.pointer);assert value_hash(v)==matches[0]['sha256'];o={'source':matches[0],'value':v}
  else:
-  matches=[r for r in c['records'] if r['id']==x.id]
+  matches=[r for r in all_records() if r['id']==x.id]
   if len(matches)!=1:raise SystemExit('UNKNOWN_EXPERIENCE')
   o=reuse(matches[0])
  print(json.dumps(o,ensure_ascii=False,indent=2))

@@ -336,3 +336,9 @@ python3 query.py recommend R55-09
 python3 query.py step /r5_5DM2/executionEvidence/domains/catalog/residual01Adapt07ActualContextHeadComparison
 python3 query.py verify
 ```
+
+## 增量经验：ADAPT08
+
+[ADAPT08 增量经验目录](deltas/adapt08.json) 新增 R55-17（分解提示词及错误传播诊断）与 R55-18（条件监督、共享表示及宏召回边界）。保留30条历史基线及57处原始绑定，增加2条、4处精确来源绑定；共32条、61处。原始索引快照未覆盖，查询工具在读取增量时逐条回读原始版本并验证哈希。该增量不授权执行或提升模型资格。
+
+`python3 query.py search 条件监督 --version R5.5`；`python3 query.py recommend R55-18`。
