@@ -17611,6 +17611,236 @@
             "next": "After clean source-only seal, freeze three-arm resource budget, dispatch runner and scorer before reading position labels; evaluate native four-label classification separately from generation; no adapter tuning on fresh panel.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt05-blind-seal-recovery-receipt.json",
             "receiptSHA256": "55b84a3f20ecf886c2aeaf32c999b45790c60442c97af908459e0f978cbb9eb4"
+          },
+          "residual01Adapt05NonfitTrainPoolActualDiagnostic": {
+            "schema": "dh-r55-adapt05-nonfit-diagnostic-receipt/v1",
+            "status": "NONFIT_TRAIN_POOL_ACTUAL_COMPLETE_STRICT_BLIND_EVAL_HOLD",
+            "sourceHead": "26717d3c61c6ec666dd8dab1f506ab5893474c79",
+            "protocolHead": "6106aa8da42f4bb5fe6aec3acaad65624632d7ac",
+            "scorerHead": "22881e49e38ddb6898dce60b5a25a8c4039a9f8d",
+            "jobs": {
+              "returnMetadata": "job_01M9DE58HV008G6011RG0MXBZE",
+              "actual": "job_01M9DEAYRH00AWG73WS8SJJP02",
+              "assessment": "job_01M9DEEBA100J7JFGEDZK33HAS"
+            },
+            "blindSeal": {
+              "status": "HOLD",
+              "returnFolder": "18-l69Nn5LeNM_zE871siUezDp4ScbNLU",
+              "receipts": [
+                {
+                  "id": "12P3vVSVa8NI5MKQbG99c2zau5wU5x94A",
+                  "sha256": "46668ff43c02cb39e1f5434c7fb30403b275e87c989247c951977a75cacdd2a7",
+                  "verdict": "HOLD",
+                  "reason": "PREEXISTING_SESSION_EXPOSURE",
+                  "referenceIssued": false
+                },
+                {
+                  "id": "1X-oFTnD4lbiRSfP-1MLyc5JY6yNJewIC",
+                  "sha256": "f5ed7d79a0d87739eeb3216e8a9b163a8374a36b7910a0751fde856e651ab009",
+                  "verdict": "HOLD",
+                  "reason": "Automatically supplied related historical context; strict no-exposure cannot be attested",
+                  "referenceIssued": "QUARANTINED_HOLD_DRAFT"
+                }
+              ],
+              "candidateReferenceMetadataOnly": {
+                "id": "1hCcm3AmdMw-VigpO3Ld6aL9ynliq0UH1",
+                "sha256": "1913a4ccd2fdc1dbea965d0776acceed0a74af049ad82a5e4765e4601a7d8ec1"
+              },
+              "referenceContentsRead": false,
+              "dispatchAuthorized": false
+            },
+            "diagnostic": {
+              "schema": "dh-r55-adapt05-nonfit-train-diagnostic-result/v1",
+              "status": "ACTUAL_TRAIN_POOL_NONFIT_DIAGNOSTIC_NOT_QUALIFIED",
+              "protocolSHA256": "e43e9f1c5bc0a3d7a9725830c9fb7204a3a7e83e94a6e754f74f179e94f9094c",
+              "groups": [
+                "a991f85a42f9db0e:r55-gen02-catalog-cat-none-g0001",
+                "f439fe1e56d2f390:r55-gen02-catalog-cat-role-g0001"
+              ],
+              "metrics": {
+                "base": {
+                  "correct": 68,
+                  "total": 240,
+                  "substantiveCorrect": 10,
+                  "substantiveTotal": 34,
+                  "classes": {
+                    "S": {
+                      "correct": 7,
+                      "total": 8
+                    },
+                    "O": {
+                      "correct": 3,
+                      "total": 26
+                    },
+                    "I": {
+                      "correct": 58,
+                      "total": 206
+                    },
+                    "U": {
+                      "correct": 0,
+                      "total": 0
+                    }
+                  },
+                  "meanObservedClassRecall": 0.42397933781428926,
+                  "conditionalCE": 1.6814672723650403,
+                  "confusion": {
+                    "I->I": 58,
+                    "I->S": 94,
+                    "I->U": 37,
+                    "S->I": 1,
+                    "O->S": 10,
+                    "O->U": 8,
+                    "I->O": 17,
+                    "S->S": 7,
+                    "O->O": 3,
+                    "O->I": 5
+                  },
+                  "vectors": 0,
+                  "aggregates": 18,
+                  "exactGroups": 0,
+                  "exactExpressions": 0,
+                  "fullArgmaxInLabels": 240,
+                  "gpuSeconds": 20.425641777997953,
+                  "peakMiB": 2929,
+                  "finalMiB": 0,
+                  "receiptSHA256": "d76bf6e4ccdc30a47b6491a6066b1191e40df6c0c9d654bd7d0e01feb9d3d1c7"
+                },
+                "unweighted": {
+                  "correct": 207,
+                  "total": 240,
+                  "substantiveCorrect": 1,
+                  "substantiveTotal": 34,
+                  "classes": {
+                    "S": {
+                      "correct": 1,
+                      "total": 8
+                    },
+                    "O": {
+                      "correct": 0,
+                      "total": 26
+                    },
+                    "I": {
+                      "correct": 206,
+                      "total": 206
+                    },
+                    "U": {
+                      "correct": 0,
+                      "total": 0
+                    }
+                  },
+                  "meanObservedClassRecall": 0.375,
+                  "conditionalCE": 0.6413658563166494,
+                  "confusion": {
+                    "I->I": 206,
+                    "S->I": 7,
+                    "O->I": 26,
+                    "S->S": 1
+                  },
+                  "vectors": 47,
+                  "aggregates": 47,
+                  "exactGroups": 0,
+                  "exactExpressions": 0,
+                  "fullArgmaxInLabels": 240,
+                  "gpuSeconds": 20.832760340999812,
+                  "peakMiB": 3443,
+                  "finalMiB": 0,
+                  "receiptSHA256": "8bbdfb6f417a9ba8e91ecefadc08f07a75289a3fe58acfb389146c27287d6556"
+                },
+                "weighted": {
+                  "correct": 116,
+                  "total": 240,
+                  "substantiveCorrect": 22,
+                  "substantiveTotal": 34,
+                  "classes": {
+                    "S": {
+                      "correct": 8,
+                      "total": 8
+                    },
+                    "O": {
+                      "correct": 14,
+                      "total": 26
+                    },
+                    "I": {
+                      "correct": 94,
+                      "total": 206
+                    },
+                    "U": {
+                      "correct": 0,
+                      "total": 0
+                    }
+                  },
+                  "meanObservedClassRecall": 0.664924072691063,
+                  "conditionalCE": 1.1628546119499599,
+                  "confusion": {
+                    "I->S": 71,
+                    "I->I": 94,
+                    "S->S": 8,
+                    "O->S": 7,
+                    "O->O": 14,
+                    "O->I": 5,
+                    "I->O": 41
+                  },
+                  "vectors": 3,
+                  "aggregates": 22,
+                  "exactGroups": 0,
+                  "exactExpressions": 0,
+                  "fullArgmaxInLabels": 240,
+                  "gpuSeconds": 20.8316284330067,
+                  "peakMiB": 3443,
+                  "finalMiB": 0,
+                  "receiptSHA256": "8be582b35adf1a0ec732a6cbd1b9fb240d3be8157a53fbeae1ec75fb58f919e7"
+                }
+              },
+              "pairs": {
+                "unweighted": {
+                  "repaired": 148,
+                  "introduced": 9,
+                  "changed": 175
+                },
+                "weighted": {
+                  "repaired": 52,
+                  "introduced": 4,
+                  "changed": 84
+                }
+              },
+              "promptTokenRange": [
+                324,
+                373
+              ],
+              "nativeCalls": 720,
+              "freshEvaluationCalls": 0,
+              "newFitUpdates": 0,
+              "qualification": "NOT_QUALIFIED",
+              "limits": "Train-pool known labels; no fit group or seed-namespace reuse; same source mechanisms and known label policy. Native 4-label classification, not generated answer equivalence. No clean blind evaluation, no U training examples, no adaptation on this panel."
+            },
+            "binarySHA256": "87d5030b69b83ae4fd60718826323d3b1471be9f35bd102a6ab8b2362031778e",
+            "files": {
+              "adapt05-nonfit-actual/base/gpu.csv": "86b10ecef600c2a20d523245cf34d2ef92b69e3f3369dea659342693198eea16",
+              "adapt05-nonfit-actual/base/native.log": "a622a825347874eeb3fc7da99702b4e319f61d38989e6c9dac2ca76a5b95adc5",
+              "adapt05-nonfit-actual/base/receipt.json": "d76bf6e4ccdc30a47b6491a6066b1191e40df6c0c9d654bd7d0e01feb9d3d1c7",
+              "adapt05-nonfit-actual/base/scores.tsv": "70d9f05319e8ac687da0fbf9ecef38d933498237fd16a48a341be7cbca908316",
+              "adapt05-nonfit-actual/base/start.json": "eb31b910b8df0ba1833627df470fd080659cfc48170adde9cd75ae5c311eaade",
+              "adapt05-nonfit-actual/manifest.txt": "ea81041d418e2c87efafd9c6d4052e33a889dba7428a0ee5fb93a721cbcf346b",
+              "adapt05-nonfit-actual/render-meta.json": "a97d067b94e34a6d05fb0267a9e0615ab24576c158e3947804983927822a3a11",
+              "adapt05-nonfit-actual/result.json": "9493026d032bd398153fcae8121793b7fd2da5538354d53979ea3f7e218c4c95",
+              "adapt05-nonfit-actual/unweighted/gpu.csv": "d5cafc4359ffc2752df8e3f9f708b19e4f6a06e7926a12cf4b6ff84a2f03591c",
+              "adapt05-nonfit-actual/unweighted/native.log": "6379c95723be381e9da10122b81a12c79f969722f75ae04d74993b49d1fb63bb",
+              "adapt05-nonfit-actual/unweighted/receipt.json": "8bbdfb6f417a9ba8e91ecefadc08f07a75289a3fe58acfb389146c27287d6556",
+              "adapt05-nonfit-actual/unweighted/scores.tsv": "807b522c0d72460e3338fb364dc4b313b84078c4f4e7fb6ac89cbcd2432b5c29",
+              "adapt05-nonfit-actual/unweighted/start.json": "466a390367315297dfac311ccf54bcf27f3ce753a9de040771bfdc148bc58fe7",
+              "adapt05-nonfit-actual/weighted/gpu.csv": "71f72b28787e6da8804106f8715b7bee4f58211dd44367cd1570c77839979769",
+              "adapt05-nonfit-actual/weighted/native.log": "fc3eaed41a3846ac48ff73bbcc82bb36d097fef2acaa31bff976475a895ac730",
+              "adapt05-nonfit-actual/weighted/receipt.json": "8be582b35adf1a0ec732a6cbd1b9fb240d3be8157a53fbeae1ec75fb58f919e7",
+              "adapt05-nonfit-actual/weighted/scores.tsv": "39821bbf759a2fd726b1d89cf30f76a97a85f412d5e7aa26f392c3b5a6e71914",
+              "adapt05-nonfit-actual/weighted/start.json": "38eaf1d37db9be857e93435df201a4615df0726229900b1518d9eb0581bd6677"
+            },
+            "fitUpdates": 0,
+            "freshEvaluationCalls": 0,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "next": "Complete clean source-only reference in a fresh temporary conversation without injected historical context, or obtain explicit separately scoped approval for nonblind research evaluation (not strict seal). No tuning or promotion from nonfit diagnostic; maintain frozen adapters. Full fresh three-arm protocol still requires seal and bounded dispatch freeze.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt05-nonfit-diagnostic-receipt.json",
+            "receiptSHA256": "2ce2eb2ea98cd0a738422e2bcc04cadcc49f399d8e5d0ec0e355bd376e026c22"
           }
         },
         "repair-quote": {
