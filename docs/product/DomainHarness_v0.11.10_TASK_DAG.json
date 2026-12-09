@@ -14626,6 +14626,41 @@
             "admitted": 0,
             "limits": "Four available exact train-only batches, not complete source inventory. Lexical screen can miss paraphrases, no absence proof. Explicit ordinary exclusion is a candidate only, other spans unlabelled; no claim of independent template split. Criterion ambiguity is not automatically evidence-polarity UNCERTAIN. Specific-auth pattern counts are risk signals, not semantic labels. Existing role/authorization holds unchanged; no model outputs or evaluation labels used.",
             "next": "Preserve accepted source labels. Independently adjudicate only new NONE candidates; search earlier train-only inventories for B-only and actual uncertainty/specific authorization. Do not treat lexical absence or criterion ambiguity as semantic evidence. No fit until complementary source coverage and actual grouped causal contract are established."
+          },
+          "polarityTemplateBaseline": {
+            "status": "RETROSPECTIVE_TRAIN_SOURCE_DIAGNOSTIC_NO_FIT",
+            "sourceHead": "12b4e21dd480b413d6c5f2852ffe763bc4e58783",
+            "executionJob": "job_01M9CNCA4E00ENQGCBXRJR2FKW",
+            "regressionJob": "job_01M9CND5RA005V1JPC6DCHF61N",
+            "resultPath": "examples/evolution/decision-model/r55-catalog/polarity-template-baseline-result.json",
+            "resultSHA256": "ffe48baef8d5be7a1835e2937e4b6aa89d175b8939c1afda9af899e394d32857",
+            "technicalControls": 6,
+            "independentClaimsMatched": 240,
+            "independentClaims": 240,
+            "independentSpansMatched": 866,
+            "independentSpans": 866,
+            "conflictsRetained": 32,
+            "conflicts": 32,
+            "unsealedNoneClaimsMatched": 24,
+            "unsealedNoneClaims": 24,
+            "unsealedNoneSpansMatched": 102,
+            "unsealedNoneSpans": 102,
+            "mandatoryInventory": {
+              "families": 86,
+              "AOnly": 70,
+              "BOnly": 0,
+              "both": 16,
+              "unrecognized": 0
+            },
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "fitUpdates": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "limits": "Retrospective rules authored after inspecting known source patterns and annotations; not a split seal, independent generalization test, causal residual proof or runtime authority. NONE candidates remain author-only.",
+            "next": "Preserve accepted labels; independent review only new NONE candidates and establish genuinely complementary provenance-separated contrasts before any causal fit gate."
           }
         },
         "repair-quote": {
