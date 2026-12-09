@@ -1,0 +1,28 @@
+{
+  "status": "PROSPECTIVE_DIAGNOSTIC_PASS",
+  "arm": "base",
+  "error": null,
+  "prospectiveCalls": 96,
+  "gpuSeconds": 8.80721620899567,
+  "peakMiB": 2929,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "files": {
+    "native.log": "1bf06ef7f686e38868f13ce2f95c150f620bd030d75f25b548a5f5259009036e",
+    "features.bin": "94e768b26bd73127ad4ee41435735046208c6bfb02375b167159af2f7b762d9a",
+    "start.json": "3611802fd362143ab922c501339308997f7afe2c21385498f7969c3b0089bc53",
+    "gpu.csv": "ae66adf9835a93cb4e6c17a50f9c0563e08a4bc0016c947cdd50091c5fa295f6",
+    "scores.tsv": "addf98ea32ca6ec6a29acfc22d097dc128e8b86c4418be551e6cf03a90386802"
+  }
+}
