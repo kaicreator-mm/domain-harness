@@ -13602,6 +13602,36 @@
             "fitAuthorized": false,
             "heldout": "NOT_READ",
             "next": "Negative matched structural baseline. Do not train against Dev errors. Independently adjudicate visible-context guard holds and separate contract limitations from parameter residual on existing train-only evidence; preserve deterministic D0 and full safety gates. No automatic rescore or fit."
+          },
+          "generalAuthTrainWitness": {
+            "status": "SCOPED_TRAIN_CONTRACT_WITNESS_NOT_QUALIFIED",
+            "executionHead": "be7dd97c218af574ea17c23e873d6009b309a2f5",
+            "executionJob": "job_01M9CC7BKH00WGCYBZ4JB39AW0",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/general-auth-train-witness-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/general-auth-train-witness-protocol.json",
+            "censusFamilies": 45,
+            "censusRoutes": {
+              "HOLD": 38,
+              "MODEL_ORDINARY_ONLY": 4,
+              "D0": 3
+            },
+            "selectedFamilies": 5,
+            "nativeCases": 10,
+            "matched": 10,
+            "nativeCalls": 20,
+            "guards": 50,
+            "modelCalls": 0,
+            "fitUpdates": 0,
+            "qualification": "NOT_QUALIFIED",
+            "admitted": 0,
+            "scope": "Known train priorClearance stratum used to select cases. Existing literal general authorization extension, not general semantic router. Proposal uses public extension focus contract, not prior model output, and native reference checks only after execution. No model improvement or blind generalization claimed. No Dev or heldout access. Context labels independently accepted only at proposal scope; full semantic qualification remains required."
+          },
+          "gemmaPilot64SemanticReviewTask": {
+            "status": "READY_SCOPED_INDEPENDENT_ACTUAL_REVIEW",
+            "taskPath": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-semantic-review-task.md",
+            "actualHead": "cd65bfbda4ac489623fa6e3ef44085abbd6db330",
+            "reviewRequired": true,
+            "fitAuthorized": false
           }
         },
         "repair-quote": {
