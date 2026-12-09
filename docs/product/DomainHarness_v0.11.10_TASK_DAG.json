@@ -14685,6 +14685,41 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Retain all existing holds and accepted 866 labels. Quarantine external labels; compare claim and segmentation contracts, not raw label totals. Review remaining actual TRAIN-QA-01 deliverables separately; prioritize genuine complementary source mechanisms and provenance. No automatic relabeling or fit."
+          },
+          "contextualQALineageAudit": {
+            "status": "SOURCE_BOUND_CANDIDATE_CONTRACT_HOLD",
+            "sourceHead": "37e24dff21566b88483c385da5011a94d7de6a45",
+            "executionJob": "job_01M9CPK6JK005SG1DERHYN3RGH",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/contextual-qa-lineage-audit-result.json",
+            "receiptSHA256": "89de78b06d4fd172714c5fd60890106b181be53780249e6f085f4402f8a5bd95",
+            "duplicateGroupsBound": 620,
+            "memberFamiliesBound": 1363,
+            "redundantTypedFamilies": 743,
+            "claimedContrastGroups": 16,
+            "sameStratumClaimedContrastGroups": 13,
+            "contextRowsBound": 1200,
+            "contextFamiliesBound": 600,
+            "exactEvidenceOffsets": 3936,
+            "contractRisks": {
+              "VISIBLE_CANDIDATE": 1136,
+              "actionOutsideNativeContract": 1016,
+              "focusOutsideNativeContract": 480,
+              "HOLD_FOR_REVIEW": 64,
+              "askOutsideNativeContract": 64
+            },
+            "existingHoldOverlap": {
+              "HOLD_GENERAL_AUTH_SCOPE_REVIEW|VISIBLE_CANDIDATE": 120,
+              "HOLD_MANDATORY_CONFLICT|HOLD_FOR_REVIEW": 32,
+              "HOLD_REIMBURSEMENT_SCOPE_REVIEW|HOLD_FOR_REVIEW": 32
+            },
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "fitUpdates": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Preserve duplicate membership and original HOLD. Separate semantic intent, contextual obligations and native proposal/dispatch contract. Verify actual contrasts and remaining priority review slices before causal fit gate; no implicit mapping or split qualification."
           }
         },
         "repair-quote": {
