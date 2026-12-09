@@ -82,3 +82,6 @@ Actual B005 job_01M9C2VPA0007XSZ1D64S2C4PZ observed eleven completed domains/550
 
 ## B005 completion and B006 intake
 Verified the remaining B005 Workshop500/500 matches,352 actual solver calls, cumulative6000/6000 actual reference replays. B006 exact root c828558e30d49372871a2d82ffa2673661a22e010c78d11f9bc31f5a3fe904cf, job_01M9C3QGH700ENV6VQAEG206XC EXIT0:2400/2400 bytes, structural and both sidecar ID bindings, exact actual B004/B005 root and per-domain sources; bounded inspector permits final100 family slots while default250 retained. Full 36000 train slots populated,37800 total generated incl existing cal/dev1800; no native B006 replay, no semantic certification/admission. Author zero near-duplicate claim not independently certified. Do not assign more train slots or export cal/dev/independent to Gemini.
+
+## B006 native completion
+Actual job_01M9C7QPE100TJSQPXYPTXHJTK EXIT0: all12 domains2400/2400 native reference matches, Catalog200 facts/arithmetic-only with320 previews/20 ASK, Workshop140 actual MILP calls. Same existing bounded native adapters and final200 cases/domain. No semantic qualification or training admission. B004/B005/B006 all native reference replay complete, generated counts unchanged37800/60000, train slots36000/36000 populated. No additional external train slots.

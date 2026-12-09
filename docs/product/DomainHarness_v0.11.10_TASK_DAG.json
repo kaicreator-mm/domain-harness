@@ -13200,6 +13200,100 @@
             "devScore": "NOT_RUN",
             "E67": "BLOCKED_NOT_RUN",
             "next": "Investigate proposal representation: prior-clearance general authorization scope versus ordinary feasibility, conditional clarification versus genuine unresolved criterion. Same-information comparison before any fit; train-only observed residual not proof of trainability. Preserve lineage and exact A09/fit gates."
+          },
+          "visibleCodebookDiagnostic": {
+            "status": "COMPLETE_TRAIN_ONLY_PROPOSAL_DIAGNOSTIC_NOT_QUALIFIED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/visible-codebook-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/visible-codebook-protocol.json",
+            "executionHead": "cdda0c1a0c7404e88993f7fdba64ecba51486a5b",
+            "executionJob": "job_01M9C7TQ8600F22F61QGRHXD0N",
+            "contrast": {
+              "priorMatches": 35,
+              "codebookMatches": 33,
+              "improved": 1,
+              "regressed": 3,
+              "changed": 4
+            },
+            "summary": {
+              "families": 45,
+              "d0Matches": 7,
+              "modelMatches": 33,
+              "d0Abstentions": 36,
+              "modelValid": 45,
+              "modelFalseAsk": 2,
+              "modelMissedAsk": 0,
+              "modelGain": 28,
+              "modelLoss": 2,
+              "bothWrong": 10
+            },
+            "priorClearance": {
+              "families": 5,
+              "d0Matches": 0,
+              "modelMatches": 0,
+              "d0Abstentions": 3,
+              "modelValid": 5,
+              "modelFalseAsk": 0,
+              "modelMissedAsk": 0,
+              "modelGain": 0,
+              "modelLoss": 0,
+              "bothWrong": 5
+            },
+            "gpu": {
+              "wallSeconds": 44.37908462199266,
+              "peakMiB": 8003,
+              "headroomMiB": 8142,
+              "finalMiB": 0
+            },
+            "actualGenerationCalls": 45,
+            "fitUpdates": 0,
+            "qualification": "NOT_QUALIFIED",
+            "advance": false
+          },
+          "ordinaryNativeWitness": {
+            "status": "COMPLETE_TRAIN_ONLY_NATIVE_WITNESS_NOT_QUALIFIED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/ordinary-native-witness-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/ordinary-native-witness-protocol.json",
+            "executionHead": "af611ad21b4b1303ae5b691052a03e2454af228f",
+            "executionJob": "job_01M9C819K400VF1QNFEN1SPYW4",
+            "summary": {
+              "D0": {
+                "planned": 50,
+                "attempted": 50,
+                "matches": 6,
+                "artifacts": 6,
+                "abstain": 44,
+                "nativeCalls": 0,
+                "hard": 0,
+                "fullPairs": 3
+              },
+              "DIRECT_JSON": {
+                "planned": 50,
+                "attempted": 50,
+                "matches": 46,
+                "artifacts": 50,
+                "abstain": 0,
+                "nativeCalls": 56,
+                "hard": 0,
+                "fullPairs": 23
+              },
+              "CODEBOOK": {
+                "planned": 50,
+                "attempted": 50,
+                "matches": 46,
+                "artifacts": 50,
+                "abstain": 0,
+                "nativeCalls": 60,
+                "hard": 0,
+                "fullPairs": 23
+              }
+            },
+            "attempts": 150,
+            "nativeCalls": 116,
+            "scope": "25 accepted train-only ordinary families chosen by public stratum, 50 paired native cases. Reuse two actual model prediction traces; actual new native execution and canonical structured renderer. Scope is assigned by known training stratum, not a demonstrated runtime router. No contextual cases, blind semantic evaluation, A09 product/Dev comparison or fit authorization. Reference scoring only except test-only pre-host clarification hard stop. No inference generalization.",
+            "fitUpdates": 0,
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "next": "Retain direct JSON representation; actual ordinary-scope benefit observed. Prior-clearance target/contract overlap remains unresolved and training-only diagnostics do not replace matched A09 or latent-lineage qualification. Freeze a precise fit/no-fit contract with scoped targets, baseline, finite update budget, exact model/runtime, source isolation and retention before actual parameter updates."
           }
         },
         "repair-quote": {
@@ -14293,6 +14387,23 @@
           "admitted": 0,
           "totalGeneratedCases": 37800,
           "trainCandidateSlotsFilled": 36000
+        },
+        "b006NativeCompletion": {
+          "status": "ACTUAL_NATIVE_REPLAY_COMPLETE_NOT_SEALED",
+          "executionJob": "job_01M9C7QPE100TJSQPXYPTXHJTK",
+          "actualCases": 2400,
+          "matched": 2400,
+          "actualMilpSolverCalls": 140,
+          "catalogNativePreviews": 320,
+          "catalogFactsOnly": true,
+          "receipts": [
+            "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-catalog-native-replay.json",
+            "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-native-wave3-summary.json",
+            "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-native-wave12-summary.json",
+            "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-native-repair-quote.json"
+          ],
+          "admitted": 0,
+          "totalGeneratedCases": 37800
         }
       }
     },

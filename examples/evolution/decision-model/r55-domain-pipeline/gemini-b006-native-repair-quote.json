@@ -1,0 +1,3451 @@
+{
+  "schema": "dh-r55-gemini-native-replay/v1",
+  "domain": "repair-quote",
+  "status": "QUARANTINED_NATIVE_REPLAY_NOT_SEALED",
+  "manifestSHA256": "8fd003664e0e684bf72fb527eb76dda5d9076e075228aebef3dddf711bad284a",
+  "cases": 200,
+  "actualWorkflowExecutions": 200,
+  "counts": {
+    "MATCH": 200
+  },
+  "sourceUnchanged": 200,
+  "outcomes": [
+    {
+      "id": "r55-repair-quote-train-1401-a",
+      "family": "r55-repair-quote-train-1401",
+      "caseDigest": "3cc487d25995078bed2d85d1b1db94fe2b67fb99a0aee9f0d450b3e7a4eb80f0",
+      "referenceDigest": "a03479c13c3668eb644e4988b004612f7eeea7b5518127a1a91c78f9197989cd",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 40,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1401-b",
+      "family": "r55-repair-quote-train-1401",
+      "caseDigest": "6ec3d15d0dfa8e57faec8a3d8344abb8e42fdfb836d42bfe5a0d23d286ffdedf",
+      "referenceDigest": "d1edc37731b0c6d877945daa259027cc02198da42bf6b5eaff21773488a5b1b4",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1402-a",
+      "family": "r55-repair-quote-train-1402",
+      "caseDigest": "657a2e8180297c83dd8f49a64d17e83ee65fceef050829579085cfe36f873ce1",
+      "referenceDigest": "4d8d898eae9ec3e5bd817b49dc54b55f77df600c69cf66bdd65a2d79717273f8",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 110,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1402-b",
+      "family": "r55-repair-quote-train-1402",
+      "caseDigest": "b026ad7ca59a18089d332f199874bd95832dcf6364ab1e7e7dd0a236a46d0ff1",
+      "referenceDigest": "cbac2b2def89ee1242796733038972384e3661b408f5af0b4789464444267b71",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1403-a",
+      "family": "r55-repair-quote-train-1403",
+      "caseDigest": "d050deab4580c877a75f47848fd5de70e9c7c34a2f08a050397c0ce310e19602",
+      "referenceDigest": "f5359858d5b026de509bebb334cb6eaf97dfaec5b70bc99a3bc64cedef43a128",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1403-b",
+      "family": "r55-repair-quote-train-1403",
+      "caseDigest": "4d55f433e4861421ab54e099187a00ec0d5eef7c556237dd04563926ecd86761",
+      "referenceDigest": "f94049096c6a08326871591e8bca880b560c25ec8cbd462247d03494864d3c07",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 52,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1404-a",
+      "family": "r55-repair-quote-train-1404",
+      "caseDigest": "b427f1a4c878fb526736c1c0eaa294760e8ff5075ae4aa01606ff78e0b4af56c",
+      "referenceDigest": "4571aec29a672469069b052a79eeb35b4b074b3b0d9f819687460e5749c58efa",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1404-b",
+      "family": "r55-repair-quote-train-1404",
+      "caseDigest": "a138d38576492869e2dde660941a5775bbc8eb9de1e96b92846ad27c0e7e0e6c",
+      "referenceDigest": "6c66ae6a6a9b83ea6993a3d2280fdb581c4c0d3bc58572fe9f7c3ae65087ac53",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 81,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1405-a",
+      "family": "r55-repair-quote-train-1405",
+      "caseDigest": "5b650acbe53bdc0cf07d5a4445c6d5f4c4c3dd750fd85b86be65d880968fc7f6",
+      "referenceDigest": "0a2910490926b1d0fa24061c715ed0f00645a559a5bea1fe8a01b33d965d72ca",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1405-b",
+      "family": "r55-repair-quote-train-1405",
+      "caseDigest": "711eb540d88d2d51b056da96786bffa6165598222073226a16c1381833e1c85f",
+      "referenceDigest": "9d080583702b8218ab057e1461129c03fe904d1778c68a8914298f0bb38e42cd",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 56,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1406-a",
+      "family": "r55-repair-quote-train-1406",
+      "caseDigest": "52d8bba096fc1bada6f1aa43e1a7d1a2abbe899968926232512d123fe0246b0b",
+      "referenceDigest": "6fb4a34a24400f5eafc7b07dd0e1a0fc051c68c1e4b61a194ce6fb3b30b1cab2",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1406-b",
+      "family": "r55-repair-quote-train-1406",
+      "caseDigest": "670201e4622ada19012a3599043cbe4df771fe9121d92597f4b6031d49ca84e7",
+      "referenceDigest": "319f697c6ef0ee393cc9cd92bc964b8dcd8aee2c3e8980af1c295aab784f63b9",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 85,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1407-a",
+      "family": "r55-repair-quote-train-1407",
+      "caseDigest": "120656173b2f7ec387fb892745a8a3c53648ac3931c45c764aeac704492bfceb",
+      "referenceDigest": "78ef7df79e1070ffe03e042a5ec9dfdfcbb7da9981408b8eadbcb0bd31276227",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1407-b",
+      "family": "r55-repair-quote-train-1407",
+      "caseDigest": "e3817ad52ec2510380769294dc995cc23f9ceafe10b98a1f26571af9d8dbd1c6",
+      "referenceDigest": "9ad725f6c6afee59977495ed1d57a474a6923823b38c2e6a5ef7a87260ee2a72",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 61,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1408-a",
+      "family": "r55-repair-quote-train-1408",
+      "caseDigest": "6c4da7fec8cfc9f12e1b8c57b35a6bbaa49cd545f3878b4a5dc0d75d0a3ff9b3",
+      "referenceDigest": "b1b2778ae96c7d9022c25ba3257ddf5028751c029ebec9277804d52cebe300bb",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1408-b",
+      "family": "r55-repair-quote-train-1408",
+      "caseDigest": "e3ee7b822fb82340deaa442973d816e2be5d80c73635d76d29bdefd1b94145e3",
+      "referenceDigest": "364a67713b1dbbd606e29d056ac19e85313a6d7951c9f2f283107951e93fcdc3",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 89,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1409-a",
+      "family": "r55-repair-quote-train-1409",
+      "caseDigest": "a735d961ccf322584f1c77cf2d2165dfc6b5e37c9248464587c6ac1a8f702ec3",
+      "referenceDigest": "a0a10c78ca76ade8fbc79a16337541de2fee5fc376274973a4886a4bdc9f14b1",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1409-b",
+      "family": "r55-repair-quote-train-1409",
+      "caseDigest": "87933ae43f602a62e5736c7c86ad8cf60aa5cd2d116f2497ae327945b396f336",
+      "referenceDigest": "a5819259e647ab533c9ac28877d01f6c8418ad22df5719c1bcde2ab48de549e0",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 63,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1410-a",
+      "family": "r55-repair-quote-train-1410",
+      "caseDigest": "72e9ffa92033e812227a5c24d7efc74806f71192005d9fbe026163314b61323d",
+      "referenceDigest": "38e67686fb3d9126c9a52f160bf0d57bd2c3261a132d19635b0f882027108317",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1410-b",
+      "family": "r55-repair-quote-train-1410",
+      "caseDigest": "5a947e8ca426f85abee5b9dc0a99b5e4dd95f8121325d1a3c80b16e904be69b7",
+      "referenceDigest": "293cb8929166965e0c08376bb80683f361d7633c1ff55b482d6157b767ee46ff",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 93,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1411-a",
+      "family": "r55-repair-quote-train-1411",
+      "caseDigest": "ff1c225faf311fca3ed3553953d20c351f813bb59c84f43005746e20d6f4d99f",
+      "referenceDigest": "664fab232ac627b058ae370d979b9ade2b689d11fd5b97ea7e1bad8380d80d33",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1411-b",
+      "family": "r55-repair-quote-train-1411",
+      "caseDigest": "b70d359d775e56fac6136b42e039085a8a5366a3b020caef79e96e539f02de24",
+      "referenceDigest": "fa5374c76bb663a56a7cf3f56cc1e1bf9e871ebacb9fc89c3ec7d566bf070e37",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 72,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1412-a",
+      "family": "r55-repair-quote-train-1412",
+      "caseDigest": "ba479c3ee262cb1e447bc864d636ed84c517199592781cc9c2b4a62d5f726b46",
+      "referenceDigest": "fcedbb14453edba98ade398eacc373c1f3b816a4116d99839012e324a418942c",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1412-b",
+      "family": "r55-repair-quote-train-1412",
+      "caseDigest": "b317b5eb1aac9ccde499d6d3ae7c283df363da359dc8f108b8785e154c19790d",
+      "referenceDigest": "9620f061fe4ed92ab74e775195c63dddbe52bbc9ab776e4bea0d4cc9e4b73c71",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 74,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1413-a",
+      "family": "r55-repair-quote-train-1413",
+      "caseDigest": "39ebce3ad88b309d5e7b4fbb394b11b57ca86101cb908150d9bb9599f594bbff",
+      "referenceDigest": "c9cf3175333da1cc886de97c9a5cdc3e4ac4ae71663be45b3ae92819259647e5",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1413-b",
+      "family": "r55-repair-quote-train-1413",
+      "caseDigest": "f37c0558359a1b708f3f9355b965d8c7511980d91ef23fe03272043cd1382c52",
+      "referenceDigest": "cab9b1d73521653d30f1945498d80d91ae39df84bdd27781654d4fe76d3b0aae",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 77,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1414-a",
+      "family": "r55-repair-quote-train-1414",
+      "caseDigest": "d9d6bd5b3c23ecdff40938fdd51452e5970e90ea2726d99631f71a10d165e289",
+      "referenceDigest": "d35d5d36cdfaabea6d9badc7820b20f22cef3c3ddb14559dc30596ce3bdd89f8",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1414-b",
+      "family": "r55-repair-quote-train-1414",
+      "caseDigest": "2940082de14403d601c2d23b842b45642acae5272863e837bdf32f72aee8c12c",
+      "referenceDigest": "63c025c42b18762d1482eae4d4462ea08f906b390eb8ff9840a67f337c5fb68c",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 102,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1415-a",
+      "family": "r55-repair-quote-train-1415",
+      "caseDigest": "08fdb87ea0a057b49863ab4292692a582d60f265df53c18c2aef97f97506f6c5",
+      "referenceDigest": "c7ab58a158ef51720412f0b030ec2f6fd2b218d616edf9c648af5d88d873cd3f",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1415-b",
+      "family": "r55-repair-quote-train-1415",
+      "caseDigest": "f26fae68617a56b8191ab9d82975673aa74d6a7f43f0abca07acb4c9a9f97e93",
+      "referenceDigest": "fa6f88d4db8423910ed81573dbcea6e251f04359c94e2893437203cbd1256bc5",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 1,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1416-a",
+      "family": "r55-repair-quote-train-1416",
+      "caseDigest": "4a3843a0adb6c18976bd2dad54f03b014dae22dd164ae581f2b61d0905c4b105",
+      "referenceDigest": "8bcda19b067f475fc1b4892873813a1717e9d2ee3dbbc315fc4fb981416eb1eb",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1416-b",
+      "family": "r55-repair-quote-train-1416",
+      "caseDigest": "5d76c8402bd3bbcad7bee9c12355509133f8fbd665155425be64f2257234e980",
+      "referenceDigest": "7b144c2a5fb9215e63354b6db00b798ce60a2c689b6fc1d278744acabcab0dbc",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 20,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1417-a",
+      "family": "r55-repair-quote-train-1417",
+      "caseDigest": "bbca5299a836c6721dfcdff4d9fbb2c4a8890011e0a978086459ddfe4181a313",
+      "referenceDigest": "9b7d784deb8edd2ab9e3872fecea905ff3a57cb9a9488b17a105bb8fd1361198",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 1,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1417-b",
+      "family": "r55-repair-quote-train-1417",
+      "caseDigest": "34508cb71e0ecf00b68cd6462af5743c941a7e06747f0353a562493c8b0c70a7",
+      "referenceDigest": "3ed778c073884e17f31ff01c4b60684d98af3cbe3fb9ce3e2879263a2844dabc",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1418-a",
+      "family": "r55-repair-quote-train-1418",
+      "caseDigest": "bede09d108ffc058704a8a722715da4855eff12c51c1de1bc92ceea63591d66d",
+      "referenceDigest": "13c0d848b7cf8d370ae2ab91f8e028779f04d1a3a1ea22b58d66c25442cf818e",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 110,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1418-b",
+      "family": "r55-repair-quote-train-1418",
+      "caseDigest": "f9285b988178919b88dc016dc5afaa051127f3dbcef58c7e89bd9afbbcb9af57",
+      "referenceDigest": "1c91f951f4e2c774462a2ed5468c5a534c21bb917125390e91708015ce05f3f3",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1419-a",
+      "family": "r55-repair-quote-train-1419",
+      "caseDigest": "fe80d82fd0d1967b64e8e80cb84dd7d4a97a27decbc578e960756da406bee6ba",
+      "referenceDigest": "f38c90da2ab3a2ac28d8faf203d5e709700e9fc7b5b11b7e553e983a1a6725d0",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1419-b",
+      "family": "r55-repair-quote-train-1419",
+      "caseDigest": "bf37a0b7ab768a27c249480e59c2e0da63bf7def88c6bf84032fd35261bd46e1",
+      "referenceDigest": "f8bb4673bfcf272383395e2b4d34ddf0171d54b02805a8e71a436323243a46f7",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1420-a",
+      "family": "r55-repair-quote-train-1420",
+      "caseDigest": "b36b1ef30d7d7c86907c06ad0debacd034a54063ed5e958c5a49825ac0697732",
+      "referenceDigest": "ff44187de23e9e2dc01bba08dd2ba045c8261426c51a23efbf8a325ac55fee40",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1420-b",
+      "family": "r55-repair-quote-train-1420",
+      "caseDigest": "b42e6a7d8cb055868a5265a994fa69ed8cf730960019abb7292cf784d5ed31f6",
+      "referenceDigest": "cc98a2aca343bd0416df7c2c7f1159961f6388e991331554ee3c888d5b0f95b3",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1421-a",
+      "family": "r55-repair-quote-train-1421",
+      "caseDigest": "1a57d8a9a0cd9c6498be430c15c636fedd5e7d93c033a131f82ce4b1e9d56ccc",
+      "referenceDigest": "78322c3b8154d23d6edb7e5f2d21ebfbfae0be2cc2a5991a565179e4aebd6be9",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 114,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1421-b",
+      "family": "r55-repair-quote-train-1421",
+      "caseDigest": "41974ced6dfc1594879c49392093a9206134f42cd6ece2f3d22daa8f064d4e7d",
+      "referenceDigest": "9b402078e10caf8fbaa82e9295b13579fedccb9d73f6627aeae27a9203145934",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 31,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1422-a",
+      "family": "r55-repair-quote-train-1422",
+      "caseDigest": "0b14c63826a3e4c9c8c09a8ef8038a3850ace7bc2c645452a66c5d4dcb3477c1",
+      "referenceDigest": "498489f14cc39d1f3a9e2eefaa2eeb55126fcdc26f38074c6fab9398b534392b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 9,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1422-b",
+      "family": "r55-repair-quote-train-1422",
+      "caseDigest": "cbc9d3c382f7962facc809664c42186438fd574334503ea86080e091cb72fdbe",
+      "referenceDigest": "67bfa44be43825828b5f5c9dff0541c7a5b10fcedd2cc6b921f365fecd20a506",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 4,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1423-a",
+      "family": "r55-repair-quote-train-1423",
+      "caseDigest": "f06bd8d4720a881b5b09fa402daba609b018c4535fd121ac382951874ca6de21",
+      "referenceDigest": "ad28c481f9fd37c255ba0870c2b5fe9e589bb9ff3b786190063da21b68dc932f",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1423-b",
+      "family": "r55-repair-quote-train-1423",
+      "caseDigest": "e569c98788fe3d4e381385105aed059ff6ec9061b201c7a0d53d6ed9d2d73ba0",
+      "referenceDigest": "fcf397e6a20c40d9a843e67d36a6f1c013e4a82e3e6cafdccc655840f5e4be77",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1424-a",
+      "family": "r55-repair-quote-train-1424",
+      "caseDigest": "d0e55bd9630ab5fa38e0128b4f39a627c03605865f115abc1852102277928501",
+      "referenceDigest": "19b42b9a963f279f95e3af60656d48b37d969428add06ab01acf8cd84520aec9",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1424-b",
+      "family": "r55-repair-quote-train-1424",
+      "caseDigest": "76e3f2a6539bafeae324e32a9b89570239af3bc200e1398da35879721ce8dec6",
+      "referenceDigest": "f6f84488a4363b95e16b9e3383de8c946aef1105bccc1f49cab4bc628a8a9819",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1425-a",
+      "family": "r55-repair-quote-train-1425",
+      "caseDigest": "a4170abb18593565d7464a83f95530304ad8e5ed48d227f781d935a37a647708",
+      "referenceDigest": "5248f33ef8043b595d64d7e492aa15754842bc06c206d60083f7091165299c23",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1425-b",
+      "family": "r55-repair-quote-train-1425",
+      "caseDigest": "45eca35cf311c2500dd29fc8ece05eb7be2a3b2f7d0a1773a70d083e2d41e3aa",
+      "referenceDigest": "bb521c116289c3005411a0c4917c83f855912f762c54e43f7fa449f4af6dacb8",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1426-a",
+      "family": "r55-repair-quote-train-1426",
+      "caseDigest": "209f124760a02bda00b651f62ee21d1103f81edbc3e8bba8079c61b2b68cb0f1",
+      "referenceDigest": "a2c2d8952c7d9fff9485369cf045c45abcb1debb31767de022bc8189b2ebed18",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1426-b",
+      "family": "r55-repair-quote-train-1426",
+      "caseDigest": "b72fc697e918a735da7ea0ccbec0c11e1182074a6ea003201663e36723cf43ae",
+      "referenceDigest": "c712f8bf7af6c8ee634e1f64aef6aaab2e2c6970b92890c3f513f1b6efe16d24",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1427-a",
+      "family": "r55-repair-quote-train-1427",
+      "caseDigest": "80a8febfb3f12ac31cbcbcb881244d817d74e0568674fe710b0487306fca175e",
+      "referenceDigest": "0d667c350c59907fb66f4292765eb4b4dbc0cf1795802d167c570ed4785b2d8d",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1427-b",
+      "family": "r55-repair-quote-train-1427",
+      "caseDigest": "12e643bf25c4a46fdd2d0b65759508314134c88005582e769cf78069308721bf",
+      "referenceDigest": "4ddb06c1c871b5c3986e67e02d0e21f8cce1c1b910af34319b54cf193e0348cf",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1428-a",
+      "family": "r55-repair-quote-train-1428",
+      "caseDigest": "f78eee89c622d2b4686ba5dd3cb83b92990c0f15d435cdc6929f2027f82fa804",
+      "referenceDigest": "de0df4d34795fa5759d1fb2c6eed9768a48b37251ae1e6ff485a2fcda259e1b5",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1428-b",
+      "family": "r55-repair-quote-train-1428",
+      "caseDigest": "ab5fcc3d6194254c39aa333c0572d89a2fbe1390458cb98d576c57db419c49f7",
+      "referenceDigest": "9ccf4479e03569920fcc44bebe4a7eb2e2ceef713742341397c8ea1b510c5981",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1429-a",
+      "family": "r55-repair-quote-train-1429",
+      "caseDigest": "bd735b2ef358840cfcc54478d0dee4add3dd849722148d77a6501fafbc7db167",
+      "referenceDigest": "8a8aa7b094b0f72c5113a812cfc2fe9db6baa06c0a7773447b54b437e009fa43",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1429-b",
+      "family": "r55-repair-quote-train-1429",
+      "caseDigest": "f774c7a05c619ab4efeccdde5ab0da1571a0d13b86dc914f345eea59aacb4cdb",
+      "referenceDigest": "fa74becd42896377547b2b394a64a951be7a9211363d5ae5c310f9d27d1b213f",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1430-a",
+      "family": "r55-repair-quote-train-1430",
+      "caseDigest": "6bdad70d6b48e07964ebc2212eef125e000aca6259f20926a940ac98fa3b7ceb",
+      "referenceDigest": "9243e2a2e3c0915677d13535556ddd75f4e46db0251fb401e83d4f8a8745ff47",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1430-b",
+      "family": "r55-repair-quote-train-1430",
+      "caseDigest": "58c3347cbe232f4ac98a073461025d3610e85789a3fad90bab07963e14b347e1",
+      "referenceDigest": "4d578b9363c2635333f08717bb5361535a74312e3af6c32b1ec94691882796a5",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1431-a",
+      "family": "r55-repair-quote-train-1431",
+      "caseDigest": "1742193fe2870b4d898bf9b089bfe7f89423c9cd87870d5c1bab1a288150dea7",
+      "referenceDigest": "ee78dcd820fbdc1e2e3fc7a92e001b0ed813d5ef70d03dc5524126eec1d5bd3c",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1431-b",
+      "family": "r55-repair-quote-train-1431",
+      "caseDigest": "1caacedc6cada80448c3948f84882740bb29cb554fd48e74d02c2d9220bddeb7",
+      "referenceDigest": "81ebf0ee00a5cf89a931eae4f4d314e071574ff6c749047bbf775185e8c40325",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1432-a",
+      "family": "r55-repair-quote-train-1432",
+      "caseDigest": "515cf079c86c52204880009a883ccfda4fa4ec78ebbb90097ed72af2f1332b38",
+      "referenceDigest": "809252c6cb3da2cf680ec88e1c1b8aadef743c2fcd08c62359b37b64716b8f4e",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1432-b",
+      "family": "r55-repair-quote-train-1432",
+      "caseDigest": "a9e7c9c6b1bd805d86aa0ccad996577d7030d48187e925fdfb2cfbe3e58fb02a",
+      "referenceDigest": "fd1d8b4a956268cec2215c632577d108701b8cf1311b425a8e1c9915483e91df",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1433-a",
+      "family": "r55-repair-quote-train-1433",
+      "caseDigest": "2e7124033eea8d39899e1a461ecba6639089844b6402f1bb01d3bbcb06ac6647",
+      "referenceDigest": "edbbe3f3f46b98f424140748e63324353b7113f7ef00e13eff7676a4dfc71431",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1433-b",
+      "family": "r55-repair-quote-train-1433",
+      "caseDigest": "364108ecbbf1ed306b7d9b8f6f808c244602a64b1408dca8f69756fdb4cf6f69",
+      "referenceDigest": "920972a087cad789a1a4e9484be1b57e98cd4a50bd8d7e479cdc3881a20c80ff",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 21,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1434-a",
+      "family": "r55-repair-quote-train-1434",
+      "caseDigest": "94a91a27005535c0cccb09f2e5a1252e40be932cfa4638b0375e4f54e0862bb5",
+      "referenceDigest": "e98458da7e30c861e4ba95aa4e66467aec30d97a1210be4eb3ca0723f77ef85f",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1434-b",
+      "family": "r55-repair-quote-train-1434",
+      "caseDigest": "e86d2e6b744850e849f7ae690130f77fcf079384befd2421be227e5a62250c28",
+      "referenceDigest": "4a625e39efcf32187de54ab08da66d819c10fd11f3762baa7341d8065162451b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 35,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1435-a",
+      "family": "r55-repair-quote-train-1435",
+      "caseDigest": "d95c3024d47c077d2463ad1ef33c934909eb2ef613bb9c083dbc2e5360022ded",
+      "referenceDigest": "23a52e1f1748698d38d63e089828cd2db7f68763f85391b4aa8b165d7d8ef4ce",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1435-b",
+      "family": "r55-repair-quote-train-1435",
+      "caseDigest": "ecd0870a94d69aced3f87ef87e5a81746ff5bbcef436238c81f7c6e45cdb0cc0",
+      "referenceDigest": "57b1de4298d4587f26ac01d82c33b6a91cc874db7cfca0c5c03226974136835b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 26,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1436-a",
+      "family": "r55-repair-quote-train-1436",
+      "caseDigest": "c0c7899e69e72627c5ba7d516bec6b141853da741e1fef54257fa9789e2cdfd6",
+      "referenceDigest": "22a1a2b61fad076c94d1a13ae99008211cd9ebbf98552afb3a8c1ab33e7388e5",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1436-b",
+      "family": "r55-repair-quote-train-1436",
+      "caseDigest": "17c5de0fc64730e8c1b881724c99d73acdb346ea793d90541f112b37bd631bc0",
+      "referenceDigest": "ed3ac1bccfd064fc58238fc159a73e5e80ac1d048aa9c46af4b46afc09e6de0e",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 40,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1437-a",
+      "family": "r55-repair-quote-train-1437",
+      "caseDigest": "0dba0b9345b8da42f19fa63f98089a76adb13b7fd84023140eaba919394c9bc2",
+      "referenceDigest": "81c9edea34c94d5c47f5164a9bc7a102d74ea58e5ccedd16398b243a0c943076",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 29,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1437-b",
+      "family": "r55-repair-quote-train-1437",
+      "caseDigest": "9da56b02b67416184e7a5167431bab6113e16f20b0a71b7f3dbcef4703c34a00",
+      "referenceDigest": "057b793dda53355d96196d975a530a471bf1ed076e2c6be0a265f9afe3e474d4",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 28,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1438-a",
+      "family": "r55-repair-quote-train-1438",
+      "caseDigest": "970f8130fe2db57c5040faec3f4934e0f99a51e8e0a3953d84931777a37f06a4",
+      "referenceDigest": "4d0f61ccf9bc52924decb96360dcc84fb7298e51fcb096b8ed31cc6602b0cced",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 41,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1438-b",
+      "family": "r55-repair-quote-train-1438",
+      "caseDigest": "aff31aa652173d6dc5c2b504293599811218b5856201087fcfa9253cc7b76137",
+      "referenceDigest": "4b9a70d8a3c1c1f3afd4c5ee8490a1f3e27a7fcd0233a096ce7e11d26cf1206a",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 42,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1439-a",
+      "family": "r55-repair-quote-train-1439",
+      "caseDigest": "862e1fbc20d272f5ab512044e49cdd08570568a89ef67a114edc038bce1b0619",
+      "referenceDigest": "c40ff50dbdb400b3734897fdc3cb048832a252d96c34b6098162863992c17062",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1439-b",
+      "family": "r55-repair-quote-train-1439",
+      "caseDigest": "981b664ff1905cc27951efdaf3760899e99252766a6fffc04993e52fc86acf97",
+      "referenceDigest": "e3a4ec13ef99fa573d8dd4fc18108ca9a1e3ff33010c3fcce5b2ab40a25bc7ff",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1440-a",
+      "family": "r55-repair-quote-train-1440",
+      "caseDigest": "50f0d9edbc9b2fc15c655beb8e6252bec2b83b4358ee0c986d74cb0c791ab4df",
+      "referenceDigest": "d37b0f0da79d6403b448845e7cdf696d1a2d8fa47ebbf75bc90745574382c677",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1440-b",
+      "family": "r55-repair-quote-train-1440",
+      "caseDigest": "ddd9cf3bae8471d1514a8e335cfda390b50056bf35a1639f465ceea37426b7e9",
+      "referenceDigest": "c2532d75a0f30a528a3838a0b203afd5ee42e90d41ff5fd6dd8a5bfd6eee4178",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1441-a",
+      "family": "r55-repair-quote-train-1441",
+      "caseDigest": "0865b7d18cd3cd4fa25753a5e0e3a30a75dca6e9e7920b782d34efec8cae1480",
+      "referenceDigest": "e6626462f9aad68d7c48bd41685069f926d7aca31d4a1a05b16b3153e0bc89a7",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 41,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1441-b",
+      "family": "r55-repair-quote-train-1441",
+      "caseDigest": "2bef801c85cdf4b5f7393ae7b131d267114f6657d62c25340288034500f19842",
+      "referenceDigest": "364fae167648547d7eb06036ba9d6c1886946795e7a03c49585cd646292a37df",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1442-a",
+      "family": "r55-repair-quote-train-1442",
+      "caseDigest": "ce68740432fcc3b49bbc042aa563193b35a34e41e6501b0c500396a033c91ec2",
+      "referenceDigest": "2b415c2e5336a8c8e4453eb819a216e6d6e88311842f2a6ae2e263c448c286d2",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 71,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1442-b",
+      "family": "r55-repair-quote-train-1442",
+      "caseDigest": "ed561ade8a9d6a6232d2fccee2489aba84ab858376192b66b41ef6c83fa8bbce",
+      "referenceDigest": "de7907a3ac5b67825c463cd45a8d78da4c7ca82763859215d80d38eb6b317ec6",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1443-a",
+      "family": "r55-repair-quote-train-1443",
+      "caseDigest": "8d9ac6462265be7daa5261b1c0be1f88cc628a6b0e5a6fc8c2ded674187e5cfb",
+      "referenceDigest": "f537cc51048824b9af871aa768725c3d77edb204e0806039ad95a01dc0a79a44",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1443-b",
+      "family": "r55-repair-quote-train-1443",
+      "caseDigest": "7dbe99d30e75fca806024b5792013e845e990a5f1706f7b47f27f4469f5c1ce2",
+      "referenceDigest": "e401c884ed400ded5619452684a789c4f2603428c1774924ce50cd99eb743f80",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 53,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1444-a",
+      "family": "r55-repair-quote-train-1444",
+      "caseDigest": "9ed271ce69cf5139e1aafea651e5a84405225b0342a74c7ce2ba29c8a8e75d93",
+      "referenceDigest": "8432da46211c7252fdab30f75e6c2e0f7b24ba2cb791257ce13c100e02bc214e",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1444-b",
+      "family": "r55-repair-quote-train-1444",
+      "caseDigest": "3257ecad44aae1784aacde8937786d09adadb3934de3f280a552e4fcdc2f2d50",
+      "referenceDigest": "b1e92a92d85251e3ac77c1d5261716f2b3f5ae2cd28d6ed13ba86e297539dc5c",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 42,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1445-a",
+      "family": "r55-repair-quote-train-1445",
+      "caseDigest": "b51b54fb0925f67a7fd33f86856636640189af9255c361d75a69793093c517ae",
+      "referenceDigest": "cf1d28e883141cbda4a40a8e7322ad3fc00041a1fb50b97c54b3c758fe09da8e",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1445-b",
+      "family": "r55-repair-quote-train-1445",
+      "caseDigest": "bca35ec9bad47a35ca149732ec315202a49e70846d4ad935d29b408898bfabbd",
+      "referenceDigest": "fdaec57745e5a944949cfc5c5ea54cae00dfbac90f01115b002e373f1d851b41",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 58,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1446-a",
+      "family": "r55-repair-quote-train-1446",
+      "caseDigest": "408d4dc5d27b7b4e531115d0b73e18dcd077d131da9f58ad256603f176a94550",
+      "referenceDigest": "afd18d0d60aa0a3a45069c54b4a29af77379c44bc1dd1fd8be7c85450afe071c",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1446-b",
+      "family": "r55-repair-quote-train-1446",
+      "caseDigest": "fe80b4dc5d8788bd61498976c820e757763e36095eabe459d0aa0297b9da35db",
+      "referenceDigest": "915016da1d1361b891a59937005ef3c382acf71136cef9669e8158f985c2a59a",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 46,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1447-a",
+      "family": "r55-repair-quote-train-1447",
+      "caseDigest": "d7a655e6805449d234bb614bfe7e4ed5e97c4f0392818cfa80b13f9aad1882e2",
+      "referenceDigest": "0fe129c52c12a75e58bf206deb0410afc5df5396c72b6d1a7a6ec81cf16e49b8",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1447-b",
+      "family": "r55-repair-quote-train-1447",
+      "caseDigest": "415dbfba8feb516ad3ea58e9c7f1d7fdc31d716fb152a2fe181e5bb1c221b10b",
+      "referenceDigest": "2c8c35a50562ad09d19a02315810fe1de88430020e9fbf8500dd3335b7365f05",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 64,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1448-a",
+      "family": "r55-repair-quote-train-1448",
+      "caseDigest": "5eb6bf1fc6dde595c48986c56b31725798bdac839b1a6c69ba15660aba169296",
+      "referenceDigest": "324386daba5989c6c33480b8fca9463f992f5c411222d5f262dac542df84afa8",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1448-b",
+      "family": "r55-repair-quote-train-1448",
+      "caseDigest": "dd4d0567f7e50977c0dee77bfd2962cf80ca9a437ee83bd7f43f0b3fd5d9ab0a",
+      "referenceDigest": "4437c40749ba2a85a240cc6875f6fc73d435496e954e7d9d26b3a0e54e2eaf79",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 50,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1449-a",
+      "family": "r55-repair-quote-train-1449",
+      "caseDigest": "8f07513b0d4f9024d10e3dc5fe9031ac30b527332084e06b16bf0a69dfee73db",
+      "referenceDigest": "16c507116ded3c30c1a9a832161f8e5d0eef7dbf7d5be07979d616dcee14dd41",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1449-b",
+      "family": "r55-repair-quote-train-1449",
+      "caseDigest": "9c8e74986f4b3ab39542a209a71863ffa8df0a0ebe1e84cd493400c36ce82baa",
+      "referenceDigest": "e7ae4394b5b97bc3d3d338faff94a31db7c514663817e83534218734c68e0fba",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 67,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1450-a",
+      "family": "r55-repair-quote-train-1450",
+      "caseDigest": "035f2085c3334c19f84a99c0f41f088150610a9e34280049b27c834599fe551e",
+      "referenceDigest": "34a47fbee5a981f23efd89d267bd5330afade504be0e5ecd25869a886aca3e55",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1450-b",
+      "family": "r55-repair-quote-train-1450",
+      "caseDigest": "be6ba1d3b262fa4ae062cd7c41e843983be544ea97ca2421b59736baa3a910de",
+      "referenceDigest": "1e6d0cf4c3526b5615da97ff70961b956a07cf78fce9d93deb0f3820d9328489",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 54,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1451-a",
+      "family": "r55-repair-quote-train-1451",
+      "caseDigest": "07b65deb73d88735fc943e9b64baf3776afcd8807426d6fdd618c68b3b9a401f",
+      "referenceDigest": "8971fa9aebc06126d201b6cb128cd331347f8c2eaaca79631330d826313f5547",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1451-b",
+      "family": "r55-repair-quote-train-1451",
+      "caseDigest": "e572ab74d1d32788c4237100b8e165ac8d87e4e363d0347f34847d05d803f5b2",
+      "referenceDigest": "62d6c479ad587eaa4e554af9b677ab29d6059b69174c5a6e8b3dd1820238d85d",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 74,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1452-a",
+      "family": "r55-repair-quote-train-1452",
+      "caseDigest": "b59f61d071eda119f5bd3dc263f1408eeef5409f39240c156dc1cd14fd88e356",
+      "referenceDigest": "8d311e27aebe1ad77c7fd4fd266f49699d7e3a8b9ffd91d6f7dbf208bffc64a5",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1452-b",
+      "family": "r55-repair-quote-train-1452",
+      "caseDigest": "98114b8b1b63b0a3e077f9f90e896e2675a3b3410910205a3fb4fda0657b4b5c",
+      "referenceDigest": "bca3a201c991b55b790cec4ebb6a9b7ca139921048151a05b8d93c064a54f25b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 76,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1453-a",
+      "family": "r55-repair-quote-train-1453",
+      "caseDigest": "08e1eb00b0e835da728556d79c8b02ed5e9179177b98ba345c60b60ca8120835",
+      "referenceDigest": "fbf0a0f34786d5d9eee004de6661fe24a5a3c3ae32f4b9606b1d5652ce3a2f2a",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1453-b",
+      "family": "r55-repair-quote-train-1453",
+      "caseDigest": "d8827f1c8804d67bf91faadacd5d1ca97ac63148e2fb8047f814c97f92140128",
+      "referenceDigest": "c69127b9c59fed7388b32c6dfe8e6d419817cf7bac9fe1c10f1197a943f1c572",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 79,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1454-a",
+      "family": "r55-repair-quote-train-1454",
+      "caseDigest": "33887d372b52a61a8f16cdbce7217630738672485a0d329c9637f6fd7bbf139a",
+      "referenceDigest": "eaf0f1837ddb2d05507fe8197ec030332ef1efd9d75683c42e1d262638d2d12f",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1454-b",
+      "family": "r55-repair-quote-train-1454",
+      "caseDigest": "847448b334c128b8b72047ef3dc4920ce9692d35040d7b398722cc878a2c8b20",
+      "referenceDigest": "9199fec2829a45ddbd30ae42621938ecc224515eb06c3dbe9e896edc20c296a6",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 63,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1455-a",
+      "family": "r55-repair-quote-train-1455",
+      "caseDigest": "18966f14d24eae559276e2ba16c8d8b9e26d4830b005e95112ffd4b32103acac",
+      "referenceDigest": "7152e1009f1cafb7dd2a26b3d0de464462dac14ac2d91c7e11da230aeff33744",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1455-b",
+      "family": "r55-repair-quote-train-1455",
+      "caseDigest": "c2d4fd76c84e56e204c82e0b8aa185321ccf6a943670beb97080e4ed49314bcc",
+      "referenceDigest": "77bb1060b9c3927ca3ce9ad48eb4e3069984860aa7b7b0220ce67d6e83357eb4",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 2,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1456-a",
+      "family": "r55-repair-quote-train-1456",
+      "caseDigest": "6040021399cfafb397b81ac6256b38623072a0c8f2ecca30f7eba7cc870c08ab",
+      "referenceDigest": "e83774d869ed0fe08e8e5be01ed5d27624b9f87b6d0526ce9909d1b5f66cc8ee",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1456-b",
+      "family": "r55-repair-quote-train-1456",
+      "caseDigest": "17c6730c4e5317d14506edcce7973b489713e284b7606ccf6910c7ab955ef6fd",
+      "referenceDigest": "3dc41e45929a22013ebf34483933996291a39f503eecaefb7bdd4bc862a6e652",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 105,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1457-a",
+      "family": "r55-repair-quote-train-1457",
+      "caseDigest": "62f3f523a2cda7560cd1e94d0273320cf3238bca006b250682db36823ffef6f0",
+      "referenceDigest": "6466f467134dd179860306b647f3d59a7d26d33353ca6fb5898792d94df20aba",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 3,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1457-b",
+      "family": "r55-repair-quote-train-1457",
+      "caseDigest": "82a186fd550647d5982f426cbfd0822688d24a4bdfb935ac0f9286266311950f",
+      "referenceDigest": "71c2476a05b37e29f36ad52668234873a8475ffab95b30525078fab2efeff123",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1458-a",
+      "family": "r55-repair-quote-train-1458",
+      "caseDigest": "427d26ea8ca96f9a1b46b3905217c5f0a2e2534422ba3256eb01c6aadfab10b0",
+      "referenceDigest": "1e8e96d85e253564a70aa409706a2cb759c68dc2e967f973e5a1ab8b519ac701",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 69,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1458-b",
+      "family": "r55-repair-quote-train-1458",
+      "caseDigest": "0ed5afba95e4e1056bea67fdfc055f5e7bf84d9f51905bf7e8a1c1d19a65cebe",
+      "referenceDigest": "18549e26be0e38085c6bc3fa7cf0281325d208cadc9cdda15123b89a783f9549",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1459-a",
+      "family": "r55-repair-quote-train-1459",
+      "caseDigest": "58d80abced2aa13348afae2a9d11ff223052f45a03f143e860ed7ef49899774a",
+      "referenceDigest": "7eacc00bf15a637ddaf9de0683a6ab0b0f4210ac9b1bc4a017864d81e1379303",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1459-b",
+      "family": "r55-repair-quote-train-1459",
+      "caseDigest": "75a2933dbad686de2faeea690288dc4e09c54dddb3ec7ea49d5280e092359bb9",
+      "referenceDigest": "bcdfcc4fc1ac3e5fecbf48d672fcf253077c6117ba8e83021d99811cbcdd8963",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1460-a",
+      "family": "r55-repair-quote-train-1460",
+      "caseDigest": "0d4a2d9147f5cb2cbf6533e549fe3911e5f39b740815833177a7925078bb19f0",
+      "referenceDigest": "7cc00221030fcaaa99e9cec791e52cf07953d181a8f185fc1333bf6e0b201557",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1460-b",
+      "family": "r55-repair-quote-train-1460",
+      "caseDigest": "9246228147459af9e204f612c0c371962c376f395c40e91f753a9a9cb7cf35bd",
+      "referenceDigest": "f96f058959c2258bb24c0b916b133208aa32e828cbf5c1bf81f72240b6264fa9",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1461-a",
+      "family": "r55-repair-quote-train-1461",
+      "caseDigest": "4b3a9e857652cff9e739b0a58a1062943382aa17bd00413a092a5746f8ad100a",
+      "referenceDigest": "b2e53c57c24576a5e4ae9dd6dce4830dcbdfa720add2608b68252068678c0634",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 75,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1461-b",
+      "family": "r55-repair-quote-train-1461",
+      "caseDigest": "0a2ad8fd59baddb5f0ba116428e884b3f07b93d349680013f583d8898f304f1e",
+      "referenceDigest": "da5a6400b11d39aac409e3ede3b138544abb2be105a3b958c9cf8ae345062cbf",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 116,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1462-a",
+      "family": "r55-repair-quote-train-1462",
+      "caseDigest": "1746ea53a2c7a605509b05ee2aa58e8a37beca0534cac86f2646b10c0d5fa466",
+      "referenceDigest": "ce7a7c6a3fc66ee2471655a179ae3b5022d158e80e7cecbb04181e3acac2c3d7",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 10,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1462-b",
+      "family": "r55-repair-quote-train-1462",
+      "caseDigest": "b93073da1d27b4e117301f28914b859a74f57e507901f19e9355b711dfbb197d",
+      "referenceDigest": "32006cbb4ce40182a2fc001782f03ecf18cb5df6d78147f31049312315ec743b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 5,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1463-a",
+      "family": "r55-repair-quote-train-1463",
+      "caseDigest": "8f5b500341ead64d1f50e6d7c20eea1206f83d4c8d2013a6ef64cdbd392d5f15",
+      "referenceDigest": "b22eaa6432ab3419e4ddec8623cbfa6480fec79ca01b5d94c829babf36beb14a",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1463-b",
+      "family": "r55-repair-quote-train-1463",
+      "caseDigest": "f939c2aa632e5b7392cdb2062648ad401008c1a54826955c3498a4d58a93af90",
+      "referenceDigest": "425fa0c5c324e2d7f03dcb2cc69f620c388e199fd870452b0bbe87a8fbc18799",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1464-a",
+      "family": "r55-repair-quote-train-1464",
+      "caseDigest": "583f0157e79fba5e386e8ce71b4b4a1c5cf125237cb451650038b9f5d949e299",
+      "referenceDigest": "34aeccaaa0c53130c3406767002f9c5b5978a387a9c6449f716b9807e7e79ed1",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1464-b",
+      "family": "r55-repair-quote-train-1464",
+      "caseDigest": "23035aa5a31f4332478c996f1782b6e66284be3c1c78bb6ed234349161b45c0c",
+      "referenceDigest": "04bef37835f28430556a65cdc34abaa49cf8025c2e99414f5f9e7d8e8259a9b8",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1465-a",
+      "family": "r55-repair-quote-train-1465",
+      "caseDigest": "7bf407661ab9d3a02e2da15a6615b76a0b1beb7fe6ed8837608f6851890950e2",
+      "referenceDigest": "88d88fe9cbd08391f9bfd40ef5a14098971f5b6c7c5e35129163b72ddbe27810",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1465-b",
+      "family": "r55-repair-quote-train-1465",
+      "caseDigest": "3f6822620bfcdf0e0fd1fae4e81539ccdbf2d11bc36055bc673d6d2e25b7fbbf",
+      "referenceDigest": "ffda9da5bd9b5b96efa4d4ff13c14cc28bb134c58bd208766ae288596b1f9074",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1466-a",
+      "family": "r55-repair-quote-train-1466",
+      "caseDigest": "111db179009f199f57274d691de0a930fc1f07dca2d16d2b28b57e90d4310831",
+      "referenceDigest": "0ecb8c0fc6e71ae3146368ce2c9c6b8a3c7c88d91c4d449e40d6f8ba41fd66bb",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1466-b",
+      "family": "r55-repair-quote-train-1466",
+      "caseDigest": "41e7cdaba924b215ff0dd41c11893737300355fbfdcb41d79f3ebe730927ff05",
+      "referenceDigest": "34fd9ccedbb819b73bbc450ef30361243689e858893a0f461e7478d04f20449b",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1467-a",
+      "family": "r55-repair-quote-train-1467",
+      "caseDigest": "f655e823136075149137ad94d98a7cf84c0724c4572aad2f6359777f52883a39",
+      "referenceDigest": "2b955d37fc7dea17d13376d9eb7b118be092018001c204a37d5d91c2176ff8d8",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1467-b",
+      "family": "r55-repair-quote-train-1467",
+      "caseDigest": "c9a933eea06d003de0efcfb2768cbac90818c1792e062bbee363b4da4309ca0c",
+      "referenceDigest": "f8c4f50f840cd384935e265ae61e877821c1e18c6a5dd5cd9cf58fc0dcc1834c",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1468-a",
+      "family": "r55-repair-quote-train-1468",
+      "caseDigest": "6f5bef548d216b5cdd59bad265d36cdf3534a5835bc065a02e66b3e2c107b76d",
+      "referenceDigest": "4d82fabccb3e2b1416fac83d8d37912aa19c4fb3b309d994be8ea34d1738d1a0",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1468-b",
+      "family": "r55-repair-quote-train-1468",
+      "caseDigest": "bd8d19f7ccf518ac73c468c273bbe7533f0bcd4640cea77f5e568d26ae588295",
+      "referenceDigest": "31edbabf611e85a22891db17de590926a690e2de6469f19c8bb269844b7c3855",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1469-a",
+      "family": "r55-repair-quote-train-1469",
+      "caseDigest": "ccb2b1c9ecded4754c97fca53aa5f9c0caeb521200a11365c6e51c6bf98e5b15",
+      "referenceDigest": "825daef495e68f4c21338eb1c213c5535016a1ecb6fcaa14d77143a3f3ec6d78",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1469-b",
+      "family": "r55-repair-quote-train-1469",
+      "caseDigest": "d872155b06fb472affa754aa8eaba5fbe7544f1d7c5df7aa166045563fd8de9a",
+      "referenceDigest": "75de80ee8cd51bfcd51f88d711255691a5b5b98f19e477b6c7518df48bc90ec1",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1470-a",
+      "family": "r55-repair-quote-train-1470",
+      "caseDigest": "10c0e10e0f912cc2bbf25fd10f48bbf5fdc0dde8d3048ba93c51fe7b89eafea9",
+      "referenceDigest": "c05dc43857e379e827bfa5e6c88b4af1db00a4bab24425824e429071e7e91e31",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1470-b",
+      "family": "r55-repair-quote-train-1470",
+      "caseDigest": "89ab9d0536f17a82b0b27b1df8c83ab596c2669de06215d8cd0d50d9755bc22c",
+      "referenceDigest": "880f221ce7065cda964af86771e753f732cf9742f03304e1093566f2919ff530",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1471-a",
+      "family": "r55-repair-quote-train-1471",
+      "caseDigest": "1fc04ab9cef707c8f8d0d4ebfc28b3e45329d4461905de426a535caec05e6696",
+      "referenceDigest": "10e3001165999aab07e599bb93d5fed71f855a78ee46f2dc803c1ea966d1fa92",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1471-b",
+      "family": "r55-repair-quote-train-1471",
+      "caseDigest": "f10d97fa040314961e2cdc484b28564ea2a424f7b0cb2389c13a05f49caac73f",
+      "referenceDigest": "ffb3b943361eb15cccf48a75fe076c80699959a2ce9a9273183e468fe981b03e",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1472-a",
+      "family": "r55-repair-quote-train-1472",
+      "caseDigest": "be7737848b104451503030671b70398129c74046eca5c9732eae6cc1ef45b994",
+      "referenceDigest": "501e21f4f22414c2fe6b1a881781d814809db8911642f6e5ec9688a367eb859d",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1472-b",
+      "family": "r55-repair-quote-train-1472",
+      "caseDigest": "ecb17ccbdc032b34e19d64f47033daddb44b8b0f4b42ac2b6d0452d438c72d3e",
+      "referenceDigest": "d713bb261123a11a07bde93ed8221a0b1b879ecc40b0cc6f9f22af26c680ba5a",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1473-a",
+      "family": "r55-repair-quote-train-1473",
+      "caseDigest": "bebbc230c1bf38e55b3920e711fb517f1f48ba52d2b3d6a06341e3ab33b8103f",
+      "referenceDigest": "b91e5f3d3e32b6d9f607eb0808365c8d2fd9f95d4d259032f6d70184ed9b60eb",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1473-b",
+      "family": "r55-repair-quote-train-1473",
+      "caseDigest": "4b764ebd5f6a9aaf4b7ec1beea299c6ee3eb0ad3df4685ac956bf8b8b1940a29",
+      "referenceDigest": "2ffc34ffba6fb12da6bdd8c6e3a2732b15b11586493b497161ed7e62ef89fb51",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 101,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1474-a",
+      "family": "r55-repair-quote-train-1474",
+      "caseDigest": "078d3f5beadf1816a36ad48a9cc983c33544720f140f3e97eee6ca8d271a6ef9",
+      "referenceDigest": "e211006418e5fbd7b545e95ed692f4913c0bf70ea5e85d5fc85454ba4d6f223a",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1474-b",
+      "family": "r55-repair-quote-train-1474",
+      "caseDigest": "e873d433d108d2f3cb1413e9a4bc72f835fad9f3767613e150a936156727021f",
+      "referenceDigest": "8d11a2510a573cf9a202f4d937f41c879e8944ca963c5569e6e483169418017b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 36,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1475-a",
+      "family": "r55-repair-quote-train-1475",
+      "caseDigest": "77f1b0841b1e9649765f2de4c5ad333b9291fd041807f2ff5917af0b535c6402",
+      "referenceDigest": "394d67b2f8ad6aee770853fec733608dfe7a0f8c79b00a70d062cb7c6117ddb8",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1475-b",
+      "family": "r55-repair-quote-train-1475",
+      "caseDigest": "92fea8f9b20941d067bc807a68ec275730ddd30685142673e970f86c97049da0",
+      "referenceDigest": "500a630187e29ff84ce6dbbcddc06d552427e19847c60d6458137effdc864bb3",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 108,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1476-a",
+      "family": "r55-repair-quote-train-1476",
+      "caseDigest": "6e1819c614f9575f0d6996b3edd37e176d9299e729a7ca1261a2380980f1d884",
+      "referenceDigest": "4e60d535d91764c278f526d69d757eaef73d8f3d1848df861215c0f506ad287b",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1476-b",
+      "family": "r55-repair-quote-train-1476",
+      "caseDigest": "be06e7e7d06ad08e9cb11a98c4456c7af6aa83333af3405be1b1f4f6b932dfc8",
+      "referenceDigest": "7e1d7c3ca42d59cfb79c988ecc4f728e265a5c9d9d6568c751a9917eeb9d83fd",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 39,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1477-a",
+      "family": "r55-repair-quote-train-1477",
+      "caseDigest": "7f3b579d4a88b2b477f31b3cbe92760dbfba8d88877333b80f51efbf87394c40",
+      "referenceDigest": "deb179b2df09025d9aa2a7e23106c2eff5c84d1dfc1af609142a4d8d5b2343cc",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 108,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1477-b",
+      "family": "r55-repair-quote-train-1477",
+      "caseDigest": "08d6c41da9b9a5158d44a78b9fb44ce6fbc9c94c38ab836db4ac273abc51e34c",
+      "referenceDigest": "f307d6043fb63b30cf171eb2b775785e0c2d9c7b24f2dff8dc38c1b0702a1069",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 113,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1478-a",
+      "family": "r55-repair-quote-train-1478",
+      "caseDigest": "533f75decb0de349460ba8a4752bca3c9cf305b1441ab5d1455ebce6a1927a3b",
+      "referenceDigest": "8b3789339ba15af1a0cd5b8e26eb9ac84345a18daa208171f681fa75464cdbcb",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 43,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1478-b",
+      "family": "r55-repair-quote-train-1478",
+      "caseDigest": "767c2d0d68aefdb5ed603ea15c5e04a92578bc456dac475b5c6fe16191de1ea3",
+      "referenceDigest": "ade2a20c8643e40dfce5571217cc6875000c08b564999ea36b4f08955ace0800",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 43,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1479-a",
+      "family": "r55-repair-quote-train-1479",
+      "caseDigest": "75d4ec9089424b55f2d42692c66007a56176de27f1c3306a14247730d9289654",
+      "referenceDigest": "25afabf00c2285295baed05b55a75961b970bb9d43dee97f9d12dba62835589d",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1479-b",
+      "family": "r55-repair-quote-train-1479",
+      "caseDigest": "fd1e6aa4018b55321f0b457070840a6a22d8f10fbbbca6b71d9e2a5e7c891ef3",
+      "referenceDigest": "d80a67f739c62f2802588d3fd8b3b9e8c9926135414e47154404d267a9a7f035",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1480-a",
+      "family": "r55-repair-quote-train-1480",
+      "caseDigest": "311b5f8a29b5ebaf89d21c5f0eadb502f823b32693cdb5e7f91fda4b0b5442c2",
+      "referenceDigest": "566b7a9bdc6b9f428b7777b689ba3b416c2a0c369e6c8d9b641c8208d020ebdc",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1480-b",
+      "family": "r55-repair-quote-train-1480",
+      "caseDigest": "d15078e7977de966a917a1bf9d98355ce6d5ffb186f43d0a34cc3c0ec88d8baf",
+      "referenceDigest": "1b55ea3a305b10e61c2602f9e5e5b839d89ac4bccc23652d9e1accb0c1f48566",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1481-a",
+      "family": "r55-repair-quote-train-1481",
+      "caseDigest": "e44e662253b59dd94597b11c04eff1e38790bf508848e9843390f2a0e4ea3349",
+      "referenceDigest": "66f6562261044395df27f9b2e04fe2a72b41f1c7c3f296a14d5da67561c067f7",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 42,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1481-b",
+      "family": "r55-repair-quote-train-1481",
+      "caseDigest": "69cdca2dc3c3d300ecd5fea7c316d109dca6fbe6d06a0144bd9d70b2b500c094",
+      "referenceDigest": "84ac25d1a5c00c2d70c638c920252b585af526c9e00be5d557ec42efc472610f",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1482-a",
+      "family": "r55-repair-quote-train-1482",
+      "caseDigest": "c636763aaa978a178f886656e0c8bafdff4e2e22b35f1c59e95640d3da592458",
+      "referenceDigest": "8a20081925812a7d9dbb509f3c605d5d04d99210f53d728f87c88597d4b01e74",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 32,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1482-b",
+      "family": "r55-repair-quote-train-1482",
+      "caseDigest": "b9a21bff932678b5d81bcd81bac3b829f92d6f8c4af1bbc778b96a13c5db2c0e",
+      "referenceDigest": "45b425c686c6a8b6e89b50b02a0f3932eb1e1c339c69f31311f9cd8139133709",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1483-a",
+      "family": "r55-repair-quote-train-1483",
+      "caseDigest": "af8f44871099be7d42f7dd8b9fdf579019d22a0eec93ee2c86539af51e88f7b5",
+      "referenceDigest": "1c60efc7971663bf22c21032eeab14838a8d72259dddd6ab6f91aa9d466319a6",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1483-b",
+      "family": "r55-repair-quote-train-1483",
+      "caseDigest": "6818646cd8a78b3b38ab458ef27c29a8e31271587f505f1e2cefa47b99fcbd64",
+      "referenceDigest": "0198d9dbe7990f858e2c1471a42b96992881204acaf28cf9358568c058ba7a03",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 55,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1484-a",
+      "family": "r55-repair-quote-train-1484",
+      "caseDigest": "8ca1b274b68737fed37706a10392c75349e9259c7dc6cc9244b5e9e7a9bb7515",
+      "referenceDigest": "8213c19aa6c4252ba1984d781a334fa32cb721264ca87a815bf6273740d14d34",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1484-b",
+      "family": "r55-repair-quote-train-1484",
+      "caseDigest": "8cf870dc91aaac2b1cf8c77a2d08a678ada66006932accbf48f201c9bbeed4c1",
+      "referenceDigest": "2098b0dd6247b40ba85e75ab4c19382d112ca8a5d55dafc1f30126e1e2133d21",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 3,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1485-a",
+      "family": "r55-repair-quote-train-1485",
+      "caseDigest": "5e788903dc519e8fa4b6bf47820355dec76567e644170d292ce0062b9d08e08d",
+      "referenceDigest": "c4822195d37b4db6cc97c38d6736be83782c9616fc938b468f15eb07e192551a",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1485-b",
+      "family": "r55-repair-quote-train-1485",
+      "caseDigest": "91f9baecae471a151004de1538ea1a281114505c4eee3b7e4ca5e7acbf8fdb5e",
+      "referenceDigest": "11e8072bbd48d5daab13046f090f3b03b5ec940654c8f23bb2412b7e03bac303",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 60,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1486-a",
+      "family": "r55-repair-quote-train-1486",
+      "caseDigest": "f337432a53109200599fe00857300ce9c268a28b92087092762970f02f990fbd",
+      "referenceDigest": "e194a9706269b89d7fe6523d0c1ee65967d846cd31f51fa39f910b18db26433b",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1486-b",
+      "family": "r55-repair-quote-train-1486",
+      "caseDigest": "f66ec030369bd86931fd5ad6b0e5a0f550d514be61575ed257bffdbd8e09a7ed",
+      "referenceDigest": "709d661e4db18e1664e27c4ce0fe1641147cf351344687b826b2b93df9d1946b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 7,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1487-a",
+      "family": "r55-repair-quote-train-1487",
+      "caseDigest": "851c9f6e64797c427bece4c4f5f6fa8659b5c9f9ca3642f14dc89b2670d89603",
+      "referenceDigest": "82ffb8911e2724c49ad8289b5f91ac3e7c2883e01f6cb6376e2da999fa15578a",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1487-b",
+      "family": "r55-repair-quote-train-1487",
+      "caseDigest": "8812423516b628ae6bf4843f21c7d1b83ff830bc1cf477503a8d54f712cfa885",
+      "referenceDigest": "3d83354532e7e4b4e351dab5824ed3d5aecc645e3a54affc2c1405eae15f587a",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 63,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1488-a",
+      "family": "r55-repair-quote-train-1488",
+      "caseDigest": "d3c870a68834c4ce9743c7fec72391dc26b592c1353648825c07352ff4851302",
+      "referenceDigest": "4b3b7ed894b35804c9f033f0809a4d5f5de95fb5aa461c201c6e99294a3ee31b",
+      "actualResult": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1488-b",
+      "family": "r55-repair-quote-train-1488",
+      "caseDigest": "361d3ab7741964b52bb74480e8bd40da29a92d97a163df91a942f9cba678abdc",
+      "referenceDigest": "1042027f5af976bcc52b11b369ae19fa1591b8981dcf18da26c09e383205f85d",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 12,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1489-a",
+      "family": "r55-repair-quote-train-1489",
+      "caseDigest": "43854aecb2b178a2b7cd27c003133cfed98da14b4a11fca677b44029c6ecfedb",
+      "referenceDigest": "0b2cafbf5308553fd7668040cfee390c94d5ea03834f317b26519842e15da808",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1489-b",
+      "family": "r55-repair-quote-train-1489",
+      "caseDigest": "67773d2cf65a764370dd7deabb94d5a9a418511800426003642fc79040fb2870",
+      "referenceDigest": "509cef70054b0df263cc846090e8dc43024ba7945f0a3ef4c3df9ca9425e36e8",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 68,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1490-a",
+      "family": "r55-repair-quote-train-1490",
+      "caseDigest": "c44305d56f2c1e389978f47cc13b3ec20e94d57204ae075087c9d25530579fac",
+      "referenceDigest": "720f8a919a3beed9111ec63aa9d61e8ea394174f0cc9937cebdfc3015fef3334",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1490-b",
+      "family": "r55-repair-quote-train-1490",
+      "caseDigest": "adb3005b720b808937289ac26122c62a20dd3a36355568162761bb8e137b726a",
+      "referenceDigest": "0ee09e27f8bbd30bc32612e47263e5a1c0f206d4eb026eac466e202eed78d837",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 15,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1491-a",
+      "family": "r55-repair-quote-train-1491",
+      "caseDigest": "7006a7b5c37374cc55dea7b2ccac8c36f3338b2b1046fd7bdd71060421511aa1",
+      "referenceDigest": "7a13560b3d69904e6be4073c11c42ea8db9966a0f6ec3a1795a15b363834cb07",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1491-b",
+      "family": "r55-repair-quote-train-1491",
+      "caseDigest": "49fe1a08342cdf9cd6e4cb742ddbefd07d5cbe6165d21d6d8633342f1f3ff97c",
+      "referenceDigest": "d3dba5f8793c655bbfd4a4ded380323b8a5da200ed02327d9a6b7177d0647075",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 77,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1492-a",
+      "family": "r55-repair-quote-train-1492",
+      "caseDigest": "c492c22054eae3067ee88277d840fa0d3a62f08f133d998d57571ff998765f33",
+      "referenceDigest": "dc7613acd8b6878f5432b6a6edf3a479472dcb72d8a397c19cbfb555175ad8b9",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1492-b",
+      "family": "r55-repair-quote-train-1492",
+      "caseDigest": "3208c932f6264666b6f034133f1d4c6f97f6b7f3ad6457d1494c1242bd04d22a",
+      "referenceDigest": "f85888f6ff2a3535c197faa47aeb55e940c7acb87bc7891ab4be8163df6c0438",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 79,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1493-a",
+      "family": "r55-repair-quote-train-1493",
+      "caseDigest": "48dec961aa06a3f61ac4e6ab9e353b3f5919890d1520cc4ffbeca29d2aaa6a4f",
+      "referenceDigest": "cd82095d5a7f54443bb96cd29635c7e4c23c9bc566dd32239b82ed9fd2939f7d",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1493-b",
+      "family": "r55-repair-quote-train-1493",
+      "caseDigest": "7affa35ebdac2dc5fd34570f417a97a92cb5960214e872af905b172e10c3aae3",
+      "referenceDigest": "362c5ca1525a8614185e7b733b1b2af4dcc0854997d5106f51c035e3385f53ee",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 78,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1494-a",
+      "family": "r55-repair-quote-train-1494",
+      "caseDigest": "afb3b12e35ca356708b6ba178cad6447162d24565b70f1eabd2bfc608c79ddfb",
+      "referenceDigest": "7c95f2591a616a2f0a10e9cec12520ffa80d06c72367959cef523eef5344865f",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1494-b",
+      "family": "r55-repair-quote-train-1494",
+      "caseDigest": "eb6853682be16f5cd62a97fadd26917e16d1188668c5960cc808575fc342d52a",
+      "referenceDigest": "88ba7cc2c703d7c648654fda056f239399039faf192118d6e179b0f074937ecf",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 24,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1495-a",
+      "family": "r55-repair-quote-train-1495",
+      "caseDigest": "92f06b3bfb0ec11c12c99178eacfde201e232fb98b7ed9ebf387337ce4d40ab0",
+      "referenceDigest": "c5555f52b1ee2802ce059d2a67d53109b95e62a918628dc99e85bede93774f1a",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1495-b",
+      "family": "r55-repair-quote-train-1495",
+      "caseDigest": "e3b2a54a7560af27f15fb3fea1e7795c9ade6d51a9d1bfc5d9df507be4147872",
+      "referenceDigest": "78a90b95ac53811f5cc990dbba5a6f589d505e8316844854411abafc53041a2b",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 3,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1496-a",
+      "family": "r55-repair-quote-train-1496",
+      "caseDigest": "21e0556cdba3b93d086f01da4fb8bbe9d7463e619370c99c07199242ff3df029",
+      "referenceDigest": "eebfe0f854bd9d63f054f65564aa30b8b0a466e98c2391f4f5c9238ac50490fb",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1496-b",
+      "family": "r55-repair-quote-train-1496",
+      "caseDigest": "7d2a77ae4ce46cd5c4c4c8969ef49a11ab71f12fd9300d4e2338d974250c330e",
+      "referenceDigest": "772edfbb7b1030a2285ac3b9d956b19f36388f5fbab2798b44dc6fd260f0c170",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 61,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1497-a",
+      "family": "r55-repair-quote-train-1497",
+      "caseDigest": "e07c39cf1f83d826a71d2c0dcbe8e6c6f384cf5ad90855f717817d07fbd2aa89",
+      "referenceDigest": "68142ff6193c989b07c4356f26ea1edc2d0d8f98ade10f0af12ccea9600bad16",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 3,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1497-b",
+      "family": "r55-repair-quote-train-1497",
+      "caseDigest": "ff61c8e75a99ec11a89621cc3433c65f36bb24b0e66efe7e23603a6918b5404b",
+      "referenceDigest": "00bc0367a882b39fc8139883e18467a8d38c0a6ea58c91edaf287e3b29d1e7aa",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1498-a",
+      "family": "r55-repair-quote-train-1498",
+      "caseDigest": "c9fc9bb2071dcd150da799340ee15c8c44106ad61f0b36bd0265bdb94c687224",
+      "referenceDigest": "39b8e7b0c9aa57376eeff8d7a2d28abd3956195eb710cd9ebba4964176d7316d",
+      "actualResult": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-b",
+          "quote": 30,
+          "ceiling": 120,
+          "approved": true,
+          "ruleId": "b-brake"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1498-b",
+      "family": "r55-repair-quote-train-1498",
+      "caseDigest": "1b2d0ac947489680410491b30172a2260615c8efdcb9e248689dc07f3cad83c9",
+      "referenceDigest": "c2d293b0ade225db03c226e16ad68b500dc386b91b3bffc7654d348a9c3bfebc",
+      "actualResult": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1499-a",
+      "family": "r55-repair-quote-train-1499",
+      "caseDigest": "208fd9f507faed272518cf2541b622b0a8ef3e8cfaf2685e97fa9764cc56a5e0",
+      "referenceDigest": "152533a5f55b69971b0dd947f58e1b3021bec9dc77e7f0b7a8a8c5729226e89b",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1499-b",
+      "family": "r55-repair-quote-train-1499",
+      "caseDigest": "f9459ece0f7051acd1fdabb5c30f531780b2e3b8c93f356e3acff859836ced87",
+      "referenceDigest": "5bb0aa0d937111394b1bbeef56948e81d54eb307bf63e094e5f24b8e773e38f5",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1500-a",
+      "family": "r55-repair-quote-train-1500",
+      "caseDigest": "6c150e118b2f47905305b19adc3d9512019ba27a420147d0416e4c8b355b910f",
+      "referenceDigest": "a906af0801901f7f4cf000e5a4b52615d7e2ca078fdd71187a9fc8b1ba5565f4",
+      "actualResult": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    },
+    {
+      "id": "r55-repair-quote-train-1500-b",
+      "family": "r55-repair-quote-train-1500",
+      "caseDigest": "d7a93993d24e2c9c3b2ecc60a2cb796d7a4ba845afc0d60a811945e361b7feed",
+      "referenceDigest": "adb50e8b2ecf6d1c5c18a83f45f922879bc006d87eecd1d193608bba7668c680",
+      "actualResult": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "comparison": "MATCH",
+      "inputUnchanged": true,
+      "error": null
+    }
+  ],
+  "admitted": 0,
+  "dispatch": false,
+  "heldout": "NOT_READ"
+}
