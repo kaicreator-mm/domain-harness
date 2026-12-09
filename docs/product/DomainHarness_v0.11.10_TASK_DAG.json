@@ -14661,6 +14661,30 @@
             "heldout": "NOT_READ",
             "limits": "Retrospective rules authored after inspecting known source patterns and annotations; not a split seal, independent generalization test, causal residual proof or runtime authority. NONE candidates remain author-only.",
             "next": "Preserve accepted labels; independent review only new NONE candidates and establish genuinely complementary provenance-separated contrasts before any causal fit gate."
+          },
+          "polarityQAReturnAudit": {
+            "status": "BYTE_AND_SOURCE_BOUND_CANDIDATE_SEMANTIC_HOLD",
+            "sourceHead": "6bce9f0108474257ae531b713fd27ef14cfc7a74",
+            "executionJob": "job_01M9CP48BP00AZSJE2A84H81YV",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/polarity-qa-return-audit-result.json",
+            "receiptSHA256": "4bd97e3df433122659b177901700fd18595b6f9c33fa010812653bcd51621ad5",
+            "sourceBatches": 6,
+            "sourceFamilies": 1350,
+            "sourceCases": 2700,
+            "holdFamiliesBound": 92,
+            "holdCasesBound": 184,
+            "exactSpans": 978,
+            "uncertainMetaOnly": 158,
+            "compoundAuthorizationOpposeLabels": 156,
+            "matrixDomainsByteVerified": 12,
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "fitUpdates": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Retain all existing holds and accepted 866 labels. Quarantine external labels; compare claim and segmentation contracts, not raw label totals. Review remaining actual TRAIN-QA-01 deliverables separately; prioritize genuine complementary source mechanisms and provenance. No automatic relabeling or fit."
           }
         },
         "repair-quote": {
