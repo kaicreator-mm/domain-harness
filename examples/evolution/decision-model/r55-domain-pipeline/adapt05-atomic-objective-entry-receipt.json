@@ -1,0 +1,153 @@
+{
+  "schema": "dh-r55-adapt05-atomic-objective-entry/v1",
+  "status": "ACTUAL_ATOMIC_TOKEN_BOUNDARY_AND_TRAIN_DIAGNOSTIC_COMPLETE_FIT_PENDING",
+  "sourceHead": "e8ee0d7002b9672a496c9557b5a0561657c37c25",
+  "frozenHead": "02e93a3bc546dfbce8c53a52f8ec500f1e44b22f",
+  "frozenTree": "26dc0b5452fa7e162726bc0aeaeda71f117b12f2",
+  "protocolSHA256": "cba4106ca8a19bdc1148fa1618e355e3a36088d89162f1eb3eb91b5a8142ade9",
+  "actualJob": "job_01M9D7NF2D00JYWHKSWT142Q9M",
+  "objectiveTestAndArchiveJob": "job_01M9D7RCVY006NBJWQ1P80XVFR",
+  "actual": {
+    "schema": "dh-r55-adapt05-atomic-diagnostic/v1",
+    "status": "ACTUAL_TRAIN_ONLY_ATOMIC_JOINT_DIAGNOSTIC_NOT_QUALIFIED",
+    "protocolSHA256": "cba4106ca8a19bdc1148fa1618e355e3a36088d89162f1eb3eb91b5a8142ade9",
+    "journalSHA256": "50d39e7c6cdddfe245fd8fae6d57aa5fc75251a4e9781ac54e1d8adb34d396a1",
+    "chainHead": "741e12b898dc3c07d383b6df1b1871d6ce44359ccd67d2aac0f424dbdd325b82",
+    "spent": {
+      "endpointCalls": 224,
+      "modelCalls": 32,
+      "completionTokens": 1472,
+      "promptTokens": 13742,
+      "exposures": 32
+    },
+    "gpu": {
+      "wallSeconds": 9.505370982005843,
+      "peakMiB": 2229,
+      "finalMiB": 0
+    },
+    "responses": 32,
+    "validOutputs": 32,
+    "stop": null,
+    "boundary": {
+      "rows": 24,
+      "singleDistinct": 24,
+      "prefixExact": 96,
+      "singleToken": 96
+    },
+    "labelTokenIds": {
+      "S": [
+        72
+      ],
+      "O": [
+        68
+      ],
+      "I": [
+        62
+      ],
+      "U": [
+        74
+      ]
+    },
+    "metrics": {
+      "atomic": {
+        "positions": 24,
+        "valid": 24,
+        "matched": 9,
+        "STotal": 8,
+        "SMatched": 6,
+        "OTotal": 8,
+        "OMatched": 2,
+        "ITotal": 8,
+        "IMatched": 1
+      },
+      "joint": {
+        "positions": 24,
+        "valid": 24,
+        "matched": 6,
+        "STotal": 8,
+        "SMatched": 2,
+        "OTotal": 8,
+        "OMatched": 0,
+        "ITotal": 8,
+        "IMatched": 4
+      }
+    },
+    "confusion": {
+      "atomic": {
+        "S->S": 6,
+        "O->O": 2,
+        "I->S": 6,
+        "S->I": 1,
+        "I->I": 1,
+        "O->I": 3,
+        "O->S": 3,
+        "S->U": 1,
+        "I->U": 1
+      },
+      "joint": {
+        "S->S": 2,
+        "O->I": 2,
+        "I->O": 4,
+        "S->O": 5,
+        "O->S": 6,
+        "S->I": 1,
+        "I->I": 4
+      }
+    },
+    "paired": {
+      "repaired": 8,
+      "introduced": 5,
+      "changed": 20
+    },
+    "fitUpdates": 0,
+    "admitted": 0,
+    "evaluationLabelsRead": false,
+    "limits": "Same eight previously accepted training expressions and 24 preselected balanced coordinates; no independent generalization or parameter effect. Atomic prompt changes visible claim count and output schema, not isolated tokenization effect. Native prefix probes exclude EOG and do not prove teacher-forced capture parity. Class-balanced weights candidate, not actual training or measured business cost."
+  },
+  "candidateSupervision": {
+    "rows": 1920,
+    "sourceExpressions": 64,
+    "counts": {
+      "I": 1688,
+      "S": 64,
+      "O": 168,
+      "U": 0
+    },
+    "weights": {
+      "I": 0.3791469194312796,
+      "S": 10.0,
+      "O": 3.8095238095238093
+    },
+    "scope": "Equal total weight per observed class. Not calibrated business costs, no invented U target. All rows train-only."
+  },
+  "objective": {
+    "testsPassed": 6,
+    "testsTotal": 6,
+    "loss": "Weighted four-label conditional cross entropy plus optional explicit expected error cost; stable softmax and finite difference gradients verified. No full-vocab or adapter fit in this turn.",
+    "costMatrix": "UNSET",
+    "sourceSHA256": "3ee29af0582c2a6a6a08aa02cde942faf32ab6235818a8cf951b956a7d617038"
+  },
+  "files": {
+    "adapt05-atomic-actual/admission.json": "213ba19c8f8f7eb22e1a474bec506f2a8ae8fc44e2af3b34c2a570ff649e6cfa",
+    "adapt05-atomic-actual/args.json": "83fe5f2bdc09d77a19ea9f91f03609c168ba4d40aba9ba368ebe0f0213a5ca87",
+    "adapt05-atomic-actual/atomic-actual.jsonl": "50d39e7c6cdddfe245fd8fae6d57aa5fc75251a4e9781ac54e1d8adb34d396a1",
+    "adapt05-atomic-actual/gpu-receipt.json": "f36bac9562ce4638e32de9c4d5ca7aa271a31f0c6b1f44bd460aad1c438bb9d6",
+    "adapt05-atomic-actual/gpu.csv": "c94b1c987f307e6b6f1cfd6918a36fc3968a939c09b72320f08df3f05d450e31",
+    "adapt05-atomic-actual/local-run-receipt.json": "2bba3336cb305769c2a14ad2a64b8d6c2c3b7a567fcac5b39453f53ee026c60b",
+    "adapt05-atomic-actual/result.json": "e47fb942956a3e2036e209e6491183c2c3d13aeacce3539f08eb3fba342ca7a4",
+    "adapt05-atomic-actual/start.json": "ade9378255658b75bded8b8e2962584daa38b64092345e46558d1b12f6e2e699"
+  },
+  "serverLog": {
+    "drivePath": "DomainHarness/0.11.10/R5.5/diagnostics/adapt05-atomic-cpm2-01/server.log",
+    "sha256": "96b8f8fa0dd2d9dc0210090ae954c3c29ddfa7bc07d19c490d4c35aa666980c6",
+    "readbackVerified": true
+  },
+  "newModelCalls": 32,
+  "fitUpdates": 0,
+  "admitted": 0,
+  "qualification": "NOT_QUALIFIED",
+  "evaluationLabelsRead": false,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "next": "Build fresh source-only evaluation for atomic claim targets and independent references; reuse prior CPM2 native capture and adapter mechanics for actual single-token logits, verify teacher-forced native parity, compare unweighted and weighted objectives under equal bounded updates. Explicitly account for per-claim call overhead; no claim atomic prompt alone is production-efficient."
+}
