@@ -1,0 +1,124 @@
+{
+  "schema": "dh-r55-adapt07-context-head-result/v1",
+  "scope": "AUTHOR_CONTROL_NOT_INDEPENDENT",
+  "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+  "referenceSHA256": "ecd1e25c754bedf171fe60b806360fb413efd810711179bac60b8e3b4c207d90",
+  "lexicalBaseline": {
+    "all": {
+      "correct": 19,
+      "total": 64,
+      "classes": {
+        "S": {
+          "correct": 2,
+          "total": 16
+        },
+        "O": {
+          "correct": 6,
+          "total": 16
+        },
+        "I": {
+          "correct": 8,
+          "total": 16
+        },
+        "U": {
+          "correct": 3,
+          "total": 16
+        }
+      },
+      "confusion": {
+        "U->O": 9,
+        "I->I": 8,
+        "O->I": 8,
+        "I->O": 7,
+        "O->O": 6,
+        "S->I": 8,
+        "S->O": 6,
+        "O->S": 2,
+        "U->I": 3,
+        "U->U": 3,
+        "U->S": 1,
+        "S->S": 2,
+        "I->S": 1
+      }
+    },
+    "families": {
+      "CLAIM_ABSENT_FROM_FIT": {
+        "correct": 10,
+        "total": 32,
+        "classes": {
+          "S": {
+            "correct": 2,
+            "total": 8
+          },
+          "O": {
+            "correct": 2,
+            "total": 8
+          },
+          "I": {
+            "correct": 4,
+            "total": 8
+          },
+          "U": {
+            "correct": 2,
+            "total": 8
+          }
+        },
+        "confusion": {
+          "I->I": 4,
+          "U->O": 3,
+          "O->I": 4,
+          "S->I": 4,
+          "O->S": 2,
+          "U->I": 2,
+          "U->U": 2,
+          "O->O": 2,
+          "U->S": 1,
+          "I->O": 3,
+          "S->S": 2,
+          "I->S": 1,
+          "S->O": 2
+        }
+      },
+      "FIT_CLAIM": {
+        "correct": 9,
+        "total": 32,
+        "classes": {
+          "S": {
+            "correct": 0,
+            "total": 8
+          },
+          "O": {
+            "correct": 4,
+            "total": 8
+          },
+          "I": {
+            "correct": 4,
+            "total": 8
+          },
+          "U": {
+            "correct": 1,
+            "total": 8
+          }
+        },
+        "confusion": {
+          "U->O": 6,
+          "O->I": 4,
+          "I->I": 4,
+          "I->O": 4,
+          "O->O": 4,
+          "S->O": 4,
+          "S->I": 4,
+          "U->U": 1,
+          "U->I": 1
+        }
+      }
+    },
+    "exactGroups": 0,
+    "polarityPairsBothCorrect": 0,
+    "polarityPairsDifferentPredictions": 0,
+    "polarityPairsTotal": 16
+  },
+  "identicalBagPolarityPairs": 16,
+  "modelCalls": 0,
+  "qualification": "NOT_QUALIFIED"
+}
