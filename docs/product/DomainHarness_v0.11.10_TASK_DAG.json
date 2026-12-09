@@ -17212,6 +17212,340 @@
             "next": "Build fresh source-only evaluation for atomic claim targets and independent references; reuse prior CPM2 native capture and adapter mechanics for actual single-token logits, verify teacher-forced native parity, compare unweighted and weighted objectives under equal bounded updates. Explicitly account for per-claim call overhead; no claim atomic prompt alone is production-efficient.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt05-atomic-objective-entry-receipt.json",
             "receiptSHA256": "ac3271ef50d58ae61334c544ee03cc7895e0f84f5bec581857b4b9c75c5f694e"
+          },
+          "residual01Adapt05ActualMatchedAtomicFit": {
+            "schema": "dh-r55-adapt05-actual-matched-atomic-fit/v1",
+            "status": "ACTUAL_MATCHED_LABEL_HEAD_FIT_AND_RELOAD_PASS_NEW_EVAL_SOURCE_PENDING_SEAL",
+            "sourceHead": "4ff5bd8cf0939ac01bd0e001dcbd2b4fbc5acacd",
+            "captureProtocolHead": "f7cb411600850de7fb7c4b80ec1351ed102b0cd8",
+            "captureProtocolSHA256": "74d0c67c951a4876c6596322a9d69272a3d651c61c8e5f7955b206c7c8f2cac4",
+            "fitHead": "c108f583bf03be41f61fea6c8b07968a8d8e99e3",
+            "jobs": {
+              "capture": "job_01M9DB8VG800YCJYPZHKADDSBN",
+              "fit": "job_01M9DBC11C00SYW2KE954JCC1Z",
+              "reload": "job_01M9DBCWQA00M5SRGMEYPWFWYM",
+              "assessment": "job_01M9DBFRNX00G0B854GK7J8ZY8",
+              "archive": "job_01M9DBH4Q800J95MS2VXE2AACE",
+              "newEvalSource": "job_01M9DBNGZD00XBV7HF15MB7GY4",
+              "evalSourceReadback": "job_01M9DBPPR30021035NWZ4RR41X"
+            },
+            "scope": {
+              "groups": 2,
+              "sourceExpressions": 8,
+              "atomicPositions": 240,
+              "counts": {
+                "I": 216,
+                "S": 8,
+                "O": 16,
+                "U": 0
+              },
+              "historicalNativePromptLengthParity": 24,
+              "labelIds": {
+                "S": 72,
+                "O": 68,
+                "I": 62,
+                "U": 74
+              },
+              "vocab": 130560,
+              "storedParamsPerAdapter": 530432,
+              "activeParamsPerAdapter": 8208,
+              "rank": 4,
+              "updatesPerArm": 12,
+              "objective": "conditional four-label CE, equal update budget, unit vs full-candidate class weights normalized within pilot; no error-cost matrix"
+            },
+            "native": {
+              "schema": "dh-r55-adapt05-native-matched-fit/v1",
+              "scope": "TRAIN_ONLY_TECHNICAL",
+              "base": {
+                "conditionalCE": 1.7102369888880147,
+                "weightedConditionalCE": 1.6162303950730676,
+                "correct": 46,
+                "classes": {
+                  "S": {
+                    "total": 8,
+                    "correct": 6
+                  },
+                  "O": {
+                    "total": 16,
+                    "correct": 5
+                  },
+                  "I": {
+                    "total": 216,
+                    "correct": 35
+                  },
+                  "U": {
+                    "total": 0,
+                    "correct": 0
+                  }
+                },
+                "confusion": {
+                  "I->S": 83,
+                  "I->U": 84,
+                  "S->S": 6,
+                  "O->O": 5,
+                  "I->O": 14,
+                  "O->S": 7,
+                  "I->I": 35,
+                  "S->I": 1,
+                  "O->I": 1,
+                  "O->U": 3,
+                  "S->U": 1
+                }
+              },
+              "baseCaptureReceiptSHA256": "8ffa0ba0b23ba3763c80766193d4201be3cf33c78a414214eb20c8016033a24a",
+              "arms": {
+                "zero": {
+                  "captureReceiptSHA256": "367f79af5c8f7eb439de95ca9df8c3d0c9d1dbccfac972b835f3e45bbd1c2b0f",
+                  "fitReceiptSHA256": "4896120898ef6155b29234036cb7b129d57eb1f3876ab6e1be75e02bf14b949c",
+                  "adapterSHA256": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+                  "metrics": {
+                    "conditionalCE": 1.7102369888880147,
+                    "weightedConditionalCE": 1.6162303950730676,
+                    "correct": 46,
+                    "classes": {
+                      "S": {
+                        "total": 8,
+                        "correct": 6
+                      },
+                      "O": {
+                        "total": 16,
+                        "correct": 5
+                      },
+                      "I": {
+                        "total": 216,
+                        "correct": 35
+                      },
+                      "U": {
+                        "total": 0,
+                        "correct": 0
+                      }
+                    },
+                    "confusion": {
+                      "I->S": 83,
+                      "I->U": 84,
+                      "S->S": 6,
+                      "O->O": 5,
+                      "I->O": 14,
+                      "O->S": 7,
+                      "I->I": 35,
+                      "S->I": 1,
+                      "O->I": 1,
+                      "O->U": 3,
+                      "S->U": 1
+                    }
+                  },
+                  "fullVocabularyCE": 1.7136693267546255,
+                  "hiddenExact": true,
+                  "zeroExact": true,
+                  "deltaMaxAbs": 0.0,
+                  "predictedDeltaMaxAbs": 0.0,
+                  "deltaErrorRMS": 0.0,
+                  "deltaErrorMaxAbs": 0.0,
+                  "deltaCosine": null,
+                  "nonLabelDeltaMaxAbs": 0.0,
+                  "gpuSeconds": 19.673196802992607,
+                  "peakMiB": 2933,
+                  "finalMiB": 0
+                },
+                "unweighted": {
+                  "captureReceiptSHA256": "85ede0f5d7ac2fab2db66086d1021f35c50dba36211478b12d5e46b36d1e6286",
+                  "fitReceiptSHA256": "4896120898ef6155b29234036cb7b129d57eb1f3876ab6e1be75e02bf14b949c",
+                  "adapterSHA256": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+                  "metrics": {
+                    "conditionalCE": 0.4229680582821896,
+                    "weightedConditionalCE": 2.2514411870594095,
+                    "correct": 216,
+                    "classes": {
+                      "S": {
+                        "total": 8,
+                        "correct": 2
+                      },
+                      "O": {
+                        "total": 16,
+                        "correct": 0
+                      },
+                      "I": {
+                        "total": 216,
+                        "correct": 214
+                      },
+                      "U": {
+                        "total": 0,
+                        "correct": 0
+                      }
+                    },
+                    "confusion": {
+                      "I->I": 214,
+                      "S->I": 6,
+                      "O->I": 16,
+                      "I->O": 2,
+                      "S->S": 2
+                    }
+                  },
+                  "fullVocabularyCE": 0.4232931225816819,
+                  "hiddenExact": true,
+                  "zeroExact": null,
+                  "deltaMaxAbs": 4.531511306762695,
+                  "predictedDeltaMaxAbs": 4.531510353088379,
+                  "deltaErrorRMS": 7.271005788228652e-07,
+                  "deltaErrorMaxAbs": 2.86102294921875e-06,
+                  "deltaCosine": 0.99999999999996,
+                  "nonLabelDeltaMaxAbs": 0.0,
+                  "gpuSeconds": 19.87299860100029,
+                  "peakMiB": 3443,
+                  "finalMiB": 0
+                },
+                "weighted": {
+                  "captureReceiptSHA256": "41a63681eb9f8160893d7a52ddfe79e395e383455de64c3580055bda043bad14",
+                  "fitReceiptSHA256": "76fee11a01885800bd69f391ca28dbc8e003e47a459abb13c3aee700f6c1ab61",
+                  "adapterSHA256": "30d0e130b7ee27bec1673878e47a11764c8cf7f54e0ef0b32cbc3a982bf2ce3c",
+                  "metrics": {
+                    "conditionalCE": 1.2446203388521302,
+                    "weightedConditionalCE": 1.0707192066638573,
+                    "correct": 94,
+                    "classes": {
+                      "S": {
+                        "total": 8,
+                        "correct": 6
+                      },
+                      "O": {
+                        "total": 16,
+                        "correct": 8
+                      },
+                      "I": {
+                        "total": 216,
+                        "correct": 80
+                      },
+                      "U": {
+                        "total": 0,
+                        "correct": 0
+                      }
+                    },
+                    "confusion": {
+                      "I->S": 65,
+                      "I->O": 71,
+                      "S->S": 6,
+                      "I->I": 80,
+                      "O->O": 8,
+                      "O->S": 8,
+                      "S->O": 2
+                    }
+                  },
+                  "fullVocabularyCE": 1.2470417701054861,
+                  "hiddenExact": true,
+                  "zeroExact": null,
+                  "deltaMaxAbs": 3.212125778198242,
+                  "predictedDeltaMaxAbs": 3.212125778198242,
+                  "deltaErrorRMS": 6.234007811005857e-07,
+                  "deltaErrorMaxAbs": 1.7285346984863281e-06,
+                  "deltaCosine": 0.9999999999999364,
+                  "nonLabelDeltaMaxAbs": 0.0,
+                  "gpuSeconds": 19.772229123991565,
+                  "peakMiB": 3443,
+                  "finalMiB": 0
+                }
+              },
+              "evaluationLabelsRead": false,
+              "qualification": "NOT_QUALIFIED",
+              "status": "TECH_PASS_SCOPED_TRAIN_ONLY",
+              "limits": "Identical 240 training coordinates, same seed/rank/updates, four-label conditional objective. No inference on independent evaluation, no uncertainty examples, no business qualification. Only output-head A and four rows of B updated; no risk-cost matrix."
+            },
+            "capture": {
+              "status": "CAPTURE_PASS",
+              "arm": "base",
+              "error": null,
+              "gpuSeconds": 19.36803612599033,
+              "peakMiB": 2929,
+              "headroomMiB": 13216,
+              "final": {
+                "name": "Tesla V100-SXM2-16GB",
+                "totalMiB": 16384,
+                "usedMiB": 0,
+                "freeMiB": 16145
+              },
+              "residency": {
+                "layers": 43,
+                "context": 1024,
+                "weights": [
+                  [
+                    "CUDA0",
+                    1484.08
+                  ]
+                ],
+                "kv": [
+                  [
+                    "CUDA0",
+                    42.0
+                  ]
+                ]
+              },
+              "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+              "files": {
+                "capture.log": "a227b292ce6bb3d5272a36e7c1825ba086f4ef272528693e9097b9478176b604",
+                "capture.tsv": "0b6eb92409abf4e81d17aaa4710211ae7daa97a8ce8e2132c1790a9a849efee5",
+                "start.json": "bfe186619c9c67c7d7193d85240555a204da0a5bac4f5d256e38affac88d177b",
+                "capture.bin": "a8902280042f258fc459d1131de4711e83615ef4dc71b07d635e444f6431e26f",
+                "gpu.csv": "498b09bc33139474bef958e14cef66375d67cc4c6cf34431f79254283203d8ed",
+                "tokens.tsv": "517bd3fa5bb7935ec664cd277646d3d84d66963df9efa7c008653a1773cfc922"
+              },
+              "evaluationLabelsRead": false
+            },
+            "files": {
+              "adapt05-native-actual/archive-manifest.json": "b5c02cabf48a1a549ffa8b9056923f53946b275d1e193d9051d42d7a77bad276",
+              "adapt05-native-actual/base/capture.tsv": "0b6eb92409abf4e81d17aaa4710211ae7daa97a8ce8e2132c1790a9a849efee5",
+              "adapt05-native-actual/base/gpu.csv": "498b09bc33139474bef958e14cef66375d67cc4c6cf34431f79254283203d8ed",
+              "adapt05-native-actual/base/receipt.json": "8ffa0ba0b23ba3763c80766193d4201be3cf33c78a414214eb20c8016033a24a",
+              "adapt05-native-actual/base/start.json": "bfe186619c9c67c7d7193d85240555a204da0a5bac4f5d256e38affac88d177b",
+              "adapt05-native-actual/native-reload-assessment.json": "a92efb9e89d360c1d9ac8f9318db0919cf7bc5ec9ca1c6a456a59977d1fb8ccb",
+              "adapt05-native-actual/render-meta.json": "0330a7f647c284356d7bb20e3f32c492b5b143df12dcaeb11bc3acdb02337de3",
+              "adapt05-native-actual/unweighted/capture.tsv": "0b6eb92409abf4e81d17aaa4710211ae7daa97a8ce8e2132c1790a9a849efee5",
+              "adapt05-native-actual/unweighted/fit.json": "4896120898ef6155b29234036cb7b129d57eb1f3876ab6e1be75e02bf14b949c",
+              "adapt05-native-actual/unweighted/gpu.csv": "be31e8cabd1adea8c72c1e4e1c564ca5b7a3f11bf88cea03ad4f31d9cfe50f57",
+              "adapt05-native-actual/unweighted/receipt.json": "85ede0f5d7ac2fab2db66086d1021f35c50dba36211478b12d5e46b36d1e6286",
+              "adapt05-native-actual/unweighted/start.json": "101e0e492d5655aae0f599db4295d618eb65aa3cce2aa8f1ff4d997fa94d59bb",
+              "adapt05-native-actual/weighted/capture.tsv": "0b6eb92409abf4e81d17aaa4710211ae7daa97a8ce8e2132c1790a9a849efee5",
+              "adapt05-native-actual/weighted/fit.json": "76fee11a01885800bd69f391ca28dbc8e003e47a459abb13c3aee700f6c1ab61",
+              "adapt05-native-actual/weighted/gpu.csv": "6015fc63932d4a927261282066e0ebe95f4549258cef824fd22871dfa3a2b057",
+              "adapt05-native-actual/weighted/receipt.json": "41a63681eb9f8160893d7a52ddfe79e395e383455de64c3580055bda043bad14",
+              "adapt05-native-actual/weighted/start.json": "ec13f4a745b32d263eed376fed7cfae42d981fad3831ed7fd338eeba88352e76",
+              "adapt05-native-actual/zero/capture.tsv": "0b6eb92409abf4e81d17aaa4710211ae7daa97a8ce8e2132c1790a9a849efee5",
+              "adapt05-native-actual/zero/gpu.csv": "802551846c1f44c308da5da7fa7b59d61d2ca32c22d9286f305fece4720a7535",
+              "adapt05-native-actual/zero/receipt.json": "367f79af5c8f7eb439de95ca9df8c3d0c9d1dbccfac972b835f3e45bbd1c2b0f",
+              "adapt05-native-actual/zero/start.json": "69c52ad8293115af344a6567cfb7e952bc864fd9a0658b4fd393ad5596558c3a"
+            },
+            "archive": {
+              "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt05-native-matched-fit-01",
+              "manifestSHA256": "b5c02cabf48a1a549ffa8b9056923f53946b275d1e193d9051d42d7a77bad276",
+              "readbackVerified": true,
+              "unweightedAdapterDriveId": "1P97IgjGJSLTvv11Bb5Epyqf65c5sjmAH",
+              "weightedAdapterDriveId": "10R8ZcaT_q-03w4A6Y-t1RoI3QP30kQdk",
+              "rawCaptureBinaries": "Retained on V100, hash-pinned; not uploaded."
+            },
+            "newEvaluation": {
+              "status": "SOURCE_ONLY_FRESH_EVAL_CANDIDATES_UNSEALED",
+              "groups": 12,
+              "expressions": 48,
+              "positions": 1850,
+              "sourceReceiptSHA256": "cd7a4be2898e292af07b67e2465fe99144d54ecff37f2b9be4fda8b6b573e6d2",
+              "manifestSHA256": "fee84216367045e9799f2c9dc0fdd32d0d9224938701f175ac39692aaf25724e",
+              "zipSHA256": "3fe7918ce6cdc0eb6a49ae857abcbd0a54e6bad95f72c021c625a00c6eb4b1c3",
+              "zipDriveId": "1qiEq7gSUGL6QNWXnU39kWAz6BzQhF2Fe",
+              "returnFolderId": "1-7MKooVSN66nL3b2x9v5yTi1F0VWIYrh",
+              "readbackVerified": true,
+              "exactAndNumericMaskCollisionWithScannedSources": 0,
+              "typedCollisionWithScannedSources": 0,
+              "outputLabel": "DH_V01110_R5_5_ADAPT05_ATOMIC_FRESH_EVAL_INDEPENDENT_SEAL",
+              "limits": "Fresh implementer-authored wording after train-only technical fit, before any new evaluation inference or reference labels. Role/scope same parent mechanisms; uncertainty/conflict boundary is a separate diagnostic stratum, no fabricated U labels. Collision check covers scanned auxiliary catalog sources plus scored ADAPT04 evaluation, not formal cross-split proof."
+            },
+            "fitUpdates": 24,
+            "newEvaluationInference": 0,
+            "evaluationLabelsRead": false,
+            "qualification": "NOT_QUALIFIED",
+            "admitted": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Independently seal fresh source labels, compile all atomic coordinates visible-only, freeze matched base/unweighted/weighted protocol and actual scoring before reference access. Compare false-support/false-opposition, substantive and U coverage and complete group performance; no further fit or selection using scored panel. Evaluate serving overhead separately.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt05-native-matched-fit-receipt.json",
+            "receiptSHA256": "08c9ddb6d614bb7e1044846331ee9f1774cbef4800f8e0147463d4818a29c6c1"
           }
         },
         "repair-quote": {
