@@ -1,0 +1,71 @@
+{
+  "schema": "dh-r55-gemini-native-summary/v1",
+  "status": "ACTUAL_NATIVE_REPLAY_NOT_SEALED",
+  "results": [
+    {
+      "domain": "air-quality",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500,
+      "solverCalls": 0
+    },
+    {
+      "domain": "water-hardness",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500,
+      "solverCalls": 0
+    },
+    {
+      "domain": "commercial-order",
+      "cases": 500,
+      "actual": 488,
+      "counts": {
+        "MATCH": 488,
+        "EXECUTION_ERROR": 12
+      },
+      "passedFamilies": 238,
+      "heldFamilies": 12,
+      "sourceUnchanged": 488,
+      "solverCalls": 0
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500,
+      "solverCalls": 0
+    },
+    {
+      "domain": "workshop-planning",
+      "cases": 500,
+      "actual": 500,
+      "counts": {
+        "MATCH": 500
+      },
+      "passedFamilies": 250,
+      "heldFamilies": 0,
+      "sourceUnchanged": 500,
+      "solverCalls": 348
+    }
+  ],
+  "admitted": 0,
+  "dispatch": false,
+  "modelCalls": 0,
+  "heldout": "NOT_READ"
+}

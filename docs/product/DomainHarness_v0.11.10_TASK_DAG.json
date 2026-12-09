@@ -12979,6 +12979,22 @@
             "realModelCalls": 0,
             "qualification": "NOT_QUALIFIED",
             "scope": "Local HTTP fault injection on technical controller; no live V100 fault injection, no quality claim"
+          },
+          "contextExtensionResearch": {
+            "status": "RESEARCH_EXTENSION_NATIVE_RECEIPT_RECOMPILE_NOT_QUALIFIED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/contextual-brief-extension-receipt.json",
+            "compiled": 100,
+            "guards": 600,
+            "sourceNativeReceipts": 100,
+            "newNativeCalls": 0,
+            "counts": {
+              "COMPARE_SEPARATE_ALLOWANCES": 52,
+              "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED": 48
+            },
+            "scope": "Literal witness rules derived from observed B004 train-only examples; not blind, no general semantic proof, no change to original reference or frozen v2 compiler; new typed context extension not yet integrated into production or formal matched protocol.",
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "admitted": 0
           }
         },
         "repair-quote": {
@@ -13929,6 +13945,48 @@
           },
           "admitted": 0,
           "totalGeneratedCases": 29400
+        },
+        "b004NativeCompletion": {
+          "status": "ACTUAL_NATIVE_REPLAY_COMPLETE_NOT_SEALED",
+          "actualAdditionalCases": 3000,
+          "matchedAdditionalCases": 3000,
+          "cumulativeB004NativeCases": 6000,
+          "cumulativeB004Matched": 6000,
+          "repairReceipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-native-repair-quote.json",
+          "wave12Receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-native-wave12-summary.json",
+          "orderMissingPolicyReceipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-order-missing-policy.json",
+          "originalOrderAdapterFailures": 12,
+          "supplementMatches": 12,
+          "actualMilpSolverCalls": 348,
+          "contextSemanticQualified": false,
+          "admitted": 0
+        },
+        "b005Intake": {
+          "status": "CANDIDATE_QUARANTINE_ONLY",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-intake-receipt.json",
+          "rootSHA256": "a66b7834fa041d1f3910838c44ad081f12bcffa7c45651e8bcf4ed06d368629b",
+          "priorB004RootSHA256": "273a29726a7da0e4284a889860375a9d67c9a13e9d39a30dcdae60386b0b9168",
+          "byteVerified": 6000,
+          "structuralCases": 6000,
+          "sidecarCaseBinding": 6000,
+          "posteriorCaseBinding": 6000,
+          "nativeExecuted": 0,
+          "semanticCertified": false,
+          "admitted": 0,
+          "totalGeneratedCases": 35400
+        },
+        "b003VisibleCleanIntake": {
+          "status": "CANDIDATE_CLEAN_PROJECTION_QUARANTINE",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-visible-clean-intake-receipt.json",
+          "rootSHA256": "f8dddf9ea23afe54208c7825208c1fc5b4f575f7f35f8af424475999d8a067a7",
+          "sourceBoundCases": 6000,
+          "authorCleanBound": 5653,
+          "authorHeldBound": 347,
+          "catalogProposalConflicts": 104,
+          "visibleSnippetRisks": 19,
+          "semanticCertified": false,
+          "admitted": 0,
+          "newBusinessCases": 0
         }
       }
     },

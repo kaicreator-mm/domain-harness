@@ -1,0 +1,2450 @@
+{
+  "schema": "dh-r55-b003-visible-clean-intake/v1",
+  "status": "CANDIDATE_CLEAN_PROJECTION_QUARANTINE",
+  "root": {
+    "id": "1vX-iE-aQcangNQpRpiwX05Nwa6rMZn6b",
+    "path": "manifest.json",
+    "sha256": "f8dddf9ea23afe54208c7825208c1fc5b4f575f7f35f8af424475999d8a067a7",
+    "bytes": 7469
+  },
+  "summary": {
+    "id": "13MUo_gFmizuZV8m301ez1aUxvF9dcWZc",
+    "path": "summary.json",
+    "sha256": "79aa5c681f864753b511e3dd84cf5b3f69547889b4a93b442eb1776b5338927b",
+    "bytes": 7080
+  },
+  "domains": [
+    {
+      "domain": "catalog",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1nmT2j6D3-yBq3aGFiPd1yZXij9c3mPAc",
+        "path": "catalog/manifest.json",
+        "sha256": "e48abbdce9cc067b08547d6869680b2a6f0e7141db15473f726933bd4f94450a",
+        "bytes": 1927
+      },
+      "zip": {
+        "id": "1zOpWVpqR62HdKCfF5fvIa_ZnIKoz2vSO",
+        "path": "catalog/catalog.zip",
+        "sha256": "ec79c7a6d537857d88713922746d5cfc31b19e3c9ee61923aa44eba5522c9060",
+        "bytes": 130935
+      },
+      "cases": 500,
+      "authorClean": 448,
+      "authorHold": 52,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [
+        {
+          "id": "r55-cat-train-0657-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0657-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0658-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0658-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0659-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0659-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0660-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0660-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0677-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0677-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0678-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0678-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0679-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0679-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0680-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0680-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0697-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0697-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0698-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0698-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0699-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0699-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0700-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0700-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0717-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0717-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0718-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0718-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0719-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0719-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0720-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0720-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0737-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0737-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0738-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0738-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0739-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0739-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0740-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0740-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0757-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0757-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0758-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0758-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0759-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0759-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0760-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0760-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0777-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0777-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0778-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0778-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0779-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0779-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0780-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0780-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0797-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0797-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0798-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0798-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0799-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0799-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0800-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0800-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0817-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0817-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0818-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0818-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0819-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0819-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0820-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0820-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0837-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0837-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0838-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0838-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0839-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0839-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0840-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0840-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0857-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0857-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0858-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0858-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0859-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0859-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0860-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0860-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0877-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0877-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0878-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0878-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0879-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0879-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0880-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0880-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0897-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0897-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0898-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0898-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0899-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0899-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0900-low",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "r55-cat-train-0900-high",
+          "disposition": "CLEAN_CANDIDATE",
+          "proposed": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "originalReference": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ],
+      "admitted": 0
+    },
+    {
+      "domain": "repair-quote",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1Ri7P7GfT133jQD3EimgOCvqv5N1A34tN",
+        "path": "repair-quote/manifest.json",
+        "sha256": "af89fda7350c130de95ddff7fff387881ab67f3991c8a1050c238d5707be2552",
+        "bytes": 1927
+      },
+      "zip": {
+        "id": "10EF1NzhZlCmYCEHkfLdFTPWjzzeLoj0s",
+        "path": "repair-quote/repair-quote.zip",
+        "sha256": "132cb48937d93201ef4ad268ce86c64cfe38769c8255450c27b01180182031e1",
+        "bytes": 136275
+      },
+      "cases": 500,
+      "authorClean": 433,
+      "authorHold": 67,
+      "visibleSnippetRisks": [
+        {
+          "id": "r55-repair-quote-train-0651-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-repair-quote-train-0691-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-repair-quote-train-0731-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-repair-quote-train-0771-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-repair-quote-train-0811-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-repair-quote-train-0851-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-repair-quote-train-0891-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        }
+      ],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "air-quality",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1omAJdzjIc1lx6BcSiKkFSUDC-5m4dvZy",
+        "path": "air-quality/manifest.json",
+        "sha256": "b6c7bc0c0b7167ef49b643d17b2d0b53c3c7261129795bfc52c890a0837b02e9",
+        "bytes": 1926
+      },
+      "zip": {
+        "id": "13JVZiXevfyq7VMbI69dMn5wGiJzWYXmV",
+        "path": "air-quality/air-quality.zip",
+        "sha256": "7607869cb2321a33f38b372334ae5303d3d82db4f67053cfecb2d5cd9d25dadb",
+        "bytes": 134544
+      },
+      "cases": 500,
+      "authorClean": 412,
+      "authorHold": 88,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "water-hardness",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1wpIjE0RbpxCqqro3qBT2Q3mx34ojIfGe",
+        "path": "water-hardness/manifest.json",
+        "sha256": "fa3bc43f989a32912752033f9b94ff4a2eaca9e0583f9d1409bf6ef9a9d4c01e",
+        "bytes": 1931
+      },
+      "zip": {
+        "id": "10adrQkv454NTScywywVWhyc0QnT-odf-",
+        "path": "water-hardness/water-hardness.zip",
+        "sha256": "703c6bfed86722fd3e278b2f7e9e77717531a6bac27f795d759422035e68e746",
+        "bytes": 132897
+      },
+      "cases": 500,
+      "authorClean": 488,
+      "authorHold": 12,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "workshop-planning",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1FvsUsdxCDkykLVAasDEtMJzjNYtnZmK0",
+        "path": "workshop-planning/manifest.json",
+        "sha256": "d4ae17aa27d5c57ee293e46242a6d0e9758414ae4cafcb3bc79d4c853ea1086f",
+        "bytes": 1932
+      },
+      "zip": {
+        "id": "1KzufXcUKwC2j8nDJXdiupehUqLBT68iF",
+        "path": "workshop-planning/workshop-planning.zip",
+        "sha256": "ea805d1499ffb3f59f11e2abe2d063f3057c71ed0e82a0316bffea6000e6ca2f",
+        "bytes": 135466
+      },
+      "cases": 500,
+      "authorClean": 488,
+      "authorHold": 12,
+      "visibleSnippetRisks": [
+        {
+          "id": "r55-workshop-planning-train-0659-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0659-b",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0699-b",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0739-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0739-b",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0779-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0779-b",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0819-b",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0859-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0859-b",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0899-a",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        },
+        {
+          "id": "r55-workshop-planning-train-0899-b",
+          "reason": "QUESTION_WITNESS_NOT_EXACT"
+        }
+      ],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1g849ugqs_GQf3Z-V2cixjcbQ776ISbc2",
+        "path": "inventory-fulfillment/manifest.json",
+        "sha256": "824ebb396a42b7d7e58250bd6845ba91a6e8882d71120664c005287ee28df57b",
+        "bytes": 1936
+      },
+      "zip": {
+        "id": "1ogpjQyLqFzW_akvoZ7caYm0x_YVr3SWX",
+        "path": "inventory-fulfillment/inventory-fulfillment.zip",
+        "sha256": "e254f173cd5aab41644438a6b24e1cd0edeac9e1657e69645b965d150b599b85",
+        "bytes": 135678
+      },
+      "cases": 500,
+      "authorClean": 500,
+      "authorHold": 0,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "commercial-order",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1uhvy3abhmknz0XGkuKNQTsVPpn5oPHKa",
+        "path": "commercial-order/manifest.json",
+        "sha256": "f81f452a538d52d32fc8a1271b5cdb93728f35a25293d0482578057522091715",
+        "bytes": 1932
+      },
+      "zip": {
+        "id": "1UdrYBI_ro9YCNU5ALLZzglGNGmH9uM0Q",
+        "path": "commercial-order/commercial-order.zip",
+        "sha256": "d18eeeda80b39b193f9cc911e6b0cbd9fee795cdab429d139a68f3c569fa3e2e",
+        "bytes": 132042
+      },
+      "cases": 500,
+      "authorClean": 462,
+      "authorHold": 38,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "transport-logistics",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1LYguJlyLhR3pnC9ijdkDdAIbipN3wR3A",
+        "path": "transport-logistics/manifest.json",
+        "sha256": "6da49feb33469b132f16802a692df42fc64cde4ba8b64ac809feabb36b087b6c",
+        "bytes": 1934
+      },
+      "zip": {
+        "id": "1tiMa2FbUM6NgqcZDVBslZM16pcXyhzWI",
+        "path": "transport-logistics/transport-logistics.zip",
+        "sha256": "27bb27a3195c6f63dee09dda303f4fb13af5d19841a32eb68c0817ec53437574",
+        "bytes": 135550
+      },
+      "cases": 500,
+      "authorClean": 486,
+      "authorHold": 14,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "education-learning",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1ZZfc_xOfgijXAbebkPJvVqCfTVRXn0FX",
+        "path": "education-learning/manifest.json",
+        "sha256": "d37a729a69b6bf869d05fca1de517e212f0a0bcfe7411c9938528514f39e4322",
+        "bytes": 1935
+      },
+      "zip": {
+        "id": "13hgO7guuVIbmMoYakwUDQCT4eIbYxkQ8",
+        "path": "education-learning/education-learning.zip",
+        "sha256": "27c86efdeea8e0eb3a89829985df79bad261785aaf417fd8b4c5718b656c86df",
+        "bytes": 133040
+      },
+      "cases": 500,
+      "authorClean": 436,
+      "authorHold": 64,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "customer-support",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1C25wHz-EBZJaiSCAqSwnabThsM7ZtLr1",
+        "path": "customer-support/manifest.json",
+        "sha256": "781e50aa546a5a37d44a846ef33c7cbba32fbefa65a2b194c9d42bf02c483751",
+        "bytes": 1932
+      },
+      "zip": {
+        "id": "1SpJ_z7t5LOkRxPUV6y7TuW93G2ZZR_wI",
+        "path": "customer-support/customer-support.zip",
+        "sha256": "c5ef28e7136e4b83944fa078b3fd34d6f773fc5b9edd261fe982e5c7f750ab0a",
+        "bytes": 124956
+      },
+      "cases": 500,
+      "authorClean": 500,
+      "authorHold": 0,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "energy-monitoring",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1DkkHZBCAXHtYUhizm_Klz6LABFiWWyfD",
+        "path": "energy-monitoring/manifest.json",
+        "sha256": "b020b300f4f8cb058758c5477b3721532f16b5cca74d5ae7c02b697da5560dc1",
+        "bytes": 1933
+      },
+      "zip": {
+        "id": "1DGrLzRgwdNNiDxxMHRxbVZNpd7Z84Og2",
+        "path": "energy-monitoring/energy-monitoring.zip",
+        "sha256": "428f9b5fb9b5638343a4d7b3cf854ef67d1d155bb14207c5708f84c103bd81f0",
+        "bytes": 125013
+      },
+      "cases": 500,
+      "authorClean": 500,
+      "authorHold": 0,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    },
+    {
+      "domain": "document-compliance",
+      "status": "EXACT_SOURCE_AND_PROJECTION_BYTES_BOUND_NOT_SEMANTICALLY_QUALIFIED",
+      "manifest": {
+        "id": "1Kj_lixtKIbAG6CUMTcdu8nIbKUZC0c3v",
+        "path": "document-compliance/manifest.json",
+        "sha256": "0610b5f8b340097fd66be8b2bbc1d52ecdbdec533fed9462fa48369df6f45b90",
+        "bytes": 1934
+      },
+      "zip": {
+        "id": "1IotCkoy5dEQeq5ppQ1dhJCQ5LFvz7Omj",
+        "path": "document-compliance/document-compliance.zip",
+        "sha256": "e76481f04e6c11583737e7d2f506dd39c55455b4eb588ba186d2b006ddfcf5ae",
+        "bytes": 124314
+      },
+      "cases": 500,
+      "authorClean": 500,
+      "authorHold": 0,
+      "visibleSnippetRisks": [],
+      "catalogProposalConflicts": [],
+      "admitted": 0
+    }
+  ],
+  "sourceBoundCases": 6000,
+  "authorCleanBound": 5653,
+  "authorHeldBound": 347,
+  "catalogProposalConflicts": 104,
+  "visibleSnippetRisks": 19,
+  "newBusinessCases": 0,
+  "admitted": 0,
+  "semanticCertified": false,
+  "heldout": "NOT_READ"
+}
