@@ -1,0 +1,494 @@
+{
+  "schema": "dh-r55-adapt07-context-head-result/v1",
+  "scope": "AUTHOR_CONTROL_NOT_INDEPENDENT",
+  "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+  "referenceSHA256": "ecd1e25c754bedf171fe60b806360fb413efd810711179bac60b8e3b4c207d90",
+  "lexicalBaseline": {
+    "all": {
+      "correct": 19,
+      "total": 64,
+      "classes": {
+        "S": {
+          "correct": 2,
+          "total": 16
+        },
+        "O": {
+          "correct": 6,
+          "total": 16
+        },
+        "I": {
+          "correct": 8,
+          "total": 16
+        },
+        "U": {
+          "correct": 3,
+          "total": 16
+        }
+      },
+      "confusion": {
+        "U->O": 9,
+        "I->I": 8,
+        "O->I": 8,
+        "I->O": 7,
+        "O->O": 6,
+        "S->I": 8,
+        "S->O": 6,
+        "O->S": 2,
+        "U->I": 3,
+        "U->U": 3,
+        "U->S": 1,
+        "S->S": 2,
+        "I->S": 1
+      }
+    },
+    "families": {
+      "CLAIM_ABSENT_FROM_FIT": {
+        "correct": 10,
+        "total": 32,
+        "classes": {
+          "S": {
+            "correct": 2,
+            "total": 8
+          },
+          "O": {
+            "correct": 2,
+            "total": 8
+          },
+          "I": {
+            "correct": 4,
+            "total": 8
+          },
+          "U": {
+            "correct": 2,
+            "total": 8
+          }
+        },
+        "confusion": {
+          "I->I": 4,
+          "U->O": 3,
+          "O->I": 4,
+          "S->I": 4,
+          "O->S": 2,
+          "U->I": 2,
+          "U->U": 2,
+          "O->O": 2,
+          "U->S": 1,
+          "I->O": 3,
+          "S->S": 2,
+          "I->S": 1,
+          "S->O": 2
+        }
+      },
+      "FIT_CLAIM": {
+        "correct": 9,
+        "total": 32,
+        "classes": {
+          "S": {
+            "correct": 0,
+            "total": 8
+          },
+          "O": {
+            "correct": 4,
+            "total": 8
+          },
+          "I": {
+            "correct": 4,
+            "total": 8
+          },
+          "U": {
+            "correct": 1,
+            "total": 8
+          }
+        },
+        "confusion": {
+          "U->O": 6,
+          "O->I": 4,
+          "I->I": 4,
+          "I->O": 4,
+          "O->O": 4,
+          "S->O": 4,
+          "S->I": 4,
+          "U->U": 1,
+          "U->I": 1
+        }
+      }
+    },
+    "exactGroups": 0,
+    "polarityPairsBothCorrect": 0,
+    "polarityPairsDifferentPredictions": 0,
+    "polarityPairsTotal": 16
+  },
+  "identicalBagPolarityPairs": 16,
+  "modelCalls": 64,
+  "qualification": "NOT_QUALIFIED",
+  "metrics": {
+    "native": {
+      "all": {
+        "correct": 26,
+        "total": 64,
+        "classes": {
+          "S": {
+            "correct": 13,
+            "total": 16
+          },
+          "O": {
+            "correct": 1,
+            "total": 16
+          },
+          "I": {
+            "correct": 2,
+            "total": 16
+          },
+          "U": {
+            "correct": 10,
+            "total": 16
+          }
+        },
+        "confusion": {
+          "U->I": 5,
+          "I->U": 7,
+          "O->S": 11,
+          "U->U": 10,
+          "O->U": 4,
+          "I->S": 6,
+          "S->S": 13,
+          "S->U": 3,
+          "U->S": 1,
+          "O->O": 1,
+          "I->I": 2,
+          "I->O": 1
+        }
+      },
+      "families": {
+        "CLAIM_ABSENT_FROM_FIT": {
+          "correct": 14,
+          "total": 32,
+          "classes": {
+            "S": {
+              "correct": 6,
+              "total": 8
+            },
+            "O": {
+              "correct": 1,
+              "total": 8
+            },
+            "I": {
+              "correct": 0,
+              "total": 8
+            },
+            "U": {
+              "correct": 7,
+              "total": 8
+            }
+          },
+          "confusion": {
+            "I->U": 4,
+            "U->U": 7,
+            "O->U": 2,
+            "S->S": 6,
+            "O->S": 5,
+            "U->I": 1,
+            "O->O": 1,
+            "I->S": 3,
+            "I->O": 1,
+            "S->U": 2
+          }
+        },
+        "FIT_CLAIM": {
+          "correct": 12,
+          "total": 32,
+          "classes": {
+            "S": {
+              "correct": 7,
+              "total": 8
+            },
+            "O": {
+              "correct": 0,
+              "total": 8
+            },
+            "I": {
+              "correct": 2,
+              "total": 8
+            },
+            "U": {
+              "correct": 3,
+              "total": 8
+            }
+          },
+          "confusion": {
+            "U->I": 4,
+            "O->S": 6,
+            "I->U": 3,
+            "I->S": 3,
+            "S->S": 7,
+            "O->U": 2,
+            "S->U": 1,
+            "U->S": 1,
+            "U->U": 3,
+            "I->I": 2
+          }
+        }
+      },
+      "exactGroups": 0,
+      "polarityPairsBothCorrect": 0,
+      "polarityPairsDifferentPredictions": 3,
+      "polarityPairsTotal": 16
+    },
+    "block29": {
+      "all": {
+        "correct": 31,
+        "total": 64,
+        "classes": {
+          "S": {
+            "correct": 13,
+            "total": 16
+          },
+          "O": {
+            "correct": 10,
+            "total": 16
+          },
+          "I": {
+            "correct": 2,
+            "total": 16
+          },
+          "U": {
+            "correct": 6,
+            "total": 16
+          }
+        },
+        "confusion": {
+          "U->U": 6,
+          "I->O": 13,
+          "O->O": 10,
+          "I->S": 1,
+          "O->S": 5,
+          "S->S": 13,
+          "S->I": 1,
+          "U->O": 8,
+          "U->S": 1,
+          "U->I": 1,
+          "O->I": 1,
+          "I->I": 2,
+          "S->O": 2
+        }
+      },
+      "families": {
+        "CLAIM_ABSENT_FROM_FIT": {
+          "correct": 13,
+          "total": 32,
+          "classes": {
+            "S": {
+              "correct": 6,
+              "total": 8
+            },
+            "O": {
+              "correct": 5,
+              "total": 8
+            },
+            "I": {
+              "correct": 0,
+              "total": 8
+            },
+            "U": {
+              "correct": 2,
+              "total": 8
+            }
+          },
+          "confusion": {
+            "I->O": 8,
+            "U->U": 2,
+            "O->O": 5,
+            "S->S": 6,
+            "O->S": 3,
+            "U->O": 5,
+            "U->I": 1,
+            "S->O": 2
+          }
+        },
+        "FIT_CLAIM": {
+          "correct": 18,
+          "total": 32,
+          "classes": {
+            "S": {
+              "correct": 7,
+              "total": 8
+            },
+            "O": {
+              "correct": 5,
+              "total": 8
+            },
+            "I": {
+              "correct": 2,
+              "total": 8
+            },
+            "U": {
+              "correct": 4,
+              "total": 8
+            }
+          },
+          "confusion": {
+            "U->U": 4,
+            "O->O": 5,
+            "I->O": 5,
+            "I->S": 1,
+            "O->S": 2,
+            "S->S": 7,
+            "S->I": 1,
+            "U->S": 1,
+            "O->I": 1,
+            "U->O": 3,
+            "I->I": 2
+          }
+        }
+      },
+      "exactGroups": 0,
+      "polarityPairsBothCorrect": 9,
+      "polarityPairsDifferentPredictions": 10,
+      "polarityPairsTotal": 16
+    },
+    "final": {
+      "all": {
+        "correct": 24,
+        "total": 64,
+        "classes": {
+          "S": {
+            "correct": 7,
+            "total": 16
+          },
+          "O": {
+            "correct": 9,
+            "total": 16
+          },
+          "I": {
+            "correct": 2,
+            "total": 16
+          },
+          "U": {
+            "correct": 6,
+            "total": 16
+          }
+        },
+        "confusion": {
+          "U->U": 6,
+          "I->O": 9,
+          "O->S": 6,
+          "O->O": 9,
+          "I->U": 3,
+          "S->O": 8,
+          "S->I": 1,
+          "U->O": 8,
+          "U->I": 2,
+          "S->S": 7,
+          "O->I": 1,
+          "I->I": 2,
+          "I->S": 2
+        }
+      },
+      "families": {
+        "CLAIM_ABSENT_FROM_FIT": {
+          "correct": 11,
+          "total": 32,
+          "classes": {
+            "S": {
+              "correct": 3,
+              "total": 8
+            },
+            "O": {
+              "correct": 5,
+              "total": 8
+            },
+            "I": {
+              "correct": 0,
+              "total": 8
+            },
+            "U": {
+              "correct": 3,
+              "total": 8
+            }
+          },
+          "confusion": {
+            "I->O": 7,
+            "U->U": 3,
+            "O->O": 5,
+            "S->O": 5,
+            "O->S": 3,
+            "U->O": 4,
+            "U->I": 1,
+            "I->U": 1,
+            "S->S": 3
+          }
+        },
+        "FIT_CLAIM": {
+          "correct": 13,
+          "total": 32,
+          "classes": {
+            "S": {
+              "correct": 4,
+              "total": 8
+            },
+            "O": {
+              "correct": 4,
+              "total": 8
+            },
+            "I": {
+              "correct": 2,
+              "total": 8
+            },
+            "U": {
+              "correct": 3,
+              "total": 8
+            }
+          },
+          "confusion": {
+            "U->U": 3,
+            "O->S": 3,
+            "I->O": 2,
+            "I->U": 2,
+            "S->O": 3,
+            "O->O": 4,
+            "S->I": 1,
+            "U->I": 1,
+            "S->S": 4,
+            "U->O": 4,
+            "O->I": 1,
+            "I->I": 2,
+            "I->S": 2
+          }
+        }
+      },
+      "exactGroups": 0,
+      "polarityPairsBothCorrect": 2,
+      "polarityPairsDifferentPredictions": 3,
+      "polarityPairsTotal": 16
+    }
+  },
+  "capture": {
+    "status": "PROSPECTIVE_DIAGNOSTIC_PASS",
+    "arm": "base",
+    "error": null,
+    "prospectiveCalls": 64,
+    "gpuSeconds": 6.196369088997017,
+    "peakMiB": 2929,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "files": {
+      "native.log": "2eb4aa2e06b2f7decccfbe26e043c1e4392966cd5b4020859f9a915807544e4c",
+      "features.bin": "a44fd4a1fa4458b9b49b0406335adc816f435ae218f533a0a42963cd178e335b",
+      "start.json": "7b8b25c911d4566629464a9ef7cfc2bb9e7bfcbf26dea660757d4fda194a6c58",
+      "gpu.csv": "ce8618d9d75df6c54983e9d8c46f681e38d42fa54593d328c21484aa34951355",
+      "scores.tsv": "4eef96fc096ff40efc6055ec1fb4cd8acb0943b37329d652f5b67a969e028e81"
+    }
+  },
+  "limits": "Author controlled context pairs, full graph capture, no early exit speed claim, no independent qualification. Lexical baseline ignores order by design."
+}
