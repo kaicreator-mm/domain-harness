@@ -1,0 +1,26 @@
+{
+  "schema": "dh-r55-adapt09-tristate-train/v1",
+  "scope": "TRAIN_ONLY_TRISTATE_CONTROL",
+  "sourceHead": "c33158a0bb14cb6cb43a3acbb3c3738f847ed6e1",
+  "pins": {
+    "adapt09-tristate-train.py": "6ac27e4d7956f250acc02f5b3810e75bb69b028c047fd69aa5f7a11f4c54f728",
+    "adapt09-tristate-native.cpp": "41b860e484208d49a54f937843af92a3761705c7097a9196600116cb6fa2621d",
+    "adapt09-tristate-render.py": "ad2871a163f3b13c418f8785e74d0dcb8a26c1edadb6f1f5882064ac30172432",
+    "adapt09-tristate-run.py": "35390bccb0297cd1f07cad32d867bfd59ce8e6685ad4079a023300bd5e99a115",
+    "adapt09-tristate-visible.json": "4c4320b7510779b9a1ddbd478a820519f63c3fc7e1d6ffc3d975a09417ed6a54",
+    "adapt09-tristate-probe.py": "1d3a65336359ba938ad62b1f6f21f52e982e32a5744cd4b41e9031d9e99924de"
+  },
+  "referenceSHA256": "f4ad7021b68184a7ac7ef48608991edff330148412d3f608cda6151e011f5582",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "arms": [
+    "base"
+  ],
+  "rows": 216,
+  "coordinates": 108,
+  "groups": 12,
+  "fitAuthorized": false,
+  "supervisedHeadFit": "FIXED_CENTROIDS_ONLY_CPU",
+  "retry": 0,
+  "referenceStagedOnGPU": false,
+  "qualification": "NOT_QUALIFIED"
+}
