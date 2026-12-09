@@ -14920,6 +14920,32 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Resolve author digest mismatch through append-only canonical lineage binding, independently qualify semantic decisions including ASK versus unsupported demand, and group by shared parent mechanisms and typed request collisions. Compare visible-text deterministic baseline with model; no model fit before gates."
+          },
+          "residual01LineageReviewPanel": {
+            "status": "LOCAL_COMPONENTS_AND_SOURCE_ONLY_REVIEW_PANEL_READY",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-lineage-review-receipt.json",
+            "receiptSHA256": "01f87fe05f68896d51b8031fab7ec582398b63d20901ff5425657c5246997b52",
+            "componentSizes": [
+              20,
+              20,
+              20,
+              20,
+              20,
+              20,
+              54,
+              18
+            ],
+            "panelGroups": 66,
+            "panelExpressions": 264,
+            "panelClaims": 2100,
+            "panelSpans": 4880,
+            "canonicalMappingRows": 288,
+            "independentReviewedExpressions": 0,
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "next": "Execute scoped independent source-only annotation; continue deterministic/model protocol preparation without assigning leaky splits."
           }
         },
         "repair-quote": {
