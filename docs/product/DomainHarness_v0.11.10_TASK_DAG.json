@@ -13680,6 +13680,80 @@
             "admitted": 0,
             "qualification": "NOT_QUALIFIED",
             "scope": "Existing same train panel used to construct exact exclusion gate, not independent validation; all 45 scope screened and 25 ordinary strata selected for paired host witness; no learned model change. Original direct JSON proposals reused unmodified; original question preserved; known source scope only for research selection and post-screen counterexample assertion. Contextual no-transfer stays held. No Dev/heldout access or score; no production router change."
+          },
+          "orthogonalContextDiagnostic": {
+            "status": "COMPLETE_TRAIN_ONLY_CONTEXT_DIAGNOSTIC_NOT_QUALIFIED",
+            "executionHead": "7f13082902b29a2934489107c568b5047b109d18",
+            "executionJob": "job_01M9CD21FB00BYS59V6HCB4B1V",
+            "assessmentJob": "job_01M9CD6Q3000Z6EVSBVF4X86FH",
+            "protocolSHA256": "059b8499c083a3d17d75a11055a70ed5a3e26c17408043c694096a18b7df515e",
+            "journalSHA256": "6092f27dc12beae11ec74b9059fe6c4759404b5ff4d21a0e9e8c4152ed912a63",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/orthogonal-context-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/orthogonal-context-protocol.json",
+            "rawReceiptDirectory": "examples/evolution/decision-model/r55-catalog/orthogonal-context-results/gemma-4-12b/",
+            "technicalMenuTests": 18,
+            "exposures": 90,
+            "actualGenerations": 74,
+            "byArm": {
+              "FOCUS_CONDITIONED": {
+                "families": 45,
+                "applicable": 37,
+                "fixedAsk": 8,
+                "attempted": 37,
+                "valid": 37,
+                "representable": 26,
+                "candidateAgreement": 26,
+                "explicitUnresolved": 0,
+                "outsideFixedProposal": 0,
+                "ordinaryWitnessNone": 19,
+                "generalAuthWitnessCorrect": 0
+              },
+              "ORTHOGONAL": {
+                "families": 45,
+                "applicable": 37,
+                "fixedAsk": 8,
+                "attempted": 37,
+                "valid": 37,
+                "representable": 37,
+                "candidateAgreement": 34,
+                "explicitUnresolved": 0,
+                "outsideFixedProposal": 0,
+                "ordinaryWitnessNone": 16,
+                "generalAuthWitnessCorrect": 2
+              }
+            },
+            "contrast": {
+              "agreementGains": 8,
+              "agreementLosses": 0,
+              "changed": 8,
+              "representationGains": 11
+            },
+            "gpu": {
+              "wallSeconds": 77.21567984099966,
+              "peakMiB": 7999,
+              "finalMiB": 0,
+              "admissionWaitSeconds": 0.03199462499469519
+            },
+            "unsealedContextLabel": true,
+            "remainingGeneralAuthOmissions": [
+              "r55-cat-train-1239",
+              "r55-cat-train-1220",
+              "r55-cat-train-1160"
+            ],
+            "ordinaryScopeSeparateAllowanceOverlap": [
+              "r55-cat-train-1185",
+              "r55-cat-train-1346",
+              "r55-cat-train-1226"
+            ],
+            "modelCalls": 74,
+            "nativeCalls": 0,
+            "fitUpdates": 0,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "limits": "Same train-only construction panel and unchanged prior model proposals. Eight fixed ASK cases not dispatched, including three wrong prior ASK selections. Context label mapping is an unsealed offline diagnostic, not semantic accuracy; menu representability is structural. No new business output or context authority, no Dev/heldout, no fit. Wider menu and candidate order/tokenization change together; only selection-space contrast, not pure weight effect.",
+            "next": "Preserve orthogonal context candidates as research-only. Ordinary explicit exclusion does not eliminate a separate allowance comparison obligation; separate absence of role/authority claims from independent allowance constraints. Ground obligations against visible evidence and compile independently from focus before native continuation. Three general-auth omissions remain candidate residual, not qualified fit target. Existing external QA priority; no Dev rescore."
           }
         },
         "repair-quote": {
