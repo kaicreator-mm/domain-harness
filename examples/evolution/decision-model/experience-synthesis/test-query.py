@@ -1,0 +1,20 @@
+import importlib.util, pathlib, unittest
+p=pathlib.Path(__file__).resolve().parent
+s=importlib.util.spec_from_file_location('query',p/'query.py');q=importlib.util.module_from_spec(s);s.loader.exec_module(q)
+class Tests(unittest.TestCase):
+ def test_query(self):self.assertTrue(any(x['id']=='R55-09' for x in q.search('输入合同','R5.5')))
+ def test_unknown(self):self.assertEqual(q.search('NO_SUCH_EXPERIENCE_9981'),[])
+ def test_version(self):self.assertTrue(all(x['version']=='R5.5' for x in q.search('模型','R5.5')))
+ def test_empty(self):
+  with self.assertRaises(ValueError):q.search(' ')
+ def test_no_authorization(self):
+  for r in q.read('methodology-catalog.json')['records']:
+   for a in (False,True):self.assertEqual(q.reuse(r,a)['authorization'],'NONE')
+ def test_tamper(self):
+  i=q.read('source-index.json');head=i['sourceHead'];p=i['sourceDag']['path'];d=q.json.loads(q.git_read(head,p))
+  r=q.read('methodology-catalog.json')['records'][0]['evidenceRefs'][0].copy();r['sha256']='0'*64
+  with self.assertRaises(ValueError):q.verify_ref(r,head,p,d)
+ def test_source_mismatch(self):
+  i=q.read('source-index.json');r=q.read('methodology-catalog.json')['records'][0]['evidenceRefs'][0]
+  with self.assertRaises(ValueError):q.verify_ref(r,'0'*40,i['sourceDag']['path'],{})
+if __name__=='__main__':unittest.main(verbosity=2)

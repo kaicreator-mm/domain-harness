@@ -1,0 +1,59 @@
+"""Read-only query and exact source verification; never dispatches or authorizes work."""
+import argparse, hashlib, json, pathlib, subprocess
+H=pathlib.Path(__file__).resolve().parent
+def read(n):return json.loads((H/n).read_bytes())
+def git_read(head,p):return subprocess.check_output(['git','show',head+':'+p])
+def digest(b):return hashlib.sha256(b).hexdigest()
+def value_at(obj,pointer):
+ for k in pointer.split('/')[1:]:
+  k=k.replace('~1','/').replace('~0','~')
+  obj=obj[int(k)] if isinstance(obj,list) else obj[k]
+ return obj
+def value_hash(obj):return digest(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())
+def verify_ref(ref,head,dag_path,dag):
+ if ref['sourceHead']!=head:raise ValueError('SOURCE_HEAD')
+ if 'pointer' in ref:
+  if ref['path']!=dag_path:raise ValueError('POINTER_PATH')
+  h=value_hash(value_at(dag,ref['pointer']))
+ else:h=digest(git_read(head,ref['path']))
+ if h!=ref['sha256']:raise ValueError('EVIDENCE_HASH')
+def verify():
+ i=read('source-index.json');c=read('methodology-catalog.json');head=i['sourceHead'];p=i['sourceDag']['path'];raw=git_read(head,p);d=json.loads(raw)
+ assert digest(raw)==i['sourceDag']['sha256'] and head==c['sourceHead']
+ assert subprocess.check_output(['git','rev-parse',head+'^{tree}']).decode().strip()==i['sourceTree']
+ seen=set()
+ for step in i['steps']:
+  assert step['pointer'] not in seen;seen.add(step['pointer']);assert value_hash(value_at(d,step['pointer']))==step['sha256']
+ for doc in i['documents']:
+  b=git_read(head,doc['path']);assert digest(b)==doc['sha256'];lines=b.decode().splitlines()
+  for s in doc['sections']:
+   assert digest('\n'.join(lines[s['lineStart']-1:s['lineEnd']]).encode())==s['sha256']
+ for asset in i['assets']:assert digest(git_read(head,asset['path']))==asset['sha256']
+ for r in c['records']:
+  assert r['authorization']=='NONE' and r['status']=='HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT'
+  assert all(r[k] for k in ['id','trigger','observedEvidenceSummary','method','applicability','contraindications','action','invalidation','evidenceRefs'])
+  for ref in r['evidenceRefs']:verify_ref(ref,head,p,d)
+ assert len({r['id'] for r in c['records']})==len(c['records'])
+ return {'status':'SOURCE_IDENTITY_AND_STRUCTURE_PASS_NOT_SEMANTIC_QUALIFICATION','sourceHead':head,'versions':len(i['versions']),'documents':len(i['documents']),'sections':sum(len(a['sections']) for a in i['documents']),'steps':len(i['steps']),'assets':len(i['assets']),'curatedRecords':len(c['records']),'curatedRefs':sum(len(r['evidenceRefs']) for r in c['records']),'executionAuthorized':False}
+def search(query,version=None):
+ q=query.casefold().strip()
+ if not q:raise ValueError('EMPTY_QUERY')
+ return [r for r in read('methodology-catalog.json')['records'] if (not version or r['version']==version) and q in json.dumps(r,ensure_ascii=False).casefold()]
+def reuse(record,scope_audited=False):
+ # A synthesis can recommend a method, never provide current dispatch, qualification or asset reuse.
+ return {'id':record['id'],'decision':'METHOD_CANDIDATE_REQUIRES_EXISTING_EXPERIENCE_CONTRACT' if scope_audited else 'REQUIRES_SCOPE_AUDIT','authorization':'NONE','next':record['action'],'limits':record['contraindications']}
+if __name__=='__main__':
+ a=argparse.ArgumentParser();s=a.add_subparsers(dest='cmd',required=True)
+ s.add_parser('verify');q=s.add_parser('search');q.add_argument('keyword');q.add_argument('--version');q=s.add_parser('step');q.add_argument('pointer');q=s.add_parser('recommend');q.add_argument('id')
+ x=a.parse_args();i=read('source-index.json');c=read('methodology-catalog.json')
+ if x.cmd=='verify':o=verify()
+ elif x.cmd=='search':o=search(x.keyword,x.version)
+ elif x.cmd=='step':
+  matches=[r for r in i['steps'] if r['pointer']==x.pointer]
+  if len(matches)!=1:raise SystemExit('UNKNOWN_STEP')
+  d=json.loads(git_read(i['sourceHead'],i['sourceDag']['path']));v=value_at(d,x.pointer);assert value_hash(v)==matches[0]['sha256'];o={'source':matches[0],'value':v}
+ else:
+  matches=[r for r in c['records'] if r['id']==x.id]
+  if len(matches)!=1:raise SystemExit('UNKNOWN_EXPERIENCE')
+  o=reuse(matches[0])
+ print(json.dumps(o,ensure_ascii=False,indent=2))
