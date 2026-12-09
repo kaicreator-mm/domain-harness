@@ -14720,6 +14720,38 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Preserve duplicate membership and original HOLD. Separate semantic intent, contextual obligations and native proposal/dispatch contract. Verify actual contrasts and remaining priority review slices before causal fit gate; no implicit mapping or split qualification."
+          },
+          "contextualProposalProjection": {
+            "status": "TECHNICAL_CANDIDATE_PROJECTION_NOT_QUALIFIED",
+            "sourceHead": "180f474908ce8196e5b5ea89bd21701f20291564",
+            "executionJob": "job_01M9CPX4N400J0Y3A281DT0N06",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/contextual-proposal-projection-result.json",
+            "receiptSHA256": "5dc48e2e714ada94fe0d016bf57115c248aa80dadb34e2ccf89c8acb446cc64e",
+            "contrastReviewPath": "examples/evolution/decision-model/r55-catalog/claimed-contrast-source-review.json",
+            "contrastReviewSHA256": "2f1c510952e4edd056538d7c9ade80c3c16e5b9ddc6062b2c193eca756f142e6",
+            "rows": 1200,
+            "boundCandidates": 952,
+            "holds": 248,
+            "holdReasons": {
+              "CONTEXT_NOT_REPRESENTABLE": 32,
+              "REQUEST_SCOPE_DISAGREEMENT": 32,
+              "EXISTING_SOURCE_HOLD": 184
+            },
+            "technicalControls": 7,
+            "contrastReviewCounts": {
+              "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM": 13,
+              "AUTHOR_REVIEW_DISTINCT_VISIBLE_OBLIGATION_TYPES": 2,
+              "PARTIAL_SOURCE_UNAVAILABLE": 1
+            },
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "modelCalls": 0,
+            "fitUpdates": 0,
+            "dispatchAllowed": false,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Review 64 newly detected technical mapping holds, preserve old 184. Validate remaining source contrast and independent NONE candidates; verify outstanding priority slices. No production mapping or training until semantic and provenance gates pass."
           }
         },
         "repair-quote": {
