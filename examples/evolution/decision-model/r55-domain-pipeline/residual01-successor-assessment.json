@@ -1,0 +1,436 @@
+{
+  "schema": "dh-r55-residual01-successor-assessment/v1",
+  "status": "CUMULATIVE_DIAGNOSTIC_NOT_QUALIFIED",
+  "protocolSHA256": "eb5a70209299c477c527c94a92b48fb5a63a2448948bd33f084c88f1d475adf2",
+  "previousJournalSHA256": "2e80349fe99ff78d61957783b073475f419fa0f923258f20beb821c1d34fbd9e",
+  "successorJournalSHA256": "d43189d99aeafcdab4a59e75e4706be620e1d5b6d0daa4b600f8400eedaea911",
+  "successorChainHead": "68aacd3bf409225ea9e02f7b8a73f7fc98978a8b914b99e8f98483d7f2b6593b",
+  "resourcePass": true,
+  "successorSpent": {
+    "endpointCalls": 136,
+    "modelCalls": 34,
+    "completionTokens": 5440,
+    "promptTokens": 19616,
+    "exposures": 34
+  },
+  "cumulativeSpent": {
+    "endpointCalls": 190,
+    "modelCalls": 47,
+    "completionTokens": 7520,
+    "promptTokens": 28594,
+    "exposures": 48,
+    "gpuSeconds": 64.52222108500428,
+    "serverLoads": 2
+  },
+  "gpu": {
+    "wallSeconds": 35.25121626199689,
+    "peakMiB": 8005,
+    "finalMiB": 0
+  },
+  "successorAttempts": 34,
+  "successorResponses": 34,
+  "successorValid": 34,
+  "stop": null,
+  "total": {
+    "expressions": 48,
+    "validExpressions": 47,
+    "claims": 360,
+    "spans": 820,
+    "vectorMatched": 80,
+    "aggregateMatched": 114,
+    "conflicts": 12,
+    "conflictsRetained": 1,
+    "spanMatched": 421,
+    "substantive": 234,
+    "substantiveMatched": 50,
+    "nullMatched": 586
+  },
+  "observedOnly": {
+    "expressions": 47,
+    "validExpressions": 47,
+    "claims": 350,
+    "spans": 800,
+    "vectorMatched": 80,
+    "aggregateMatched": 114,
+    "conflicts": 12,
+    "conflictsRetained": 1,
+    "spanMatched": 421,
+    "substantive": 232,
+    "substantiveMatched": 50,
+    "nullMatched": 568
+  },
+  "domains": {
+    "catalog": {
+      "expressions": 24,
+      "validExpressions": 23,
+      "claims": 240,
+      "spans": 580,
+      "vectorMatched": 53,
+      "aggregateMatched": 74,
+      "conflicts": 0,
+      "conflictsRetained": 0,
+      "spanMatched": 312,
+      "substantive": 90,
+      "substantiveMatched": 16,
+      "nullMatched": 490
+    },
+    "air-quality": {
+      "expressions": 8,
+      "validExpressions": 8,
+      "claims": 40,
+      "spans": 80,
+      "vectorMatched": 9,
+      "aggregateMatched": 15,
+      "conflicts": 2,
+      "conflictsRetained": 1,
+      "spanMatched": 36,
+      "substantive": 48,
+      "substantiveMatched": 13,
+      "nullMatched": 32
+    },
+    "education-learning": {
+      "expressions": 8,
+      "validExpressions": 8,
+      "claims": 40,
+      "spans": 80,
+      "vectorMatched": 7,
+      "aggregateMatched": 11,
+      "conflicts": 2,
+      "conflictsRetained": 0,
+      "spanMatched": 33,
+      "substantive": 48,
+      "substantiveMatched": 8,
+      "nullMatched": 32
+    },
+    "repair-quote": {
+      "expressions": 8,
+      "validExpressions": 8,
+      "claims": 40,
+      "spans": 80,
+      "vectorMatched": 11,
+      "aggregateMatched": 14,
+      "conflicts": 8,
+      "conflictsRetained": 0,
+      "spanMatched": 40,
+      "substantive": 48,
+      "substantiveMatched": 13,
+      "nullMatched": 32
+    }
+  },
+  "wholeGroupsExact": 0,
+  "confusion": {
+    "IRRELEVANT->IRRELEVANT": 371,
+    "OPPOSE->OPPOSE": 13,
+    "IRRELEVANT->SUPPORT": 152,
+    "SUPPORT->IRRELEVANT": 30,
+    "OPPOSE->IRRELEVANT": 88,
+    "IRRELEVANT->UNCERTAIN": 18,
+    "OPPOSE->SUPPORT": 38,
+    "SUPPORT->SUPPORT": 36,
+    "IRRELEVANT->OPPOSE": 27,
+    "OPPOSE->UNCERTAIN": 8,
+    "SUPPORT->OPPOSE": 7,
+    "UNCERTAIN->IRRELEVANT": 3,
+    "UNCERTAIN->UNCERTAIN": 1,
+    "IRRELEVANT->INVALID_OR_NOT_RUN": 18,
+    "OPPOSE->INVALID_OR_NOT_RUN": 1,
+    "SUPPORT->INVALID_OR_NOT_RUN": 1,
+    "SUPPORT->UNCERTAIN": 8
+  },
+  "rows": [
+    {
+      "id": "r55-residual01-cat-g001-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g001-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g001-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g001-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g021-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g041-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_0-zh",
+      "status": "STOPPED",
+      "allExact": false,
+      "source": "parent"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g061-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g081-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_0-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_0-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_1-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-cat-g101-arm_1-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-en",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-zh",
+      "status": "BOUND_UNVERIFIED",
+      "allExact": false,
+      "source": "successor"
+    }
+  ],
+  "fitAuthorized": false,
+  "admitted": 0,
+  "nativeCalls": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Two distinct runs with same model/request body but different controller transport; one previously stopped expression retained missing. Descriptive source-only selected panel, no formal evaluation or parameter effect. No claim original failure root cause proven."
+}
