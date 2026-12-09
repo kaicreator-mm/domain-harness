@@ -12965,6 +12965,20 @@
             "devScore": "NOT_RUN",
             "fitUpdates": 0,
             "E67": "BLOCKED_NOT_RUN"
+          },
+          "hybridTransportV2": {
+            "status": "ACTUAL_LOCAL_FAULT_INJECTION_PASS",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/hybrid-v2-fault-receipt.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/hybrid-v2-technical-protocol.json",
+            "executionHead": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+            "job": "job_01M9C1DK4Y0003CMA7N34NFZC9",
+            "negativeScenarios": 6,
+            "positiveScenarios": 1,
+            "subsequentDispatchAfterFault": 0,
+            "positiveNativeCalls": 7,
+            "realModelCalls": 0,
+            "qualification": "NOT_QUALIFIED",
+            "scope": "Local HTTP fault injection on technical controller; no live V100 fault injection, no quality claim"
           }
         },
         "repair-quote": {
@@ -13839,6 +13853,48 @@
           "priorTrainCandidatesAvailable": 21600,
           "b004RequiredCases": 6000,
           "b004Delivery": "NO_FILES_OBSERVED",
+          "generatedNewCases": 0,
+          "admitted": 0,
+          "totalGeneratedCasesUnchanged": 23400
+        },
+        "catalogEffectsFixIntake": {
+          "status": "EXACT_1000_METADATA_CORRECTIONS_STRUCTURAL_PASS_CANDIDATE_ONLY",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-effects-fix-receipt.json",
+          "structuralCases": 1000,
+          "authorAudit": {
+            "sourceBound": true,
+            "sha256": "3af8f26414ed2c410f8da807b0b66fbe4e0c118043e009dc38f1b97d21415d58",
+            "authorReportedAudited": 6000,
+            "authorReportedContaminated": 4860,
+            "markdownExactRecovered": true,
+            "semanticCertified": false,
+            "caseAndFieldBindingChecks": 4860,
+            "unflaggedNotCertified": 1140
+          },
+          "admitted": 0,
+          "nativeExecuted": 0,
+          "totalGeneratedCasesUnchanged": 23400
+        },
+        "b006Reservation": {
+          "status": "CONDITIONAL_B004_B005_COMPLETE_REQUIRED",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-reservation-receipt.json",
+          "assignment": {
+            "id": "1SXXH4DIShadent2aR6aFUdGKQZgHes0m",
+            "url": "https://drive.google.com/file/d/1SXXH4DIShadent2aR6aFUdGKQZgHes0m/view",
+            "sha256": "ca6183c7a05ea34ebc06683b819703db392bdf84fbe5184558fa9c43e3f6e0d4",
+            "bytes": 38891
+          },
+          "prompt": {
+            "id": "1nXbip3H5-rieHMHB-4ns9txWX-4ip6mk",
+            "url": "https://drive.google.com/file/d/1nXbip3H5-rieHMHB-4ns9txWX-4ip6mk/view",
+            "sha256": "ec4898979b0fbb709c35249bbcbdbfd75d477a38acbbe1bb290567f681e93a35",
+            "bytes": 4072
+          },
+          "reservedCases": 2400,
+          "requiredPriorCases": 33600,
+          "b004Delivery": "FOUR_DOMAIN_ZIPS_AND_MANIFESTS_OBSERVED_NO_ROOT_NOT_VERIFIED",
+          "b005Delivery": "NOT_OBSERVED",
+          "visibleLabelCleanupCases": 6000,
           "generatedNewCases": 0,
           "admitted": 0,
           "totalGeneratedCasesUnchanged": 23400

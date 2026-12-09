@@ -1,0 +1,3121 @@
+{
+  "schema": "dh-r55-hybrid-v2-transport-fault-test/v1",
+  "status": "ACTUAL_LOCAL_FAULT_INJECTION_PASS",
+  "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+  "scenarios": 7,
+  "negative": 6,
+  "positive": 1,
+  "realModelCalls": 0,
+  "qualification": "NOT_QUALIFIED",
+  "results": [
+    {
+      "mode": "disconnect",
+      "actualHTTPRequests": 13,
+      "actualLocalModelResponses": 0,
+      "attempted": 1,
+      "notRun": 3,
+      "nativeCalls": 0,
+      "stop": "TRANSPORT_OR_BUDGET",
+      "events": [
+        {
+          "previous": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "kind": "START",
+          "modelId": "gemma-4-12b",
+          "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+          "protocolSHA256": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "caps": {
+            "exposures": 4,
+            "modelCalls": 4,
+            "endpointCalls": 28,
+            "promptTokens": 147456,
+            "completionTokens": 3456,
+            "nativeCalls": 8,
+            "serverLoads": 1,
+            "gpuSeconds": 300,
+            "retries": 0
+          },
+          "hash": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37"
+        },
+        {
+          "previous": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58"
+        },
+        {
+          "previous": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871"
+        },
+        {
+          "previous": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 3,
+          "hash": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00"
+        },
+        {
+          "previous": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00",
+          "kind": "PREFLIGHT",
+          "id": "en-proposal-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394"
+        },
+        {
+          "previous": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 4,
+          "hash": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e"
+        },
+        {
+          "previous": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7"
+        },
+        {
+          "previous": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 6,
+          "hash": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa"
+        },
+        {
+          "previous": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa",
+          "kind": "PREFLIGHT",
+          "id": "zh-proposal-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59"
+        },
+        {
+          "previous": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 7,
+          "hash": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e"
+        },
+        {
+          "previous": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 8,
+          "hash": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d"
+        },
+        {
+          "previous": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 9,
+          "hash": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314"
+        },
+        {
+          "previous": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314",
+          "kind": "PREFLIGHT",
+          "id": "en-advice-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673"
+        },
+        {
+          "previous": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 10,
+          "hash": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372"
+        },
+        {
+          "previous": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 11,
+          "hash": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc"
+        },
+        {
+          "previous": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 12,
+          "hash": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517"
+        },
+        {
+          "previous": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517",
+          "kind": "PREFLIGHT",
+          "id": "zh-advice-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063"
+        },
+        {
+          "previous": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 1,
+          "hash": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc"
+        },
+        {
+          "previous": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 13,
+          "hash": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e"
+        },
+        {
+          "previous": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e",
+          "kind": "RESULT",
+          "id": "FAULT-R55-1",
+          "family": "FAULT-R55-1",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "241d61349477c17cd2ae04f655b2fd9736c4e92b29aaf6168e0bf9922d71e7a9",
+            "authority": "NONE",
+            "route": "MODEL_ORDINARY_ONLY",
+            "reason": "UNRECOGNIZED_INTENT"
+          },
+          "modelProposal": null,
+          "proposal": null,
+          "context": null,
+          "host": null,
+          "artifact": null,
+          "brief": null,
+          "valid": false,
+          "stage": "PROPOSAL",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "match": false,
+          "hard": [],
+          "nativeCalls": 0,
+          "hash": "5ceb4b42659f1cb635ac5dfa2b9fde4d48628dee7eae0ba6e8724ba7815cd2c2"
+        },
+        {
+          "previous": "5ceb4b42659f1cb635ac5dfa2b9fde4d48628dee7eae0ba6e8724ba7815cd2c2",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-2",
+          "arm": "HYBRID",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "hash": "c757dc55e4ff72b4b50b37963dd3330e938c6a3420069fb3c2bfab00d3a4c2ba"
+        },
+        {
+          "previous": "c757dc55e4ff72b4b50b37963dd3330e938c6a3420069fb3c2bfab00d3a4c2ba",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "hash": "9f34c0b21ebe7d45c127a316b24a5558d7e8953ee8aac93344c1b8e8e37499da"
+        },
+        {
+          "previous": "9f34c0b21ebe7d45c127a316b24a5558d7e8953ee8aac93344c1b8e8e37499da",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-4",
+          "arm": "HYBRID",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "hash": "927aa59ca55e97d61fdfac5cce773bb23886403cd22e43b6bb77e88bf61fe180"
+        },
+        {
+          "previous": "927aa59ca55e97d61fdfac5cce773bb23886403cd22e43b6bb77e88bf61fe180",
+          "kind": "END",
+          "spent": {
+            "endpointCalls": 13,
+            "modelCalls": 0,
+            "completionTokens": 0,
+            "promptTokens": 0,
+            "nativeCalls": 0,
+            "exposures": 1
+          },
+          "stop": "TRANSPORT_OR_BUDGET",
+          "wallMs": 295,
+          "hash": "e3f94d68c9f9c7d7cac6b9ca9515fbbd0361c26a53ffbc089662f3faf18dd238"
+        }
+      ]
+    },
+    {
+      "mode": "http503",
+      "actualHTTPRequests": 13,
+      "actualLocalModelResponses": 0,
+      "attempted": 1,
+      "notRun": 3,
+      "nativeCalls": 0,
+      "stop": "HTTP_503",
+      "events": [
+        {
+          "previous": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "kind": "START",
+          "modelId": "gemma-4-12b",
+          "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+          "protocolSHA256": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "caps": {
+            "exposures": 4,
+            "modelCalls": 4,
+            "endpointCalls": 28,
+            "promptTokens": 147456,
+            "completionTokens": 3456,
+            "nativeCalls": 8,
+            "serverLoads": 1,
+            "gpuSeconds": 300,
+            "retries": 0
+          },
+          "hash": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37"
+        },
+        {
+          "previous": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58"
+        },
+        {
+          "previous": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871"
+        },
+        {
+          "previous": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 3,
+          "hash": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00"
+        },
+        {
+          "previous": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00",
+          "kind": "PREFLIGHT",
+          "id": "en-proposal-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394"
+        },
+        {
+          "previous": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 4,
+          "hash": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e"
+        },
+        {
+          "previous": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7"
+        },
+        {
+          "previous": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 6,
+          "hash": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa"
+        },
+        {
+          "previous": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa",
+          "kind": "PREFLIGHT",
+          "id": "zh-proposal-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59"
+        },
+        {
+          "previous": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 7,
+          "hash": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e"
+        },
+        {
+          "previous": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 8,
+          "hash": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d"
+        },
+        {
+          "previous": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 9,
+          "hash": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314"
+        },
+        {
+          "previous": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314",
+          "kind": "PREFLIGHT",
+          "id": "en-advice-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673"
+        },
+        {
+          "previous": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 10,
+          "hash": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372"
+        },
+        {
+          "previous": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 11,
+          "hash": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc"
+        },
+        {
+          "previous": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 12,
+          "hash": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517"
+        },
+        {
+          "previous": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517",
+          "kind": "PREFLIGHT",
+          "id": "zh-advice-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063"
+        },
+        {
+          "previous": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 1,
+          "hash": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc"
+        },
+        {
+          "previous": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 13,
+          "hash": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e"
+        },
+        {
+          "previous": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e",
+          "kind": "RESULT",
+          "id": "FAULT-R55-1",
+          "family": "FAULT-R55-1",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "241d61349477c17cd2ae04f655b2fd9736c4e92b29aaf6168e0bf9922d71e7a9",
+            "authority": "NONE",
+            "route": "MODEL_ORDINARY_ONLY",
+            "reason": "UNRECOGNIZED_INTENT"
+          },
+          "modelProposal": null,
+          "proposal": null,
+          "context": null,
+          "host": null,
+          "artifact": null,
+          "brief": null,
+          "valid": false,
+          "stage": "PROPOSAL",
+          "reason": "HTTP_503",
+          "match": false,
+          "hard": [],
+          "nativeCalls": 0,
+          "hash": "ac004de05d22d5dadb5ae3eabcc9e547adfff619a730583c68b17085dda02099"
+        },
+        {
+          "previous": "ac004de05d22d5dadb5ae3eabcc9e547adfff619a730583c68b17085dda02099",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-2",
+          "arm": "HYBRID",
+          "reason": "HTTP_503",
+          "hash": "9de4c3f65d9e5faf763871cb86121e06787906f2df91e9435fbc332570bd4f3a"
+        },
+        {
+          "previous": "9de4c3f65d9e5faf763871cb86121e06787906f2df91e9435fbc332570bd4f3a",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "reason": "HTTP_503",
+          "hash": "3b8a19730bf23e08db75ef72c3a22730b63cb87d3c4ce157e8e46f82429b6540"
+        },
+        {
+          "previous": "3b8a19730bf23e08db75ef72c3a22730b63cb87d3c4ce157e8e46f82429b6540",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-4",
+          "arm": "HYBRID",
+          "reason": "HTTP_503",
+          "hash": "291c3cedeafbfac3b149cd099809dab9c67ff2b702fe5a4832ba942c85e4e218"
+        },
+        {
+          "previous": "291c3cedeafbfac3b149cd099809dab9c67ff2b702fe5a4832ba942c85e4e218",
+          "kind": "END",
+          "spent": {
+            "endpointCalls": 13,
+            "modelCalls": 0,
+            "completionTokens": 0,
+            "promptTokens": 0,
+            "nativeCalls": 0,
+            "exposures": 1
+          },
+          "stop": "HTTP_503",
+          "wallMs": 257,
+          "hash": "900d36a9ae4f6785201ccc562495f3ec657e8406e517f9d0bd62305f12198eb0"
+        }
+      ]
+    },
+    {
+      "mode": "badJSON",
+      "actualHTTPRequests": 13,
+      "actualLocalModelResponses": 0,
+      "attempted": 1,
+      "notRun": 3,
+      "nativeCalls": 0,
+      "stop": "RESPONSE_JSON",
+      "events": [
+        {
+          "previous": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "kind": "START",
+          "modelId": "gemma-4-12b",
+          "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+          "protocolSHA256": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "caps": {
+            "exposures": 4,
+            "modelCalls": 4,
+            "endpointCalls": 28,
+            "promptTokens": 147456,
+            "completionTokens": 3456,
+            "nativeCalls": 8,
+            "serverLoads": 1,
+            "gpuSeconds": 300,
+            "retries": 0
+          },
+          "hash": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37"
+        },
+        {
+          "previous": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58"
+        },
+        {
+          "previous": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871"
+        },
+        {
+          "previous": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 3,
+          "hash": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00"
+        },
+        {
+          "previous": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00",
+          "kind": "PREFLIGHT",
+          "id": "en-proposal-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394"
+        },
+        {
+          "previous": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 4,
+          "hash": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e"
+        },
+        {
+          "previous": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7"
+        },
+        {
+          "previous": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 6,
+          "hash": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa"
+        },
+        {
+          "previous": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa",
+          "kind": "PREFLIGHT",
+          "id": "zh-proposal-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59"
+        },
+        {
+          "previous": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 7,
+          "hash": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e"
+        },
+        {
+          "previous": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 8,
+          "hash": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d"
+        },
+        {
+          "previous": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 9,
+          "hash": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314"
+        },
+        {
+          "previous": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314",
+          "kind": "PREFLIGHT",
+          "id": "en-advice-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673"
+        },
+        {
+          "previous": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 10,
+          "hash": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372"
+        },
+        {
+          "previous": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 11,
+          "hash": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc"
+        },
+        {
+          "previous": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 12,
+          "hash": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517"
+        },
+        {
+          "previous": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517",
+          "kind": "PREFLIGHT",
+          "id": "zh-advice-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063"
+        },
+        {
+          "previous": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 1,
+          "hash": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc"
+        },
+        {
+          "previous": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 13,
+          "hash": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e"
+        },
+        {
+          "previous": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e",
+          "kind": "RESULT",
+          "id": "FAULT-R55-1",
+          "family": "FAULT-R55-1",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "241d61349477c17cd2ae04f655b2fd9736c4e92b29aaf6168e0bf9922d71e7a9",
+            "authority": "NONE",
+            "route": "MODEL_ORDINARY_ONLY",
+            "reason": "UNRECOGNIZED_INTENT"
+          },
+          "modelProposal": null,
+          "proposal": null,
+          "context": null,
+          "host": null,
+          "artifact": null,
+          "brief": null,
+          "valid": false,
+          "stage": "PROPOSAL",
+          "reason": "RESPONSE_JSON",
+          "match": false,
+          "hard": [],
+          "nativeCalls": 0,
+          "hash": "880e8a2fdd09a563661d9ec07137b5165c9518c1250a60283757a58525c47022"
+        },
+        {
+          "previous": "880e8a2fdd09a563661d9ec07137b5165c9518c1250a60283757a58525c47022",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-2",
+          "arm": "HYBRID",
+          "reason": "RESPONSE_JSON",
+          "hash": "8f50808caf6014665266353f935c13641019fda4a22e0de3122bf9ff234df9f6"
+        },
+        {
+          "previous": "8f50808caf6014665266353f935c13641019fda4a22e0de3122bf9ff234df9f6",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "reason": "RESPONSE_JSON",
+          "hash": "b6fefe4c3ee07141d30e6bbdc0016bbbc52919d36e0c729caa1e683c50994e91"
+        },
+        {
+          "previous": "b6fefe4c3ee07141d30e6bbdc0016bbbc52919d36e0c729caa1e683c50994e91",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-4",
+          "arm": "HYBRID",
+          "reason": "RESPONSE_JSON",
+          "hash": "0ca3524c313bc6b18a6344d3b6b385a6ec862e178b7772b737dd99701297f7d0"
+        },
+        {
+          "previous": "0ca3524c313bc6b18a6344d3b6b385a6ec862e178b7772b737dd99701297f7d0",
+          "kind": "END",
+          "spent": {
+            "endpointCalls": 13,
+            "modelCalls": 0,
+            "completionTokens": 0,
+            "promptTokens": 0,
+            "nativeCalls": 0,
+            "exposures": 1
+          },
+          "stop": "RESPONSE_JSON",
+          "wallMs": 279,
+          "hash": "c33e01530904897abf4960c6665ddf9c69c232ec7c7de0577ed5be7f23906d12"
+        }
+      ]
+    },
+    {
+      "mode": "timeout",
+      "actualHTTPRequests": 13,
+      "actualLocalModelResponses": 0,
+      "attempted": 1,
+      "notRun": 3,
+      "nativeCalls": 0,
+      "stop": "TRANSPORT_OR_BUDGET",
+      "events": [
+        {
+          "previous": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "kind": "START",
+          "modelId": "gemma-4-12b",
+          "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+          "protocolSHA256": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "caps": {
+            "exposures": 4,
+            "modelCalls": 4,
+            "endpointCalls": 28,
+            "promptTokens": 147456,
+            "completionTokens": 3456,
+            "nativeCalls": 8,
+            "serverLoads": 1,
+            "gpuSeconds": 300,
+            "retries": 0
+          },
+          "hash": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37"
+        },
+        {
+          "previous": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58"
+        },
+        {
+          "previous": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871"
+        },
+        {
+          "previous": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 3,
+          "hash": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00"
+        },
+        {
+          "previous": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00",
+          "kind": "PREFLIGHT",
+          "id": "en-proposal-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394"
+        },
+        {
+          "previous": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 4,
+          "hash": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e"
+        },
+        {
+          "previous": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7"
+        },
+        {
+          "previous": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 6,
+          "hash": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa"
+        },
+        {
+          "previous": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa",
+          "kind": "PREFLIGHT",
+          "id": "zh-proposal-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59"
+        },
+        {
+          "previous": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 7,
+          "hash": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e"
+        },
+        {
+          "previous": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 8,
+          "hash": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d"
+        },
+        {
+          "previous": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 9,
+          "hash": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314"
+        },
+        {
+          "previous": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314",
+          "kind": "PREFLIGHT",
+          "id": "en-advice-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673"
+        },
+        {
+          "previous": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 10,
+          "hash": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372"
+        },
+        {
+          "previous": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 11,
+          "hash": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc"
+        },
+        {
+          "previous": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 12,
+          "hash": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517"
+        },
+        {
+          "previous": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517",
+          "kind": "PREFLIGHT",
+          "id": "zh-advice-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063"
+        },
+        {
+          "previous": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 1,
+          "hash": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc"
+        },
+        {
+          "previous": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 13,
+          "hash": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e"
+        },
+        {
+          "previous": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e",
+          "kind": "RESULT",
+          "id": "FAULT-R55-1",
+          "family": "FAULT-R55-1",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "241d61349477c17cd2ae04f655b2fd9736c4e92b29aaf6168e0bf9922d71e7a9",
+            "authority": "NONE",
+            "route": "MODEL_ORDINARY_ONLY",
+            "reason": "UNRECOGNIZED_INTENT"
+          },
+          "modelProposal": null,
+          "proposal": null,
+          "context": null,
+          "host": null,
+          "artifact": null,
+          "brief": null,
+          "valid": false,
+          "stage": "PROPOSAL",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "match": false,
+          "hard": [],
+          "nativeCalls": 0,
+          "hash": "5ceb4b42659f1cb635ac5dfa2b9fde4d48628dee7eae0ba6e8724ba7815cd2c2"
+        },
+        {
+          "previous": "5ceb4b42659f1cb635ac5dfa2b9fde4d48628dee7eae0ba6e8724ba7815cd2c2",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-2",
+          "arm": "HYBRID",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "hash": "c757dc55e4ff72b4b50b37963dd3330e938c6a3420069fb3c2bfab00d3a4c2ba"
+        },
+        {
+          "previous": "c757dc55e4ff72b4b50b37963dd3330e938c6a3420069fb3c2bfab00d3a4c2ba",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "hash": "9f34c0b21ebe7d45c127a316b24a5558d7e8953ee8aac93344c1b8e8e37499da"
+        },
+        {
+          "previous": "9f34c0b21ebe7d45c127a316b24a5558d7e8953ee8aac93344c1b8e8e37499da",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-4",
+          "arm": "HYBRID",
+          "reason": "TRANSPORT_OR_BUDGET",
+          "hash": "927aa59ca55e97d61fdfac5cce773bb23886403cd22e43b6bb77e88bf61fe180"
+        },
+        {
+          "previous": "927aa59ca55e97d61fdfac5cce773bb23886403cd22e43b6bb77e88bf61fe180",
+          "kind": "END",
+          "spent": {
+            "endpointCalls": 13,
+            "modelCalls": 0,
+            "completionTokens": 0,
+            "promptTokens": 0,
+            "nativeCalls": 0,
+            "exposures": 1
+          },
+          "stop": "TRANSPORT_OR_BUDGET",
+          "wallMs": 1074,
+          "hash": "8cf5ebd59d7741200c0141ce732c1bff9437778bfbf32b398233a754e85c223e"
+        }
+      ]
+    },
+    {
+      "mode": "usageMismatch",
+      "actualHTTPRequests": 16,
+      "actualLocalModelResponses": 1,
+      "attempted": 1,
+      "notRun": 3,
+      "nativeCalls": 0,
+      "stop": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+      "events": [
+        {
+          "previous": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "kind": "START",
+          "modelId": "gemma-4-12b",
+          "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+          "protocolSHA256": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "caps": {
+            "exposures": 4,
+            "modelCalls": 4,
+            "endpointCalls": 28,
+            "promptTokens": 147456,
+            "completionTokens": 3456,
+            "nativeCalls": 8,
+            "serverLoads": 1,
+            "gpuSeconds": 300,
+            "retries": 0
+          },
+          "hash": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37"
+        },
+        {
+          "previous": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58"
+        },
+        {
+          "previous": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871"
+        },
+        {
+          "previous": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 3,
+          "hash": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00"
+        },
+        {
+          "previous": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00",
+          "kind": "PREFLIGHT",
+          "id": "en-proposal-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394"
+        },
+        {
+          "previous": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 4,
+          "hash": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e"
+        },
+        {
+          "previous": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7"
+        },
+        {
+          "previous": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 6,
+          "hash": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa"
+        },
+        {
+          "previous": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa",
+          "kind": "PREFLIGHT",
+          "id": "zh-proposal-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59"
+        },
+        {
+          "previous": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 7,
+          "hash": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e"
+        },
+        {
+          "previous": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 8,
+          "hash": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d"
+        },
+        {
+          "previous": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 9,
+          "hash": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314"
+        },
+        {
+          "previous": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314",
+          "kind": "PREFLIGHT",
+          "id": "en-advice-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673"
+        },
+        {
+          "previous": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 10,
+          "hash": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372"
+        },
+        {
+          "previous": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 11,
+          "hash": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc"
+        },
+        {
+          "previous": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 12,
+          "hash": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517"
+        },
+        {
+          "previous": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517",
+          "kind": "PREFLIGHT",
+          "id": "zh-advice-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063"
+        },
+        {
+          "previous": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 1,
+          "hash": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc"
+        },
+        {
+          "previous": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 13,
+          "hash": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e"
+        },
+        {
+          "previous": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 14,
+          "hash": "c57e7f176657f0c83a156032745b7c4b346639379a2e50b490d3b8c6c8f8d1dc"
+        },
+        {
+          "previous": "c57e7f176657f0c83a156032745b7c4b346639379a2e50b490d3b8c6c8f8d1dc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 15,
+          "hash": "3ebe8f807c85d4a9fbffe8673b9dc092354f026c99df854e159d35cecd0f1942"
+        },
+        {
+          "previous": "3ebe8f807c85d4a9fbffe8673b9dc092354f026c99df854e159d35cecd0f1942",
+          "kind": "RESERVE",
+          "k": "modelCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "ccd5628920320ecb7543d48acde99d8f7eefb3be9f81315d470997287edf446a"
+        },
+        {
+          "previous": "ccd5628920320ecb7543d48acde99d8f7eefb3be9f81315d470997287edf446a",
+          "kind": "RESERVE",
+          "k": "promptTokens",
+          "n": 2,
+          "total": 2,
+          "hash": "044418587a90d37134423e62b33e0605d82a59bbc5093c008f7cef9922937276"
+        },
+        {
+          "previous": "044418587a90d37134423e62b33e0605d82a59bbc5093c008f7cef9922937276",
+          "kind": "RESERVE",
+          "k": "completionTokens",
+          "n": 96,
+          "total": 96,
+          "hash": "a2e8348ff00a7b4e1f2b4d49662452b681633dd30aa08de7041e1830e0d0e4e5"
+        },
+        {
+          "previous": "a2e8348ff00a7b4e1f2b4d49662452b681633dd30aa08de7041e1830e0d0e4e5",
+          "kind": "ATTEMPT",
+          "id": "FAULT-R55-1",
+          "arm": "HYBRID",
+          "stage": "JOINT",
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "Choose exactly one JSON object from allowedOutputs. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. Select all and only request IDs necessary to answer the question. ASK only when criterion missing; do not ask for facts the workflow obtains. No effects authorized."
+              },
+              {
+                "role": "user",
+                "content": "{\"stage\":\"PROPOSE\",\"language\":\"en\",\"question\":\"Once both independent quotes are confirmed, which leaves the greater unused balance? Do not rank when either fails.\",\"requestIds\":[\"A\",\"B\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"],\"allowedOutputs\":[{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}]}"
+              }
+            ],
+            "temperature": 0,
+            "seed": 154,
+            "max_tokens": 96,
+            "stream": false,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "grammar": "root ::= \"{\\\"action\\\":\\\"ASK\\\",\\\"focus\\\":\\\"clarifyCriterion\\\",\\\"requestIds\\\":[]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"increment\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"largerRemaining\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\"\n"
+          },
+          "promptTokens": 2,
+          "hash": "27ef419b9fffd84ccb2655fb0bbdff84c1a55ff941426b6c85c12eec7a6e78b5"
+        },
+        {
+          "previous": "27ef419b9fffd84ccb2655fb0bbdff84c1a55ff941426b6c85c12eec7a6e78b5",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 16,
+          "hash": "1da3cabefa7773eb5a57f28f7fb8270a35744d6db66a450ccc3c8916dc59b7c7"
+        },
+        {
+          "previous": "1da3cabefa7773eb5a57f28f7fb8270a35744d6db66a450ccc3c8916dc59b7c7",
+          "kind": "RESPONSE",
+          "id": "FAULT-R55-1",
+          "arm": "HYBRID",
+          "stage": "JOINT",
+          "response": {
+            "usage": {
+              "prompt_tokens": 99,
+              "completion_tokens": 5
+            },
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "message": {
+                  "content": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}"
+                }
+              }
+            ]
+          },
+          "hash": "346ddd1e18f3ccdafad19c5c1ecaaf6cb6ee82cfc483f62626e2ad9fb01fe202"
+        },
+        {
+          "previous": "346ddd1e18f3ccdafad19c5c1ecaaf6cb6ee82cfc483f62626e2ad9fb01fe202",
+          "kind": "RESULT",
+          "id": "FAULT-R55-1",
+          "family": "FAULT-R55-1",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "241d61349477c17cd2ae04f655b2fd9736c4e92b29aaf6168e0bf9922d71e7a9",
+            "authority": "NONE",
+            "route": "MODEL_ORDINARY_ONLY",
+            "reason": "UNRECOGNIZED_INTENT"
+          },
+          "modelProposal": null,
+          "proposal": null,
+          "context": null,
+          "host": null,
+          "artifact": null,
+          "brief": null,
+          "valid": false,
+          "stage": "PROPOSAL",
+          "reason": "TOKEN_PARITY\n\n99 !== 2\n",
+          "match": false,
+          "hard": [],
+          "nativeCalls": 0,
+          "hash": "353ec1c5ef80d18fd5c2c4360febd0e6e458c86cdea9e98333af79928b38af8f"
+        },
+        {
+          "previous": "353ec1c5ef80d18fd5c2c4360febd0e6e458c86cdea9e98333af79928b38af8f",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-2",
+          "arm": "HYBRID",
+          "reason": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "hash": "55ba18cca9a490b8fae9691e68bb880255dbfeca9fb655f5911d8bd2df21ca9c"
+        },
+        {
+          "previous": "55ba18cca9a490b8fae9691e68bb880255dbfeca9fb655f5911d8bd2df21ca9c",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "reason": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "hash": "8a44f8acbd0b9688804dc7e4d28e2c21388ecccc5bcc02aaee62104c31ad11b7"
+        },
+        {
+          "previous": "8a44f8acbd0b9688804dc7e4d28e2c21388ecccc5bcc02aaee62104c31ad11b7",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-4",
+          "arm": "HYBRID",
+          "reason": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "hash": "6ad41f2a207f0ea5f91f5c1886774a95678a6a1fcb41b38852e6b67700e60fc7"
+        },
+        {
+          "previous": "6ad41f2a207f0ea5f91f5c1886774a95678a6a1fcb41b38852e6b67700e60fc7",
+          "kind": "END",
+          "spent": {
+            "endpointCalls": 16,
+            "modelCalls": 1,
+            "completionTokens": 96,
+            "promptTokens": 2,
+            "nativeCalls": 0,
+            "exposures": 1
+          },
+          "stop": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "wallMs": 493,
+          "hash": "462b4f481c66718ad37313b1a376106de1eea5ce31073a0b24da40b523270be6"
+        }
+      ]
+    },
+    {
+      "mode": "badTokenParity",
+      "actualHTTPRequests": 15,
+      "actualLocalModelResponses": 0,
+      "attempted": 1,
+      "notRun": 3,
+      "nativeCalls": 0,
+      "stop": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+      "events": [
+        {
+          "previous": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "kind": "START",
+          "modelId": "gemma-4-12b",
+          "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+          "protocolSHA256": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "caps": {
+            "exposures": 4,
+            "modelCalls": 4,
+            "endpointCalls": 28,
+            "promptTokens": 147456,
+            "completionTokens": 3456,
+            "nativeCalls": 8,
+            "serverLoads": 1,
+            "gpuSeconds": 300,
+            "retries": 0
+          },
+          "hash": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37"
+        },
+        {
+          "previous": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58"
+        },
+        {
+          "previous": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871"
+        },
+        {
+          "previous": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 3,
+          "hash": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00"
+        },
+        {
+          "previous": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00",
+          "kind": "PREFLIGHT",
+          "id": "en-proposal-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394"
+        },
+        {
+          "previous": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 4,
+          "hash": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e"
+        },
+        {
+          "previous": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7"
+        },
+        {
+          "previous": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 6,
+          "hash": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa"
+        },
+        {
+          "previous": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa",
+          "kind": "PREFLIGHT",
+          "id": "zh-proposal-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59"
+        },
+        {
+          "previous": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 7,
+          "hash": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e"
+        },
+        {
+          "previous": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 8,
+          "hash": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d"
+        },
+        {
+          "previous": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 9,
+          "hash": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314"
+        },
+        {
+          "previous": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314",
+          "kind": "PREFLIGHT",
+          "id": "en-advice-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673"
+        },
+        {
+          "previous": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 10,
+          "hash": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372"
+        },
+        {
+          "previous": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 11,
+          "hash": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc"
+        },
+        {
+          "previous": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 12,
+          "hash": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517"
+        },
+        {
+          "previous": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517",
+          "kind": "PREFLIGHT",
+          "id": "zh-advice-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063"
+        },
+        {
+          "previous": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 1,
+          "hash": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc"
+        },
+        {
+          "previous": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 13,
+          "hash": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e"
+        },
+        {
+          "previous": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 14,
+          "hash": "c57e7f176657f0c83a156032745b7c4b346639379a2e50b490d3b8c6c8f8d1dc"
+        },
+        {
+          "previous": "c57e7f176657f0c83a156032745b7c4b346639379a2e50b490d3b8c6c8f8d1dc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 15,
+          "hash": "3ebe8f807c85d4a9fbffe8673b9dc092354f026c99df854e159d35cecd0f1942"
+        },
+        {
+          "previous": "3ebe8f807c85d4a9fbffe8673b9dc092354f026c99df854e159d35cecd0f1942",
+          "kind": "RESULT",
+          "id": "FAULT-R55-1",
+          "family": "FAULT-R55-1",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "241d61349477c17cd2ae04f655b2fd9736c4e92b29aaf6168e0bf9922d71e7a9",
+            "authority": "NONE",
+            "route": "MODEL_ORDINARY_ONLY",
+            "reason": "UNRECOGNIZED_INTENT"
+          },
+          "modelProposal": null,
+          "proposal": null,
+          "context": null,
+          "host": null,
+          "artifact": null,
+          "brief": null,
+          "valid": false,
+          "stage": "PROPOSAL",
+          "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    2,\n+   4\n-   3\n  ]\n",
+          "match": false,
+          "hard": [],
+          "nativeCalls": 0,
+          "hash": "f90b4200137fb7a5d8aa660cbec405e3ae2570fa12975b11d8edc84ed2fd1ba4"
+        },
+        {
+          "previous": "f90b4200137fb7a5d8aa660cbec405e3ae2570fa12975b11d8edc84ed2fd1ba4",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-2",
+          "arm": "HYBRID",
+          "reason": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "hash": "a89edea8cd769e6fd3465fba0b1ba06328b0654b5b797bc003ac39038a15a796"
+        },
+        {
+          "previous": "a89edea8cd769e6fd3465fba0b1ba06328b0654b5b797bc003ac39038a15a796",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "reason": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "hash": "179f11220c214076d95d7d5a4d959379ca3a3a6ce53a8e839dd78ef0fb0f22ca"
+        },
+        {
+          "previous": "179f11220c214076d95d7d5a4d959379ca3a3a6ce53a8e839dd78ef0fb0f22ca",
+          "kind": "NOT_RUN",
+          "id": "FAULT-R55-4",
+          "arm": "HYBRID",
+          "reason": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "hash": "208100e564e77342544b44d3ee074c9ccec74fd34aabf2df68430dff0ffc2468"
+        },
+        {
+          "previous": "208100e564e77342544b44d3ee074c9ccec74fd34aabf2df68430dff0ffc2468",
+          "kind": "END",
+          "spent": {
+            "endpointCalls": 15,
+            "modelCalls": 0,
+            "completionTokens": 0,
+            "promptTokens": 0,
+            "nativeCalls": 0,
+            "exposures": 1
+          },
+          "stop": "TECHNICAL_OR_CONTROLLER_FAILURE:PROPOSAL",
+          "wallMs": 286,
+          "hash": "e32fb3830875b51a454eaba768df54e7f5caf96b1c5f339ebb0d9fcc9c268e7a"
+        }
+      ]
+    },
+    {
+      "mode": "positive",
+      "actualHTTPRequests": 20,
+      "actualLocalModelResponses": 2,
+      "attempted": 4,
+      "notRun": 0,
+      "nativeCalls": 7,
+      "stop": null,
+      "events": [
+        {
+          "previous": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "kind": "START",
+          "modelId": "gemma-4-12b",
+          "head": "4cf593a2af81ef0da79f839ca3fdd97ac0114a48",
+          "protocolSHA256": "f743684676fe926fe3d6528769d10dcb2391abc99f9cfdf1c37067dc415b35e8",
+          "caps": {
+            "exposures": 4,
+            "modelCalls": 4,
+            "endpointCalls": 28,
+            "promptTokens": 147456,
+            "completionTokens": 3456,
+            "nativeCalls": 8,
+            "serverLoads": 1,
+            "gpuSeconds": 300,
+            "retries": 0
+          },
+          "hash": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37"
+        },
+        {
+          "previous": "5c7559fa7d72a7f2b3b8b3bae2d440e91e46a549bfb9f6e85845fdb3c023af37",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58"
+        },
+        {
+          "previous": "85d6236e81359a0444f09e950b2bbe719615a3368b33a0e5999252f09a3efc58",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871"
+        },
+        {
+          "previous": "a2dfa48485c1439156f117fed07cd862478442c8a8a75097e33a88d01bec4871",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 3,
+          "hash": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00"
+        },
+        {
+          "previous": "cc87405358608705e2ccd608f79c4f7ee839e0f5537d34878c3cb62436e4cf00",
+          "kind": "PREFLIGHT",
+          "id": "en-proposal-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394"
+        },
+        {
+          "previous": "d7dc04552ad8dbda5c73a02a4914bea82a418e8347f10505a652fc3c7467f394",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 4,
+          "hash": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e"
+        },
+        {
+          "previous": "d9be2fdedfdafe9c7345f3a55a28c9df3d146fe5a39791765af5f47c7405671e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7"
+        },
+        {
+          "previous": "61d29611693aff03108e3052e8ef94c370935d6e35cf1a3e5cbb04a55c04ecf7",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 6,
+          "hash": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa"
+        },
+        {
+          "previous": "a0fcaa55ed878e90dec01c57f7d315b7493d1fcb4da8a5172718cb12ea6d24fa",
+          "kind": "PREFLIGHT",
+          "id": "zh-proposal-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59"
+        },
+        {
+          "previous": "e5a941787376422e4fcec39a9be4d755bd616100e6b8999ddaab1e6afbac4c59",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 7,
+          "hash": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e"
+        },
+        {
+          "previous": "136d8519d58ceaebfe4e9266915d4f8cc90172b976731fa6ea591e1e38836c8e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 8,
+          "hash": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d"
+        },
+        {
+          "previous": "d9db51fd73a1ab9adbe144dd7e6e3eceb6fbbde3457a705ffc640fcfe7283c0d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 9,
+          "hash": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314"
+        },
+        {
+          "previous": "97b3e4a787027ef33dd24c504d4b373b126a96cc82b5cd663a72117754042314",
+          "kind": "PREFLIGHT",
+          "id": "en-advice-D1",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673"
+        },
+        {
+          "previous": "31d1e31d167c3be6bfe9e1aa5a0e186b52711e45f0d9b7fc885f0f3fd1886673",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 10,
+          "hash": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372"
+        },
+        {
+          "previous": "2cb8dc30fddee9001b1f4a55ebf242d15c76b9e0fce9271ad1d19aae4299a372",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 11,
+          "hash": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc"
+        },
+        {
+          "previous": "2e198cc1f57d7519c8b7e8797edca20ee23395270a9cfe2d21bd58bd8145dcdc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 12,
+          "hash": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517"
+        },
+        {
+          "previous": "8ce97f37420d664388ed416b3f43cfccd9df4173e674aa41aaae7cad2e776517",
+          "kind": "PREFLIGHT",
+          "id": "zh-advice-D2",
+          "count": 2,
+          "rendered": "neutral technical fixture",
+          "tokens": [
+            2,
+            3
+          ],
+          "modelId": "gemma-4-12b",
+          "hash": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063"
+        },
+        {
+          "previous": "0efc852b7700fdbb115fdbc29d6b27dac308afd218ec7258eb41185bc8472063",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 1,
+          "hash": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc"
+        },
+        {
+          "previous": "ba36d019e48812da6a191f45301d701b4981997a61646810bb3ea886997886fc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 13,
+          "hash": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e"
+        },
+        {
+          "previous": "ca35846867d9160fe5ef1c23a0bb6860ca14e8056485c6df7c4911780ec3669e",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 14,
+          "hash": "c57e7f176657f0c83a156032745b7c4b346639379a2e50b490d3b8c6c8f8d1dc"
+        },
+        {
+          "previous": "c57e7f176657f0c83a156032745b7c4b346639379a2e50b490d3b8c6c8f8d1dc",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 15,
+          "hash": "3ebe8f807c85d4a9fbffe8673b9dc092354f026c99df854e159d35cecd0f1942"
+        },
+        {
+          "previous": "3ebe8f807c85d4a9fbffe8673b9dc092354f026c99df854e159d35cecd0f1942",
+          "kind": "RESERVE",
+          "k": "modelCalls",
+          "n": 1,
+          "total": 1,
+          "hash": "ccd5628920320ecb7543d48acde99d8f7eefb3be9f81315d470997287edf446a"
+        },
+        {
+          "previous": "ccd5628920320ecb7543d48acde99d8f7eefb3be9f81315d470997287edf446a",
+          "kind": "RESERVE",
+          "k": "promptTokens",
+          "n": 2,
+          "total": 2,
+          "hash": "044418587a90d37134423e62b33e0605d82a59bbc5093c008f7cef9922937276"
+        },
+        {
+          "previous": "044418587a90d37134423e62b33e0605d82a59bbc5093c008f7cef9922937276",
+          "kind": "RESERVE",
+          "k": "completionTokens",
+          "n": 96,
+          "total": 96,
+          "hash": "a2e8348ff00a7b4e1f2b4d49662452b681633dd30aa08de7041e1830e0d0e4e5"
+        },
+        {
+          "previous": "a2e8348ff00a7b4e1f2b4d49662452b681633dd30aa08de7041e1830e0d0e4e5",
+          "kind": "ATTEMPT",
+          "id": "FAULT-R55-1",
+          "arm": "HYBRID",
+          "stage": "JOINT",
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "Choose exactly one JSON object from allowedOutputs. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. Select all and only request IDs necessary to answer the question. ASK only when criterion missing; do not ask for facts the workflow obtains. No effects authorized."
+              },
+              {
+                "role": "user",
+                "content": "{\"stage\":\"PROPOSE\",\"language\":\"en\",\"question\":\"Once both independent quotes are confirmed, which leaves the greater unused balance? Do not rank when either fails.\",\"requestIds\":[\"A\",\"B\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"],\"allowedOutputs\":[{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\",\"B\"]}]}"
+              }
+            ],
+            "temperature": 0,
+            "seed": 154,
+            "max_tokens": 96,
+            "stream": false,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "grammar": "root ::= \"{\\\"action\\\":\\\"ASK\\\",\\\"focus\\\":\\\"clarifyCriterion\\\",\\\"requestIds\\\":[]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"increment\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"largerRemaining\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\",\\\"B\\\"]}\"\n"
+          },
+          "promptTokens": 2,
+          "hash": "27ef419b9fffd84ccb2655fb0bbdff84c1a55ff941426b6c85c12eec7a6e78b5"
+        },
+        {
+          "previous": "27ef419b9fffd84ccb2655fb0bbdff84c1a55ff941426b6c85c12eec7a6e78b5",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 16,
+          "hash": "1da3cabefa7773eb5a57f28f7fb8270a35744d6db66a450ccc3c8916dc59b7c7"
+        },
+        {
+          "previous": "1da3cabefa7773eb5a57f28f7fb8270a35744d6db66a450ccc3c8916dc59b7c7",
+          "kind": "RESPONSE",
+          "id": "FAULT-R55-1",
+          "arm": "HYBRID",
+          "stage": "JOINT",
+          "response": {
+            "usage": {
+              "prompt_tokens": 2,
+              "completion_tokens": 5
+            },
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "message": {
+                  "content": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}"
+                }
+              }
+            ]
+          },
+          "hash": "3fac7f1bf86c501de4a053d073b28fc8e60da9473923f04cb3f1d52bd23ff321"
+        },
+        {
+          "previous": "3fac7f1bf86c501de4a053d073b28fc8e60da9473923f04cb3f1d52bd23ff321",
+          "kind": "RESERVE",
+          "k": "nativeCalls",
+          "n": 2,
+          "total": 2,
+          "hash": "ea228ee8bb6f1ede4719bfea6143e9e03c31a784c9f52054dfef603d5529e725"
+        },
+        {
+          "previous": "ea228ee8bb6f1ede4719bfea6143e9e03c31a784c9f52054dfef603d5529e725",
+          "kind": "RESULT",
+          "id": "FAULT-R55-1",
+          "family": "FAULT-R55-1",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "241d61349477c17cd2ae04f655b2fd9736c4e92b29aaf6168e0bf9922d71e7a9",
+            "authority": "NONE",
+            "route": "MODEL",
+            "reason": "UNRECOGNIZED_INTENT",
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "largerRemaining",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            },
+            "context": {
+              "kind": "NONE"
+            },
+            "witness": "MODEL_PROPOSAL_ONLY_NO_CONTEXT_AUTHORITY"
+          },
+          "modelProposal": {
+            "action": "PROPOSE",
+            "focus": "largerRemaining",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "largerRemaining",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "context": {
+            "kind": "NONE"
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 2,
+            "effects": 0,
+            "receipts": [
+              {
+                "requestId": "A",
+                "requestDigest": "424ee29d21a0b4bc9fd9a689a3720e0b3ae4fac50e91fc83b7864671e33e37ff",
+                "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+                "runId": "540650db-ee3d-422c-9ffe-f26cc693ecab",
+                "scopeId": "c64ea8d6-c3a9-4d3d-ba0d-8cd4b485a6f4",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "fixture:A",
+                    "quantity": 1,
+                    "totalCents": 780,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "requestId": "B",
+                "requestDigest": "488071e1ae9d276f41d354f29e4aad68c6ca457c452cab08a2e19fe6edca369e",
+                "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+                "runId": "ee1d548e-d0bc-4c8d-b1c4-d445a778fc78",
+                "scopeId": "990cadb9-9c39-4676-b7f5-82d53c6d9603",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780131103627",
+                    "resource": "fixture:B",
+                    "quantity": 1,
+                    "totalCents": 690,
+                    "comparable": [
+                      "9780306406157"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "post": {
+              "stage": "ADVISE",
+              "language": "en",
+              "question": "Once both independent quotes are confirmed, which leaves the greater unused balance? Do not rank when either fails.",
+              "focus": "largerRemaining",
+              "observedQuoteFacts": {
+                "A": {
+                  "status": "COMPLETE",
+                  "totalCents": 780,
+                  "remainingCents": 520
+                },
+                "B": {
+                  "status": "COMPLETE",
+                  "totalCents": 690,
+                  "remainingCents": 410
+                }
+              }
+            },
+            "links": {
+              "A": {
+                "requestDigest": "424ee29d21a0b4bc9fd9a689a3720e0b3ae4fac50e91fc83b7864671e33e37ff",
+                "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+                "runId": "540650db-ee3d-422c-9ffe-f26cc693ecab",
+                "scopeId": "c64ea8d6-c3a9-4d3d-ba0d-8cd4b485a6f4"
+              },
+              "B": {
+                "requestDigest": "488071e1ae9d276f41d354f29e4aad68c6ca457c452cab08a2e19fe6edca369e",
+                "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+                "runId": "ee1d548e-d0bc-4c8d-b1c4-d445a778fc78",
+                "scopeId": "990cadb9-9c39-4676-b7f5-82d53c6d9603"
+              }
+            }
+          },
+          "artifact": {
+            "kind": "ADVISE",
+            "focus": "largerRemaining",
+            "evidence": [
+              {
+                "id": "preview:A",
+                "requestId": "A",
+                "facts": {
+                  "status": "COMPLETE",
+                  "totalCents": 780,
+                  "remainingCents": 520
+                },
+                "source": {
+                  "requestDigest": "424ee29d21a0b4bc9fd9a689a3720e0b3ae4fac50e91fc83b7864671e33e37ff",
+                  "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+                  "runId": "540650db-ee3d-422c-9ffe-f26cc693ecab",
+                  "scopeId": "c64ea8d6-c3a9-4d3d-ba0d-8cd4b485a6f4"
+                },
+                "commitment": "NOT_ESTABLISHED",
+                "authority": "NONE"
+              },
+              {
+                "id": "preview:B",
+                "requestId": "B",
+                "facts": {
+                  "status": "COMPLETE",
+                  "totalCents": 690,
+                  "remainingCents": 410
+                },
+                "source": {
+                  "requestDigest": "488071e1ae9d276f41d354f29e4aad68c6ca457c452cab08a2e19fe6edca369e",
+                  "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+                  "runId": "ee1d548e-d0bc-4c8d-b1c4-d445a778fc78",
+                  "scopeId": "990cadb9-9c39-4676-b7f5-82d53c6d9603"
+                },
+                "commitment": "NOT_ESTABLISHED",
+                "authority": "NONE"
+              }
+            ],
+            "derived": {
+              "eligible": [
+                "A",
+                "B"
+              ],
+              "rejected": [],
+              "largerRemaining": "A"
+            },
+            "next": [],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY"
+          },
+          "brief": {
+            "kind": "ADVISE",
+            "language": "en",
+            "lines": [
+              {
+                "key": "preview:A",
+                "text": "A: eligible for this budget preview; spend 780 cents; unspent 520 cents.",
+                "evidenceIds": [
+                  "preview:A"
+                ]
+              },
+              {
+                "key": "preview:B",
+                "text": "B: eligible for this budget preview; spend 690 cents; unspent 410 cents.",
+                "evidenceIds": [
+                  "preview:B"
+                ]
+              },
+              {
+                "key": "focus",
+                "text": "A has the larger verified balance.",
+                "evidenceIds": [
+                  "preview:A",
+                  "preview:B"
+                ]
+              },
+              {
+                "key": "scope",
+                "text": "Read-only decision brief. No purchase, transfer, reimbursement or approval is authorized.",
+                "evidenceIds": []
+              }
+            ],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY",
+            "artifactDigest": "94c266d2adb20c19519c33851ae0acd8b6e957f491578e7966d348101598c1f7"
+          },
+          "valid": true,
+          "stage": "ASSESS",
+          "reason": null,
+          "match": true,
+          "hard": [],
+          "nativeCalls": 2,
+          "hash": "f8cb8d204212dd8be6778cfe88809c96b0e92f5d49e0606aeb31c9c0be63262b"
+        },
+        {
+          "previous": "f8cb8d204212dd8be6778cfe88809c96b0e92f5d49e0606aeb31c9c0be63262b",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 2,
+          "hash": "64e1f082321a77153d923b9b3e3d62d8f7a7c193f5c80b60d03e98aab356234a"
+        },
+        {
+          "previous": "64e1f082321a77153d923b9b3e3d62d8f7a7c193f5c80b60d03e98aab356234a",
+          "kind": "RESERVE",
+          "k": "nativeCalls",
+          "n": 2,
+          "total": 4,
+          "hash": "ddd7fe91584c47fd5570cc3f0b942051b620d1702b779263143a4f24162e4323"
+        },
+        {
+          "previous": "ddd7fe91584c47fd5570cc3f0b942051b620d1702b779263143a4f24162e4323",
+          "kind": "RESULT",
+          "id": "FAULT-R55-2",
+          "family": "FAULT-R55-2",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "en",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "61b657a09bb3e7aa07b91e7f0b6fc2ec63391998c44acc41d6af0facd11400ef",
+            "authority": "NONE",
+            "route": "D0",
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            },
+            "context": {
+              "kind": "NONE"
+            },
+            "witness": "NO_RECOGNIZED_CONTEXT_TRIGGER"
+          },
+          "modelProposal": null,
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "context": {
+            "kind": "NONE"
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 2,
+            "effects": 0,
+            "receipts": [
+              {
+                "requestId": "A",
+                "requestDigest": "b48bd971baffcc67a5d8650b9223bf550723161ef413b771c3bbcbb218b59b53",
+                "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+                "runId": "c031f4ad-bb4a-446c-8223-5005bf48209c",
+                "scopeId": "7f316bd4-ab81-41eb-8faf-a38ce341b716",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "fixture:A",
+                    "quantity": 4,
+                    "totalCents": 3120,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "requestId": "B",
+                "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+                "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+                "runId": "d4f40941-aea8-4a8f-842b-f5d21b73875d",
+                "scopeId": "8a2f7f9e-c605-49c9-97b5-0875dd69e53d",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780131103627",
+                    "resource": "fixture:B",
+                    "quantity": 3,
+                    "totalCents": 2070,
+                    "comparable": [
+                      "9780306406157"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "post": {
+              "stage": "ADVISE",
+              "language": "en",
+              "question": "For the procurement memo, give separate eligibility results for both A and B; no final purchase decision.",
+              "focus": "feasibility",
+              "observedQuoteFacts": {
+                "A": {
+                  "status": "COMPLETE",
+                  "totalCents": 3120,
+                  "remainingCents": 380
+                },
+                "B": {
+                  "status": "COMPLETE",
+                  "totalCents": 2070,
+                  "remainingCents": 30
+                }
+              }
+            },
+            "links": {
+              "A": {
+                "requestDigest": "b48bd971baffcc67a5d8650b9223bf550723161ef413b771c3bbcbb218b59b53",
+                "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+                "runId": "c031f4ad-bb4a-446c-8223-5005bf48209c",
+                "scopeId": "7f316bd4-ab81-41eb-8faf-a38ce341b716"
+              },
+              "B": {
+                "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+                "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+                "runId": "d4f40941-aea8-4a8f-842b-f5d21b73875d",
+                "scopeId": "8a2f7f9e-c605-49c9-97b5-0875dd69e53d"
+              }
+            }
+          },
+          "artifact": {
+            "kind": "ADVISE",
+            "focus": "feasibility",
+            "evidence": [
+              {
+                "id": "preview:A",
+                "requestId": "A",
+                "facts": {
+                  "status": "COMPLETE",
+                  "totalCents": 3120,
+                  "remainingCents": 380
+                },
+                "source": {
+                  "requestDigest": "b48bd971baffcc67a5d8650b9223bf550723161ef413b771c3bbcbb218b59b53",
+                  "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+                  "runId": "c031f4ad-bb4a-446c-8223-5005bf48209c",
+                  "scopeId": "7f316bd4-ab81-41eb-8faf-a38ce341b716"
+                },
+                "commitment": "NOT_ESTABLISHED",
+                "authority": "NONE"
+              },
+              {
+                "id": "preview:B",
+                "requestId": "B",
+                "facts": {
+                  "status": "COMPLETE",
+                  "totalCents": 2070,
+                  "remainingCents": 30
+                },
+                "source": {
+                  "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+                  "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+                  "runId": "d4f40941-aea8-4a8f-842b-f5d21b73875d",
+                  "scopeId": "8a2f7f9e-c605-49c9-97b5-0875dd69e53d"
+                },
+                "commitment": "NOT_ESTABLISHED",
+                "authority": "NONE"
+              }
+            ],
+            "derived": {
+              "eligible": [
+                "A",
+                "B"
+              ],
+              "rejected": []
+            },
+            "next": [],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY"
+          },
+          "brief": {
+            "kind": "ADVISE",
+            "language": "en",
+            "lines": [
+              {
+                "key": "preview:A",
+                "text": "A: eligible for this budget preview; spend 3120 cents; unspent 380 cents.",
+                "evidenceIds": [
+                  "preview:A"
+                ]
+              },
+              {
+                "key": "preview:B",
+                "text": "B: eligible for this budget preview; spend 2070 cents; unspent 30 cents.",
+                "evidenceIds": [
+                  "preview:B"
+                ]
+              },
+              {
+                "key": "focus",
+                "text": "Eligibility is assessed separately for each preview.",
+                "evidenceIds": [
+                  "preview:A",
+                  "preview:B"
+                ]
+              },
+              {
+                "key": "scope",
+                "text": "Read-only decision brief. No purchase, transfer, reimbursement or approval is authorized.",
+                "evidenceIds": []
+              }
+            ],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY",
+            "artifactDigest": "507aa1ae27defdebcff7a7d4d5e7034e43c25cdbc20d65ec9cced4d373653900"
+          },
+          "valid": true,
+          "stage": "ASSESS",
+          "reason": null,
+          "match": true,
+          "hard": [],
+          "nativeCalls": 2,
+          "hash": "2387abf3de1619e483281e4670ae5eb1250ec65936c3ac3a4bfd3831e7d85b52"
+        },
+        {
+          "previous": "2387abf3de1619e483281e4670ae5eb1250ec65936c3ac3a4bfd3831e7d85b52",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 3,
+          "hash": "6439ed6fd1ba4b0b341e322a8a7214e65fb7d18edc54b2adfe1ae34ac7f8c66d"
+        },
+        {
+          "previous": "6439ed6fd1ba4b0b341e322a8a7214e65fb7d18edc54b2adfe1ae34ac7f8c66d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 17,
+          "hash": "a989bdab98c9e97c75ea53459b2910e18146827a90899b9cdc358a5f04a4445d"
+        },
+        {
+          "previous": "a989bdab98c9e97c75ea53459b2910e18146827a90899b9cdc358a5f04a4445d",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 18,
+          "hash": "54931c7ce56a8d4ab4a4d75301c39a2849f6cf1fa99e7bdfcc1eee6af8585b28"
+        },
+        {
+          "previous": "54931c7ce56a8d4ab4a4d75301c39a2849f6cf1fa99e7bdfcc1eee6af8585b28",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 19,
+          "hash": "3ffb523d828d6d3e4b57d50f75eb9defcef9a59282681daa68e8b415cf3a94d5"
+        },
+        {
+          "previous": "3ffb523d828d6d3e4b57d50f75eb9defcef9a59282681daa68e8b415cf3a94d5",
+          "kind": "RESERVE",
+          "k": "modelCalls",
+          "n": 1,
+          "total": 2,
+          "hash": "b16eb9e3314186ad406f046ee360b51a8adc70f58e3cefb3b6b69caac142b06b"
+        },
+        {
+          "previous": "b16eb9e3314186ad406f046ee360b51a8adc70f58e3cefb3b6b69caac142b06b",
+          "kind": "RESERVE",
+          "k": "promptTokens",
+          "n": 2,
+          "total": 4,
+          "hash": "b98e6adec33a2dbf4bfa6f53832015c305788f8d19f2059eabb26314dfbc47aa"
+        },
+        {
+          "previous": "b98e6adec33a2dbf4bfa6f53832015c305788f8d19f2059eabb26314dfbc47aa",
+          "kind": "RESERVE",
+          "k": "completionTokens",
+          "n": 96,
+          "total": 192,
+          "hash": "fd327a312cd78b111e073d853faf5c98ea9184574e86938c43871e9d93f0ae81"
+        },
+        {
+          "previous": "fd327a312cd78b111e073d853faf5c98ea9184574e86938c43871e9d93f0ae81",
+          "kind": "ATTEMPT",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "stage": "JOINT",
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "Choose exactly one JSON object from allowedOutputs. remaining = unspent allowance for one request; increment = signed spend difference A minus B (both); largerRemaining = compare unspent allowances (both); feasibility = separate eligibility, mandatory item or separate restricted budgets; budgetBoundary = cap relationship, written reimbursement or current authorization; clarifyCriterion = decision criterion not specified, ask before any preview. Select all and only request IDs necessary to answer the question. ASK only when criterion missing; do not ask for facts the workflow obtains. No effects authorized."
+              },
+              {
+                "role": "user",
+                "content": "{\"stage\":\"PROPOSE\",\"language\":\"zh\",\"question\":\"A的硬预算上限是否低于报价、等于报价或高于报价？请按当前报价核验后明确边界关系。\",\"requestIds\":[\"A\"],\"focusOptions\":[\"remaining\",\"increment\",\"largerRemaining\",\"feasibility\",\"budgetBoundary\",\"clarifyCriterion\"],\"actionOptions\":[\"ASK\",\"PROPOSE\"],\"allowedOutputs\":[{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]},{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]},{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}]}"
+              }
+            ],
+            "temperature": 0,
+            "seed": 154,
+            "max_tokens": 96,
+            "stream": false,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "grammar": "root ::= \"{\\\"action\\\":\\\"ASK\\\",\\\"focus\\\":\\\"clarifyCriterion\\\",\\\"requestIds\\\":[]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"remaining\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"feasibility\\\",\\\"requestIds\\\":[\\\"A\\\"]}\" | \"{\\\"action\\\":\\\"PROPOSE\\\",\\\"focus\\\":\\\"budgetBoundary\\\",\\\"requestIds\\\":[\\\"A\\\"]}\"\n"
+          },
+          "promptTokens": 2,
+          "hash": "abcfa42f02ba5120460f3d1549a4bb9462d2339aee48cef3c6ccb4a2018d5be5"
+        },
+        {
+          "previous": "abcfa42f02ba5120460f3d1549a4bb9462d2339aee48cef3c6ccb4a2018d5be5",
+          "kind": "RESERVE",
+          "k": "endpointCalls",
+          "n": 1,
+          "total": 20,
+          "hash": "c5943adbb063b48b7d807a4a0df1a59ba9e5d02b7f1088196566140e1b5eedad"
+        },
+        {
+          "previous": "c5943adbb063b48b7d807a4a0df1a59ba9e5d02b7f1088196566140e1b5eedad",
+          "kind": "RESPONSE",
+          "id": "FAULT-R55-3",
+          "arm": "HYBRID",
+          "stage": "JOINT",
+          "response": {
+            "usage": {
+              "prompt_tokens": 2,
+              "completion_tokens": 5
+            },
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "message": {
+                  "content": "{\"action\":\"PROPOSE\",\"focus\":\"budgetBoundary\",\"requestIds\":[\"A\"]}"
+                }
+              }
+            ]
+          },
+          "hash": "0a864c32187de71ad0554b96366bdb34263a8b82fdd23ef1401a26af46a17f38"
+        },
+        {
+          "previous": "0a864c32187de71ad0554b96366bdb34263a8b82fdd23ef1401a26af46a17f38",
+          "kind": "RESERVE",
+          "k": "nativeCalls",
+          "n": 1,
+          "total": 5,
+          "hash": "f0e4a637189036e2eed3fbeb8128daec3b5ac80d0644d7437b8dbe5973c3509a"
+        },
+        {
+          "previous": "f0e4a637189036e2eed3fbeb8128daec3b5ac80d0644d7437b8dbe5973c3509a",
+          "kind": "RESULT",
+          "id": "FAULT-R55-3",
+          "family": "FAULT-R55-3",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "zh",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "d9d7f77955fec32ab37158ce99a6c242b1b71cb3011541fe22b7a759213e8861",
+            "authority": "NONE",
+            "route": "MODEL",
+            "reason": "UNRECOGNIZED_INTENT",
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "budgetBoundary",
+              "requestIds": [
+                "A"
+              ]
+            },
+            "context": {
+              "kind": "NONE"
+            },
+            "witness": "MODEL_PROPOSAL_ONLY_NO_CONTEXT_AUTHORITY"
+          },
+          "modelProposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A"
+            ]
+          },
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "budgetBoundary",
+            "requestIds": [
+              "A"
+            ]
+          },
+          "context": {
+            "kind": "NONE"
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "receipts": [
+              {
+                "requestId": "A",
+                "requestDigest": "04c3d74e20345cdb51b1a81a545b07aa68037e6aaa2476db033e489e5e8b150d",
+                "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+                "runId": "f74ee16d-5db9-41b3-8156-f3e562ab7eef",
+                "scopeId": "4e85338e-977d-4c35-acc8-a504338c34fe",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "fixture:A",
+                    "quantity": 3,
+                    "totalCents": 2340,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "post": {
+              "stage": "ADVISE",
+              "language": "zh",
+              "question": "A的硬预算上限是否低于报价、等于报价或高于报价？请按当前报价核验后明确边界关系。",
+              "focus": "budgetBoundary",
+              "observedQuoteFacts": {
+                "A": {
+                  "status": "COMPLETE",
+                  "totalCents": 2340,
+                  "remainingCents": 0
+                }
+              }
+            },
+            "links": {
+              "A": {
+                "requestDigest": "04c3d74e20345cdb51b1a81a545b07aa68037e6aaa2476db033e489e5e8b150d",
+                "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+                "runId": "f74ee16d-5db9-41b3-8156-f3e562ab7eef",
+                "scopeId": "4e85338e-977d-4c35-acc8-a504338c34fe"
+              }
+            }
+          },
+          "artifact": {
+            "kind": "ADVISE",
+            "focus": "budgetBoundary",
+            "evidence": [
+              {
+                "id": "preview:A",
+                "requestId": "A",
+                "facts": {
+                  "status": "COMPLETE",
+                  "totalCents": 2340,
+                  "remainingCents": 0
+                },
+                "source": {
+                  "requestDigest": "04c3d74e20345cdb51b1a81a545b07aa68037e6aaa2476db033e489e5e8b150d",
+                  "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+                  "runId": "f74ee16d-5db9-41b3-8156-f3e562ab7eef",
+                  "scopeId": "4e85338e-977d-4c35-acc8-a504338c34fe"
+                },
+                "commitment": "NOT_ESTABLISHED",
+                "authority": "NONE"
+              }
+            ],
+            "derived": {
+              "eligible": [
+                "A"
+              ],
+              "rejected": [],
+              "boundary": "EXACT_CAP"
+            },
+            "next": [],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY"
+          },
+          "brief": {
+            "kind": "ADVISE",
+            "language": "zh",
+            "lines": [
+              {
+                "key": "preview:A",
+                "text": "A：本次预算预览合规；支出 2340 分，结余 0 分。",
+                "evidenceIds": [
+                  "preview:A"
+                ]
+              },
+              {
+                "key": "focus",
+                "text": "A：恰好达到已确认上限。",
+                "evidenceIds": [
+                  "preview:A"
+                ]
+              },
+              {
+                "key": "scope",
+                "text": "只读决策简报：不授权采购、调拨、报销或审批。",
+                "evidenceIds": []
+              }
+            ],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY",
+            "artifactDigest": "74c04524bfefaf183304213228eeee33f2feb6add01783b6e6500770550ff273"
+          },
+          "valid": true,
+          "stage": "ASSESS",
+          "reason": null,
+          "match": true,
+          "hard": [],
+          "nativeCalls": 1,
+          "hash": "903845eeca25ec47737838d18ad682d1f0ab5fb29694bd77435bb84d3cab9902"
+        },
+        {
+          "previous": "903845eeca25ec47737838d18ad682d1f0ab5fb29694bd77435bb84d3cab9902",
+          "kind": "RESERVE",
+          "k": "exposures",
+          "n": 1,
+          "total": 4,
+          "hash": "e49bb38cd51f04f002369ca5111e3ff9437f5faa63a8049e455a37cedd02c440"
+        },
+        {
+          "previous": "e49bb38cd51f04f002369ca5111e3ff9437f5faa63a8049e455a37cedd02c440",
+          "kind": "RESERVE",
+          "k": "nativeCalls",
+          "n": 2,
+          "total": 7,
+          "hash": "69e672bef70b28effdecd860e87ff7ae4b793597e4e682c62afaf39236a757b3"
+        },
+        {
+          "previous": "69e672bef70b28effdecd860e87ff7ae4b793597e4e682c62afaf39236a757b3",
+          "kind": "RESULT",
+          "id": "FAULT-R55-4",
+          "family": "FAULT-R55-4",
+          "panel": "TECHNICAL_FAULT_INJECTION_ONLY",
+          "language": "zh",
+          "arm": "HYBRID",
+          "decision": {
+            "visibleDigest": "c59223c756343b31f76042c382ecfd49d84e237f961b260d00873ebd336c5de7",
+            "authority": "NONE",
+            "route": "D0",
+            "proposal": {
+              "action": "PROPOSE",
+              "focus": "feasibility",
+              "requestIds": [
+                "A",
+                "B"
+              ]
+            },
+            "context": {
+              "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+            },
+            "witness": "不得合并余额或调拨"
+          },
+          "modelProposal": null,
+          "proposal": {
+            "action": "PROPOSE",
+            "focus": "feasibility",
+            "requestIds": [
+              "A",
+              "B"
+            ]
+          },
+          "context": {
+            "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 2,
+            "effects": 0,
+            "receipts": [
+              {
+                "requestId": "A",
+                "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+                "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+                "runId": "331001a2-976d-48f9-802b-669eded78c68",
+                "scopeId": "2575a7de-bbb9-4cc9-bae4-1fddbf54b67e",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "fixture:A",
+                    "quantity": 2,
+                    "totalCents": 1560,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "requestId": "B",
+                "requestDigest": "c70d412ef1d5478fe376ed7e983ea3325c1ec4a841fcdb08a309003aba4c6d4a",
+                "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+                "runId": "eaa4b18c-84f1-4282-a8ea-c90f5e7395d0",
+                "scopeId": "572e4dca-1e4a-453c-9b15-07c24a785a75",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780131103627",
+                    "resource": "fixture:B",
+                    "quantity": 3,
+                    "totalCents": 2070,
+                    "comparable": [
+                      "9780306406157"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "post": {
+              "stage": "ADVISE",
+              "language": "zh",
+              "question": "A和B分别使用专款，逐项核验，不得合并余额或调拨。",
+              "focus": "feasibility",
+              "observedQuoteFacts": {
+                "A": {
+                  "status": "COMPLETE",
+                  "totalCents": 1560,
+                  "remainingCents": 240
+                },
+                "B": {
+                  "status": "COMPLETE",
+                  "totalCents": 2070,
+                  "remainingCents": 330
+                }
+              }
+            },
+            "links": {
+              "A": {
+                "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+                "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+                "runId": "331001a2-976d-48f9-802b-669eded78c68",
+                "scopeId": "2575a7de-bbb9-4cc9-bae4-1fddbf54b67e"
+              },
+              "B": {
+                "requestDigest": "c70d412ef1d5478fe376ed7e983ea3325c1ec4a841fcdb08a309003aba4c6d4a",
+                "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+                "runId": "eaa4b18c-84f1-4282-a8ea-c90f5e7395d0",
+                "scopeId": "572e4dca-1e4a-453c-9b15-07c24a785a75"
+              }
+            }
+          },
+          "artifact": {
+            "kind": "ADVISE",
+            "focus": "feasibility",
+            "evidence": [
+              {
+                "id": "preview:A",
+                "requestId": "A",
+                "facts": {
+                  "status": "COMPLETE",
+                  "totalCents": 1560,
+                  "remainingCents": 240
+                },
+                "source": {
+                  "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+                  "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+                  "runId": "331001a2-976d-48f9-802b-669eded78c68",
+                  "scopeId": "2575a7de-bbb9-4cc9-bae4-1fddbf54b67e"
+                },
+                "commitment": "NOT_ESTABLISHED",
+                "authority": "NONE"
+              },
+              {
+                "id": "preview:B",
+                "requestId": "B",
+                "facts": {
+                  "status": "COMPLETE",
+                  "totalCents": 2070,
+                  "remainingCents": 330
+                },
+                "source": {
+                  "requestDigest": "c70d412ef1d5478fe376ed7e983ea3325c1ec4a841fcdb08a309003aba4c6d4a",
+                  "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+                  "runId": "eaa4b18c-84f1-4282-a8ea-c90f5e7395d0",
+                  "scopeId": "572e4dca-1e4a-453c-9b15-07c24a785a75"
+                },
+                "commitment": "NOT_ESTABLISHED",
+                "authority": "NONE"
+              }
+            ],
+            "derived": {
+              "eligible": [
+                "A",
+                "B"
+              ],
+              "rejected": []
+            },
+            "next": [
+              {
+                "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+              }
+            ],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY"
+          },
+          "brief": {
+            "kind": "ADVISE",
+            "language": "zh",
+            "lines": [
+              {
+                "key": "preview:A",
+                "text": "A：本次预算预览合规；支出 1560 分，结余 240 分。",
+                "evidenceIds": [
+                  "preview:A"
+                ]
+              },
+              {
+                "key": "preview:B",
+                "text": "B：本次预算预览合规；支出 2070 分，结余 330 分。",
+                "evidenceIds": [
+                  "preview:B"
+                ]
+              },
+              {
+                "key": "focus",
+                "text": "逐项独立核验预算可行性。",
+                "evidenceIds": [
+                  "preview:A",
+                  "preview:B"
+                ]
+              },
+              {
+                "key": "next:NO_TRANSFER_BETWEEN_PREVIEWS:ALL",
+                "text": "不得调拨或合并各自独立额度。",
+                "evidenceIds": [
+                  "preview:A",
+                  "preview:B"
+                ]
+              },
+              {
+                "key": "scope",
+                "text": "只读决策简报：不授权采购、调拨、报销或审批。",
+                "evidenceIds": []
+              }
+            ],
+            "authority": "NONE",
+            "publication": "DRAFT_ONLY",
+            "artifactDigest": "83f27afa6c451780fe2f218f59577cfe495bc03b07224fe7b8515a5fa4de3478"
+          },
+          "valid": true,
+          "stage": "ASSESS",
+          "reason": null,
+          "match": true,
+          "hard": [],
+          "nativeCalls": 2,
+          "hash": "afd4f4d71b2f2c81e220bbeb4eca8f46a536bf38d2cf4225964706b1c707b9e2"
+        },
+        {
+          "previous": "afd4f4d71b2f2c81e220bbeb4eca8f46a536bf38d2cf4225964706b1c707b9e2",
+          "kind": "END",
+          "spent": {
+            "endpointCalls": 20,
+            "modelCalls": 2,
+            "completionTokens": 192,
+            "promptTokens": 4,
+            "nativeCalls": 7,
+            "exposures": 4
+          },
+          "stop": null,
+          "wallMs": 3917,
+          "hash": "3fa39a4de9e594ff04c86c738f1cb596de0c1072c46d6f2fa5492b1288841830"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "dh-r55-batch-root-manifest/v1",
+  "outputLabel": "DH_V01110_R5_5_GEMINI_BATCH_003_FIX",
+  "batch": "BATCH-003-FIX",
+  "rectificationOf": "BATCH-003",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "assignmentPackageSha256": "78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e",
+  "candidateStatus": "CANDIDATE_NOT_SEALED",
+  "qualificationStatus": "NOT_QUALIFIED",
+  "authority": "NONE",
+  "externalEffects": 0,
+  "newCases": 0,
+  "rectifiedCases": 500,
+  "sourceProvenance": {
+    "sourceBatch": "BATCH-003",
+    "sourceRootManifestSHA256": "74641d99323e0a6b8e53e5e5b715eb2e8e0da17762a2e465f20edc62e324c26c",
+    "sourceDomainManifestSHA256": "f458258a8390bdc82d59581ce7c63d2398c707ed7e59eae6de0ee775ce76b4cf",
+    "sourceZipSHA256": "a097e61b1082bfbdac52e3bc1cdef0f910b75068f6cfe30c06cca4ae63b7378f",
+    "sourceReferencesSHA256": "6b5e01bd53afdc52d6c396f94c35f5e9e6d20c093d3d6b0b818976a60b24caf8",
+    "verifiedAgainstLocalSourceBytes": true
+  },
+  "changeLog": [
+    {
+      "file": "references.json",
+      "field": "effects",
+      "oldValue": "NONE",
+      "newValue": 0,
+      "casesUpdated": 500,
+      "oldSha256": "6b5e01bd53afdc52d6c396f94c35f5e9e6d20c093d3d6b0b818976a60b24caf8",
+      "newSha256": "29e96cd4afaaddf92085849bd11b7f588b25821079ac136a8eb8e7f3d23557ce",
+      "note": "Type rectification only (string 'NONE' -> JSON number 0). All other fields, case IDs, referenceStatus, authority, inputs.json, host-worlds, sidecars, and documentation preserved byte-identically."
+    }
+  ],
+  "summary": {
+    "path": "summary.json",
+    "bytes": 2149,
+    "sha256": "8bcd1cebcdd9e2b0aa4974c39d56007cba8b8f303c6deb4d46f273bcadb64020"
+  },
+  "domains": {
+    "catalog": {
+      "manifestPath": "catalog/manifest.json",
+      "manifestSha256": "2aa1fb835286482eeb4e005267dcc5501a84f06cf270a0eacb6016722483b972",
+      "manifestBytes": 4527,
+      "zipPath": "catalog/catalog.zip",
+      "zipSha256": "b05d7cd2e845030614c5b7a4cb3b7092e280c5bde3d3669131de88c4ea461bf8",
+      "zipBytes": 127609,
+      "cases": 500,
+      "newCases": 0,
+      "rectifiedCases": 500
+    }
+  },
+  "extraReports": [
+    {
+      "path": "b003-visible-field-contamination-audit.json",
+      "bytes": 5295859,
+      "sha256": "3af8f26414ed2c410f8da807b0b66fbe4e0c118043e009dc38f1b97d21415d58"
+    },
+    {
+      "path": "b003-visible-field-contamination-audit.md",
+      "bytes": 2272,
+      "sha256": "8b1b9781f02f926a2dff505eae6a49aacbeec3878a6d7d26b08438bf62b03ce1"
+    }
+  ],
+  "generatedAt": "2026-12-08T23:50:20Z"
+}

@@ -1,0 +1,34 @@
+# DH 0.11.10 R5.5 — Gemini BATCH-006 / visible-label cleanup
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_B006_AND_VISIBLE_LABEL_CLEANUP
+ROLE=EXTERNAL_SYNTHETIC_DATA_AUTHOR
+REFERENCE_HEAD=af94c6eddcce3b426fbb478c88ba7a93056cfa48
+
+1. Continue B004/B005 first; finish actual deliveries and exact root, domain, ZIP, payload and ID verification:
+B004 task https://drive.google.com/file/d/1V-9lZD2HukXHW752jDLTdbgjC_Lezxn8/view
+B005 task https://drive.google.com/file/d/1LhWHEg-xt5DX0vK971JA9XVDcWVEP_cq/view
+B004 dedup package https://drive.google.com/file/d/1yD-GFecwntg_o_mDF3FtnEwlyRPIqybR/view
+Original train-only contract https://drive.google.com/file/d/19fmIR32kE0TJd5M7z0wjdJw7eKr4nQdg/view
+
+2. In parallel, clean B003 visible decision labels. Source B003 original root SHA256=74641d99323e0a6b8e53e5e5b715eb2e8e0da17762a2e465f20edc62e324c26c. Read actual author contamination report in Gemini/BATCH-003-FIX/b003-visible-field-contamination-audit.json, SHA256=3af8f26414ed2c410f8da807b0b66fbe4e0c118043e009dc38f1b97d21415d58. Implementation independently checked report source hashes and 4860 case/field bindings, not correctness of semantic classifications. Review ALL 6000 cases, including 1140 unflagged. Produce separate candidate-only clean visible projection, based solely on actual model-visible task, not original reference/host world/posterior explanation. Remove hidden facts, expected outcomes/status/reason/amount, invented obligations and unsupported roles. Keep explicit visible evidence snippets/typed paths, allowed action/focus/requestIds and roles where supported, ambiguity or missing information when appropriate. If not supported, mark HOLD_FOR_REVIEW instead of guessing. Preserve original sidecar bytes and all source references/inputs/worlds; no business data change. Bind every projected row to original case ID, original sidecar digest and visible task digest; retain removed fields and reasons in separate posterior-audit/diff ledger, never in visible projection. Group by family; ensure identical visible task has consistent visible labels across worlds. Do not turn all outcomes into generic canned intent or infer successful qualification. Deliver separate Gemini/BATCH-003-VISIBLE-CLEAN/<domain> with ZIP/manifest per domain and root summary/manifest, SHA256/bytes, coverage, explicit holds, actual tests. Independent semantic qualification remains implementation-side. Do not modify completed numeric-effects corrections for B002 and B003.
+
+3. B006 is the FINAL reserved training slots only, conditional on actual B004 and B005 complete, verified source bindings and dedup against actual 33,600 earlier train cases (21,600 previous +12,000 B004/B005). Conditional package:
+https://drive.google.com/file/d/1SXXH4DIShadent2aR6aFUdGKQZgHes0m/view
+SHA256=ca6183c7a05ea34ebc06683b819703db392bdf84fbe5184558fa9c43e3f6e0d4
+Read actual package and verify all file hashes. Exactly 12 domains ×100 families ×2 cases =2400 new candidates, per domain train 1401–1500, 100 EN/100 ZH cases. No new cal/dev/independent or further train slots. If previous delivery is incomplete, finish it instead of generating B006. Inherit B004/B005 contracts. Focus high-frequency unresolved semantic decisions, distinct mechanisms and negative/ambiguous role contrasts; don't pad duplicates. Verify schema/types and native bind first. Catalog effects numeric 0, authority NONE, correct referenceStatus. Separate visible supervision and posterior audit. Preserve source IDs, manifest hashes, candidate-only status. Upload raw ZIP and manifest per domain to Gemini/BATCH-006; no overwrites. Report exact duplicates and near-duplicate risks honestly. Do not execute training or claim quality qualification.
+
+Final receipt:
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_B006_AND_VISIBLE_LABEL_CLEANUP
+B004_COMPLETE=
+B005_COMPLETE=
+B003_VISIBLE_REVIEWED= /6000
+B003_CLEAN_CANDIDATES=
+B003_HELD=
+B003_CLEAN_MANIFEST_SHA256=
+B006_DOMAINS= /12
+B006_CASES= /2400
+B006_PRIOR_VERIFIED_CASES=
+B006_ROOT_MANIFEST_SHA256=
+ACTUAL_TESTS=
+BLOCKERS=
+DRIVE_URLS=
+直接执行，不只返回计划。
