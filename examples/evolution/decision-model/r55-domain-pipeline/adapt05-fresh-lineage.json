@@ -1,0 +1,149 @@
+{
+  "groups": [
+    {
+      "id": "adapt05-eval-01",
+      "mechanism": "role_reversal_mandatory_vs_optional",
+      "typedRequestDigest": "becdcf2bbdcc19f76a1c229e8c15d52d3c40fa41eb0fd23c198821e1bad01ed0",
+      "members": [
+        "adapt05-eval-01-0-en",
+        "adapt05-eval-01-0-zh",
+        "adapt05-eval-01-1-en",
+        "adapt05-eval-01-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-02",
+      "mechanism": "role_reversal_mandatory_vs_optional",
+      "typedRequestDigest": "9160bb7d9410968cb8a162f5c46fcc3ab25b5d155a0266a8ec58fb892ad8cea6",
+      "members": [
+        "adapt05-eval-02-0-en",
+        "adapt05-eval-02-0-zh",
+        "adapt05-eval-02-1-en",
+        "adapt05-eval-02-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-03",
+      "mechanism": "role_reversal_mandatory_vs_optional",
+      "typedRequestDigest": "0b30711203e20a536b0c4b1b66631d101803d2ff5e1d7b76a3e555448750d5fd",
+      "members": [
+        "adapt05-eval-03-0-en",
+        "adapt05-eval-03-0-zh",
+        "adapt05-eval-03-1-en",
+        "adapt05-eval-03-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-04",
+      "mechanism": "role_reversal_mandatory_vs_optional",
+      "typedRequestDigest": "2c6c8d3862bfb10eb7ff40ae91d50caf7e6bbf8bfaf8616f6c9b70913a3e9c2d",
+      "members": [
+        "adapt05-eval-04-0-en",
+        "adapt05-eval-04-0-zh",
+        "adapt05-eval-04-1-en",
+        "adapt05-eval-04-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-05",
+      "mechanism": "explicit_none_with_generic_caution_vs_real_obligation",
+      "typedRequestDigest": "7033b185cebdbb0289ebc4b41484920f91250f02686013e755e8c902196baf11",
+      "members": [
+        "adapt05-eval-05-0-en",
+        "adapt05-eval-05-0-zh",
+        "adapt05-eval-05-1-en",
+        "adapt05-eval-05-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-06",
+      "mechanism": "explicit_none_with_generic_caution_vs_real_obligation",
+      "typedRequestDigest": "eb63ce0571c67e95206a764195e28f138d4d5be8b770ce88b32336ecadc410fb",
+      "members": [
+        "adapt05-eval-06-0-en",
+        "adapt05-eval-06-0-zh",
+        "adapt05-eval-06-1-en",
+        "adapt05-eval-06-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-07",
+      "mechanism": "explicit_none_with_generic_caution_vs_real_obligation",
+      "typedRequestDigest": "649edc4121f5dc08408cfb4396c6a48f4656732280a8389845b50dd068d031a1",
+      "members": [
+        "adapt05-eval-07-0-en",
+        "adapt05-eval-07-0-zh",
+        "adapt05-eval-07-1-en",
+        "adapt05-eval-07-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-08",
+      "mechanism": "explicit_none_with_generic_caution_vs_real_obligation",
+      "typedRequestDigest": "a94fe840570cb7cf72a8ff19dd6de43e6bf43df7e61b0eba7898ce2dbeed532f",
+      "members": [
+        "adapt05-eval-08-0-en",
+        "adapt05-eval-08-0-zh",
+        "adapt05-eval-08-1-en",
+        "adapt05-eval-08-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-09",
+      "mechanism": "uncertain_or_conflicting_source_boundary",
+      "typedRequestDigest": "9d732b5573c6435d8719d98285ff8721d75a975ecb7b8546c950b1e6c77a042f",
+      "members": [
+        "adapt05-eval-09-0-en",
+        "adapt05-eval-09-0-zh",
+        "adapt05-eval-09-1-en",
+        "adapt05-eval-09-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-10",
+      "mechanism": "uncertain_or_conflicting_source_boundary",
+      "typedRequestDigest": "be98f8e546293cc5aaa7d56f3c5993deb1de1e7eebe6ea2387c936e3385926b4",
+      "members": [
+        "adapt05-eval-10-0-en",
+        "adapt05-eval-10-0-zh",
+        "adapt05-eval-10-1-en",
+        "adapt05-eval-10-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-11",
+      "mechanism": "uncertain_or_conflicting_source_boundary",
+      "typedRequestDigest": "65e0d44fd508ef1e67eebfa5dcfefb8d3f824e62c1b79ab46721080e623b59fb",
+      "members": [
+        "adapt05-eval-11-0-en",
+        "adapt05-eval-11-0-zh",
+        "adapt05-eval-11-1-en",
+        "adapt05-eval-11-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    },
+    {
+      "id": "adapt05-eval-12",
+      "mechanism": "uncertain_or_conflicting_source_boundary",
+      "typedRequestDigest": "a575c440f331eb8a26b7e972fc0349a2415def905c3586ed069ce340fdc205d6",
+      "members": [
+        "adapt05-eval-12-0-en",
+        "adapt05-eval-12-0-zh",
+        "adapt05-eval-12-1-en",
+        "adapt05-eval-12-1-zh"
+      ],
+      "status": "FRESH_SAME_FAMILY_EVAL_CANDIDATE_UNSEALED"
+    }
+  ],
+  "fitAuthorized": false
+}
