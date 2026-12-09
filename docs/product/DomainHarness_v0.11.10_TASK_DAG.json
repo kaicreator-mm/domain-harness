@@ -22167,6 +22167,188 @@
             "next": "Freeze new train-only claim/span role-swapped relevance and explicit lexical counterexamples, use paired features and compare flat vs conditional heads under matched grouping and class balance. Retain both architectures. Verify new prospective mechanism-diverse controls after training-only choices; do not tune on scored panels. No internal fit escalation until discriminative relevance evidence.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-shared-train-probe-disposition.json",
             "receiptSHA256": "b38d63adf778ebb0ebedda9265498513f3c958e81f01353587e576df4c7795d3"
+          },
+          "residual01Adapt08ActualRoleSwapTrainProbe": {
+            "schema": "dh-r55-adapt08-role-train-probe-disposition/v1",
+            "status": "ACTUAL_ROLE_SWAP_TRAIN_PROBE_COMPLETE_NOT_QUALIFIED",
+            "sourceHead": "8ec8b298da5113f2de976c7caa7bd55d1057b81a",
+            "protocolHead": "808b40583ac21fe616a63b16a8b595580ed20173",
+            "protocolSHA256": "37b82caece29a3904839eaba664af9da26fca925eff386a0692aabf7456cdb6f",
+            "referenceSHA256": "11fe3863ef5ed65b0d34f60a9727e17ff3bbb656b9ef7b6cce73556c9e836b2a",
+            "jobs": {
+              "resourceCheck": "job_01M9DTTE8300Z7ZT7JTVFATC35",
+              "sourceCompile": "job_01M9DTVRPW00YMNZWZCMB00P8M",
+              "capture": "job_01M9DTXFFH0017WHNB70QXE44D",
+              "probe": "job_01M9DTYXVP003B5CAZ0C5VN9KQ"
+            },
+            "scope": {
+              "rows": 96,
+              "groups": 12,
+              "claimFamilies": 3,
+              "related": 48,
+              "unrelated": 48,
+              "sameSpanPairs": 48,
+              "mechanisms": [
+                "CURRENT_POS",
+                "CURRENT_NEG",
+                "INACTIVE",
+                "UNKNOWN"
+              ],
+              "provenance": "Author-created new train-only controls; exact and numeric-masked question, exact span and typed request exclusion against enumerated ADAPT04\u201308 sources; within-group identical-span claim swaps intentional. No scored evaluation used for fitting. Shared author templates remain confound."
+            },
+            "result": {
+              "schema": "dh-r55-adapt08-role-probe/v1",
+              "status": "ACTUAL_TRAIN_ONLY_ROLE_SWAP_PROBE_NOT_QUALIFIED",
+              "protocolSHA256": "37b82caece29a3904839eaba664af9da26fca925eff386a0692aabf7456cdb6f",
+              "rows": 96,
+              "groups": 12,
+              "claimFamilies": 3,
+              "sameSpanPairs": 48,
+              "spanOnlyCeiling": 48,
+              "spanOnlyBothCorrectCeiling": 0,
+              "claimOnlyCeiling": 48,
+              "results": {
+                "block29": {
+                  "oldPoolOnly": {
+                    "correct": 66,
+                    "total": 96,
+                    "relatedCorrect": 21,
+                    "unrelatedCorrect": 45,
+                    "bothCorrectPairs": 18,
+                    "rankedPairs": 42,
+                    "pairs": 48,
+                    "exactGroups": 2
+                  },
+                  "newGroupOut": {
+                    "correct": 71,
+                    "total": 96,
+                    "relatedCorrect": 33,
+                    "unrelatedCorrect": 38,
+                    "bothCorrectPairs": 24,
+                    "rankedPairs": 42,
+                    "pairs": 48,
+                    "exactGroups": 2
+                  },
+                  "newFamilyOut": {
+                    "correct": 69,
+                    "total": 96,
+                    "relatedCorrect": 35,
+                    "unrelatedCorrect": 34,
+                    "bothCorrectPairs": 22,
+                    "rankedPairs": 42,
+                    "pairs": 48,
+                    "exactGroups": 1
+                  },
+                  "combinedGroupOut": {
+                    "correct": 69,
+                    "total": 96,
+                    "relatedCorrect": 25,
+                    "unrelatedCorrect": 44,
+                    "bothCorrectPairs": 21,
+                    "rankedPairs": 42,
+                    "pairs": 48,
+                    "exactGroups": 2
+                  }
+                },
+                "final": {
+                  "oldPoolOnly": {
+                    "correct": 69,
+                    "total": 96,
+                    "relatedCorrect": 28,
+                    "unrelatedCorrect": 41,
+                    "bothCorrectPairs": 21,
+                    "rankedPairs": 44,
+                    "pairs": 48,
+                    "exactGroups": 1
+                  },
+                  "newGroupOut": {
+                    "correct": 75,
+                    "total": 96,
+                    "relatedCorrect": 37,
+                    "unrelatedCorrect": 38,
+                    "bothCorrectPairs": 27,
+                    "rankedPairs": 45,
+                    "pairs": 48,
+                    "exactGroups": 3
+                  },
+                  "newFamilyOut": {
+                    "correct": 71,
+                    "total": 96,
+                    "relatedCorrect": 36,
+                    "unrelatedCorrect": 35,
+                    "bothCorrectPairs": 23,
+                    "rankedPairs": 45,
+                    "pairs": 48,
+                    "exactGroups": 1
+                  },
+                  "combinedGroupOut": {
+                    "correct": 71,
+                    "total": 96,
+                    "relatedCorrect": 31,
+                    "unrelatedCorrect": 40,
+                    "bothCorrectPairs": 23,
+                    "rankedPairs": 45,
+                    "pairs": 48,
+                    "exactGroups": 2
+                  }
+                }
+              },
+              "capture": {
+                "status": "TRAIN_CAPTURE_PASS",
+                "arm": "base",
+                "error": null,
+                "trainCaptureCalls": 96,
+                "gpuSeconds": 8.505746936993091,
+                "peakMiB": 2917,
+                "initial": {
+                  "name": "Tesla V100-SXM2-16GB",
+                  "totalMiB": 16384,
+                  "usedMiB": 0,
+                  "freeMiB": 16145
+                },
+                "final": {
+                  "name": "Tesla V100-SXM2-16GB",
+                  "totalMiB": 16384,
+                  "usedMiB": 0,
+                  "freeMiB": 16145
+                },
+                "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+                "files": {
+                  "native.log": "aa8e6b4dfdc7df7c43e6b2a940defcfd85b121982792255108fd83d4482ea58a",
+                  "features.bin": "8020935f163c67f6da8836392365f8f57b05312a869d69ea264116ca1512792c",
+                  "start.json": "29f57d0338a0ba5f67d31ef5c83738719db14b202942da7168212c88cdb69b5c",
+                  "gpu.csv": "b36e46650516ad541df05af0c14ceb3e35e65533bf161540cd46afe97ca3d8e3",
+                  "scores.tsv": "77c5f3f3f72f8ddec4edcf3911a94c68e9eb01398c2b851ad8773a8dbfb2fa90"
+                }
+              },
+              "baseModelFitUpdates": 0,
+              "qualification": "NOT_QUALIFIED",
+              "limits": "Old pool is training only, not scored panel. New grouped folds share author templates; only newFamilyOut excludes entire claim family from its fit. Combined folds include old same-family training rows. Ranked pairs use both scores only as a diagnostic, not deployment. No head selection or independent generalization."
+            },
+            "files": {
+              "adapt08-role-actual/base/gpu.csv": "b36e46650516ad541df05af0c14ceb3e35e65533bf161540cd46afe97ca3d8e3",
+              "adapt08-role-actual/base/receipt.json": "3f5a72775d6c3477d33e5eb8147f2a6cea11208ddaba981b2a2e1616d2df4f9a",
+              "adapt08-role-actual/base/scores.tsv": "77c5f3f3f72f8ddec4edcf3911a94c68e9eb01398c2b851ad8773a8dbfb2fa90",
+              "adapt08-role-actual/base/start.json": "29f57d0338a0ba5f67d31ef5c83738719db14b202942da7168212c88cdb69b5c",
+              "adapt08-role-actual/manifest.txt": "42b381a61c12e78f4632ad3457d5c419aada3bc402af3ae65c82dc14b1fd6dd5",
+              "adapt08-role-actual/render-meta.json": "0d5bc8472b6da81c1758a4b4dce2b36e49b04e56a5ffeba3c34ad6024d5a1816",
+              "adapt08-role-actual/result.json": "ee4616896665789257831a6c6950e160f0d570e0612e9b084199d49cfb0b7064"
+            },
+            "archive": {
+              "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt08-role-train-probe-01",
+              "files": {
+                "native.log": "aa8e6b4dfdc7df7c43e6b2a940defcfd85b121982792255108fd83d4482ea58a",
+                "features.bin": "8020935f163c67f6da8836392365f8f57b05312a869d69ea264116ca1512792c"
+              },
+              "readbackVerified": true
+            },
+            "baseModelFitUpdates": 0,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "disposition": "Matched claim/span role swaps improve fixed head train-pool balance and both-correct pairs in new group folds compared with old pool only. New-family folds are not identical training exposures to old-pool baseline. Ranking 42\u201345/48 exceeds both-correct 18\u201327/48, indicating useful relative signal but not validated absolute decision; no oracle pair ranking deployed. No final head selected or independent transfer claim.",
+            "next": "Freeze separate mechanism-diverse prospective reference with new source authorship where feasible; compare frozen old and new role-conditioned relevance heads using fixed training-only recipe, paired and individual metrics. Include ambiguous/multi-entity claims and no-match evidence; retain authority/polarity and flat controls. Do not tune on scored panels or escalate base-model fit before evidence.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-role-train-probe-disposition.json",
+            "receiptSHA256": "0354afd9b95413bbcde239f0aa10e5967bab356cda3de53efaa1878bf4fa0dac"
           }
         },
         "repair-quote": {
