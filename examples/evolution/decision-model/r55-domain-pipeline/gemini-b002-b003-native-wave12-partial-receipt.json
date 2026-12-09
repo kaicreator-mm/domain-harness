@@ -1,0 +1,61 @@
+{
+  "schema": "dh-r55-early-batches-native-wave12-partial/v1",
+  "status": "ACTUAL_3000_NATIVE_MATCH_PARTIAL_NOT_SEALED",
+  "executionHead": "7bfbd6ec07fbfcfdedab93a7ce39d24fbb9f7218",
+  "executionJob": "job_01M9CAPAGH00QEAVY9Y5EACKKQ",
+  "completed": [
+    {
+      "batch": "b002",
+      "domain": "repair-quote",
+      "cases": 500,
+      "matched": 500,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-native-repair-quote.json"
+    },
+    {
+      "batch": "b002",
+      "domain": "air-quality",
+      "cases": 500,
+      "matched": 500,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-native-air-quality.json"
+    },
+    {
+      "batch": "b002",
+      "domain": "water-hardness",
+      "cases": 500,
+      "matched": 500,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-native-water-hardness.json"
+    },
+    {
+      "batch": "b002",
+      "domain": "commercial-order",
+      "cases": 500,
+      "matched": 500,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-native-commercial-order.json"
+    },
+    {
+      "batch": "b002",
+      "domain": "inventory-fulfillment",
+      "cases": 500,
+      "matched": 500,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-native-inventory-fulfillment.json"
+    },
+    {
+      "batch": "b003",
+      "domain": "repair-quote",
+      "cases": 500,
+      "matched": 500,
+      "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-native-repair-quote.json"
+    }
+  ],
+  "actualCases": 3000,
+  "matchedCases": 3000,
+  "earlierWaveCases": 6000,
+  "cumulativeB002B003NativeCases": 9000,
+  "remainingB002B003NativeCases": 3000,
+  "remainingScope": "B002 workshop; B003 air/water/order/inventory/workshop; no result claimed at evidence cut",
+  "admitted": 0,
+  "semanticCertified": false,
+  "modelCalls": 0,
+  "fitUpdates": 0,
+  "heldout": "NOT_READ"
+}
