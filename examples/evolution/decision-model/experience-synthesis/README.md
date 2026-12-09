@@ -342,3 +342,7 @@ python3 query.py verify
 [ADAPT08 增量经验目录](deltas/adapt08.json) 新增 R55-17（分解提示词及错误传播诊断）与 R55-18（条件监督、共享表示及宏召回边界）。保留30条历史基线及57处原始绑定，增加2条、4处精确来源绑定；共32条、61处。原始索引快照未覆盖，查询工具在读取增量时逐条回读原始版本并验证哈希。该增量不授权执行或提升模型资格。
 
 `python3 query.py search 条件监督 --version R5.5`；`python3 query.py recommend R55-18`。
+
+### ADAPT08 角色交换增量
+
+[R55-19](deltas/adapt08-role.json)：同证据交换声明的相关性控制、配对与绝对分类的区别，以及增加数据未带来额外收益的限定证据。累计33条经验、63处证据绑定；保持原始索引及先前增量不变。查询：`python3 query.py recommend R55-19`。
