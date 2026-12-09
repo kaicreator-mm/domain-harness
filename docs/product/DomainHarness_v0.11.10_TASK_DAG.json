@@ -15814,6 +15814,155 @@
             "next": "Use exact capture runner once device actually idle, verify native signal against frozen train-only targets; then scoped fit using E46 rank4 quant-aware method and unchanged evaluation protocol. Historical regression is not ADAPT04 actual capture.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-capture-signal-entry-receipt.json",
             "receiptSHA256": "8d1b99db1c05f6510b13f8eb6357057435a776c8e63d79ca2ffd5677903d848c"
+          },
+          "residual01Adapt04ActualFitAndNativeReload": {
+            "schema": "dh-r55-adapt04-actual-fit-native-reload/v1",
+            "status": "ACTUAL_SCOPED_PARAMETER_FIT_AND_NATIVE_RELOAD_PASS_FRESH_EVAL_PENDING",
+            "sourceHead": "1d750f702743d65fddcf19bf2282e11596f524d6",
+            "fitSuccessorHead": "ee429c691f06fa65bba092956dbf1d060c982f14",
+            "reviewComment": 7546179628,
+            "jobs": {
+              "captureAndSignal": "job_01M9D3YA7T00C5B4VAQDHAQ0P9",
+              "zeroUpdateFailure": "job_01M9D3ZSXB000PANVXE05BD1TR",
+              "projectionDiagnostic": "job_01M9D4276C00T4RJHRM3BZ2JSB",
+              "fit": "job_01M9D440WR00R2TTRMKC5SHDNK",
+              "reload": "job_01M9D47RCJ00ANG8NMGQ8EAAG7",
+              "archive": "job_01M9D4A2YM00ESK70ZN3YB56M2"
+            },
+            "files": {
+              "adapt04-actual/archive-manifest.json": "f469dc36bedaff9a0be1090eb5efaaa1e05ee8092c87e349e8824f8248bd5db3",
+              "adapt04-actual/capture-receipt.json": "ff3d218ac42617469f40e14b18d66f3ea39344c347de2a2220a21ac7b4d8a8b5",
+              "adapt04-actual/fit.json": "563aff55112ed25aebb70bba121d977a1ad04f0760229690a018911f28514cd7",
+              "adapt04-actual/reload-receipt.json": "d32c751a5dcd1038c31169a5af9ac340b0e99e4d8f62f6946cba9e054b92be02",
+              "adapt04-actual/signal.json": "097e3a7b7f147e39ce9c66caa922e70cf34da21df5fa3ddda5e3b26dbb56f9a9"
+            },
+            "capture": {
+              "positions": 158,
+              "interior": 142,
+              "nonSaturatedInterior": 39,
+              "rows": 8,
+              "groups": 2,
+              "nativeTokenParity": true,
+              "gpuSeconds": 7.848488064002595,
+              "peakMiB": 10391,
+              "headroomMiB": 5754,
+              "finalMiB": 0
+            },
+            "zeroUpdateFailure": {
+              "stage": "Full vocabulary base logit parity assertion before update loop",
+              "updates": 0,
+              "sampledParityDiagnostic": {
+                "rows": 9,
+                "vocabularyIds": 8471,
+                "q8ActivationRMS": 0.027992049232125282,
+                "fp16WeightActivationRMS": 2.205381497333292e-05,
+                "hiddenRMS": 5.679831360794196e-07
+              },
+              "disposition": "Preserved original failure and used train-only diagnostic to correct numerical projection; same full vocabulary RMS threshold, seed, rank, learning rates, and update cap."
+            },
+            "fit": {
+              "parameters": 76800,
+              "updates": 8,
+              "trainPositions": 158,
+              "trainCE": [
+                2.5834856033325195,
+                2.2944910526275635
+              ],
+              "curve": [
+                2.562386989593506,
+                2.5366010665893555,
+                2.5063552856445312,
+                2.4716005325317383,
+                2.4328501224517822,
+                2.3902409076690674,
+                2.343906879425049,
+                2.2944910526275635
+              ],
+              "gradientNorms": [
+                [
+                  0.0,
+                  1.0611867904663086
+                ],
+                [
+                  1.2332803010940552,
+                  1.0500965118408203
+                ],
+                [
+                  2.4367692470550537,
+                  1.1592316627502441
+                ],
+                [
+                  3.616419553756714,
+                  1.2636443376541138
+                ],
+                [
+                  4.759265422821045,
+                  1.3620959520339966
+                ],
+                [
+                  5.8536787033081055,
+                  1.4535075426101685
+                ],
+                [
+                  6.887822151184082,
+                  1.536637783050537
+                ],
+                [
+                  7.848928451538086,
+                  1.6100424528121948
+                ]
+              ],
+              "deltaANorm": 0.013999136164784431,
+              "deltaBNorm": 0.15970340371131897,
+              "fullVocab": 262144,
+              "baseLogitRMS": 3.157969695166685e-05,
+              "predictedDeltaRMS": 1.2264511585235596,
+              "wallSeconds": 89.0813132179901,
+              "peakRSSMiB": 7062.78125,
+              "baseSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+              "projection": "DEQUANTIZED_Q6_K_ROUNDED_FP16_WEIGHT_AND_ACTIVATION_STE_F32_ACCUMULATION"
+            },
+            "reload": {
+              "metrics": {
+                "zeroExact": true,
+                "frozenGEGLUExact": true,
+                "frozenAttentionExact": true,
+                "actualDeltaRMS": 1.2264506480327921,
+                "relativeRMS": 3.6059271629123106e-05,
+                "cosine": 0.9999999993498013,
+                "ffnPredictionRMS": 2.7734158385876423e-09,
+                "layerPredictionRMS": 1.3919393610615444e-08,
+                "trainCE": [
+                  2.5834858511548098,
+                  2.294495501712539
+                ]
+              },
+              "gpuSeconds": 17.503606405996834,
+              "peakMiB": 10391,
+              "headroomMiB": 5754,
+              "finalMiB": 0,
+              "baseUnchanged": true,
+              "adapterSHA256": "94a33e6d92b29bc664ce3623c894b607d4f0a9e0dce449c04b4d93edac038380"
+            },
+            "archive": {
+              "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt04-actual-fit-01",
+              "adapterDriveId": "19tQMtJ1Xx5ZVTuVVaemAZeznnxwqt6ah",
+              "factorsDriveId": "1YH_9Lll-2a3mRrbVBZjfNvks3RSbxrWr",
+              "archiveManifestSHA256": "f469dc36bedaff9a0be1090eb5efaaa1e05ee8092c87e349e8824f8248bd5db3",
+              "readbackVerified": true,
+              "scope": "18 files plus manifest: receipts, token traces, logs, factors, adapter. Large binary tensors and prediction.npz remain on V100 with pinned hashes, not uploaded."
+            },
+            "fitUpdates": 8,
+            "business": "NOT_RUN",
+            "qualification": "NOT_QUALIFIED",
+            "evaluationLabelsRead": false,
+            "freshEval": "NOT_RUN",
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "admitted": 0,
+            "next": "Freeze matched base/adapted evaluation on the existing48 fresh source expressions, identical native requests and adapter identity; execute both arms before opening evaluation reference, compare fixed denominators and retention. No tuning on fresh evaluation outcomes.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-adaptation-actual-fit-reload-receipt.json",
+            "receiptSHA256": "7316b3fe621c772317a8bc910d59d24295226b3d46181af011cef173ae50e775"
           }
         },
         "repair-quote": {

@@ -1,0 +1,74 @@
+{
+  "capture/capture.log": {
+    "bytes": 317240,
+    "sha256": "20b0e9df950be6f033897b681fc25ff2c81e83c6ad3970a74259ee58b9b3f6a8"
+  },
+  "capture/capture.tsv": {
+    "bytes": 5294,
+    "sha256": "86ec586c6ed49a871845ce5cb8777a53397f95bc29473e611b97d57a28085e6b"
+  },
+  "capture/gpu.csv": {
+    "bytes": 428,
+    "sha256": "b5c42a918ab36b1cf679f0812f1f75647ece10f9b216e309272c049413ea1ad4"
+  },
+  "capture/receipt.json": {
+    "bytes": 1511,
+    "sha256": "ff3d218ac42617469f40e14b18d66f3ea39344c347de2a2220a21ac7b4d8a8b5"
+  },
+  "capture/signal.json": {
+    "bytes": 38331,
+    "sha256": "097e3a7b7f147e39ce9c66caa922e70cf34da21df5fa3ddda5e3b26dbb56f9a9"
+  },
+  "capture/start.json": {
+    "bytes": 1320,
+    "sha256": "433c7d1bbf4df75511b763236dfead9cab22973a131dd9ac33ccd38d105c4e2c"
+  },
+  "capture/tokens.tsv": {
+    "bytes": 247487,
+    "sha256": "ef6ae0b656cdfe7b74390097b3de1b6a2ffbf9ca23e28acef70ca127fa110025"
+  },
+  "fit/adapter.gguf": {
+    "bytes": 307520,
+    "sha256": "94a33e6d92b29bc664ce3623c894b607d4f0a9e0dce449c04b4d93edac038380"
+  },
+  "fit/factors.npz": {
+    "bytes": 307690,
+    "sha256": "8b1765a8683949a3b078e668ee7bf89caaf02875d573ec055c7c0f129a0d0864"
+  },
+  "fit/fit.json": {
+    "bytes": 2082,
+    "sha256": "563aff55112ed25aebb70bba121d977a1ad04f0760229690a018911f28514cd7"
+  },
+  "reload/fitted/capture.log": {
+    "bytes": 441016,
+    "sha256": "da2349ac9ebec33e1c09559ba9eaac282faf8fa7afa21b134f606c2299c7fa71"
+  },
+  "reload/fitted/capture.tsv": {
+    "bytes": 5294,
+    "sha256": "86ec586c6ed49a871845ce5cb8777a53397f95bc29473e611b97d57a28085e6b"
+  },
+  "reload/fitted/tokens.tsv": {
+    "bytes": 247487,
+    "sha256": "ef6ae0b656cdfe7b74390097b3de1b6a2ffbf9ca23e28acef70ca127fa110025"
+  },
+  "reload/gpu.csv": {
+    "bytes": 888,
+    "sha256": "1134a492c0cc027cea8124a16a0e961870113ad5cd2b24745bc378f8bd558d0e"
+  },
+  "reload/receipt.json": {
+    "bytes": 2956,
+    "sha256": "d32c751a5dcd1038c31169a5af9ac340b0e99e4d8f62f6946cba9e054b92be02"
+  },
+  "reload/zero/capture.log": {
+    "bytes": 318169,
+    "sha256": "1a7cde2b8ee8d010b08c7067c5f8a62d2e4dbf7033ccfa2b38de0732a8b1f06d"
+  },
+  "reload/zero/capture.tsv": {
+    "bytes": 5294,
+    "sha256": "86ec586c6ed49a871845ce5cb8777a53397f95bc29473e611b97d57a28085e6b"
+  },
+  "reload/zero/tokens.tsv": {
+    "bytes": 247487,
+    "sha256": "ef6ae0b656cdfe7b74390097b3de1b6a2ffbf9ca23e28acef70ca127fa110025"
+  }
+}
