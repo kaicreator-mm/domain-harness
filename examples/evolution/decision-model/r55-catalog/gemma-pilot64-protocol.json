@@ -114,12 +114,14 @@
     "hybrid-transport-v2.mjs": "09c54c2ef718591f7ab3ff15f8f76c61793a974b",
     "gemma-pilot64-controller.mjs": "4903c6be7923be395e0852622f961410ede6cc23",
     "gemma-pilot64-gpu-lease.py": "2dbce08915c0a181e1599f47f5015f553ad27753",
-    "gemma-pilot64-orchestrate.py": "9a50cf9a3c5561ec694489775e384f2bd7d78fc8",
+    "gemma-pilot64-orchestrate.py": "9df5f3278df9d5f3aa10482f01a85620c99929cc",
     "gemma-a03-source-receipt.json": "c1058577f2db2158e493020d1db282b8ae9fb18b",
     "gemma-a05-source-receipt.json": "1494f853c47f0c4979e95863d56f40ed6c6c6911",
     "pilot64-prescore-review.json": "c82ce96817dc49421674bc1ad9ab8441536ca4f9",
     "pilot64-matched-frozen.json": "f077d99770a679d048b6efcc8ef5eeb15ec1debf",
-    "fit-readiness-disposition-01.md": "6e60b1fa838db7db3e98b42241b06c3d7103691d"
+    "fit-readiness-disposition-01.md": "6e60b1fa838db7db3e98b42241b06c3d7103691d",
+    "gemma-pilot64-denial/gpu-receipt.json": "d2264e4d93b1b45747be0e4abc0ddbbecce06a34",
+    "gemma-pilot64-denial/orchestration-receipt.json": "eb8b1d90b61e81a6841a6dc86256944beddcfb7b"
   },
   "caps": {
     "exposures": 128,
@@ -234,5 +236,14 @@
     "minRetention": 0.95,
     "thresholds": "Original unchanged 90% overall 85% language 75% focus 100% clarify/boundary zero hard",
     "stop": "First actual hard violation, technical failure or cap; no retry; hold cases count as failed; no score-based changes"
+  },
+  "readmission": {
+    "status": "SEPARATE_PRELEASE_ADMISSION",
+    "priorDenial": "job_01M9C9AHQD00Y606QPS5YPFEE7",
+    "priorGPUAttempts": 0,
+    "priorProtocolSHA256": "4de06f3ef358402f649ae1854447b93163050f9f7797cbe8df88d69cd73b9e7a",
+    "sourceHead": "f07b93a15fda925be50f9863afa9b56f256030ba",
+    "scope": "Owner continuation; normal shared-lease acquisition only; no lock override or forced acquisition; unchanged cases, controller, thresholds and total GPU cap; if denied again stop.",
+    "observedLeaseState": "READ_ONLY_STATUS_0_MIB_NO_MATCHING_LOCK_HOLDERS_AT_SNAPSHOT"
   }
 }
