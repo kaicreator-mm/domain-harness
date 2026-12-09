@@ -24,7 +24,7 @@ def read_file(root,name):
 def load_source(z,domain):
  p='domains/'+domain+'/'
  return [strict(z.read(p+n)) for n in ['family-plan-authoring.json','existing-train-inputs.json','existing-train-references.json']]
-def inspect_domain(z,domain,root):
+def inspect_domain(z,domain,root,expected_slots=250):
  plan,old,oldrefs=load_source(z,domain);catalog=domain=='catalog'
  world_name='host-worlds.json';has_world='domains/'+domain+'/existing-train-host-worlds.json' in z.namelist()
  required=REQUIRED|({world_name} if has_world else set())
@@ -59,7 +59,7 @@ def inspect_domain(z,domain,root):
  if 'cases' in m:require(m['cases']==len(rows),'MANIFEST_CASE_COUNT')
  if 'pairedFamilies' in m:require(m['pairedFamilies']*2==len(rows),'MANIFEST_PAIR_COUNT')
  slots={f['id']:f for f in plan['splits']['train']['families']}
- require(len(slots)==250,'SLOT_CONTRACT')
+ require(type(expected_slots) is int and expected_slots in (100,250) and len(slots)==expected_slots,'SLOT_CONTRACT')
  ri={r['id']:r for r in refs};require(len(ri)==len(refs),'REFERENCE_DUPLICATE')
  oldids={r['id'] for r in old};ids=set();fam={}
  world=strict(raw[world_name]) if has_world else None

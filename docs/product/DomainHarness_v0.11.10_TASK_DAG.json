@@ -13008,6 +13008,18 @@
             "semanticCertified": false,
             "admitted": 0,
             "requiredNext": "EXACT_SCOPED_INDEPENDENT_SEMANTIC_AUDIT"
+          },
+          "visibleTrainCandidateCompilation": {
+            "status": "EXACT_PROPOSAL_ONLY_CANDIDATE_COMPILED_FIT_BLOCKED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/visible-fit-candidate-compilation.json",
+            "reviewComment": 7535985333,
+            "acceptedFamilies": 45,
+            "heldFamilies": 5,
+            "underlyingCases": 90,
+            "visibleExamples": 45,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "diagnosticProtocol": "examples/evolution/decision-model/r55-catalog/visible-train-diagnostic-protocol.json"
           }
         },
         "repair-quote": {
@@ -14076,6 +14088,31 @@
           "remainingReviewCases": 5416,
           "proposalConflictCases": 104,
           "admitted": 0
+        },
+        "b005NativeCompletion": {
+          "status": "ACTUAL_NATIVE_REPLAY_COMPLETE_NOT_SEALED",
+          "actualAdditionalCases": 500,
+          "matchedAdditionalCases": 500,
+          "cumulativeB005NativeCases": 6000,
+          "cumulativeB005Matched": 6000,
+          "workshopReceipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-workshop-planning.json",
+          "wave12Receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-wave12-summary.json",
+          "actualMilpSolverCalls": 352,
+          "admitted": 0
+        },
+        "b006Intake": {
+          "status": "CANDIDATE_QUARANTINE_ONLY",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-intake-receipt.json",
+          "rootSHA256": "c828558e30d49372871a2d82ffa2673661a22e010c78d11f9bc31f5a3fe904cf",
+          "byteVerified": 2400,
+          "structuralCases": 2400,
+          "sidecarCaseBinding": 2400,
+          "posteriorCaseBinding": 2400,
+          "nativeExecuted": 0,
+          "semanticCertified": false,
+          "admitted": 0,
+          "totalGeneratedCases": 37800,
+          "trainCandidateSlotsFilled": 36000
         }
       }
     },
