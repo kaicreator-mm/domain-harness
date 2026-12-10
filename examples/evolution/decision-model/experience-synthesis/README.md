@@ -374,3 +374,7 @@ python3 query.py verify
 ### ADAPT09 显式上下文绑定技术增量
 
 [R55-26](deltas/adapt09-context.json)：限定映射语法、可信事实边界、谱系失败停止；13项技术fixture通过，前瞻评价未完成。累计40条经验、84处精确绑定。
+
+### ADAPT09 置信度与拒答风险覆盖
+
+[R55-27](deltas/adapt09-selective.json)：冻结分组训练池、分数差与风险覆盖、拒答和语义未决分离。累计41条经验、87处绑定；未选择部署阈值。
