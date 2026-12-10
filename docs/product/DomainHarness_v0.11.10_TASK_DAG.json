@@ -25289,6 +25289,578 @@
             "next": "On physical GPU availability compare original frozen full-model heads with these exact lexical controls; report per-class, pair and group results, including SINGLE/BOTH/NONE/AMBIGUOUS. Do not select or tune using scored prospective panels.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-lexical-receipt.json",
             "receiptSHA256": "fa5042bb0fd70ced370a076652c5e19ac9bd7b7e3ef8c9531342a3d7caed93a1"
+          },
+          "residual01Adapt09ActualInteractionTrainControl": {
+            "schema": "dh-r55-adapt09-interaction-control-receipt/v1",
+            "status": "ACTUAL_TRAIN_ONLY_INTERACTION_CONTROLS_COMPLETE_FULL_GPU_PENDING",
+            "sourceHead": "5a32e0b9d40f68fcd2d4ce9a41a95ffeaa1dd35a",
+            "codeHead": "b92ffbec8f7224def02d13fabf689bc408a181e4",
+            "jobs": {
+              "resourceCheck": "job_01M9FDDXM500M6AK8PSCW9A04Q",
+              "actual": "job_01M9FDG3NC00G74VYYD1B1WZTA"
+            },
+            "codeSHA256": "2ed80a82d8496b143d3a5a1309b4fcd8c170a83998b2e538af95efde7b87f598",
+            "resultSHA256": "d184135980a76465e25f9ffe936820a2f33be2c8a6a50e345a454931de614018",
+            "result": {
+              "schema": "dh-r55-adapt09-interaction-control/v1",
+              "status": "TRAIN_ONLY_INTERACTION_CONTROL_COMPLETE",
+              "recipe": "fixed kernel ridge lambda .1, class balanced, fold-local character vocabulary, additive/product kernel and literal visible-ID overlap; no fitted hyperparameters",
+              "full": {
+                "rows": 108,
+                "visibleSHA256": "4c4320b7510779b9a1ddbd478a820519f63c3fc7e1d6ffc3d975a09417ed6a54",
+                "referenceSHA256": "f4ad7021b68184a7ac7ef48608991edff330148412d3f608cda6151e011f5582",
+                "groupOut": {
+                  "additive": {
+                    "correct": 94,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 32,
+                      "UNRELATED": 28,
+                      "UNKNOWN": 34
+                    },
+                    "exactPairs": 41,
+                    "exactGroups": 8,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 34,
+                        "total": 36,
+                        "exactPairs": 17
+                      },
+                      "BOTH": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "NONE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "SINGLE": {
+                        "correct": 12,
+                        "total": 24,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "crossKernel": {
+                    "correct": 94,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 32,
+                      "UNRELATED": 28,
+                      "UNKNOWN": 34
+                    },
+                    "exactPairs": 41,
+                    "exactGroups": 8,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 34,
+                        "total": 36,
+                        "exactPairs": 17
+                      },
+                      "BOTH": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "NONE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "SINGLE": {
+                        "correct": 12,
+                        "total": 24,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "literalRole": {
+                    "correct": 78,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 30,
+                      "UNRELATED": 12,
+                      "UNKNOWN": 36
+                    },
+                    "exactPairs": 36,
+                    "exactGroups": 6,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 36,
+                        "total": 36,
+                        "exactPairs": 18
+                      },
+                      "BOTH": {
+                        "correct": 18,
+                        "total": 24,
+                        "exactPairs": 6
+                      },
+                      "NONE": {
+                        "correct": 0,
+                        "total": 24,
+                        "exactPairs": 0
+                      },
+                      "SINGLE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      }
+                    }
+                  },
+                  "crossAndRole": {
+                    "correct": 104,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 36,
+                      "UNRELATED": 32,
+                      "UNKNOWN": 36
+                    },
+                    "exactPairs": 52,
+                    "exactGroups": 10,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 36,
+                        "total": 36,
+                        "exactPairs": 18
+                      },
+                      "BOTH": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "NONE": {
+                        "correct": 20,
+                        "total": 24,
+                        "exactPairs": 10
+                      },
+                      "SINGLE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      }
+                    }
+                  }
+                },
+                "familyOut": {
+                  "additive": {
+                    "correct": 92,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 20,
+                      "UNRELATED": 36,
+                      "UNKNOWN": 36
+                    },
+                    "exactPairs": 40,
+                    "exactGroups": 8,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 36,
+                        "total": 36,
+                        "exactPairs": 18
+                      },
+                      "BOTH": {
+                        "correct": 20,
+                        "total": 24,
+                        "exactPairs": 10
+                      },
+                      "NONE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "SINGLE": {
+                        "correct": 12,
+                        "total": 24,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "crossKernel": {
+                    "correct": 92,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 20,
+                      "UNRELATED": 36,
+                      "UNKNOWN": 36
+                    },
+                    "exactPairs": 40,
+                    "exactGroups": 8,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 36,
+                        "total": 36,
+                        "exactPairs": 18
+                      },
+                      "BOTH": {
+                        "correct": 20,
+                        "total": 24,
+                        "exactPairs": 10
+                      },
+                      "NONE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "SINGLE": {
+                        "correct": 12,
+                        "total": 24,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "literalRole": {
+                    "correct": 78,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 30,
+                      "UNRELATED": 12,
+                      "UNKNOWN": 36
+                    },
+                    "exactPairs": 36,
+                    "exactGroups": 6,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 36,
+                        "total": 36,
+                        "exactPairs": 18
+                      },
+                      "BOTH": {
+                        "correct": 18,
+                        "total": 24,
+                        "exactPairs": 6
+                      },
+                      "NONE": {
+                        "correct": 0,
+                        "total": 24,
+                        "exactPairs": 0
+                      },
+                      "SINGLE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      }
+                    }
+                  },
+                  "crossAndRole": {
+                    "correct": 102,
+                    "total": 108,
+                    "classes": {
+                      "RELATED": 30,
+                      "UNRELATED": 36,
+                      "UNKNOWN": 36
+                    },
+                    "exactPairs": 48,
+                    "exactGroups": 9,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 36,
+                        "total": 36,
+                        "exactPairs": 18
+                      },
+                      "BOTH": {
+                        "correct": 22,
+                        "total": 24,
+                        "exactPairs": 10
+                      },
+                      "NONE": {
+                        "correct": 24,
+                        "total": 24,
+                        "exactPairs": 12
+                      },
+                      "SINGLE": {
+                        "correct": 20,
+                        "total": 24,
+                        "exactPairs": 8
+                      }
+                    }
+                  }
+                }
+              },
+              "cpuSubset": {
+                "rows": 36,
+                "visibleSHA256": "79b084c7afa6e5f5e6f513c935a8cf4a13b53d48b84e400dbc4a5978617537e3",
+                "referenceSHA256": "8687b2e41b221a8d5dadb9ba11e388d08bc71b695adc4d5acac615dd55ae0480",
+                "groupOut": {
+                  "additive": {
+                    "correct": 18,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 7,
+                      "UNRELATED": 5,
+                      "UNKNOWN": 6
+                    },
+                    "exactPairs": 6,
+                    "exactGroups": 3,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 6,
+                        "total": 12,
+                        "exactPairs": 3
+                      },
+                      "BOTH": {
+                        "correct": 2,
+                        "total": 6,
+                        "exactPairs": 1
+                      },
+                      "NONE": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 2
+                      },
+                      "SINGLE": {
+                        "correct": 6,
+                        "total": 12,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "crossKernel": {
+                    "correct": 17,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 5,
+                      "UNRELATED": 6,
+                      "UNKNOWN": 6
+                    },
+                    "exactPairs": 5,
+                    "exactGroups": 2,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 6,
+                        "total": 12,
+                        "exactPairs": 3
+                      },
+                      "BOTH": {
+                        "correct": 1,
+                        "total": 6,
+                        "exactPairs": 0
+                      },
+                      "NONE": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 2
+                      },
+                      "SINGLE": {
+                        "correct": 6,
+                        "total": 12,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "literalRole": {
+                    "correct": 22,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 10,
+                      "UNRELATED": 0,
+                      "UNKNOWN": 12
+                    },
+                    "exactPairs": 7,
+                    "exactGroups": 4,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 12,
+                        "total": 12,
+                        "exactPairs": 6
+                      },
+                      "BOTH": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 1
+                      },
+                      "NONE": {
+                        "correct": 0,
+                        "total": 6,
+                        "exactPairs": 0
+                      },
+                      "SINGLE": {
+                        "correct": 6,
+                        "total": 12,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "crossAndRole": {
+                    "correct": 30,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 12,
+                      "UNRELATED": 6,
+                      "UNKNOWN": 12
+                    },
+                    "exactPairs": 13,
+                    "exactGroups": 8,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 12,
+                        "total": 12,
+                        "exactPairs": 6
+                      },
+                      "BOTH": {
+                        "correct": 6,
+                        "total": 6,
+                        "exactPairs": 3
+                      },
+                      "NONE": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 2
+                      },
+                      "SINGLE": {
+                        "correct": 8,
+                        "total": 12,
+                        "exactPairs": 2
+                      }
+                    }
+                  }
+                },
+                "familyOut": {
+                  "additive": {
+                    "correct": 19,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 1,
+                      "UNRELATED": 8,
+                      "UNKNOWN": 10
+                    },
+                    "exactPairs": 7,
+                    "exactGroups": 4,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 10,
+                        "total": 12,
+                        "exactPairs": 5
+                      },
+                      "BOTH": {
+                        "correct": 0,
+                        "total": 6,
+                        "exactPairs": 0
+                      },
+                      "NONE": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 2
+                      },
+                      "SINGLE": {
+                        "correct": 5,
+                        "total": 12,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "crossKernel": {
+                    "correct": 21,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 1,
+                      "UNRELATED": 8,
+                      "UNKNOWN": 12
+                    },
+                    "exactPairs": 8,
+                    "exactGroups": 5,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 12,
+                        "total": 12,
+                        "exactPairs": 6
+                      },
+                      "BOTH": {
+                        "correct": 0,
+                        "total": 6,
+                        "exactPairs": 0
+                      },
+                      "NONE": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 2
+                      },
+                      "SINGLE": {
+                        "correct": 5,
+                        "total": 12,
+                        "exactPairs": 0
+                      }
+                    }
+                  },
+                  "literalRole": {
+                    "correct": 28,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 10,
+                      "UNRELATED": 6,
+                      "UNKNOWN": 12
+                    },
+                    "exactPairs": 13,
+                    "exactGroups": 7,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 12,
+                        "total": 12,
+                        "exactPairs": 6
+                      },
+                      "BOTH": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 1
+                      },
+                      "NONE": {
+                        "correct": 0,
+                        "total": 6,
+                        "exactPairs": 0
+                      },
+                      "SINGLE": {
+                        "correct": 12,
+                        "total": 12,
+                        "exactPairs": 6
+                      }
+                    }
+                  },
+                  "crossAndRole": {
+                    "correct": 31,
+                    "total": 36,
+                    "classes": {
+                      "RELATED": 11,
+                      "UNRELATED": 8,
+                      "UNKNOWN": 12
+                    },
+                    "exactPairs": 14,
+                    "exactGroups": 8,
+                    "mechanisms": {
+                      "AMBIGUOUS": {
+                        "correct": 12,
+                        "total": 12,
+                        "exactPairs": 6
+                      },
+                      "BOTH": {
+                        "correct": 5,
+                        "total": 6,
+                        "exactPairs": 2
+                      },
+                      "NONE": {
+                        "correct": 4,
+                        "total": 6,
+                        "exactPairs": 2
+                      },
+                      "SINGLE": {
+                        "correct": 10,
+                        "total": 12,
+                        "exactPairs": 4
+                      }
+                    }
+                  }
+                }
+              },
+              "modelCalls": 0,
+              "qualification": "NOT_QUALIFIED",
+              "limits": "Synthetic training-pool controls. Literal ID matches are not authenticated bindings; role features miss aliases/coreference/proposition semantics. No prospective data or production deployment."
+            },
+            "disposition": "Fixed class-balanced kernel ridge additive/crossKernel/literalRole/crossAndRole full group-out94/94/78/104 and family-out92/92/78/102; full additive and crossKernel both fail all single-match exact pairs; combined family-out8/12 single pairs,48/54 all pairs,9/12 complete groups. Matched CPU36 combined family-out31 versus prefix feature22, group-out30 versus prefix24. Explicit visible literal identifiers and shared author templates can explain gains; this is a stronger non-LLM control, not independently demonstrated semantic generalization. Literal roles are not trusted identity facts. No model calls or GPU substitution.",
+            "resourceBlock": "GPU occupied by actual other workload; original capture0/216 at check, GPU overall12105MiB at actual control completion.",
+            "qualification": "NOT_QUALIFIED",
+            "next": "Retain all four fixed controls. Compare full GPU readouts against stronger same-fold ridge baseline, including exact pairs. Before any deployment use new prospective paraphrases, aliases/coreference, unresolved and explicit same-identifier wrong-proposition controls; keep DM0 trusted facts separate. Do not infer benefit from aggregate accuracy or train on scored panels.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-receipt.json",
+            "receiptSHA256": "4a470c0146d2b0847a59626272721822e9f3e36f6ecf1a933cc27e6349e73896"
           }
         },
         "repair-quote": {
