@@ -358,3 +358,7 @@ python3 query.py verify
 ### ADAPT09 CPU 前缀诊断与收据恢复
 
 [R55-22](deltas/adapt09-cpu.json)：固定小规模三态训练池、CPU/GPU及前缀/完整模型证据隔离、双视图成本、评分收据最小修复与回放。累计36条经验、72处精确绑定；完整GPU任务仍未执行。
+
+### ADAPT09 词汇捷径对照
+
+[R55-23](deltas/adapt09-lexical.json)：同折词汇基线、单匹配配对上限及训练池模板捷径，累计37条经验、75处证据绑定。GPU任务保持原协议待执行。

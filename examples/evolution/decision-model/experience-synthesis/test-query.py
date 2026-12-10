@@ -8,7 +8,8 @@ class Tests(unittest.TestCase):
   self.assertTrue(any(r['id']=='R55-19' for r in q.search('角色交换','R5.5')))
   self.assertTrue(any(r['id']=='R55-20' for r in q.search('多匹配','R5.5')))
   self.assertTrue(any(r['id']=='R55-22' for r in q.search('收据恢复','R5.5')))
-  self.assertEqual(len(q.all_records()),36)
+  self.assertTrue(any(r['id']=='R55-23' for r in q.search('词汇捷径','R5.5')))
+  self.assertEqual(len(q.all_records()),37)
  def test_unknown(self):self.assertEqual(q.search('NO_SUCH_EXPERIENCE_9981'),[])
  def test_version(self):self.assertTrue(all(x['version']=='R5.5' for x in q.search('模型','R5.5')))
  def test_empty(self):
