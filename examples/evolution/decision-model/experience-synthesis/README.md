@@ -362,3 +362,7 @@ python3 query.py verify
 ### ADAPT09 词汇捷径对照
 
 [R55-23](deltas/adapt09-lexical.json)：同折词汇基线、单匹配配对上限及训练池模板捷径，累计37条经验、75处证据绑定。GPU任务保持原协议待执行。
+
+### ADAPT09 声明证据交互对照
+
+[R55-24](deltas/adapt09-interaction.json)：固定核岭与显式角色交互基线、训练池模板边界及强非LLM对照。累计38条经验、78处精确绑定。
