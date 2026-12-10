@@ -378,3 +378,7 @@ python3 query.py verify
 ### ADAPT09 置信度与拒答风险覆盖
 
 [R55-27](deltas/adapt09-selective.json)：冻结分组训练池、分数差与风险覆盖、拒答和语义未决分离。累计41条经验、87处绑定；未选择部署阈值。
+
+### ADAPT09 高置信迁移失败
+
+[R55-28](deltas/adapt09-selective-transfer.json)：冻结分数重放、分布变化下高置信误判及适用性门控先于置信度门控。累计42条经验、90处绑定；未选择阈值。
