@@ -394,3 +394,7 @@ python3 query.py verify
 ### ADAPT09 完整模型三态监督
 
 [R55-31](deltas/adapt09-tristate-full.json)：216次完整GPU捕获、6头训练、轻量基线对照与视图成本。累计45条经验、99处精确绑定，未建立独立资格。
+
+### ADAPT09 显式上下文迁移
+
+[R55-32](deltas/adapt09-context-transfer.json)：固定轻量模型的上下文规范化收益及错误命题边界，累计46条经验、102处精确绑定。完整GPU前瞻对照待执行。
