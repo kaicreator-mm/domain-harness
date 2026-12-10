@@ -1,0 +1,29 @@
+{
+  "schema": "dh-r55-adapt09-transfer/v1",
+  "sourceHead": "32fe28d2af54c2152af436e1263dd74704d4065a",
+  "scope": "AUTHOR_PROSPECTIVE_FROZEN_BOUNDARY",
+  "capturePins": {
+    "adapt09-transfer-visible.json": "83f40300ddcd670c05f460d2190a4824c991022eba96d1624db2343f02593a6d",
+    "adapt09-transfer-render.py": "4aa6cca6343578efb47b9ba01e30d964375519e9961b57782189193ac2957588",
+    "adapt09-transfer-run.py": "96e128ce7602fb14c2671bffbe610b683d95c1c1f95ab66cbcc3f5873cafec73",
+    "adapt09-linkage-audit.json": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+    "scorer": "8400dce2cd11e1932bff691fb508aeda09d021a9db07b6726bf80167e846b8cc",
+    "r54_native_2b.py": "ef11daf8e88c9ae44ce688d86029d1886f380067c81764d75b07e4df81a8f9ce",
+    "adapt09-linkage-witness-receipt.json": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da"
+  },
+  "assessmentPins": {
+    "adapt09-transfer-visible.json": "83f40300ddcd670c05f460d2190a4824c991022eba96d1624db2343f02593a6d",
+    "adapt09-transfer-reference.json": "a0fa72d2c6bd6c8f3bf52483016c599463cf9bb852d99bbac72c83d0ff3d4e37",
+    "adapt09-transfer-assess.py": "b366a2d697c515b182da80a9a84e2da2c44da9c03b753e5a3d24275acd783d91",
+    "adapt09-interaction-heads.json": "7b0dee3ff49e05bd508db7f99269d823a801a6c451215ce00f99fdea4de1740a",
+    "adapt09-interaction-frozen.py": "3852375edf8f154a4fbe92795e4a48d64eb05f5e204f36007adf6500d647f68c",
+    "adapt09-context-binding.py": "02986a59ef5d04968d93249c837b62232981c1448d2f6c0b516c4fc92dbd0c08",
+    "adapt09-transfer-heads.json": "34bda3c8dc9be9759d4cee4c21e05ad9c89ab7409c91f47cc2704ca47c39bab6"
+  },
+  "panelGeneratorSHA256": "2e980885ce651aee9aa149044c20351e3eea3524ab2d4b52501bb46c34af99e7",
+  "views": 216,
+  "coordinates": 108,
+  "retry": 0,
+  "fitAuthorized": false,
+  "qualification": "NOT_QUALIFIED"
+}
