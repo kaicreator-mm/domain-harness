@@ -26131,6 +26131,40 @@
             "next": "Preserve original GPU protocol. On availability run full model train capture; separately design a context-aware lightweight binding/interaction recipe on new train-only controls including alias/coreference and proposition distinctions. Compare on a new prospective panel with matched information, retain frozen negative evidence; do not tune on scored panel. Only verified structured facts may route via trusted DM0.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-prospective-receipt.json",
             "receiptSHA256": "beb6448155b95b0469b4f830e56c2992af194a3847e5596e49738c1c470acd96"
+          },
+          "residual01Adapt09ActualSelectiveRiskDiagnostic": {
+            "schema": "dh-r55-adapt09-selective-receipt/v1",
+            "status": "ACTUAL_TRAIN_ONLY_SELECTIVE_RISK_DIAGNOSTIC_COMPLETE",
+            "sourceHead": "375ea302e27c22bfe47894e6098d3e6e80eb5001",
+            "codeHead": "106bbe4e33098853c10bd3a74820bcdf474e2aec",
+            "jobs": {
+              "resourceCheck": "job_01M9FHJDYN00E1Z9QMW96KDMQK",
+              "actual": "job_01M9FHN40100EX61TB7JDJ33YA"
+            },
+            "codeSHA256": "cb18dd71ad27b2457698591c614d5b2e970f7e94201720cfcc5bc72ee6f7898f",
+            "resultSHA256": "a7b48c19986ee6bdba5c4ac44643c0bf9b0d04c740015dd94c81dc3ecf98ed7b",
+            "rows": 108,
+            "arms": 4,
+            "folds": [
+              "groupOut",
+              "familyOut"
+            ],
+            "thresholds": [
+              0,
+              0.05,
+              0.1,
+              0.2,
+              0.4,
+              0.6
+            ],
+            "priorArgmaxCountsReproduced": true,
+            "modelCalls": 0,
+            "thresholdSelected": false,
+            "qualification": "NOT_QUALIFIED",
+            "disposition": "Fixed score-gap diagnostic, not probability calibration. Combined kernel family-out margin .1 accepts100/108 with0 errors, group-out101/108 with2 errors; at .4 accepts70 and67 respectively with0 errors. All thresholds reported, no threshold chosen. Deferral distinct from semantic UNKNOWN. Same synthetic train pool and shared templates, no independent calibration or prospective results. Original GPU protocol unstarted, other active process12252MiB. Prior context prospective remains incomplete.",
+            "next": "Independent calibration and new mechanism evaluation needed before any deployment threshold; preserve full GPU protocol, compare fixed controls with full-model heads.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-selective-receipt.json",
+            "receiptSHA256": "b026aed3ee47ca82ad7bf0f1d4e853af7c201b2fda7d5f5159a5ee66d6e7da48"
           }
         },
         "repair-quote": {

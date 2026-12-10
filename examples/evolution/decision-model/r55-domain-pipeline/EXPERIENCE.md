@@ -258,3 +258,7 @@ Actual fit job_01M9FDTY6D004CQHKGSSR30194 frozen a377a8fc, four previous fixed k
 ## ADAPT09 explicit context binding technical slice
 
 Frozen 30f52c37, job_01M9FE580H00SW7G9Y1RSDJCCH: 13/13 explicit mapping fixture tests passed. Advisory normalized view only; no authentication, general coreference or semantic qualification. New prospective generator stopped at repeated span assertion job_01M9FE7DBZ0057395R8G9PSJJY before scoring; subsequent execution not permitted. No prospective results, no model update. GPU resource check job_01M9FE2P0D00VEPZMSHTRH0XM8 actual other process11738MiB, original216 calls unstarted. Preserve failure, do not count preparation as evaluation.
+
+## ADAPT09 selective-risk train-only diagnostic
+
+Actual job_01M9FHN40100EX61TB7JDJ33YA, frozen 106bbe4e. Reproduced all eight previous argmax counts on original108, same fold-local balanced kernel ridge. Six fixed score-gap thresholds 0/.05/.1/.2/.4/.6, all reported with class, pair and group coverage. Combined family-out .1 accepts100/108 with0 wrong, group-out101/108 with2 wrong; .4 accepts70/67 with0 wrong respectively. High coverage and low observed risk only on shared-template training-pool folds, not independent calibration. Score gaps not probabilities, deferral not semantic UNKNOWN. No threshold selected, no prospective access or new model calls. GPU other actual12252MiB, full216 unstarted. Prior context prospective remains incomplete. NOT_QUALIFIED.
