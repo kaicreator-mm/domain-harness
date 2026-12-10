@@ -366,3 +366,7 @@ python3 query.py verify
 ### ADAPT09 声明证据交互对照
 
 [R55-24](deltas/adapt09-interaction.json)：固定核岭与显式角色交互基线、训练池模板边界及强非LLM对照。累计38条经验、78处精确绑定。
+
+### ADAPT09 冻结轻量模型前瞻边界
+
+[R55-25](deltas/adapt09-interaction-prospective.json)：别名、指代、命题及上下文输入合同，保留冻结轻量模型负结果。累计39条经验、81处精确绑定。
