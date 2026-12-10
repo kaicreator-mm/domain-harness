@@ -390,3 +390,7 @@ python3 query.py verify
 ### ADAPT09 运行时历史见证
 
 [R55-30](deltas/adapt09-linkage-witness.json)：192个历史输入逐字节重放成功，限定运行时依赖漂移证据；累计44条经验、96处绑定，原ADAPT09训练未执行。
+
+### ADAPT09 完整模型三态监督
+
+[R55-31](deltas/adapt09-tristate-full.json)：216次完整GPU捕获、6头训练、轻量基线对照与视图成本。累计45条经验、99处精确绑定，未建立独立资格。
