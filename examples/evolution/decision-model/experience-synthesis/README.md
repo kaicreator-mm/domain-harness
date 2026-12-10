@@ -382,3 +382,7 @@ python3 query.py verify
 ### ADAPT09 高置信迁移失败
 
 [R55-28](deltas/adapt09-selective-transfer.json)：冻结分数重放、分布变化下高置信误判及适用性门控先于置信度门控。累计42条经验、90处绑定；未选择阈值。
+
+### ADAPT09 系统依赖漂移
+
+[R55-29](deltas/adapt09-linkage.json)：系统库漂移失败停止、只读依赖核对及显式重新准入。累计43条经验、93处绑定；原GPU训练未执行。
