@@ -386,3 +386,7 @@ python3 query.py verify
 ### ADAPT09 系统依赖漂移
 
 [R55-29](deltas/adapt09-linkage.json)：系统库漂移失败停止、只读依赖核对及显式重新准入。累计43条经验、93处绑定；原GPU训练未执行。
+
+### ADAPT09 运行时历史见证
+
+[R55-30](deltas/adapt09-linkage-witness.json)：192个历史输入逐字节重放成功，限定运行时依赖漂移证据；累计44条经验、96处绑定，原ADAPT09训练未执行。

@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-30",
+      "version": "R5.5",
+      "topic": "ADAPT09 运行时依赖漂移的精确历史见证",
+      "trigger": "系统库更新导致原固定依赖准入失败",
+      "observedEvidenceSummary": "新依赖及加载器哈希固定，旧模型/执行器/192输入完整重放，特征与分数逐字节相同，43/43层GPU驻留，16.214秒，峰值2929MiB，最终0。原训练0/216。",
+      "method": "冻结当前依赖候选，复用已哈希绑定的历史输入和输出，单次限定实际见证，检查数值精确性及资源释放，保留历史准入失败与旧依赖合同。",
+      "applicability": "同一模型、执行器、硬件及精确历史输入的运行时漂移诊断",
+      "contraindications": "历史见证不证明所有输入、执行器或ABI等价，不自动替换共享依赖或赋予模型资格；新训练需显式绑定后继入口。",
+      "action": "建立限定后继运行时准入并按未修改的216输入及六头配方执行，任何新的漂移立即停止。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "099bf085f4639a70052707e26d69a054e7cb9e58",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-witness-disposition.json",
+          "sha256": "17262f229a79d40273a5c571b3ed441568817c5a7bebfed69e654c939077d8f7"
+        },
+        {
+          "sourceHead": "099bf085f4639a70052707e26d69a054e7cb9e58",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-witness-actual/receipt.json",
+          "sha256": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da"
+        },
+        {
+          "sourceHead": "099bf085f4639a70052707e26d69a054e7cb9e58",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-witness-protocol.json",
+          "sha256": "f27d0930f8d93bc9470bcdc1998ec73897b2c4db493316fbf0fa6bd3c9aa3b72"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "dependency, loader, model, executable, backend or witness scope changed"
+      ]
+    }
+  ]
+}
