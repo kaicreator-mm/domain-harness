@@ -370,3 +370,7 @@ python3 query.py verify
 ### ADAPT09 冻结轻量模型前瞻边界
 
 [R55-25](deltas/adapt09-interaction-prospective.json)：别名、指代、命题及上下文输入合同，保留冻结轻量模型负结果。累计39条经验、81处精确绑定。
+
+### ADAPT09 显式上下文绑定技术增量
+
+[R55-26](deltas/adapt09-context.json)：限定映射语法、可信事实边界、谱系失败停止；13项技术fixture通过，前瞻评价未完成。累计40条经验、84处精确绑定。
