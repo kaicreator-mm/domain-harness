@@ -1,0 +1,16 @@
+{
+  "arm": "base",
+  "protocolSHA256": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9",
+  "binarySHA256": "8400dce2cd11e1932bff691fb508aeda09d021a9db07b6726bf80167e846b8cc",
+  "manifestSHA256": "020bcdf919f75cf5bc465dc8d3de458b38b3503fb5b6a9ea72ddb86187581f25",
+  "renderMetaSHA256": "c0130cc7555dacf5f8984a421ed1f1b1236292b036cf8234d84b69b088bc1448",
+  "adapterSHA256": null,
+  "scale": "0",
+  "assets": {
+    "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "historicalLinkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "successorAuditSHA256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+    "witnessReceiptSHA256": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da",
+    "successorProtocolSHA256": "75d19bcc29615c1b56a88fae09c14109712398412d25e631f92c9212ae7841a4"
+  }
+}
