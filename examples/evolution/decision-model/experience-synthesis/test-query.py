@@ -18,7 +18,8 @@ class Tests(unittest.TestCase):
   self.assertTrue(any(r['id']=='R55-31' for r in q.search('完整模型三态','R5.5')))
   self.assertTrue(any(r['id']=='R55-32' for r in q.search('显式上下文绑定','R5.5')))
   self.assertTrue(any(r['id']=='R55-33' for r in q.search('绑定命题互补','R5.5')))
-  self.assertEqual(len(q.all_records()),47)
+  self.assertTrue(any(r['id']=='R55-34' for r in q.search('类别不均衡','R5.5')))
+  self.assertEqual(len(q.all_records()),48)
  def test_unknown(self):self.assertEqual(q.search('NO_SUCH_EXPERIENCE_9981'),[])
  def test_version(self):self.assertTrue(all(x['version']=='R5.5' for x in q.search('模型','R5.5')))
  def test_empty(self):
