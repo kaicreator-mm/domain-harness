@@ -24615,6 +24615,35 @@
             "next": "Stage unchanged 216-call GPU protocol and execute only when physically available. No further CPU substitution or scored-panel tuning.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-cpu-prefix-disposition.json",
             "receiptSHA256": "7a9c5ed84a67248805e2082a91291424e0c7397ca3a6c4416b213ea6209e4a45"
+          },
+          "residual01Adapt09FullGpuPreflight": {
+            "schema": "dh-r55-adapt09-gpu-preflight/v1",
+            "status": "FULL_GPU_COMPILED_RENDERED_PHYSICAL_RESOURCE_BLOCKED",
+            "sourceHead": "9cd73ab967b2b1f7ea2b6e8529c21e563109c953",
+            "protocolHead": "31f64450eb01c3a0db759ea47cc298718faf7b7c",
+            "preflight": {
+              "status": "COMPILED_RENDERED_GPU_EXECUTION_NOT_STARTED",
+              "rows": 216,
+              "protocolSHA256": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9",
+              "binarySHA256": "8400dce2cd11e1932bff691fb508aeda09d021a9db07b6726bf80167e846b8cc",
+              "manifestSHA256": "020bcdf919f75cf5bc465dc8d3de458b38b3503fb5b6a9ea72ddb86187581f25",
+              "renderMetaSHA256": "c0130cc7555dacf5f8984a421ed1f1b1236292b036cf8234d84b69b088bc1448",
+              "runtimeHelperSHA256": "ef11daf8e88c9ae44ce688d86029d1886f380067c81764d75b07e4df81a8f9ce",
+              "referenceStaged": false,
+              "baseExists": false,
+              "gpuState": "12475 MiB, 30 %",
+              "computeApps": "2163789, /home/cc/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python, 12472 MiB"
+            },
+            "preflightJob": "job_01M9FCKDJ000BD5SKXS30KJY9W",
+            "preflightPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-tristate-preflight.json",
+            "preflightSHA256": "9631ace987af20c7d4793c040d1e26cb590cb1afe994a0db91f22788917d4b20",
+            "actualCaptureCalls": 0,
+            "actualFullGpuHeadFits": 0,
+            "baseModelFitUpdates": 0,
+            "qualification": "NOT_QUALIFIED",
+            "next": "Main session takes over unacknowledged local handoff. Verify no duplicate work and physical GPU idle; use staged original protocol without rebuilding. CPU assessment follows capture and GPU release; never stage references before capture.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-tristate-preflight-receipt.json",
+            "receiptSHA256": "f7212a0fa3a446cf286af8843c01d83f3e6762266f5d70cfef904984346faf9e"
           }
         },
         "repair-quote": {
