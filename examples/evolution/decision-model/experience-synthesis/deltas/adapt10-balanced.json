@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-35",
+      "version": "R5.5",
+      "topic": "ADAPT10 类别均衡与轻量命题跨家族失效",
+      "trigger": "条件监督总体准确率增加但宏召回下降，需要更强固定均衡对照",
+      "observedEvidenceSummary": "复用216个训练坐标特征，12头固定均衡核岭训练及数组重载。上下文轻量条件组留一168/216宏召回.8005，来源家族124/216宏召回.2417，命题匹配召回0，绑定54/54。完整模型来源家族命题匹配召回.7407/.8148。全部总体正确数低于多数171。",
+      "method": "同折训练侧均衡权重、固定核与轻量对照，分别记录命题匹配和条件绑定召回、宏平均与整证据结果，保留全部头；复用冻结特征避免重复GPU。",
+      "applicability": "同一216合成训练坐标及固定核岭配方、已知声明家族",
+      "contraindications": "来源家族隔离仍见声明身份；绑定高分不能替代命题迁移；同池调整不等于独立评价，不能选择部署阈值或冠军。",
+      "action": "保留完整模型和轻量边界证据，停止同池调参，建立独立来源校准及新机制前瞻评价，固定路由和拒答合同后再运行。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "b1f04680f650ea91be816913cf06daeee0581106",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-balanced-disposition.json",
+          "sha256": "2939fbfe8658fed786af541fff4aaa3e09ef2771f8e5477b41e1cc5ed398eb95"
+        },
+        {
+          "sourceHead": "b1f04680f650ea91be816913cf06daeee0581106",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-balanced-actual/result.json",
+          "sha256": "ae39c432d45ee861b31161e0b1c15c3f88a0b728f1739313ef1ff2662c6a7073"
+        },
+        {
+          "sourceHead": "b1f04680f650ea91be816913cf06daeee0581106",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-balanced-actual/heads-meta.json",
+          "sha256": "db4c2ae1d1233606660b7cfa8bd24169572523040e89131ebbf138895f91fb55"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "class weighting, feature contract, source/claim-family grouping, head or scope changed"
+      ]
+    }
+  ]
+}
