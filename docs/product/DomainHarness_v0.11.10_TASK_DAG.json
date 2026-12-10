@@ -26351,6 +26351,64 @@
             "next": "Review and freeze an explicit successor linkage receipt with current library and loader hashes. Under separately recorded bounded technical admission, compare exact historical runtime witness inputs against historical evidence, with explicit backend/ABI drift limits and no semantic fitting. Only after successful scoped requalification authorize unchanged ADAPT09 216 capture inputs and six-head recipe; preserve historical failed attempt and zero inference consumption.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-block-receipt.json",
             "receiptSHA256": "fb6c7695720229ba0b7e124a856c069aab9ee9b87417ade4e6acfa4bb2d272b1"
+          },
+          "residual01Adapt09RuntimeLinkageWitness": {
+            "schema": "dh-r55-adapt09-linkage-witness-disposition/v1",
+            "status": "SCOPED_HISTORICAL_WITNESS_PASS_SUCCESSOR_ENTRY_PENDING",
+            "sourceHead": "33fd2ed98a1869aaf3e8bab3ad695be1d7a9690b",
+            "protocolHead": "b3fee0f19012d22cfb6b3bfc2723439323c14f9b",
+            "protocolSHA256": "f27d0930f8d93bc9470bcdc1998ec73897b2c4db493316fbf0fa6bd3c9aa3b72",
+            "actualJob": "job_01M9FNVY8800V1YF5DNF8AXM7Y",
+            "receiptSHA256": "17262f229a79d40273a5c571b3ed441568817c5a7bebfed69e654c939077d8f7",
+            "auditSHA256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+            "actual": {
+              "status": "SCOPED_HISTORICAL_WITNESS_PASS",
+              "error": null,
+              "protocolSHA256": "f27d0930f8d93bc9470bcdc1998ec73897b2c4db493316fbf0fa6bd3c9aa3b72",
+              "historicalRows": 192,
+              "byteExact": {
+                "features.bin": true,
+                "scores.tsv": true
+              },
+              "resident": true,
+              "wallSeconds": 16.214290107018314,
+              "peakMiB": 2929,
+              "initial": {
+                "name": "Tesla V100-SXM2-16GB",
+                "totalMiB": 16384,
+                "usedMiB": 0,
+                "freeMiB": 16145
+              },
+              "final": {
+                "name": "Tesla V100-SXM2-16GB",
+                "totalMiB": 16384,
+                "usedMiB": 0,
+                "freeMiB": 16145
+              },
+              "files": {
+                "native.log": "fbbdc40bae2918a2f7eef5a01dfc2bec0005a2b367a8c0469e7e584978b7681c",
+                "features.bin": "2a41c1b942fe9d47c1c6ac9a654e411284d785e6eec3e173e0752d03c2359416",
+                "gpu.csv": "26e0ab45548844bb8bf1abc2915fefc15bebe2a8d39b8a925b77a2db6ea79df7",
+                "scores.tsv": "7b2fa0dfdfcb6f930e9f0bfbbbf1e7e6bd213066c2ca3f06000075a942cacdef"
+              },
+              "limits": "Historical exact replay only, no new semantic qualification or automatic activation of successor dependency pin."
+            },
+            "archive": {
+              "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt09-linkage-witness-01",
+              "readbackVerified": true,
+              "files": {
+                "native.log": "fbbdc40bae2918a2f7eef5a01dfc2bec0005a2b367a8c0469e7e584978b7681c",
+                "features.bin": "2a41c1b942fe9d47c1c6ac9a654e411284d785e6eec3e173e0752d03c2359416"
+              }
+            },
+            "historicalWitnessCalls": 192,
+            "actualAdapt09CaptureCalls": 0,
+            "actualAdapt09HeadFits": 0,
+            "baseModelFitUpdates": 0,
+            "qualification": "NOT_QUALIFIED",
+            "disposition": "Exact old scorer and all192 prompt hashes, current audited dependency hashes and loader, immutable historical model and reference output hashes. Complete GPU residency, byte-identical feature and score files. No semantic equivalence beyond historical witnesses, no replacement of shared historical linkage receipt or automatic successor activation.",
+            "next": "Explicitly bind successor entry to the witnessed current dependencies and ADAPT09 scorer, verify at admission and after execution; retain original 216 inputs and six-head recipe and predecessor failure. Do not modify shared runtime pins.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-linkage-witness-disposition.json"
           }
         },
         "repair-quote": {

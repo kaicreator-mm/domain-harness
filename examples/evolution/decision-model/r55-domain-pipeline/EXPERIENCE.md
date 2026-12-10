@@ -270,3 +270,7 @@ Frozen replay code 73a8e62b, actual job_01M9FJHYZV00N18ZK8QN3SXR72. Existing120 
 ## ADAPT09 runtime linkage drift pre-admission failure
 
 GPU idle job_01M9FKDXA600FGPGHGQWD5WSZ4; original pinned capture attempt job_01M9FKF0NV00K1C3PW82ASM6D6 failed LINKAGE_DRIFT inside rt.assets before lease or base directory creation, zero inference. Read-only audit job_01M9FKHF8F00W6KEQ0XG95GM8W: same22 library paths,17 exact,5 glibc hashes changed; libc6 2.43-2ubuntu2.8, dpkg -V no discrepancies, server/scorer ldd -r no unresolved symbols, base/model/source pins intact. GPU final0. No library rollback, no bypass or new pin activation. Package/linkage integrity is not semantic equivalence; require explicit bounded runtime successor qualification and then original216+6 protocol, retain historical pins/failure. NOT_QUALIFIED.
+
+## ADAPT09 scoped runtime successor historical witness
+
+Frozen b3fee0f1, actual job_01M9FNVY8800V1YF5DNF8AXM7Y: exact historical ADAPT08 scorer,192 prompt hashes, audited current22 server dependencies/scorer dependencies and loader, unchanged original model/source and historical linkage receipt. All192 historical GPU views replayed, features and scores byte-identical to original,43/43 GPU residency,16.214s peak2929MiB final0. Drive raw features/log byte readback. Historical scope only, not universal ABI or semantic equivalence; no shared historical pin replaced or successor auto-activated. ADAPT09 original capture0/216 and head fits0/6. Explicit scoped successor entry required; preserve original failure, inputs and recipe. NOT_QUALIFIED.
