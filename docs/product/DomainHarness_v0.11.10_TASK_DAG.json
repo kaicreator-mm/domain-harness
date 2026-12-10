@@ -25861,6 +25861,276 @@
             "next": "Retain all four fixed controls. Compare full GPU readouts against stronger same-fold ridge baseline, including exact pairs. Before any deployment use new prospective paraphrases, aliases/coreference, unresolved and explicit same-identifier wrong-proposition controls; keep DM0 trusted facts separate. Do not infer benefit from aggregate accuracy or train on scored panels.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-receipt.json",
             "receiptSHA256": "4a470c0146d2b0847a59626272721822e9f3e36f6ecf1a933cc27e6349e73896"
+          },
+          "residual01Adapt09ActualFrozenInteractionProspective": {
+            "schema": "dh-r55-adapt09-interaction-prospective-receipt/v1",
+            "status": "ACTUAL_FROZEN_LIGHTWEIGHT_PROSPECTIVE_NEGATIVE_COMPLETE_FULL_GPU_PENDING",
+            "sourceHead": "7a732886cddacf594373cbf8d99435c4e212b583",
+            "headFreeze": "a377a8fc1a393fe9c0556ae1f8ea3c8cd9623938",
+            "protocolHead": "000a203baea475191ba65a274143ea9a59dae403",
+            "jobs": {
+              "resourceCheck": "job_01M9FDRTTV00BDJ0H7SQ4DZGCK",
+              "fit": "job_01M9FDTY6D004CQHKGSSR30194",
+              "prospective": "job_01M9FDX3PR000235MCQNWWPGJN"
+            },
+            "files": {
+              "adapt09-interaction-frozen.py": "3852375edf8f154a4fbe92795e4a48d64eb05f5e204f36007adf6500d647f68c",
+              "adapt09-interaction-heads.json": "7b0dee3ff49e05bd508db7f99269d823a801a6c451215ce00f99fdea4de1740a",
+              "adapt09-interaction-panel.py": "85533001650b4fc86de09b133dc1234b014baed58f4d79953e4b3da18b2a088f",
+              "adapt09-interaction-visible.json": "5fe80059baa81f49b80a1283b592466b14d3ae0c071da8e587485e9fc39366dc",
+              "adapt09-interaction-reference.json": "e34d8ce6b2145d375ec178ff73a623211904412886acb21cf7856d06b4cec1ef",
+              "adapt09-interaction-assess.py": "6a0f022cd29883da484e1fd572fa2701c16aeb2edd15b6c451e58fcaa406ffa9",
+              "adapt09-interaction-prospective-protocol.json": "a6997b32263013cd08b3b99aa749a8d8190ad602259ab2afa64aef4822e97bb8",
+              "adapt09-interaction-predictions.json": "3a91e8a39cee29092bdf6d276c61f4b2936d8e0e54f6215fb213b04a15704f4a",
+              "adapt09-interaction-prospective-result.json": "31e78c3e362418fd891a797de8b762d6c2378d3b72e20ffcdcc43dad1c0ae2a7"
+            },
+            "result": {
+              "status": "ACTUAL_FROZEN_LIGHTWEIGHT_PROSPECTIVE_COMPLETE_NOT_QUALIFIED",
+              "rows": 120,
+              "groups": 15,
+              "pairs": 60,
+              "metrics": {
+                "additive": {
+                  "correct": 50,
+                  "total": 120,
+                  "classes": {
+                    "RELATED": {
+                      "correct": 31,
+                      "total": 48
+                    },
+                    "UNRELATED": {
+                      "correct": 7,
+                      "total": 48
+                    },
+                    "UNKNOWN": {
+                      "correct": 12,
+                      "total": 24
+                    }
+                  },
+                  "macroRecall": 0.4305555555555556,
+                  "exactPairs": 15,
+                  "exactGroups": 1,
+                  "mechanisms": {
+                    "ALIAS": {
+                      "correct": 9,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "AMBIGUOUS": {
+                      "correct": 12,
+                      "total": 24,
+                      "exactPairs": 6
+                    },
+                    "BOTH_ALIAS": {
+                      "correct": 16,
+                      "total": 24,
+                      "exactPairs": 8
+                    },
+                    "COREFERENCE": {
+                      "correct": 11,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "WRONG_PROPOSITION": {
+                      "correct": 2,
+                      "total": 24,
+                      "exactPairs": 1
+                    }
+                  },
+                  "confusion": {
+                    "RELATED->UNKNOWN": 9,
+                    "UNRELATED->RELATED": 33,
+                    "UNKNOWN->UNRELATED": 4,
+                    "UNRELATED->UNRELATED": 7,
+                    "UNKNOWN->UNKNOWN": 12,
+                    "UNRELATED->UNKNOWN": 8,
+                    "RELATED->RELATED": 31,
+                    "UNKNOWN->RELATED": 8,
+                    "RELATED->UNRELATED": 8
+                  }
+                },
+                "crossKernel": {
+                  "correct": 50,
+                  "total": 120,
+                  "classes": {
+                    "RELATED": {
+                      "correct": 31,
+                      "total": 48
+                    },
+                    "UNRELATED": {
+                      "correct": 7,
+                      "total": 48
+                    },
+                    "UNKNOWN": {
+                      "correct": 12,
+                      "total": 24
+                    }
+                  },
+                  "macroRecall": 0.4305555555555556,
+                  "exactPairs": 15,
+                  "exactGroups": 1,
+                  "mechanisms": {
+                    "ALIAS": {
+                      "correct": 9,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "AMBIGUOUS": {
+                      "correct": 12,
+                      "total": 24,
+                      "exactPairs": 6
+                    },
+                    "BOTH_ALIAS": {
+                      "correct": 16,
+                      "total": 24,
+                      "exactPairs": 8
+                    },
+                    "COREFERENCE": {
+                      "correct": 11,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "WRONG_PROPOSITION": {
+                      "correct": 2,
+                      "total": 24,
+                      "exactPairs": 1
+                    }
+                  },
+                  "confusion": {
+                    "RELATED->UNKNOWN": 9,
+                    "UNRELATED->RELATED": 33,
+                    "UNKNOWN->UNRELATED": 4,
+                    "UNRELATED->UNRELATED": 7,
+                    "UNKNOWN->UNKNOWN": 12,
+                    "UNRELATED->UNKNOWN": 8,
+                    "RELATED->RELATED": 31,
+                    "UNKNOWN->RELATED": 8,
+                    "RELATED->UNRELATED": 8
+                  }
+                },
+                "literalRole": {
+                  "correct": 36,
+                  "total": 120,
+                  "classes": {
+                    "RELATED": {
+                      "correct": 0,
+                      "total": 48
+                    },
+                    "UNRELATED": {
+                      "correct": 12,
+                      "total": 48
+                    },
+                    "UNKNOWN": {
+                      "correct": 24,
+                      "total": 24
+                    }
+                  },
+                  "macroRecall": 0.4166666666666667,
+                  "exactPairs": 12,
+                  "exactGroups": 3,
+                  "mechanisms": {
+                    "ALIAS": {
+                      "correct": 0,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "AMBIGUOUS": {
+                      "correct": 24,
+                      "total": 24,
+                      "exactPairs": 12
+                    },
+                    "BOTH_ALIAS": {
+                      "correct": 0,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "COREFERENCE": {
+                      "correct": 0,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "WRONG_PROPOSITION": {
+                      "correct": 12,
+                      "total": 24,
+                      "exactPairs": 0
+                    }
+                  },
+                  "confusion": {
+                    "RELATED->UNKNOWN": 48,
+                    "UNRELATED->RELATED": 12,
+                    "UNKNOWN->UNKNOWN": 24,
+                    "UNRELATED->UNKNOWN": 24,
+                    "UNRELATED->UNRELATED": 12
+                  }
+                },
+                "crossAndRole": {
+                  "correct": 36,
+                  "total": 120,
+                  "classes": {
+                    "RELATED": {
+                      "correct": 0,
+                      "total": 48
+                    },
+                    "UNRELATED": {
+                      "correct": 12,
+                      "total": 48
+                    },
+                    "UNKNOWN": {
+                      "correct": 24,
+                      "total": 24
+                    }
+                  },
+                  "macroRecall": 0.4166666666666667,
+                  "exactPairs": 12,
+                  "exactGroups": 3,
+                  "mechanisms": {
+                    "ALIAS": {
+                      "correct": 0,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "AMBIGUOUS": {
+                      "correct": 24,
+                      "total": 24,
+                      "exactPairs": 12
+                    },
+                    "BOTH_ALIAS": {
+                      "correct": 0,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "COREFERENCE": {
+                      "correct": 0,
+                      "total": 24,
+                      "exactPairs": 0
+                    },
+                    "WRONG_PROPOSITION": {
+                      "correct": 12,
+                      "total": 24,
+                      "exactPairs": 0
+                    }
+                  },
+                  "confusion": {
+                    "RELATED->UNKNOWN": 48,
+                    "UNRELATED->RELATED": 12,
+                    "UNKNOWN->UNKNOWN": 24,
+                    "UNRELATED->UNKNOWN": 24,
+                    "UNRELATED->UNRELATED": 12
+                  }
+                }
+              },
+              "predictionSHA256": "3a91e8a39cee29092bdf6d276c61f4b2936d8e0e54f6215fb213b04a15704f4a",
+              "modelCalls": 0,
+              "headUpdatesAfterFreeze": 0,
+              "qualification": "NOT_QUALIFIED",
+              "limits": "New author-created controls after model freeze; same claim families, not independent. Alias mapping and ordering visible in task context but prior kernels consume span/claim only, not question. This is a deliberate unchanged-input-path diagnostic, not a matched comparison to a full-context LLM."
+            },
+            "disposition": "Four fixed kernel predictors fit on original108 before author constructs fresh120 controls. Additive/crossKernel50 each, literalRole/crossAndRole36 each; all alias/coreference pair exact0/12 each. CrossAndRole ambiguous24/24 but alias/coreference/bothAlias0/24 each, wrong proposition12/24. Same claim families; no independent qualification. Original feature recipe omits question context containing alias/order mappings; not matched input to full-context DM2. Negative result exposes both feature information omission and dependence on explicit literal ID, not intrinsic incapacity of lightweight learners or evidence of LLM superiority. No post-freeze tuning or base-model calls.",
+            "resourceBlock": "Original GPU capture0/216, actual other workload11752MiB at resource check.",
+            "qualification": "NOT_QUALIFIED",
+            "next": "Preserve original GPU protocol. On availability run full model train capture; separately design a context-aware lightweight binding/interaction recipe on new train-only controls including alias/coreference and proposition distinctions. Compare on a new prospective panel with matched information, retain frozen negative evidence; do not tune on scored panel. Only verified structured facts may route via trusted DM0.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-interaction-prospective-receipt.json",
+            "receiptSHA256": "beb6448155b95b0469b4f830e56c2992af194a3847e5596e49738c1c470acd96"
           }
         },
         "repair-quote": {
