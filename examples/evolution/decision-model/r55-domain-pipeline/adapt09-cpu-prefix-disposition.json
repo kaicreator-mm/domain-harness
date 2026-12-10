@@ -1,0 +1,468 @@
+{
+  "schema": "dh-r55-adapt09-cpu-prefix-disposition/v1",
+  "status": "ACTUAL_CPU_PREFIX_DIAGNOSTIC_COMPLETE_FULL_GPU_PENDING",
+  "sourceHead": "1ebe619594833101f2b1c7be2e779dee17b1e310",
+  "protocolHead": "f51ce592d6af6953feb44295e087008804ede065",
+  "protocolSHA256": "735b9a22fd7adea590d0e0c74e143ff7b143a61d5cc2561e773a31f24d2bc588",
+  "referenceSHA256": "8687b2e41b221a8d5dadb9ba11e388d08bc71b695adc4d5acac615dd55ae0480",
+  "jobs": {
+    "resourceAndHandoffCheck": "job_01M9F3WY3Q00YCHX5DVR7KJ0X9",
+    "capture": "job_01M9F40T8Q00TASD7WAEG7AXVN",
+    "assessment": "job_01M9F48MPW00W4Q3YC69GA16FC",
+    "failedPackaging": "job_01M9F4ASSR009TJ1FZ3751DTHD",
+    "resourceRecheck": "job_01M9FCFGBT00SA7DRZJY2WK77Q"
+  },
+  "scope": {
+    "coordinates": 36,
+    "views": 72,
+    "pairs": 18,
+    "groups": 12,
+    "families": 3,
+    "classes": {
+      "RELATED": 12,
+      "UNRELATED": 12,
+      "UNKNOWN": 12
+    },
+    "source": "Fixed subset of previously frozen ADAPT09 train-only controls; not independent or prospective."
+  },
+  "result": {
+    "status": "CPU_PREFIX_TRAIN_ONLY_DIAGNOSTIC_COMPLETE_NOT_QUALIFIED",
+    "rows": 36,
+    "views": 72,
+    "pairs": 18,
+    "groups": 12,
+    "results": {
+      "block29": {
+        "direct": {
+          "groupOut": {
+            "correct": 21,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 5,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNRELATED": 5,
+              "RELATED->UNKNOWN": 1,
+              "UNRELATED->UNRELATED": 7,
+              "UNKNOWN->UNKNOWN": 5,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 4,
+              "RELATED->UNRELATED": 2,
+              "UNKNOWN->RELATED": 2,
+              "UNRELATED->UNKNOWN": 1
+            },
+            "exactPairs": 6,
+            "exactGroups": 4
+          },
+          "familyOut": {
+            "correct": 21,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 6,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 6,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 6,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 5,
+              "UNKNOWN->UNRELATED": 4,
+              "UNKNOWN->RELATED": 2,
+              "UNRELATED->UNKNOWN": 1
+            },
+            "exactPairs": 7,
+            "exactGroups": 5
+          }
+        },
+        "relation": {
+          "groupOut": {
+            "correct": 24,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 9,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 9,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 6,
+              "UNRELATED->UNKNOWN": 3,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 3,
+              "UNKNOWN->RELATED": 1,
+              "UNKNOWN->UNRELATED": 2
+            },
+            "exactPairs": 9,
+            "exactGroups": 4
+          },
+          "familyOut": {
+            "correct": 21,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 7,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 7,
+              "RELATED->UNRELATED": 5,
+              "UNRELATED->UNRELATED": 7,
+              "RELATED->RELATED": 7,
+              "UNRELATED->RELATED": 5,
+              "UNKNOWN->UNRELATED": 2,
+              "UNKNOWN->RELATED": 3
+            },
+            "exactPairs": 7,
+            "exactGroups": 3
+          }
+        },
+        "dual": {
+          "groupOut": {
+            "correct": 23,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 7,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 7,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 7,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 3,
+              "UNRELATED->UNKNOWN": 2,
+              "UNKNOWN->UNRELATED": 4,
+              "UNKNOWN->RELATED": 1
+            },
+            "exactPairs": 9,
+            "exactGroups": 5
+          },
+          "familyOut": {
+            "correct": 22,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 7,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 7,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 6,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 5,
+              "UNKNOWN->UNRELATED": 3,
+              "UNKNOWN->RELATED": 2,
+              "UNRELATED->UNKNOWN": 1
+            },
+            "exactPairs": 7,
+            "exactGroups": 5
+          }
+        }
+      },
+      "prefixNorm": {
+        "direct": {
+          "groupOut": {
+            "correct": 20,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 5,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNRELATED": 5,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 6,
+              "UNKNOWN->UNKNOWN": 5,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 4,
+              "UNRELATED->UNKNOWN": 2,
+              "UNKNOWN->RELATED": 2
+            },
+            "exactPairs": 6,
+            "exactGroups": 4
+          },
+          "familyOut": {
+            "correct": 21,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 6,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 6,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 6,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 5,
+              "UNKNOWN->UNRELATED": 4,
+              "UNKNOWN->RELATED": 2,
+              "UNRELATED->UNKNOWN": 1
+            },
+            "exactPairs": 7,
+            "exactGroups": 5
+          }
+        },
+        "relation": {
+          "groupOut": {
+            "correct": 24,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 9,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 9,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 6,
+              "UNRELATED->UNKNOWN": 3,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 3,
+              "UNKNOWN->RELATED": 1,
+              "UNKNOWN->UNRELATED": 2
+            },
+            "exactPairs": 9,
+            "exactGroups": 4
+          },
+          "familyOut": {
+            "correct": 22,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 8,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 8,
+              "RELATED->UNRELATED": 5,
+              "UNRELATED->UNRELATED": 7,
+              "RELATED->RELATED": 7,
+              "UNRELATED->RELATED": 5,
+              "UNKNOWN->UNRELATED": 2,
+              "UNKNOWN->RELATED": 2
+            },
+            "exactPairs": 8,
+            "exactGroups": 4
+          }
+        },
+        "dual": {
+          "groupOut": {
+            "correct": 23,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 7,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 7,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 7,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 7,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 3,
+              "UNRELATED->UNKNOWN": 2,
+              "UNKNOWN->UNRELATED": 4,
+              "UNKNOWN->RELATED": 1
+            },
+            "exactPairs": 9,
+            "exactGroups": 5
+          },
+          "familyOut": {
+            "correct": 22,
+            "total": 36,
+            "classes": {
+              "RELATED": {
+                "correct": 9,
+                "total": 12
+              },
+              "UNRELATED": {
+                "correct": 6,
+                "total": 12
+              },
+              "UNKNOWN": {
+                "correct": 7,
+                "total": 12
+              }
+            },
+            "confusion": {
+              "UNKNOWN->UNKNOWN": 7,
+              "RELATED->UNRELATED": 3,
+              "UNRELATED->UNRELATED": 6,
+              "RELATED->RELATED": 9,
+              "UNRELATED->RELATED": 5,
+              "UNKNOWN->UNRELATED": 3,
+              "UNKNOWN->RELATED": 2,
+              "UNRELATED->UNKNOWN": 1
+            },
+            "exactPairs": 7,
+            "exactGroups": 5
+          }
+        }
+      }
+    },
+    "capture": {
+      "status": "CPU_CAPTURE_COMPLETE",
+      "rows": 72,
+      "modelAfter": "937255a2d9c452e6afcf5865016dd704a1036ae42ec0669b24bf3df98f28bd95",
+      "protocolSHA256": "735b9a22fd7adea590d0e0c74e143ff7b143a61d5cc2561e773a31f24d2bc588",
+      "gpuVisible": "",
+      "files": {
+        "scorer": "c62cc1c47468446803c3d6f9f309f9480a179268bc2a968fb385b624ae134356",
+        "render/manifest.txt": "e37098ce16c66df94cc4fe1bc8349729cd3239dd1be3e1f097c41f8b1e4a025b",
+        "render/render-meta.json": "4eeef77a55d7dacdacc9f03cbad4ae977c5e1af1eb059bbaaef1e00b15f94b00",
+        "features.bin": "25f57b6527c578cf95d82f5f1bc9ac4c1a1ca90e95fd7449cfb2968de47e0f5e",
+        "rows.tsv": "8be728b4e3bb4b85fa42d1cd212c283f1e04923408a552086feab51de122e288",
+        "native.log": "1eaf1bacf821a2bc43c6cbb496339efd51dab77555a087ad4c176a1319e11dc0",
+        "time.txt": "1b1caa4960bb7fd13bcf81eff4092ce51fe2c9f5286e904a9c46265ed8b56411",
+        "gpu-before.txt": "e8b1869e43976fa0fb687b5a9db3f4239ac3259dfc72bc5b7034c260ce6aa10d",
+        "gpu-after.txt": "0ee8630642d5d19da791a6ffcd51e2daae95cc647263e09381fbc6ea648d24c4"
+      }
+    },
+    "baseModelFitUpdates": 0,
+    "fullGPUCalls": 0,
+    "qualification": "NOT_QUALIFIED",
+    "limits": "CPU prefix30 LAST pooling, no vocabulary projection. PrefixNorm is not full-model final layer. Subset and shared templates, not prospective or independent. Dual view requires two forwards. No head promotion or GPU protocol fulfillment."
+  },
+  "files": {
+    "adapt09-cpu-actual/gpu-after.txt": "0ee8630642d5d19da791a6ffcd51e2daae95cc647263e09381fbc6ea648d24c4",
+    "adapt09-cpu-actual/gpu-before.txt": "e8b1869e43976fa0fb687b5a9db3f4239ac3259dfc72bc5b7034c260ce6aa10d",
+    "adapt09-cpu-actual/receipt.json": "c6b0664aefedabc4ffc2132ae21449b1f13dfbe8d6bfb279999c2be691ecf02e",
+    "adapt09-cpu-actual/render/manifest.txt": "e37098ce16c66df94cc4fe1bc8349729cd3239dd1be3e1f097c41f8b1e4a025b",
+    "adapt09-cpu-actual/render/render-meta.json": "4eeef77a55d7dacdacc9f03cbad4ae977c5e1af1eb059bbaaef1e00b15f94b00",
+    "adapt09-cpu-actual/result-corrected.json": "a0a507176991d2ae20f7632edde64179e06c43feaa84bd0795dc0a13ee807e04",
+    "adapt09-cpu-actual/result.json": "8eb417f930ff5b0383c3adec01ce41c9f8964cc24621f4e55aeb1124e18d95c8",
+    "adapt09-cpu-actual/rows.tsv": "8be728b4e3bb4b85fa42d1cd212c283f1e04923408a552086feab51de122e288",
+    "adapt09-cpu-actual/time.txt": "1b1caa4960bb7fd13bcf81eff4092ce51fe2c9f5286e904a9c46265ed8b56411"
+  },
+  "recovery": {
+    "originalResultSHA256": "8eb417f930ff5b0383c3adec01ce41c9f8964cc24621f4e55aeb1124e18d95c8",
+    "correctedResultSHA256": "a0a507176991d2ae20f7632edde64179e06c43feaa84bd0795dc0a13ee807e04",
+    "verifierSHA256": "b190a63aaaf8454025efa2417b30d6cf7223899caab17df28cd6c00df9f6c2bc",
+    "method": "Original frozen scorer replayed exactly against hashed native evidence. Python loop variable r shadowed capture receipt in output. Only capture field corrected; all metrics unchanged; no inference rerun."
+  },
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt09-cpu-prefix-01",
+    "files": {
+      "native.log": "1eaf1bacf821a2bc43c6cbb496339efd51dab77555a087ad4c176a1319e11dc0",
+      "features.bin": "25f57b6527c578cf95d82f5f1bc9ac4c1a1ca90e95fd7449cfb2968de47e0f5e"
+    },
+    "readbackVerified": true
+  },
+  "wallSeconds": 221.8,
+  "peakRSSKiB": 1441892,
+  "cpuThreads": 4,
+  "fullGPUCalls": 0,
+  "baseModelFitUpdates": 0,
+  "admitted": 0,
+  "qualification": "NOT_QUALIFIED",
+  "disposition": "Relation prompt improves group-out counts and some UNKNOWN recall, family-out gains limited. Dual views cost two forwards without stable gain. PrefixNorm is not full-model final layer. No deployed head selection, no GPU protocol fulfillment.",
+  "next": "Stage unchanged 216-call GPU protocol and execute only when physically available. No further CPU substitution or scored-panel tuning."
+}
