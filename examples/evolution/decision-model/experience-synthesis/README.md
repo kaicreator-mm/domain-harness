@@ -398,3 +398,7 @@ python3 query.py verify
 ### ADAPT09 显式上下文迁移
 
 [R55-32](deltas/adapt09-context-transfer.json)：固定轻量模型的上下文规范化收益及错误命题边界，累计46条经验、102处精确绑定。完整GPU前瞻对照待执行。
+
+### ADAPT09 冻结完整模型前瞻迁移
+
+[R55-33](deltas/adapt09-transfer-full.json)：同坐标轻量/完整模型边界、绑定与命题互补假设、评分序列化恢复。累计47条经验、105处绑定，未建立独立资格。
