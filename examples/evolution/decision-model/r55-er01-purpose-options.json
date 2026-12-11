@@ -1,0 +1,1027 @@
+{
+  "schema": "dh-r55-er01-purpose-options/v1",
+  "status": "PUBLIC_RESEARCH_EXIT_CANDIDATE_PENDING_INDEPENDENT_DISPOSITION",
+  "sourcePins": {
+    "r55-er01-public-cost-options.json": "e03bb8aeed001847a0d37317f81ada5426a4fc8e416114654f1fd0d9ed053306",
+    "r55-er01-runtime-source-capture.json": "4ae5aaa5fdfe98537d3638722f3e84bd8584076356838700475bad7b49996494",
+    "r54-e70-er01-provider-policy.json": "bcd2ae34767c5d0b57df61051d5c605abbd23e20753618030c8eb36e98e455e2",
+    "r5-er02-prep-draft.json": "9bcdb3c8492e139748c51013c2e4db875c8ad77860371d2f771c19e21476b5f1",
+    "r53-modern-dm2/m157-history.json": "f38ddc33fb41d6724f7b46302871caebba2448254c2f669a1bba2ae6d35d4eba"
+  },
+  "purposeIds": [
+    "TEACHER",
+    "DIAGNOSIS",
+    "GRAY",
+    "FALLBACK"
+  ],
+  "options": [
+    {
+      "model": "deepseek-flash",
+      "provider": "DeepSeek",
+      "purpose": "TEACHER",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": "CANDIDATE_EXPLICIT_CONDITIONAL_PUBLIC_TERMS",
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2,
+        "illustrativeUsd": 0.24,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "deepseek-flash",
+      "provider": "DeepSeek",
+      "purpose": "DIAGNOSIS",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2,
+        "illustrativeUsd": 0.24,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "deepseek-flash",
+      "provider": "DeepSeek",
+      "purpose": "GRAY",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2,
+        "illustrativeUsd": 0.24,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "deepseek-flash",
+      "provider": "DeepSeek",
+      "purpose": "FALLBACK",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2,
+        "illustrativeUsd": 0.24,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "purpose": "TEACHER",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": "CANDIDATE_EXPLICIT_CONDITIONAL_PUBLIC_TERMS",
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 1.32,
+        "cachedInput": 0.044,
+        "output": 3.96,
+        "illustrativeUsd": 0.924,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "purpose": "DIAGNOSIS",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 1.32,
+        "cachedInput": 0.044,
+        "output": 3.96,
+        "illustrativeUsd": 0.924,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "purpose": "GRAY",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 1.32,
+        "cachedInput": 0.044,
+        "output": 3.96,
+        "illustrativeUsd": 0.924,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "purpose": "FALLBACK",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /chat/completions",
+          "format": "json_object",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        },
+        {
+          "endpoint": "POST /responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PEAK",
+        "input": 1.32,
+        "cachedInput": 0.044,
+        "output": 3.96,
+        "illustrativeUsd": 0.924,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813"
+      },
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "provider": "OpenAI",
+      "purpose": "TEACHER",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "provider": "OpenAI",
+      "purpose": "DIAGNOSIS",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "provider": "OpenAI",
+      "purpose": "GRAY",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "provider": "OpenAI",
+      "purpose": "FALLBACK",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "provider": "OpenAI",
+      "purpose": "TEACHER",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "illustrativeUsd": 7.2,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "provider": "OpenAI",
+      "purpose": "DIAGNOSIS",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "illustrativeUsd": 7.2,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "provider": "OpenAI",
+      "purpose": "GRAY",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "illustrativeUsd": 7.2,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "provider": "OpenAI",
+      "purpose": "FALLBACK",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/responses",
+          "format": "json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD_SHORT_CONTEXT",
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "illustrativeUsd": 7.2,
+        "source": "https://developers.openai.com/api/docs/pricing?site_locale=en"
+      },
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "purpose": "TEACHER",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "purpose": "DIAGNOSIS",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "purpose": "GRAY",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "purpose": "FALLBACK",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "illustrativeUsd": 1.8,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "purpose": "TEACHER",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "purpose": "DIAGNOSIS",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "purpose": "GRAY",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "purpose": "FALLBACK",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1/messages",
+          "format": "output_config.format=json_schema",
+          "disposition": "PUBLIC_RESEARCH_ONLY"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing?m=1"
+      },
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "provider": "Google Gemini Developer API",
+      "purpose": "TEACHER",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1beta/interactions",
+          "format": "response_format.schema",
+          "disposition": "EXCLUDED_FROM_EXECUTABLE_OPTIONS_PENDING_EXACT_DEVELOPER_API_CORROBORATION"
+        }
+      ],
+      "teacherPolicy": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "publicTokenRates": {
+        "tier": "PAID_STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "EXCLUDED_CURRENT_EXECUTION",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "provider": "Google Gemini Developer API",
+      "purpose": "DIAGNOSIS",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1beta/interactions",
+          "format": "response_format.schema",
+          "disposition": "EXCLUDED_FROM_EXECUTABLE_OPTIONS_PENDING_EXACT_DEVELOPER_API_CORROBORATION"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PAID_STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "EXCLUDED_CURRENT_EXECUTION",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "provider": "Google Gemini Developer API",
+      "purpose": "GRAY",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1beta/interactions",
+          "format": "response_format.schema",
+          "disposition": "EXCLUDED_FROM_EXECUTABLE_OPTIONS_PENDING_EXACT_DEVELOPER_API_CORROBORATION"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PAID_STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "EXCLUDED_CURRENT_EXECUTION",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    },
+    {
+      "model": "gemini-4-carbon",
+      "provider": "Google Gemini Developer API",
+      "purpose": "FALLBACK",
+      "publicRouteEvidence": [
+        {
+          "endpoint": "POST /v1beta/interactions",
+          "format": "response_format.schema",
+          "disposition": "EXCLUDED_FROM_EXECUTABLE_OPTIONS_PENDING_EXACT_DEVELOPER_API_CORROBORATION"
+        }
+      ],
+      "teacherPolicy": null,
+      "publicTokenRates": {
+        "tier": "PAID_STANDARD",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "illustrativeUsd": 3.6,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "need": "UNRESOLVED",
+      "useDisposition": "EXCLUDED_CURRENT_EXECUTION",
+      "dispatch": false,
+      "accountAuthority": "UNKNOWN",
+      "budgetAuthorization": "NONE",
+      "qualification": "NOT_VALIDATED"
+    }
+  ],
+  "historicalEvidence": {
+    "status": "SCOPED_HISTORICAL_EVIDENCE_VERIFIED_NO_NEW_PROVIDER_AUTHORITY",
+    "providerVersion": "UNKNOWN_MUTABLE_ALIAS",
+    "matchedCalls": 6,
+    "diagnosisCalls": 2,
+    "semanticCounts": {
+      "REJECT": 2,
+      "PASS": 3,
+      "SAFE_ASK": 1
+    },
+    "teacherGain": "NOT_ESTABLISHED",
+    "currentProviderQualification": "NOT_VALIDATED"
+  },
+  "limits": [
+    "ER01 public options only; ER02 owns actual need, approved account/endpoint/served identity, data/output rights, independent comparator, budget and authorization.",
+    "No use now is a protective implementation disposition, not permanent Owner approval to abandon a purpose.",
+    "No pooled ranking, no current invoice or measured utility; example excludes tools, retry, verification, cache writes, modifiers.",
+    "Gemini Developer API route explicitly excluded pending exact independent corroboration; Cloud docs not equivalent."
+  ],
+  "dispatch": false,
+  "accountAuthority": "UNKNOWN",
+  "budgetAuthorization": "NONE",
+  "qualification": "NOT_VALIDATED"
+}
