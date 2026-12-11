@@ -1,0 +1,194 @@
+{
+  "schema": "dh-r55-er01-runtime-source-capture/v1",
+  "observedDate": "2026-12-11",
+  "scope": "DATED_PUBLIC_EXCERPTS_NOT_COMPLETE_PAGE_ARCHIVE",
+  "sources": [
+    {
+      "id": "DS-MODELS",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "excerpt": "MODEL VERSION  ||| DeepSeek-V4.1-Flash-1017  | DeepSeek-V4-Pro-0813",
+      "observation": "Both public model IDs list JSON output and Responses API; aliases are mutable.",
+      "excerptSHA256": "a567e19149fd009727b7cd213b3ca67711fea264b452730d38dd419c99dc9229"
+    },
+    {
+      "id": "DS-CHAT",
+      "url": "https://api-docs.deepseek.com/guides/json_mode/",
+      "excerpt": "the returned `content` may contain only spaces (appearing empty, even when `finish_reason` is `stop`).",
+      "observation": "JSON mode is not evidence of a complete valid business object.",
+      "excerptSHA256": "d2bbc9a39be7d7831506cb4605605b5e40127f6b4a960021056f599c939df835"
+    },
+    {
+      "id": "DS-RESP",
+      "url": "https://api-docs.deepseek.com/api/create-response/",
+      "excerpt": "Possible values: `deepseek-flash`, `deepseek-v4-pro`",
+      "observation": "POST /responses documents text.format json_object and json_schema; exact constraint-by-model enforcement untested.",
+      "excerptSHA256": "deee7dea670cafebbefb7b9e593f0c94506b2683323b1fd01174e404e0734869"
+    },
+    {
+      "id": "OA-SOL",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol?site_locale=en",
+      "excerpt": "Structured outputs\n\nSupported",
+      "observation": "Model page lists Responses and Chat Completions and structured output support.",
+      "excerptSHA256": "04f82543db17949c43c5332bff926305ecb74bdd08923f5f10774eaf449d862f"
+    },
+    {
+      "id": "OA-ASTRA",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra?site_locale=en",
+      "excerpt": "Structured outputs\n\nSupported",
+      "observation": "Model page lists Responses and Chat Completions and structured output support.",
+      "excerptSHA256": "04f82543db17949c43c5332bff926305ecb74bdd08923f5f10774eaf449d862f"
+    },
+    {
+      "id": "OA-SCHEMA",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses",
+      "excerpt": "Structured Outputs constrains completed, non-refusal model output to your supplied JSON Schema.",
+      "observation": "Refusal, incomplete and errors separate; supported subset and business validation remain necessary.",
+      "excerptSHA256": "f14959290a7592845e796cb7b1021db36ca6faf18254bbac9a08a20be6c6079a"
+    },
+    {
+      "id": "CL-MODELS",
+      "url": "https://platform.claude.com/docs/en/models/overview",
+      "excerpt": "`claude-fable-5-2`  | `claude-opus-5-5`  | `claude-sonnet-5-5`  | `claude-haiku-5-5`",
+      "observation": "Opus/Sonnet 5.5 public model identifiers.",
+      "excerptSHA256": "ed9f57fda26d0c92ddcf5cd02a25ec55a1d5e9265e819206f5281bad79734498"
+    },
+    {
+      "id": "CL-ID",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions?trk=public_post_comment-text",
+      "excerpt": "Model weights are fixed for a given ID, but the serving infrastructure around the model can change over time.",
+      "observation": "Pinned weights do not prove immutable infrastructure.",
+      "excerptSHA256": "1221ed85cf029e5ae269d7779b27ad202898007269ef85cc5890c2cba4d99a90"
+    },
+    {
+      "id": "CL-SCHEMA",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "excerpt": "Numerical constraints (such as `minimum`, `maximum`, `multipleOf`)",
+      "observation": "Listed under unsupported constraints; Messages supports structured outputs for documented models, Managed Agents does not. Strings minLength/maxLength also unsupported.",
+      "excerptSHA256": "4e5de98cfd0b668dcc3103e292921558f7d33478db6e6e292c7064bcb7b97019"
+    },
+    {
+      "id": "GE-SCHEMA",
+      "url": "https://aistudio.google.com/docs/structured-output",
+      "excerpt": "`minItems` and `maxItems` are\nenforced.",
+      "observation": "Interactions example explicitly uses gemini-4-carbon. Eight documented unenforced keywords: minLength,maxLength,minProperties,maxProperties,uniqueItems,contains,minContains,maxContains. Local validation mandatory. API example not an account capability test.",
+      "excerptSHA256": "0bc3df8462ff00e1cc8290cf883798168999a48442ade0cfbb9ccfebac914707"
+    }
+  ],
+  "routes": [
+    {
+      "provider": "DeepSeek",
+      "model": "deepseek-flash",
+      "endpoint": "POST /chat/completions",
+      "format": "json_object",
+      "evidence": [
+        "DS-MODELS",
+        "DS-CHAT"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "DeepSeek",
+      "model": "deepseek-v4-pro",
+      "endpoint": "POST /chat/completions",
+      "format": "json_object",
+      "evidence": [
+        "DS-MODELS",
+        "DS-CHAT"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "DeepSeek",
+      "model": "deepseek-flash",
+      "endpoint": "POST /responses",
+      "format": "json_schema",
+      "evidence": [
+        "DS-MODELS",
+        "DS-RESP"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "DeepSeek",
+      "model": "deepseek-v4-pro",
+      "endpoint": "POST /responses",
+      "format": "json_schema",
+      "evidence": [
+        "DS-MODELS",
+        "DS-RESP"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "gpt-6.2-sol",
+      "endpoint": "POST /v1/responses",
+      "format": "json_schema",
+      "evidence": [
+        "OA-SOL",
+        "OA-SCHEMA"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "gpt-6.2-astra",
+      "endpoint": "POST /v1/responses",
+      "format": "json_schema",
+      "evidence": [
+        "OA-ASTRA",
+        "OA-SCHEMA"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "Anthropic",
+      "model": "claude-sonnet-5-5",
+      "endpoint": "POST /v1/messages",
+      "format": "output_config.format=json_schema",
+      "evidence": [
+        "CL-MODELS",
+        "CL-ID",
+        "CL-SCHEMA"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "Anthropic",
+      "model": "claude-opus-5-5",
+      "endpoint": "POST /v1/messages",
+      "format": "output_config.format=json_schema",
+      "evidence": [
+        "CL-MODELS",
+        "CL-ID",
+        "CL-SCHEMA"
+      ],
+      "support": "PUBLIC_DOCUMENTED"
+    },
+    {
+      "provider": "Google Gemini Developer API",
+      "model": "gemini-4-carbon",
+      "endpoint": "POST /v1beta/interactions",
+      "format": "response_format.schema",
+      "evidence": [
+        "GE-SCHEMA"
+      ],
+      "support": "PUBLIC_DOCUMENTED_EXAMPLE"
+    }
+  ],
+  "geminiUnenforcedKeywords": [
+    "minLength",
+    "maxLength",
+    "minProperties",
+    "maxProperties",
+    "uniqueItems",
+    "contains",
+    "minContains",
+    "maxContains"
+  ],
+  "accountAuthority": "UNKNOWN",
+  "liveCapability": "NOT_TESTED",
+  "budgetAuthorization": "NONE",
+  "dispatch": false,
+  "qualification": "NOT_VALIDATED"
+}
