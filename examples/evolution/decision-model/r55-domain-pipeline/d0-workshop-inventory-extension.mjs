@@ -3,6 +3,8 @@ import {digest} from './pipeline.mjs';
 import {renderPlan} from '../r55-workshop/d0-plan.mjs';
 import {renderFulfillment} from '../r55-inventory/d0-fulfillment.mjs';
 
+export const WORKSHOP_SUBMITTED_BUDGET_FLOOR=Object.freeze({maxCalls:4,maxSteps:8,maxDepth:2});
+
 const envelope=a=>({caseId:a.caseId,status:a.status,language:a.language,authority:'NONE',publication:'DRAFT_ONLY',evidence:structuredClone(a.evidence)});
 
 // Historical synthetic receipts bind the supplied host snapshot; they do not authenticate the caller.
@@ -33,7 +35,7 @@ export function extendWorkshop(row,native,receipt,world){
   const lines=timeline.map(t=>t.id+' ['+t.machine+'] '+t.start+'–'+t.end).join('; ');
   text+=(en?' Verified timeline: ':' 已核验时间线：')+lines+(en?'. Configured closures: ':'。配置停机时段：')+JSON.stringify(closed)+'.';
  }else if(a.reasonCode==='WORKSHOP_TOTAL_BUDGET'){
-  const minimum={maxCalls:4,maxSteps:8,maxDepth:2},submitted={},shortfall={};
+  const minimum={...WORKSHOP_SUBMITTED_BUDGET_FLOOR},submitted={},shortfall={};
   for(const [key,min] of Object.entries(minimum)){
    const v=r.limits?.[key];submitted[key]=Number.isSafeInteger(v)&&v>=0?v:null;
    shortfall[key]=submitted[key]===null?null:Math.max(0,min-submitted[key]);

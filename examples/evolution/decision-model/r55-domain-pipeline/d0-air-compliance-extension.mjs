@@ -3,7 +3,8 @@ import {digest} from './pipeline.mjs';
 import {renderReport} from '../r55-air/d0-report.mjs';
 import {renderDocument,verifyDocument} from '../r55-compliance/d0-document.mjs';
 
-// Append-only technical sidecars. No source authentication or action authority.
+// Append-only technical sidecars. Pair with the original renderer and receipt; not a replacement.
+// Source provenance is scoped to the historical fixture, not caller authentication.
 const base=a=>({caseId:a.caseId,status:a.status,language:a.language,authority:'NONE',publication:'DRAFT_ONLY',evidence:structuredClone(a.evidence)});
 export function extendAir(row,native,receipt){
  const a=renderReport(row,native,receipt),r=row.task.request,en=a.language==='en';
