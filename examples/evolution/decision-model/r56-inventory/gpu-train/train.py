@@ -91,8 +91,8 @@ def main():
     for row in rows:
         m=row['messages']
         # Use exact local tokenizer template; strict assistant token prefix.
-        prompt=tok.apply_chat_template(m[:-1],tokenize=True,add_generation_prompt=True,return_dict=False)
-        full=tok.apply_chat_template(m,tokenize=True,add_generation_prompt=False,return_dict=False)
+        prompt=tok.apply_chat_template(m[:-1],tokenize=True,add_generation_prompt=True,return_dict=False,enable_thinking=False)
+        full=tok.apply_chat_template(m,tokenize=True,add_generation_prompt=False,return_dict=False,enable_thinking=False)
         need(isinstance(prompt,list) and isinstance(full,list) and 0<len(prompt)<len(full)<=512 and full[:len(prompt)]==prompt,'TOKEN_PREFIX_OR_LENGTH')
         model_rows.append((full,[-100]*len(prompt)+full[len(prompt):]))
     a.out.mkdir(parents=True,exist_ok=False)
