@@ -6,7 +6,7 @@ import {domains,dimensions,planStage,rotateFocus} from './closure-policy.mjs';
 const pinnedDag='4c7fd0b9ff85d3c67fc6b9879b51e76aa1ef3b1f';
 const no=reason=>({status:'HOLD',reason,dispatch:false,qualification:false});
 const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
-const sameOrder=x=>Array.isArray(x)&&x.length===domains.length&&x.every((d,i)=>d===domains[i]);
+const sameOrder=x=>Array.isArray(x)&&x.length===domains.length&&domains.every((d,i)=>Object.hasOwn(x,i)&&x[i]===d);
 const sourceAllowed=new Set(['cpuMillis','peakRssMiB','failedAttempts']);
 const localPrepAllowed=new Set([...sourceAllowed,'d0Calls','nativeCalls','guardCalls','toolCalls']);
 function schedule(s,bytes){

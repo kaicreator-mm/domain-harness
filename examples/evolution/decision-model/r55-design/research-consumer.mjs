@@ -11,3 +11,7 @@ export function readResearchDisposition(dag,consumer,scope,stage){
  if(!r.researchConsumer?.consumers?.includes(consumer)||scope?.scopeClass!=='SYNTHETIC_DOMAIN_RESEARCH')return deny('WRONG_CONSUMER_OR_SCOPE');
  return {status:'RESEARCH_DISPOSITION_ONLY',consumer,disposition:researchReadiness({...scope,active:true,dispatch:false}),evaluation:stage===undefined?null:stagedDecision({...stage,nextBudgetAuthorized:false}),authority:'NONE',dispatch:false,adopt:false,originalAggregate:'UNCHANGED_ORIGINAL_GATES'};
 }
+
+// R5.6 candidate planning entry. No actual source read, execution or controller
+// authorization: the caller must authenticate every bound receipt independently.
+export {readR56PreparationCandidate} from '../r56-design/preparation-entry.mjs';
