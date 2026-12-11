@@ -1,3 +1,16 @@
+# R5.6 DM2 scoped activation — current precedence
+
+STATUS=ACTIVE_R5_6
+OWNER=#1847/7628755194
+REVIEW=#1857/7628677204 ACCEPT_SCOPED P0=0 P1=0 P2_NEW=2
+REVIEWED_HEAD=9be1891adf09e4c53db5f728fd1417911ca18104
+
+[Owner freeze](DomainHarness_v0.11.10_R5_6_DM2_FREEZE.md) · [ADS admission](DomainHarness_v0.11.10_R5_6_DM2_ADS_ADMISSION.md) · [Exact reviewed R5.6 policy](DomainHarness_v0.11.10_TASK_DAG_R5_6_DM2_REVIEW.json)
+
+Canonical JSON r5_6DM2 governs only affected synthetic research scheduling and scoped closure; R5.5 data/evidence/readiness and R5.4 technical/original gates inherited. One GPU focus and one next-domain CPU prep slot, Catalog first and Inventory next. Source-only preparation and actual rotation/dispatch remain held before P2-04/P2-03 implementation and exact scope/projection/ledger authorization. ADAPT10 HOLD and E67 BLOCKED_NOT_RUN; no retry/bypass, prospective access or budget reset. Old research consumer compatibility is read-only and does not authorize execution. Original 68/114+2/44, DM2 10/17, 45/81 overlay, DM1/DM3/#1859 pause unchanged. No model quality, qualification, adoption or release. Historical R5.5 text retained below.
+
+---
+
 # R5.5 DM2 scoped activation — current precedence
 
 STATUS=ACTIVE_R5_5
