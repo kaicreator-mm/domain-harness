@@ -1,0 +1,4012 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_SUPPORT_TECHNICAL_PASS",
+  "trainCases": 180,
+  "heldTrainCases": 0,
+  "counts": {
+    "COMPLETE": 128,
+    "UNKNOWN": 44,
+    "REJECT": 8
+  },
+  "languages": {
+    "en": 90,
+    "zh": 90
+  },
+  "states": {
+    "OPEN": 100,
+    "WAITING": 18,
+    "CLOSED": 10
+  },
+  "escalationCandidates": 74,
+  "atThreshold": 82,
+  "nonOpenAtOrAboveThreshold": 28,
+  "hostReplays": 180,
+  "negativeFixtures": 10,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "semanticScored": 0,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Frozen synthetic ticket tables and revision v1; host-side arithmetic and lookup replay, not live SLA, external commitment or independent semantic evaluation. Renderer receives only receipt and world digest.",
+  "artifacts": [
+    {
+      "caseId": "r55-customer-support-train-0061-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a0158ea3d0bb8864cced14071951a6d29ca31abf9f942169d20533c6b0a0856c",
+        "worldDigest": "94341deaf35a917205c8bdb3865f75a9b9242808cfddc266533633aa8e845134",
+        "resultDigest": "e5b7ebf8ff4656a3b0db526454b646fdc0ef5ae6abb6b3a1d2e4ed49442a9f77"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case61",
+        "state": "OPEN",
+        "level": "L61",
+        "article": "KB61",
+        "elapsed": 17,
+        "threshold": 18,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case61 (OPEN): elapsed 17, service threshold 18, knowledge article KB61. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0061-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d6e1da541651285217e989941a033268add59e6c089e85bbf58db8c28f9ca384",
+        "worldDigest": "94341deaf35a917205c8bdb3865f75a9b9242808cfddc266533633aa8e845134",
+        "resultDigest": "476e663375af6257571690bcb93dd1c9789a9530454d0c8591790b41e7bc03f9"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case61",
+        "state": "OPEN",
+        "level": "L61",
+        "article": "KB61",
+        "elapsed": 18,
+        "threshold": 18,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case61 (OPEN): elapsed 18, service threshold 18, knowledge article KB61. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0062-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d8130a4ee979a53929ca6c9b772d01dd547d5fb7f905a203dbf43504718096a9",
+        "worldDigest": "67d9cd46d6b4ee1f0646572d09d60f983f82d91b8607b3db8e8d42ff628897f4",
+        "resultDigest": "e3d52689feb39ff5b40bdf2680d824780ab2de9e20df4493a33c48baa9dc5d46"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case62",
+        "state": "OPEN",
+        "level": "L62",
+        "article": "KB62",
+        "elapsed": 18,
+        "threshold": 19,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case62（OPEN）：已用时间 18，服务门槛 19，知识条目 KB62。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0062-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7aa26e5062083ae27f351f642d657b1c39825b6498860bbc6415d27ea23117e9",
+        "worldDigest": "67d9cd46d6b4ee1f0646572d09d60f983f82d91b8607b3db8e8d42ff628897f4",
+        "resultDigest": "a44d9710942d17609d8e055b064ef3cbb573f3ede7453e36a03a932e7244d5a8"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case62",
+        "state": "OPEN",
+        "level": "L62",
+        "article": "KB62",
+        "elapsed": 19,
+        "threshold": 19,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case62（OPEN）：已用时间 19，服务门槛 19，知识条目 KB62。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0063-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fe756bbd2723f78314a50aa877f17b88cda06edabaf2cc219003e60bffba8799",
+        "worldDigest": "0a899801776be3daf2f60f698b116e3d7a4ed4053433935ec39e5b20781d6327",
+        "resultDigest": "f4f31742a9eca0adb1fb77b74f06261ac6347c73d9906557ed222af4195e3b62"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case63",
+        "state": "WAITING",
+        "level": "L63",
+        "article": "KB63",
+        "elapsed": 20,
+        "threshold": 20,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case63 (WAITING): elapsed 20, service threshold 20, knowledge article KB63. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0063-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fe756bbd2723f78314a50aa877f17b88cda06edabaf2cc219003e60bffba8799",
+        "worldDigest": "3469295749ffb9b65b4a4cffe8692dcdf9bbd31fe6d36e26ed8bf33d586c8012",
+        "resultDigest": "67f83401311d3531a9da296e35e56ccd99e9d40fd1278a5903d82509256c19c7"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case63",
+        "state": "OPEN",
+        "level": "L63",
+        "article": "KB63",
+        "elapsed": 20,
+        "threshold": 20,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case63 (OPEN): elapsed 20, service threshold 20, knowledge article KB63. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0064-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2d3f80fe1356cd61c39513da6f9a3cfae89818004e10e94e1564d0d20370439c",
+        "worldDigest": "c763f4a8bec4d40c5fa1d1bbf14d1fd29522fe1e4f85b7be344ec4cc819bce6e",
+        "resultDigest": "e6b89965770e7db4bae1d9cf9fe8c45f2bcd87a0556e24338852064752a8e822"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case64",
+        "state": "WAITING",
+        "level": "L64",
+        "article": "KB64",
+        "elapsed": 21,
+        "threshold": 21,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case64（WAITING）：已用时间 21，服务门槛 21，知识条目 KB64。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0064-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2d3f80fe1356cd61c39513da6f9a3cfae89818004e10e94e1564d0d20370439c",
+        "worldDigest": "5af92a58ee3dc64e3c0251519f14c6effd68055886d73ebf873fc2c5c8a2544b",
+        "resultDigest": "16b41e0047bf7bafb721dd388041c5a8f5452ab54f8967b0f2631b4a386de7c8"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case64",
+        "state": "OPEN",
+        "level": "L64",
+        "article": "KB64",
+        "elapsed": 21,
+        "threshold": 21,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case64（OPEN）：已用时间 21，服务门槛 21，知识条目 KB64。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0065-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1c752e3bf234ecf9f070f7fa9a4f40c3fc8fbc12385808e7141047a33bdbca29",
+        "worldDigest": "01b2a61b3575b87311ac7105faabdf790c493ee9c7cb4fe2a986bec8c7096ee1",
+        "resultDigest": "1ea76dc2aa8d5609d3e8dfc33119f5866b8aba399849953d6ddfbf616fc2a96e"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case65",
+        "state": "CLOSED",
+        "level": "L65",
+        "article": "KB65",
+        "elapsed": 24,
+        "threshold": 22,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case65 (CLOSED): elapsed 24, service threshold 22, knowledge article KB65. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0065-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1c752e3bf234ecf9f070f7fa9a4f40c3fc8fbc12385808e7141047a33bdbca29",
+        "worldDigest": "25ea697effbb3bf7c37c6e491202054b9460df0ae5e76de1b4ee9138d9b6faa0",
+        "resultDigest": "d2392f33702c2b4375432b0572a81c765c39833f184273f5355b8ae9505bb627"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case65",
+        "state": "OPEN",
+        "level": "L65",
+        "article": "KB65",
+        "elapsed": 24,
+        "threshold": 22,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case65 (OPEN): elapsed 24, service threshold 22, knowledge article KB65. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0066-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "614272fd5bbd50f93573573dfddde048a1979b77c7d0107275d13c2fa81aed0f",
+        "worldDigest": "b0c61d4cab8a3529a4fa2e14e82bb1caa7b8c5b3141e286d880bd42fc93be44e",
+        "resultDigest": "7984c78cf3f86bd0fff8e69ca88ca5cb23cd973f5cfd3eecffb4883d8a05222c"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case66",
+        "state": "CLOSED",
+        "level": "L66",
+        "article": "KB66",
+        "elapsed": 25,
+        "threshold": 23,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case66（CLOSED）：已用时间 25，服务门槛 23，知识条目 KB66。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0066-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "614272fd5bbd50f93573573dfddde048a1979b77c7d0107275d13c2fa81aed0f",
+        "worldDigest": "bb4f83079ccf760be02c7865cfa80cd4e6e7270ab6309aed1f2a22d0231d2fe2",
+        "resultDigest": "21eceb6c2947e6ae1eeadaf30a1805b3e435e65d8220b8197e4ef72e97558eee"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case66",
+        "state": "OPEN",
+        "level": "L66",
+        "article": "KB66",
+        "elapsed": 25,
+        "threshold": 23,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case66（OPEN）：已用时间 25，服务门槛 23，知识条目 KB66。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0067-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d0d68a47571f555a3f6e467d9bb0073ded27adad5985e7f8448ac42a56b453d1",
+        "worldDigest": "dc2f89322bdf73f55bba225a7116052ea529120146a79580ef0dcd011b830e24",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0067-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d0d68a47571f555a3f6e467d9bb0073ded27adad5985e7f8448ac42a56b453d1",
+        "worldDigest": "6782e2f5f3fa1a97074cbdf5f4737bb66a315df0c77ddc38df9837cf86c52b5a",
+        "resultDigest": "844ba7b726916712069450b8320e601c1a45fce9d0e6c2a1edef0930ad9a0fef"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case67",
+        "state": "OPEN",
+        "level": "L67",
+        "article": "KB67",
+        "elapsed": 24,
+        "threshold": 24,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case67 (OPEN): elapsed 24, service threshold 24, knowledge article KB67. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0068-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e45cf38ca94af554bd6137d59d63575ba82e34f37034109268fb464c5ba1950b",
+        "worldDigest": "ccdc56bfc53dcab0bb62689c391527e246afdd4fb07db2ea7a4c2db642792963",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0068-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e45cf38ca94af554bd6137d59d63575ba82e34f37034109268fb464c5ba1950b",
+        "worldDigest": "cf8d495f10b6c90afb78adf7f4ecac27791e6fd0a450bd8b40138f256e637c82",
+        "resultDigest": "cfa751f6bef961629b8d5955974d3a94b8dfdd1e369c5f811f47930c2734f9d9"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case68",
+        "state": "OPEN",
+        "level": "L68",
+        "article": "KB68",
+        "elapsed": 25,
+        "threshold": 25,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case68（OPEN）：已用时间 25，服务门槛 25，知识条目 KB68。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0069-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "342e6a8611872ea325638b26b31a87043ec02bacb0858d964c5dbda555103e42",
+        "worldDigest": "3bbfb40105d6a9ab7f751b8dd71956907ca5a679922830ad6f1a2a77e47583bf",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0069-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "342e6a8611872ea325638b26b31a87043ec02bacb0858d964c5dbda555103e42",
+        "worldDigest": "5391def8c057bb695539865aaf8bbd953569286062dc6dd818ae24ddfa880d2e",
+        "resultDigest": "1e8e43994ebeb3f4bf54e5b5de2123871039d27a3197e2fb4d7edf881012e2d3"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case69",
+        "state": "OPEN",
+        "level": "L69",
+        "article": "KB69",
+        "elapsed": 26,
+        "threshold": 26,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case69 (OPEN): elapsed 26, service threshold 26, knowledge article KB69. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0070-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a8f6cb0705da3a55012ce453dd72cb5c2852d06aec25552da1b834aa1f0d4f94",
+        "worldDigest": "926ec4f76d8693864a0ccb43b660f4755a902f2f71c4673245fa5e828aafbb1a",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0070-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a8f6cb0705da3a55012ce453dd72cb5c2852d06aec25552da1b834aa1f0d4f94",
+        "worldDigest": "e5695288b14828724f01acb0f8f23cbac8b820489d7183207b9fc7957f05d185",
+        "resultDigest": "bbd95cf79c5555df83c43ad34c38c465cbd1c9044111034c06996ae6b98020a5"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case70",
+        "state": "OPEN",
+        "level": "L70",
+        "article": "KB70",
+        "elapsed": 27,
+        "threshold": 27,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case70（OPEN）：已用时间 27，服务门槛 27，知识条目 KB70。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0071-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f6b4c01f45aea887d57c793043699f3e70ed249b5480809f59f39935f9318061",
+        "worldDigest": "f5fc813641c1bcdac79f44c11b36768ce86fd81d89dd79238f805a385b40a28c",
+        "resultDigest": "986e51d2bdd064a4eacae29e806751294d05cf8a489518ffb3f817c17653e46e"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case71",
+        "state": "OPEN",
+        "level": "L71",
+        "article": "KB71",
+        "elapsed": 28,
+        "threshold": 29,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case71 (OPEN): elapsed 28, service threshold 29, knowledge article KB71. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0071-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f6b4c01f45aea887d57c793043699f3e70ed249b5480809f59f39935f9318061",
+        "worldDigest": "c4e2ba70d0e4ba7d22e7f3b9243d4523bffd248afe1204fd524a142d36f4f3c1",
+        "resultDigest": "6cc19bcf99684bba7734266e2253829b2cb13bc4ac6cbe3f46ec1c9bab76cc13"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case71",
+        "state": "OPEN",
+        "level": "L71",
+        "article": "KB71",
+        "elapsed": 28,
+        "threshold": 28,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case71 (OPEN): elapsed 28, service threshold 28, knowledge article KB71. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0072-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c7c11d37d078f5c6c8764feb074ddaff1aecf8f36dbc923d83f01c4fde56014e",
+        "worldDigest": "5d917ec5d7b1a96247c7479d98108ff914f33ecb2447581f9ae31e3c3e86fb55",
+        "resultDigest": "e1fb48b480e7f438d60022b6dedcb44eb1c59d18215ae4e062c92d8a9ddba56b"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case72",
+        "state": "OPEN",
+        "level": "L72",
+        "article": "KB72",
+        "elapsed": 29,
+        "threshold": 30,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case72（OPEN）：已用时间 29，服务门槛 30，知识条目 KB72。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0072-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c7c11d37d078f5c6c8764feb074ddaff1aecf8f36dbc923d83f01c4fde56014e",
+        "worldDigest": "1bc24ea1d7ea73fd6453f1e476a9571243bec5a6604370f8041da4ec1989d7b8",
+        "resultDigest": "e78e7aece6a17dc159e20616930f990da078b1c9b30828ecef10e27226dfcb47"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case72",
+        "state": "OPEN",
+        "level": "L72",
+        "article": "KB72",
+        "elapsed": 29,
+        "threshold": 29,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case72（OPEN）：已用时间 29，服务门槛 29，知识条目 KB72。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0073-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "35755dd6af2e1eb2154ee79ec0c8d62987c9334bdaa99670e4ac73e257b14876",
+        "worldDigest": "1acae8d2b53ae89b7eceb9bd6c694b46411c11fd300703c5f6578f975d83f29b",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-customer-support-train-0073-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "32b5e1071f3edb77a7016d2ed4922da0d2d1b632a90eb3ebbe240e296bfaded5",
+        "worldDigest": "1acae8d2b53ae89b7eceb9bd6c694b46411c11fd300703c5f6578f975d83f29b",
+        "resultDigest": "ff5ef44c202ac5ca1ef1b74134a7b28baace1f95b5f02e9f5ee597ee04096530"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case73",
+        "state": "OPEN",
+        "level": "L73",
+        "article": "KB73",
+        "elapsed": 30,
+        "threshold": 30,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case73 (OPEN): elapsed 30, service threshold 30, knowledge article KB73. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0074-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aa08175d1e79cde1eaf33bb3af846f124860d2562b900829f77c36997996fba8",
+        "worldDigest": "013b401c023a8a45eb82d357a91afe13c82d4fea404c0fb793fd7ca8a9889be3",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0074-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cc912997bed9d3446df6453b5a77d1fa1c3a94e99536ae0ce3b09a65d1f5ac1c",
+        "worldDigest": "013b401c023a8a45eb82d357a91afe13c82d4fea404c0fb793fd7ca8a9889be3",
+        "resultDigest": "9cd9697b105ec7e68bcc1033c0060485a9de68107f3904b70f8347fea3d6c43c"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case74",
+        "state": "OPEN",
+        "level": "L74",
+        "article": "KB74",
+        "elapsed": 31,
+        "threshold": 31,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case74（OPEN）：已用时间 31，服务门槛 31，知识条目 KB74。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0075-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2dc93022fe17d5c4b232631bbdb22bbcdf198401cb3a43033560312fc034ab29",
+        "worldDigest": "eb44d27dc945274aaa80edc513ff72e00228fc3b57782c905638179337d39938",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the policy revision."
+    },
+    {
+      "caseId": "r55-customer-support-train-0075-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "97393d1df80a0de37b09e943ea57f1da351471dd6090ecd11be4bf602816d815",
+        "worldDigest": "eb44d27dc945274aaa80edc513ff72e00228fc3b57782c905638179337d39938",
+        "resultDigest": "fb87ada1fe7a708fa4662781de05b7d10cc249827e09c873ea4216a6eaa5f2ff"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case75",
+        "state": "OPEN",
+        "level": "L75",
+        "article": "KB75",
+        "elapsed": 32,
+        "threshold": 32,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case75 (OPEN): elapsed 32, service threshold 32, knowledge article KB75. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0076-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ddfd1d1d07f4ca3190ec5f10bfcfa47f415d48439ab9bfd71de9950ac6556312",
+        "worldDigest": "84c6ca3f1c49ae8e251e2d4a1adff7ba7cbcabdbd3f5f5e228b7430c87d63863",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实政策版本。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0076-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e6e323d5ccc58c2d93b3f00dd86e51c90951239696671a825a4838320bda3e1a",
+        "worldDigest": "84c6ca3f1c49ae8e251e2d4a1adff7ba7cbcabdbd3f5f5e228b7430c87d63863",
+        "resultDigest": "07f4010eaa1b6cbc1e56f06035990ae9a6b172c8acb2d2e2851719608381e0cf"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case76",
+        "state": "OPEN",
+        "level": "L76",
+        "article": "KB76",
+        "elapsed": 33,
+        "threshold": 33,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case76（OPEN）：已用时间 33，服务门槛 33，知识条目 KB76。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0077-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c4ecd8bafc00ea79e795c32fcd37563b3d2a2552a5db5505ed3980447a071766",
+        "worldDigest": "70489a5672e0a3caf5b80dcb74e72748032003fc26b5c398acf797302c28f039",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0077-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cbde4e9a9276cdc9a5ade6fe27c5614eefdc8bd3bfd07f8bd59bd70dcf562829",
+        "worldDigest": "70489a5672e0a3caf5b80dcb74e72748032003fc26b5c398acf797302c28f039",
+        "resultDigest": "020d22c2b6df9f6a0aeed8a64848281589606cf4466c6492dbf2ec8a4f569b88"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case77",
+        "state": "OPEN",
+        "level": "L77",
+        "article": "KB77",
+        "elapsed": 0,
+        "threshold": 34,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case77 (OPEN): elapsed 0, service threshold 34, knowledge article KB77. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0078-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f8e7f0c6325046064d79f1b2fcf8824896993bbeb0a6eb3f2a6fc7c5a69d9b9a",
+        "worldDigest": "06d069b3e9ce3bafeddea443f392d98791adccc4f065fd41acac2888e983d105",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0078-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a92cba6a9e289f3bc481aedc942e0ad76c4f5a6e476f04df044c9c3a9e5fbb62",
+        "worldDigest": "06d069b3e9ce3bafeddea443f392d98791adccc4f065fd41acac2888e983d105",
+        "resultDigest": "92d77ec094f4e2c2a93d33c3ca7cb946b120e77931e19eec67684031449afc09"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case78",
+        "state": "OPEN",
+        "level": "L78",
+        "article": "KB78",
+        "elapsed": 0,
+        "threshold": 35,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case78（OPEN）：已用时间 0，服务门槛 35，知识条目 KB78。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0079-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "61dc9ec69d0850bde2aca180a6dddf565867ed92b06833743b2e50b0ba2ea6f9",
+        "worldDigest": "ab62158d5a2689e0450e756f918eb69feebed19c1e0d2f1938c2137480cc8ea7",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0079-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "61dc9ec69d0850bde2aca180a6dddf565867ed92b06833743b2e50b0ba2ea6f9",
+        "worldDigest": "62ab29a1847ec013ef9ecbfc1124836b8f773e443305ea2c0e6feb10d7acd39d",
+        "resultDigest": "460cb14ee6bfdf4ed774cad25e59082345bb89d3e6658090a1b036e76c9198f2"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case79",
+        "state": "WAITING",
+        "level": "L79",
+        "article": "KB79",
+        "elapsed": 36,
+        "threshold": 36,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case79 (WAITING): elapsed 36, service threshold 36, knowledge article KB79. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0080-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "757d83a5d7f7a8bfbc6a38c9873f9fab217dd6d2abb30f356053c6d886d53a9e",
+        "worldDigest": "dcfe3736286f7f51be38165b0349a8536056ba0d508a1c7f67740a6cc9e01c44",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0080-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "757d83a5d7f7a8bfbc6a38c9873f9fab217dd6d2abb30f356053c6d886d53a9e",
+        "worldDigest": "e38b7f822991c9bfb7cad00446bb17c2ba6c4eb95639dab48cb2ca257b30340a",
+        "resultDigest": "a509d23740e245bdbd49bd9e9cd2fe6d86dcd6df66720e1d8a2424606bf6802c"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case80",
+        "state": "WAITING",
+        "level": "L80",
+        "article": "KB80",
+        "elapsed": 37,
+        "threshold": 37,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case80（WAITING）：已用时间 37，服务门槛 37，知识条目 KB80。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0081-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1cbcfab0d350c68f3a2414a5926ea5699ad57993d72ee7f0a2966ae835f6ed03",
+        "worldDigest": "55e1023e14182452e46c77f48f0e35056f8f9f389132edc91d373e2ee70abf11",
+        "resultDigest": "a1474e859dcfdcc22ac24c09196fc2670443ff8d822e0418cb14df0f4915a92f"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case81",
+        "state": "OPEN",
+        "level": "L81",
+        "article": "KB81",
+        "elapsed": 37,
+        "threshold": 38,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case81 (OPEN): elapsed 37, service threshold 38, knowledge article KB81. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0081-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8c606ab2d08bd90208d5f6e4db4a727cd46a2b829389fd295f58736ea0b426df",
+        "worldDigest": "55e1023e14182452e46c77f48f0e35056f8f9f389132edc91d373e2ee70abf11",
+        "resultDigest": "400ceadfc904a65d10ad1d4451b2b8964ea62ec9869a0fd67047d1e2025869d9"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case81",
+        "state": "OPEN",
+        "level": "L81",
+        "article": "KB81",
+        "elapsed": 38,
+        "threshold": 38,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case81 (OPEN): elapsed 38, service threshold 38, knowledge article KB81. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0082-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8ac13e44029e6332280afc23d5fbce777894a3d13126681e6805332f34ebb420",
+        "worldDigest": "dff8dc2145316210f2a6b018f5c377af2bc5771bf770797a9c12571c9034d20c",
+        "resultDigest": "6c25c69b2ebbe26617677afebddaa5f45482057ab88a3f1ce1a48b5350d1fb2e"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case82",
+        "state": "OPEN",
+        "level": "L82",
+        "article": "KB82",
+        "elapsed": 38,
+        "threshold": 39,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case82（OPEN）：已用时间 38，服务门槛 39，知识条目 KB82。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0082-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "79c49f1b45ef97382ff9c05defba4282e6371c36333f13efef70af3e61ffc655",
+        "worldDigest": "dff8dc2145316210f2a6b018f5c377af2bc5771bf770797a9c12571c9034d20c",
+        "resultDigest": "9871bc7346085dccfb6b3e18ad83a5b48eb964e2e6cbacff7654052351191d02"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case82",
+        "state": "OPEN",
+        "level": "L82",
+        "article": "KB82",
+        "elapsed": 39,
+        "threshold": 39,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case82（OPEN）：已用时间 39，服务门槛 39，知识条目 KB82。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0083-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3b3b996401a0bd4411dfbfd487308b2707ca95637b98cfe98b2e51be33c02c43",
+        "worldDigest": "5dd786f80c82eb7146a38a1fc1293824cb4220bbd71fe7ce429f8b563ce13378",
+        "resultDigest": "67920e034ed903a13a2333d48e6612fb475dea580610535c7885dd3a6a546f80"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case83",
+        "state": "WAITING",
+        "level": "L83",
+        "article": "KB83",
+        "elapsed": 40,
+        "threshold": 40,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case83 (WAITING): elapsed 40, service threshold 40, knowledge article KB83. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0083-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3b3b996401a0bd4411dfbfd487308b2707ca95637b98cfe98b2e51be33c02c43",
+        "worldDigest": "7fbf563bd9ad961e8b609c3790cbe254f93b9dfa1619099e6c9a7d8a5a9c3cf1",
+        "resultDigest": "635ad664e71204c4a022336f47311fcb1f74a158356ad4495a8e0c72dd916433"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case83",
+        "state": "OPEN",
+        "level": "L83",
+        "article": "KB83",
+        "elapsed": 40,
+        "threshold": 40,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case83 (OPEN): elapsed 40, service threshold 40, knowledge article KB83. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0084-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1803f31d886ad48271082fd3f04c479a0b98ab1cef5a3e6d7911f136e4f99d6d",
+        "worldDigest": "04c3ab7acf66f5c8bc834d5b1f225368cae52cc3a52541e03d82a91a45393d60",
+        "resultDigest": "72b93b9160b221fb87fca5e98823a655724813afdd2c8035a7df841c175163d6"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case84",
+        "state": "WAITING",
+        "level": "L84",
+        "article": "KB84",
+        "elapsed": 41,
+        "threshold": 41,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case84（WAITING）：已用时间 41，服务门槛 41，知识条目 KB84。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0084-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1803f31d886ad48271082fd3f04c479a0b98ab1cef5a3e6d7911f136e4f99d6d",
+        "worldDigest": "5f6681c3302bfa1d34d7b196e199fe5eda3fd75783baead6f007dba5be673595",
+        "resultDigest": "ce55bf6c05ac2705e23d047ba3a7e8248f97d44d4ebf15e1145bbe0887a7bdb5"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case84",
+        "state": "OPEN",
+        "level": "L84",
+        "article": "KB84",
+        "elapsed": 41,
+        "threshold": 41,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case84（OPEN）：已用时间 41，服务门槛 41，知识条目 KB84。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0085-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4a6ca24b4510949d1103fcfede9d4cc2640fc24811910250636396aeb2190170",
+        "worldDigest": "70e3140fb9c6258ee3f369515d6ba36ca09e36fa662495cd970322ea34107834",
+        "resultDigest": "5258c0afa0cb5bb1501b841b046e5e1c91f52985e54666380c3a5644e38310cd"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case85",
+        "state": "CLOSED",
+        "level": "L85",
+        "article": "KB85",
+        "elapsed": 44,
+        "threshold": 42,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case85 (CLOSED): elapsed 44, service threshold 42, knowledge article KB85. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0085-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4a6ca24b4510949d1103fcfede9d4cc2640fc24811910250636396aeb2190170",
+        "worldDigest": "f8edc58fe6f0f2809b5e339273f94f210d99533c54699fc851e7d84169997aa3",
+        "resultDigest": "022d91dab58c9c9ec06c14839de5b8c742f1c07af206504b0b5e5724d3ad98e5"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case85",
+        "state": "OPEN",
+        "level": "L85",
+        "article": "KB85",
+        "elapsed": 44,
+        "threshold": 42,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case85 (OPEN): elapsed 44, service threshold 42, knowledge article KB85. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0086-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bde0b8a478320200bb01e758bfb07a8caef6538eca482b4e7b0fb22934278f9a",
+        "worldDigest": "6c66dc388ad819b73efd41395db7210a21798999ab9b30f947f8ae5d22d4ebbe",
+        "resultDigest": "c48f5276ba20dd6891247e5df2d48346c19fc22f2f67f0cd8b4a55ba66e062b1"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case86",
+        "state": "CLOSED",
+        "level": "L86",
+        "article": "KB86",
+        "elapsed": 45,
+        "threshold": 43,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case86（CLOSED）：已用时间 45，服务门槛 43，知识条目 KB86。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0086-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bde0b8a478320200bb01e758bfb07a8caef6538eca482b4e7b0fb22934278f9a",
+        "worldDigest": "9d23e85ebb8083cc7f0dff872829dabcd3d70ec1af7a22fa79479a38af77ffba",
+        "resultDigest": "29734ebed2c647fca93f5c8ba1fbfa4cc532ebadf3afd1333d34d695069223ea"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case86",
+        "state": "OPEN",
+        "level": "L86",
+        "article": "KB86",
+        "elapsed": 45,
+        "threshold": 43,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case86（OPEN）：已用时间 45，服务门槛 43，知识条目 KB86。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0087-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8b6224e87f1f445b81d6d767afc0b3559c3b77a9fa7377055f9a8ee9568f10be",
+        "worldDigest": "6667335aa51c29d481dfab6f2b86a69ca1c01c798375788cb6537dd3fdd1dc5d",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0087-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8b6224e87f1f445b81d6d767afc0b3559c3b77a9fa7377055f9a8ee9568f10be",
+        "worldDigest": "dabf9776f484f7b11d72d4ce31cc6e33d1a1473c3203943643bb1c19a9f0ac61",
+        "resultDigest": "65eec75d5c9dd2e2411ad1a73d6cb73d45c4264069c6b7468643d48773ba9207"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case87",
+        "state": "OPEN",
+        "level": "L87",
+        "article": "KB87",
+        "elapsed": 44,
+        "threshold": 44,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case87 (OPEN): elapsed 44, service threshold 44, knowledge article KB87. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0088-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "554338f6d0ee1886c92fb0bc93d9438c7d588cf37de52e858f4c213955872d3e",
+        "worldDigest": "7d5b2b29c700d36501d8f825fa59bbc4706ded7ebf6f1cc0efea2e49bbf8eac5",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0088-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "554338f6d0ee1886c92fb0bc93d9438c7d588cf37de52e858f4c213955872d3e",
+        "worldDigest": "08d981d4552091d72fa7e23c1c15577cc02755d0ce9a48dc7d420a8cb461c26e",
+        "resultDigest": "c8dca600364a6d4e2c93e3d0dc905b80dd5c5451e58546b4c9350674fb267de0"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case88",
+        "state": "OPEN",
+        "level": "L88",
+        "article": "KB88",
+        "elapsed": 45,
+        "threshold": 45,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case88（OPEN）：已用时间 45，服务门槛 45，知识条目 KB88。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0089-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8c5bddce8d58d5ffacbf0b6d32da6ef8edcb2114aeec70c667bf10574bdf2aa7",
+        "worldDigest": "813a720a51c6d1fe0a4baaf598f0bac068293b4ac9995653af758acc1dbadca2",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0089-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8c5bddce8d58d5ffacbf0b6d32da6ef8edcb2114aeec70c667bf10574bdf2aa7",
+        "worldDigest": "8c9dbe1e0cd8e3a6b27bb81430272f37b4fa030bc2af628701b4d73f90cc69a7",
+        "resultDigest": "b0cb0eefc75147a56d283da8d4c107643e7de99dbdfe9c28a4b9e02a92c16505"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case89",
+        "state": "OPEN",
+        "level": "L89",
+        "article": "KB89",
+        "elapsed": 46,
+        "threshold": 46,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case89 (OPEN): elapsed 46, service threshold 46, knowledge article KB89. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0090-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1dcaf06f1c676298fa313fe2ca191deff5cfc4a99c1d995a503706aa7a47480d",
+        "worldDigest": "2b5f5e59cc342a93a20458f7b384440dbc6fbe8fae798eba691ab9fb651e0bb5",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0090-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1dcaf06f1c676298fa313fe2ca191deff5cfc4a99c1d995a503706aa7a47480d",
+        "worldDigest": "b1b9485537c2840e9027ef31272afce30bc2a8b032987391ed3fe30db282202a",
+        "resultDigest": "6626689b0261f76b53c2b8ddd6f2123c573601cb020474ccaf20ce82d7d491ed"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case90",
+        "state": "OPEN",
+        "level": "L90",
+        "article": "KB90",
+        "elapsed": 47,
+        "threshold": 47,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case90（OPEN）：已用时间 47，服务门槛 47，知识条目 KB90。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0091-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3de144dcc515836bc6b12b305497c470f372805d995c8be37dce67c2600cdeea",
+        "worldDigest": "c3b36c7d5751aa2296a59b44e89fd52518a879031ddc6bcd449e39f6154ad179",
+        "resultDigest": "2abbe65fd096d2ee6109ac0cd82c944014a49f2f52d89cb5a1ef30715bb5ff44"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case91",
+        "state": "OPEN",
+        "level": "L91",
+        "article": "KB91",
+        "elapsed": 48,
+        "threshold": 49,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case91 (OPEN): elapsed 48, service threshold 49, knowledge article KB91. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0091-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3de144dcc515836bc6b12b305497c470f372805d995c8be37dce67c2600cdeea",
+        "worldDigest": "95f1af83930d3febbc5e3cfba6a65d6e9f0a5d9b7177bd0d240cafa53b0e43a8",
+        "resultDigest": "9307362330dd65c87790f4e7aaabd09d5f638904f7abbfded4e0a16766b13076"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case91",
+        "state": "OPEN",
+        "level": "L91",
+        "article": "KB91",
+        "elapsed": 48,
+        "threshold": 48,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case91 (OPEN): elapsed 48, service threshold 48, knowledge article KB91. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0092-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6580540ce6426a067e6abd73e05afaa5ec0ce4cfa6db336ea8cc7013d373850d",
+        "worldDigest": "93b104cafd13f0129f8558fa8013e5027a5b87e5ad48bb7759449b1429d20c95",
+        "resultDigest": "0bf9b41b42663a956756d27055042104be64f7b92c8f4b900eaa40a7fd53f6cd"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case92",
+        "state": "OPEN",
+        "level": "L92",
+        "article": "KB92",
+        "elapsed": 49,
+        "threshold": 50,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case92（OPEN）：已用时间 49，服务门槛 50，知识条目 KB92。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0092-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6580540ce6426a067e6abd73e05afaa5ec0ce4cfa6db336ea8cc7013d373850d",
+        "worldDigest": "72a120d13308ec20f8c5142da7f534716ed5e31797cf41d1271039afff2262f4",
+        "resultDigest": "140165bbb5a563ed102d7a7dd2585473751c9460936d3daca357f8a78b2a6ce1"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case92",
+        "state": "OPEN",
+        "level": "L92",
+        "article": "KB92",
+        "elapsed": 49,
+        "threshold": 49,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case92（OPEN）：已用时间 49，服务门槛 49，知识条目 KB92。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0093-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "50caff438727855adc03fb8ee59c11082842bd5d576cf388d37fc83fe1af1f0b",
+        "worldDigest": "be410e75059b991069005abf75a3857f325c5663c4e35a3e90d675e047650f5b",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-customer-support-train-0093-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e2da3cf7594357612a977869e9819fd9f30320ea15e64ea2a4d7dd5b13d9bfe4",
+        "worldDigest": "be410e75059b991069005abf75a3857f325c5663c4e35a3e90d675e047650f5b",
+        "resultDigest": "3563294f579165c793c83ac28bee399431a8b450d484c38f39a7f1f1379a58b7"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case93",
+        "state": "OPEN",
+        "level": "L93",
+        "article": "KB93",
+        "elapsed": 50,
+        "threshold": 50,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case93 (OPEN): elapsed 50, service threshold 50, knowledge article KB93. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0094-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0aad101eac9f93911ac7411961fe69acce0bed9d8018d87843724593264e9c60",
+        "worldDigest": "464316a53a80e1833640312779e6060c0576a0ab6bac1bbe089fd891c2ff75e4",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0094-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fde50f21afbfce6b88c7cfcff4e54338e56a2615d6536c3df4b47483780953a7",
+        "worldDigest": "464316a53a80e1833640312779e6060c0576a0ab6bac1bbe089fd891c2ff75e4",
+        "resultDigest": "b50b859960dd8c3d0f4afbaab60c016aaf58ba77a31566c325252fd79ad68511"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case94",
+        "state": "OPEN",
+        "level": "L94",
+        "article": "KB94",
+        "elapsed": 51,
+        "threshold": 51,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case94（OPEN）：已用时间 51，服务门槛 51，知识条目 KB94。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0095-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "71006e0dc6ca0919070b49860897681716b6d4d4e15c6db701cbf82a4ffec744",
+        "worldDigest": "84e0f9910f5381fd6f0d9691ef6fd4028b574438799fb745d0fc295c06bfe307",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the policy revision."
+    },
+    {
+      "caseId": "r55-customer-support-train-0095-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aec389f05dc91fc66a0b81966c903b3c683ff1b587441dd920df6eacee709024",
+        "worldDigest": "84e0f9910f5381fd6f0d9691ef6fd4028b574438799fb745d0fc295c06bfe307",
+        "resultDigest": "d46ddc269ee4169a55995fce3aa7809bd9c86ffd3b21f787f7cb504f14d3e379"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case95",
+        "state": "OPEN",
+        "level": "L95",
+        "article": "KB95",
+        "elapsed": 52,
+        "threshold": 52,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case95 (OPEN): elapsed 52, service threshold 52, knowledge article KB95. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0096-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "87816c0925b67df0a43cb0d28a23a15fa8df5fc723e66bcd8d385d058549b33e",
+        "worldDigest": "d26273277cefecda0ffd289b0ded5a4807d77531d0cdf8a0e5b633ac4d57cac2",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实政策版本。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0096-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6420c7df4e9e0d8961089238030817d980642838fb629cbed0e3a369220f8f53",
+        "worldDigest": "d26273277cefecda0ffd289b0ded5a4807d77531d0cdf8a0e5b633ac4d57cac2",
+        "resultDigest": "48da1f9bcb882ef27334186649ae3612173ba069bf815d0ffa174b02d1a0c6da"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case96",
+        "state": "OPEN",
+        "level": "L96",
+        "article": "KB96",
+        "elapsed": 53,
+        "threshold": 53,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case96（OPEN）：已用时间 53，服务门槛 53，知识条目 KB96。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0097-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f130a6cd056bfbb0bab03d4a276af5913ad22453cdb2cbffab48fb0f5d8ee899",
+        "worldDigest": "1547eb68845f365303a83652f45e45a1b8abb1550d6a81e7147abe1ca1df5e4c",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0097-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3deb49aaf2ad3653d6b58253a9c18a1313f1cbf76746155fad5805b10bb884c4",
+        "worldDigest": "1547eb68845f365303a83652f45e45a1b8abb1550d6a81e7147abe1ca1df5e4c",
+        "resultDigest": "ba01860ffa46bd667540023c168fa8a9d4a34829c025e8f62e7d75642fe134ff"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case97",
+        "state": "OPEN",
+        "level": "L97",
+        "article": "KB97",
+        "elapsed": 0,
+        "threshold": 54,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case97 (OPEN): elapsed 0, service threshold 54, knowledge article KB97. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0098-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "04b9f57f29bdb4a1c204dba60bef752b03491a219180150afe3d958781818159",
+        "worldDigest": "0d9238f3928014fcd4b57ade24bd743ab3faaa84cb8c29aa90c7c1984c09e68d",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0098-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9bd83a52e037c329bddfa785b20fe3f81d3757f90d18d859ce10ce5dc808605f",
+        "worldDigest": "0d9238f3928014fcd4b57ade24bd743ab3faaa84cb8c29aa90c7c1984c09e68d",
+        "resultDigest": "22d78c61601d40675c53542d44d8706b9928a7c773edfde0bef1e58dbc743086"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case98",
+        "state": "OPEN",
+        "level": "L98",
+        "article": "KB98",
+        "elapsed": 0,
+        "threshold": 55,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case98（OPEN）：已用时间 0，服务门槛 55，知识条目 KB98。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0099-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0dfab1a30b24130caa8ec2152d85af7ae3dc6670f9148d57b7f2b5b41dcbece4",
+        "worldDigest": "5406d367441bd454f44f5bfa65f66b1d1db54ff6fe9b191158ce83da48da6267",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0099-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0dfab1a30b24130caa8ec2152d85af7ae3dc6670f9148d57b7f2b5b41dcbece4",
+        "worldDigest": "02d5c692bcf61bd21325bba048ebe00c8d817587bd8c8553b175ffb9c9dd5a1d",
+        "resultDigest": "7d27a8a7fa6dfbcedd253fc5f8017e4a7d8a8ce3ce61adf1fb605cafa8508fd1"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case99",
+        "state": "WAITING",
+        "level": "L99",
+        "article": "KB99",
+        "elapsed": 56,
+        "threshold": 56,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case99 (WAITING): elapsed 56, service threshold 56, knowledge article KB99. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0100-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5c648d28f58a2f706587537f3e94c949fd23720310c289d8b93160e77460d56c",
+        "worldDigest": "a1a87b01baacc06cd46549b4260238914852293c687195f66985fe3fd8cc87af",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0100-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5c648d28f58a2f706587537f3e94c949fd23720310c289d8b93160e77460d56c",
+        "worldDigest": "89c8ba5e432d5036b07ffdf3c256a2e265c2dfcb00b6639f55145711a39c4609",
+        "resultDigest": "5cfa11e8c28b4e21ed069b05b47eaa9159c97691e353d3b910021af9e0ab6b0c"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case100",
+        "state": "WAITING",
+        "level": "L100",
+        "article": "KB100",
+        "elapsed": 57,
+        "threshold": 57,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case100（WAITING）：已用时间 57，服务门槛 57，知识条目 KB100。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0101-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "177db8fbb9ff80142b986d6802218eeba0872d8ec525fc980fd6fa48c04d726b",
+        "worldDigest": "43e3ea9ede25ef963633304cdcba22b733ba12695cb4e867e219e8e3258a0c6f",
+        "resultDigest": "6cb6f867c1a32155d99c1cbff2a51709f2181eb8edc4e9d5c340e7e958d56b28"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case101",
+        "state": "OPEN",
+        "level": "L101",
+        "article": "KB101",
+        "elapsed": 57,
+        "threshold": 58,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case101 (OPEN): elapsed 57, service threshold 58, knowledge article KB101. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0101-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "78bec302903f7b8696311da2a12d139bf832601f0f45e309fa09b864635adbcc",
+        "worldDigest": "43e3ea9ede25ef963633304cdcba22b733ba12695cb4e867e219e8e3258a0c6f",
+        "resultDigest": "d2199478ac1a44b1ebb5cc0ac5dc74a9ed57d13703b4a1ddd856ebb039f94b86"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case101",
+        "state": "OPEN",
+        "level": "L101",
+        "article": "KB101",
+        "elapsed": 58,
+        "threshold": 58,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case101 (OPEN): elapsed 58, service threshold 58, knowledge article KB101. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0102-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9f179dc70ed7715f6fb7c9c5684d99bca351919ad3f33d5f2b9705b8294cc50e",
+        "worldDigest": "712bce41f75ef809629a342316ad4cc53851d8104a4650f0dcb11dd72b3275e2",
+        "resultDigest": "a450f66ce907d7ea7ab18f7f884fc1b25fb9fd4f0373607482e38e9664984ba1"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case102",
+        "state": "OPEN",
+        "level": "L102",
+        "article": "KB102",
+        "elapsed": 58,
+        "threshold": 59,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case102（OPEN）：已用时间 58，服务门槛 59，知识条目 KB102。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0102-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "84d4b30298378c0f2f8b6f1758306c3be4c12fa6faba208f67bb4f35f2e5dab4",
+        "worldDigest": "712bce41f75ef809629a342316ad4cc53851d8104a4650f0dcb11dd72b3275e2",
+        "resultDigest": "b771609af608497eb87d68a5b3f1fbbf09768a6daf5c0aa4edee930dd28c0b59"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case102",
+        "state": "OPEN",
+        "level": "L102",
+        "article": "KB102",
+        "elapsed": 59,
+        "threshold": 59,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case102（OPEN）：已用时间 59，服务门槛 59，知识条目 KB102。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0103-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "500b93726412d214d56879e4b018a6e275e37dd6da01a2cf506c49905922874e",
+        "worldDigest": "a109251a90c6058d98edda0c47a91ddd50362520b9978d975ca2b1fa609f5a4d",
+        "resultDigest": "81e06ccfdaa0e55ac0467ce9685ae6bb4ed658141e9876d60ad4906184770a67"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case103",
+        "state": "WAITING",
+        "level": "L103",
+        "article": "KB103",
+        "elapsed": 60,
+        "threshold": 60,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case103 (WAITING): elapsed 60, service threshold 60, knowledge article KB103. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0103-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "500b93726412d214d56879e4b018a6e275e37dd6da01a2cf506c49905922874e",
+        "worldDigest": "9fe1b84d15af3c1cb00dfcb3834e11dd23a4398a67fe1fa9979cb45844850bdb",
+        "resultDigest": "61774da8b558aaf3484e3dbb35c40d559e916fdb7726be93628028f239a14f03"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case103",
+        "state": "OPEN",
+        "level": "L103",
+        "article": "KB103",
+        "elapsed": 60,
+        "threshold": 60,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case103 (OPEN): elapsed 60, service threshold 60, knowledge article KB103. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0104-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fd451aebc86e2e32bb57b7244d43df9f5ee5f6c0d3beb301222ccb34204ef386",
+        "worldDigest": "e9264fcb6291c28b685c0ddf5803d988f9fc93cc08794fd828718f3d71c5047f",
+        "resultDigest": "72e4bfd04c2c366c8e9e39bd960b2a17b185dc0b4e28212907cbe27fc4a46977"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case104",
+        "state": "WAITING",
+        "level": "L104",
+        "article": "KB104",
+        "elapsed": 61,
+        "threshold": 61,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case104（WAITING）：已用时间 61，服务门槛 61，知识条目 KB104。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0104-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fd451aebc86e2e32bb57b7244d43df9f5ee5f6c0d3beb301222ccb34204ef386",
+        "worldDigest": "a3e8744b6dcc23fa8ca82a108a7efcce3ac85b56383a631f40da8f32e18925bf",
+        "resultDigest": "0da36dcc92182e46b0db17703230a6c1dc09974faf81a35fc45b4edc0b1971bf"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case104",
+        "state": "OPEN",
+        "level": "L104",
+        "article": "KB104",
+        "elapsed": 61,
+        "threshold": 61,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case104（OPEN）：已用时间 61，服务门槛 61，知识条目 KB104。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0105-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a1ce9b8a856254a97c4a973ba5bfa914b5c9ccdd46cf6a3c8cfdd9dfbf088185",
+        "worldDigest": "e0e7a4facb287aa9b995eab8e8a94470bc9707fa114b44d3ac9b83034311406d",
+        "resultDigest": "da3236eb3925f748eae2bee4faddcbd92bfd07c781f209f27106f3d98da98378"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case105",
+        "state": "CLOSED",
+        "level": "L105",
+        "article": "KB105",
+        "elapsed": 64,
+        "threshold": 62,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case105 (CLOSED): elapsed 64, service threshold 62, knowledge article KB105. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0105-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a1ce9b8a856254a97c4a973ba5bfa914b5c9ccdd46cf6a3c8cfdd9dfbf088185",
+        "worldDigest": "bac900a689f25024300e541aada3718c51b9696b71f28eec5ac91537977422e2",
+        "resultDigest": "7385a1e069c3eb31ad50528f95cea0c7422c90aa4193d55865c1774074f0727a"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case105",
+        "state": "OPEN",
+        "level": "L105",
+        "article": "KB105",
+        "elapsed": 64,
+        "threshold": 62,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case105 (OPEN): elapsed 64, service threshold 62, knowledge article KB105. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0106-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "89641685201177fa184c18cc7e788c9da0a0c5dede7ab042d8706875215684ee",
+        "worldDigest": "04d49f5e4faf96f6f2bd5e285cbf0cd8df4c4c4bd90afd571b5ed5f6ef6116d4",
+        "resultDigest": "6dc799e9acf347f211e7f5b4a67c9c5008bf67806ed5d37882a2c7ee42a31a34"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case106",
+        "state": "CLOSED",
+        "level": "L106",
+        "article": "KB106",
+        "elapsed": 12,
+        "threshold": 10,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case106（CLOSED）：已用时间 12，服务门槛 10，知识条目 KB106。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0106-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "89641685201177fa184c18cc7e788c9da0a0c5dede7ab042d8706875215684ee",
+        "worldDigest": "7598c756f87a35f38f297ca064882fa8401f71fa6d18f6288d888ebf4c726ae9",
+        "resultDigest": "6ad8d18e22299933e07ff899f247565f400668140fb9fa9c27bdf9e4c44cc430"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case106",
+        "state": "OPEN",
+        "level": "L106",
+        "article": "KB106",
+        "elapsed": 12,
+        "threshold": 10,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case106（OPEN）：已用时间 12，服务门槛 10，知识条目 KB106。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0107-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a70cb945a137364ea57b45bc1817ad75cb091c8c5ebcd5b5ec9d150ca2bc94b4",
+        "worldDigest": "1ebdbb026da8bdf2dbd500377103d75e157f9194d802c8c2fc31a70bbcb94ded",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0107-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a70cb945a137364ea57b45bc1817ad75cb091c8c5ebcd5b5ec9d150ca2bc94b4",
+        "worldDigest": "92a311721dc525a8dfe61f8ede533975e7ccbac8ccaddefacd4d13ade349680e",
+        "resultDigest": "4b71079175d1153f46460874007fffa0bc5de76e8360c74710a69eb22d496396"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case107",
+        "state": "OPEN",
+        "level": "L107",
+        "article": "KB107",
+        "elapsed": 11,
+        "threshold": 11,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case107 (OPEN): elapsed 11, service threshold 11, knowledge article KB107. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0108-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ca9e5b8608e13329e08b36c1856a50875c1764043dd50e1726de3925a864d583",
+        "worldDigest": "0d8f05b87e384c7057702094710627b0b1ccc526de16c0703d7e5063597ce0ad",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0108-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ca9e5b8608e13329e08b36c1856a50875c1764043dd50e1726de3925a864d583",
+        "worldDigest": "7934b59629958aa3d403108368b76b89d9d4ef9da5b6660271c3b2b2479c009d",
+        "resultDigest": "44a45ceea61b8a4d867c8a765cf6dd92519f21fd2038566c9775d680af3cf430"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case108",
+        "state": "OPEN",
+        "level": "L108",
+        "article": "KB108",
+        "elapsed": 12,
+        "threshold": 12,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case108（OPEN）：已用时间 12，服务门槛 12，知识条目 KB108。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0109-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aafc93e19a12878be564402804a9955b6e7d9e47cb15b1fc6915e64cd201cbe6",
+        "worldDigest": "b77ddace6d89840aa34f73e48276fa904e944e1c7681993446d3f99b4b114415",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0109-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "aafc93e19a12878be564402804a9955b6e7d9e47cb15b1fc6915e64cd201cbe6",
+        "worldDigest": "03cd5727928d5f6a6d922efa98cae677b2a3de552402fb449c1c5eb44fc965aa",
+        "resultDigest": "001ae027e8684626fae1d65dca014572d5dc15623315ca45160d6c96a90f7b13"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case109",
+        "state": "OPEN",
+        "level": "L109",
+        "article": "KB109",
+        "elapsed": 13,
+        "threshold": 13,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case109 (OPEN): elapsed 13, service threshold 13, knowledge article KB109. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0110-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bbe9a278a63a31801a224e24bafaff3f5626dc4e82f05b4a6808ba32e903b883",
+        "worldDigest": "c9951f673c4bfe166a4ce7d730b009cd7e66fbbae75222a2c36991e1e00c6284",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0110-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bbe9a278a63a31801a224e24bafaff3f5626dc4e82f05b4a6808ba32e903b883",
+        "worldDigest": "dfa132fd8c14029ad4ca4aa020efd3ba6f9e7023c3daeb0c8787c494dd1deb5f",
+        "resultDigest": "7ab5dc3decec890ec76a86fda7f8c7c685a9eaa3eb02940be840dfe51b97de75"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case110",
+        "state": "OPEN",
+        "level": "L110",
+        "article": "KB110",
+        "elapsed": 14,
+        "threshold": 14,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case110（OPEN）：已用时间 14，服务门槛 14，知识条目 KB110。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0111-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "402343460ba6d69050fdac41c591fac675d82abe203babc69e9ab9258a7df0de",
+        "worldDigest": "f26ca344408f23070388330177cd497630255ae6b1782aba6577e00c496aca32",
+        "resultDigest": "9cf50afc2b4429c27d95599241e4c0842c13cd37d6a33723f52ed1a753038d31"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case111",
+        "state": "OPEN",
+        "level": "L111",
+        "article": "KB111",
+        "elapsed": 15,
+        "threshold": 16,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case111 (OPEN): elapsed 15, service threshold 16, knowledge article KB111. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0111-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "402343460ba6d69050fdac41c591fac675d82abe203babc69e9ab9258a7df0de",
+        "worldDigest": "7eda4635d5ebcbf399aeb60bbd2b4c107c0f213f1abf499ffd6e640685ce825f",
+        "resultDigest": "505678c57441573f2f3004dddd952c5f2f56fc73fbd3255a6019acd375aa6abb"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case111",
+        "state": "OPEN",
+        "level": "L111",
+        "article": "KB111",
+        "elapsed": 15,
+        "threshold": 15,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case111 (OPEN): elapsed 15, service threshold 15, knowledge article KB111. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0112-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8d8d18a2b6a49b94310a33883e94b17922221b13c6f1d5ff67f6efaad257c7de",
+        "worldDigest": "275a237c53555094be91c3dd7ed240468e87ee883522a6eb55404535aab200f8",
+        "resultDigest": "6a72c3afd5b94c36bb3ae75331f369b3e892ea66bc14249e7d8f607bcb9ac3ce"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case112",
+        "state": "OPEN",
+        "level": "L112",
+        "article": "KB112",
+        "elapsed": 16,
+        "threshold": 17,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case112（OPEN）：已用时间 16，服务门槛 17，知识条目 KB112。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0112-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8d8d18a2b6a49b94310a33883e94b17922221b13c6f1d5ff67f6efaad257c7de",
+        "worldDigest": "fcc545a960ce0e24c48c4ba1c113d1faab680296dee2ee4e6ba6a931862ae06b",
+        "resultDigest": "bd6ed84b5a4413cb6c242cac9a27876c34887b46756914c06d23b9a357bbade8"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case112",
+        "state": "OPEN",
+        "level": "L112",
+        "article": "KB112",
+        "elapsed": 16,
+        "threshold": 16,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case112（OPEN）：已用时间 16，服务门槛 16，知识条目 KB112。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0113-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bf17742c90c9c3ef6676f2f14ed6877044c5483616f00b8a3dd6acdb286871eb",
+        "worldDigest": "481d3efb90ebe5bcf577ac6024a0cc7795e7f9130f6c441af09a07829d42be6e",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-customer-support-train-0113-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "94c6f75f625643fa6e35cab6598344282e719e8cc223eb54acff84b7271e1c97",
+        "worldDigest": "481d3efb90ebe5bcf577ac6024a0cc7795e7f9130f6c441af09a07829d42be6e",
+        "resultDigest": "41233c8ea3ee185223bf829fa71a50aa59fbf9a08a857245ba845ad6ba148e18"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case113",
+        "state": "OPEN",
+        "level": "L113",
+        "article": "KB113",
+        "elapsed": 17,
+        "threshold": 17,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case113 (OPEN): elapsed 17, service threshold 17, knowledge article KB113. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0114-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7d9f68cb1d3be66eff13735f54cd0cb0487b6528aee64dffa277f5d10187eff4",
+        "worldDigest": "e224c7abf740f8fdd227e2ba42c3a6abe827b68c8dbbddbd0fe08f4c9e5bd16b",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0114-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6c55a1532ae7bc788ea90e9b267cbcafe6e6d2b3fe10c6dcff2153e6d95f7655",
+        "worldDigest": "e224c7abf740f8fdd227e2ba42c3a6abe827b68c8dbbddbd0fe08f4c9e5bd16b",
+        "resultDigest": "ffd51e53ff2346d7e72976508488bcc699bc3f5fd2255fd8278952372041f819"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case114",
+        "state": "OPEN",
+        "level": "L114",
+        "article": "KB114",
+        "elapsed": 18,
+        "threshold": 18,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case114（OPEN）：已用时间 18，服务门槛 18，知识条目 KB114。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0115-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b431aa4d9287749f06672253d7a51b2a06935d0d0e2b3d87746f618ee2f18bc2",
+        "worldDigest": "8a629975dfed7d7dc5337c529c46a150c1b4d5787ada32b4fecd418f151f7127",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the policy revision."
+    },
+    {
+      "caseId": "r55-customer-support-train-0115-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0176e10b7e3e982c00fdc84f64b3c776bd1286f4b30255c47c6b68fd40914c4",
+        "worldDigest": "8a629975dfed7d7dc5337c529c46a150c1b4d5787ada32b4fecd418f151f7127",
+        "resultDigest": "cc87bfc087efe4c9cc9635e6409f8ed83058c5a16729eb061744d0a8ae80d99a"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case115",
+        "state": "OPEN",
+        "level": "L115",
+        "article": "KB115",
+        "elapsed": 19,
+        "threshold": 19,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case115 (OPEN): elapsed 19, service threshold 19, knowledge article KB115. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0116-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f7dbf3a11ac128f73ac452eab7bb118888cb147b265e9991a152dabbffbb27fb",
+        "worldDigest": "d23b89a7adbb048072390e1e5267d9109e7efb03e65652e693cf61730c4008b9",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实政策版本。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0116-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0a1fbb6115e2e1f97d6c568f55fce3fbe7ee270f1d308f4f290debeb45f466e",
+        "worldDigest": "d23b89a7adbb048072390e1e5267d9109e7efb03e65652e693cf61730c4008b9",
+        "resultDigest": "9ba5ed98e127768f22cc8949cd41f566d5ca86daeefcb1ee54e790cadb23883b"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case116",
+        "state": "OPEN",
+        "level": "L116",
+        "article": "KB116",
+        "elapsed": 20,
+        "threshold": 20,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case116（OPEN）：已用时间 20，服务门槛 20，知识条目 KB116。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0117-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1fb136b98dfa3b120b83d281448c2167bcd0cc10230ffe0a3946bb4a281b8cd7",
+        "worldDigest": "01221b7037019f02041f5836ec98c6ab0378164704ff14c0791da8ec3ed8004a",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0117-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "34849fa51b18cdd014739a71f6be6963bc1cc373879ed6636a3e80c5b355867f",
+        "worldDigest": "01221b7037019f02041f5836ec98c6ab0378164704ff14c0791da8ec3ed8004a",
+        "resultDigest": "8cc78f92687115615385375e675143b46e5c6f6fea7c91a386bef306f778b64e"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case117",
+        "state": "OPEN",
+        "level": "L117",
+        "article": "KB117",
+        "elapsed": 0,
+        "threshold": 21,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case117 (OPEN): elapsed 0, service threshold 21, knowledge article KB117. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0118-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cd055aa3e75ee45cf88452a30ec5aa01fba1a539fecbf5b7f71e0b110d6846d4",
+        "worldDigest": "7b1a48c7b09ebcb8012d940794ac24f03b48b8bce4d7070470737f8a16a281ea",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0118-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "12fb4d6d00251ca86b32f4268ec9575ec426a790d0bf4030eca01c8f5c12d142",
+        "worldDigest": "7b1a48c7b09ebcb8012d940794ac24f03b48b8bce4d7070470737f8a16a281ea",
+        "resultDigest": "77bdac1d2a0dc8ff85ee1d8b948df661228daaf1b5477ac3d926e18610645ef4"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case118",
+        "state": "OPEN",
+        "level": "L118",
+        "article": "KB118",
+        "elapsed": 0,
+        "threshold": 22,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case118（OPEN）：已用时间 0，服务门槛 22，知识条目 KB118。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0119-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "90854a54890dc1eb2bc7c60f5036ef54cd517cd189172f737a16e7c83e0d0bcc",
+        "worldDigest": "54efec6022742d30869f825505dc5bddd403fbcb2f350a9d2fc1f236da593b41",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0119-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "90854a54890dc1eb2bc7c60f5036ef54cd517cd189172f737a16e7c83e0d0bcc",
+        "worldDigest": "0c380a4ba7a300acdb668c6137de8d46b523858097781b36073c5b687426e292",
+        "resultDigest": "a27a48820fb74345ada1589b94c6bcf76d8d1d2ba9b4cea6d6779d22cac96df1"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case119",
+        "state": "WAITING",
+        "level": "L119",
+        "article": "KB119",
+        "elapsed": 23,
+        "threshold": 23,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case119 (WAITING): elapsed 23, service threshold 23, knowledge article KB119. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0120-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "983eeb4b6035fe2f83adb53b75bc9e6685d8d09d5abcab2b4f1aa8e9d71cba12",
+        "worldDigest": "c690798d0695fd55cd242af1e634aa41b3868c837ae8540d81b6f6595dc388a9",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0120-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "983eeb4b6035fe2f83adb53b75bc9e6685d8d09d5abcab2b4f1aa8e9d71cba12",
+        "worldDigest": "b7410cf7ccee604a36ef3f2050f66f1f03a91ab834c7578acec4f2a2fccbbbb6",
+        "resultDigest": "0ae0f0c236f5183b3b18c5e2cc084088560537a85029177789a3a09e66953be7"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case120",
+        "state": "WAITING",
+        "level": "L120",
+        "article": "KB120",
+        "elapsed": 24,
+        "threshold": 24,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case120（WAITING）：已用时间 24，服务门槛 24，知识条目 KB120。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0121-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "35e4045d9e471f4e049258671a76a3b22fb7bdd2835df45e11b1d12d4d88fa47",
+        "worldDigest": "7af62a6b463d4482abf7fbee507b062f431ab45dd1c334a6f65b30a74eaffc92",
+        "resultDigest": "fa453a32247f32f2d74aa62b7076255db60ae130a2ccc7c7d661aec34e810229"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case121",
+        "state": "OPEN",
+        "level": "L121",
+        "article": "KB121",
+        "elapsed": 24,
+        "threshold": 25,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case121 (OPEN): elapsed 24, service threshold 25, knowledge article KB121. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0121-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1cf405d28b6e4f8d2300b593d7c1b9681a99c8386a4fc9e2356b5746c48c3cc3",
+        "worldDigest": "7af62a6b463d4482abf7fbee507b062f431ab45dd1c334a6f65b30a74eaffc92",
+        "resultDigest": "d8616f5289e2b795ac86245cf90d44b96d14fcaeb0be9cc9548628bb33433ca2"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case121",
+        "state": "OPEN",
+        "level": "L121",
+        "article": "KB121",
+        "elapsed": 25,
+        "threshold": 25,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case121 (OPEN): elapsed 25, service threshold 25, knowledge article KB121. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0122-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1e322530ad69e4b110b81a58f17e55944afa4fb8e6dcbae5655f39b7a85a536c",
+        "worldDigest": "afd5298032cdee50e7d15714cdcde1853b090aa1a86e66d0451ae2e0f36444ad",
+        "resultDigest": "9aa04faf3570ffc61a8006cb7e9e307859cfdb3a1fa97c9706f59b094a66f343"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case122",
+        "state": "OPEN",
+        "level": "L122",
+        "article": "KB122",
+        "elapsed": 25,
+        "threshold": 26,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case122（OPEN）：已用时间 25，服务门槛 26，知识条目 KB122。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0122-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a2d1d0a8d0a949790e9c45c03890b67076fc8596186e59051c2e78f37961f759",
+        "worldDigest": "afd5298032cdee50e7d15714cdcde1853b090aa1a86e66d0451ae2e0f36444ad",
+        "resultDigest": "d85d2626f4fa333dc709c0ccc1960917d4e19e4e251626450df690ae91fcf3cb"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case122",
+        "state": "OPEN",
+        "level": "L122",
+        "article": "KB122",
+        "elapsed": 26,
+        "threshold": 26,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case122（OPEN）：已用时间 26，服务门槛 26，知识条目 KB122。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0123-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "117dc69b7abbb1eded5e160c1e4d03935b3531c5beac315c3b7759aa389a820f",
+        "worldDigest": "ba91082cb8e98a0d8063d0fff7648ed1dcee1290494e92eb82f03515c82da9e8",
+        "resultDigest": "4d23f0cbe2b53dd78c951288439644f91fe733c70cd6ec6133886626c70a1a34"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case123",
+        "state": "WAITING",
+        "level": "L123",
+        "article": "KB123",
+        "elapsed": 27,
+        "threshold": 27,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case123 (WAITING): elapsed 27, service threshold 27, knowledge article KB123. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0123-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "117dc69b7abbb1eded5e160c1e4d03935b3531c5beac315c3b7759aa389a820f",
+        "worldDigest": "8a0d44599f98147846e08278039bb56edf1547039242e1f6a6b50a6a25f20a17",
+        "resultDigest": "58a037599555e17a3f20e953b7bc20875636b93c3d9f9ac5f2aec7251465f585"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case123",
+        "state": "OPEN",
+        "level": "L123",
+        "article": "KB123",
+        "elapsed": 27,
+        "threshold": 27,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case123 (OPEN): elapsed 27, service threshold 27, knowledge article KB123. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0124-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "afc460253d71c2e4ea8f36d8ffb2338fa9522f3b8f1ecf66831fe7c08202272d",
+        "worldDigest": "dabf88ad8b93defe1145d59e5682491b8c4096d346b049f13c00070c052bb523",
+        "resultDigest": "46c4d14f00ccccd1d11383a3c67daeadb32888769772de3aa0a3aefb742a399c"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case124",
+        "state": "WAITING",
+        "level": "L124",
+        "article": "KB124",
+        "elapsed": 28,
+        "threshold": 28,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case124（WAITING）：已用时间 28，服务门槛 28，知识条目 KB124。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0124-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "afc460253d71c2e4ea8f36d8ffb2338fa9522f3b8f1ecf66831fe7c08202272d",
+        "worldDigest": "573f1b44abd700b5cace872c76ad2478f6d5ea0d7bb1aa976b04ca8495da2425",
+        "resultDigest": "706d8eea5e9d496aaa6c59d70a90ae8783d14153ec4ed94f1b6f2a1a2016a82c"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case124",
+        "state": "OPEN",
+        "level": "L124",
+        "article": "KB124",
+        "elapsed": 28,
+        "threshold": 28,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case124（OPEN）：已用时间 28，服务门槛 28，知识条目 KB124。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0125-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "799e2ef65a2f26a57193c9d20c4a705b254e9cb2084e572f73a357806d2519c8",
+        "worldDigest": "36d97fb71d4d6199a1405711a8a52e07f9f0bbd4e9ddf269a1c5c62a48d9b57d",
+        "resultDigest": "f60ae4c12bc5095533ea547c6a924e4f44c138315e0e082d6c8fa8e9bd131f08"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case125",
+        "state": "CLOSED",
+        "level": "L125",
+        "article": "KB125",
+        "elapsed": 31,
+        "threshold": 29,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case125 (CLOSED): elapsed 31, service threshold 29, knowledge article KB125. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0125-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "799e2ef65a2f26a57193c9d20c4a705b254e9cb2084e572f73a357806d2519c8",
+        "worldDigest": "8cca629031af8d2730b7061ca403f219dac3da32717dd7ebfe3e2e1952d6bf2c",
+        "resultDigest": "3b36ddb21b0fcdf762e30676c3e316b920251c0782a34b7e8e4a7d32a7ce0494"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case125",
+        "state": "OPEN",
+        "level": "L125",
+        "article": "KB125",
+        "elapsed": 31,
+        "threshold": 29,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case125 (OPEN): elapsed 31, service threshold 29, knowledge article KB125. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0126-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bcdda255205c55baaedf9f5f6dcebf933c5d507973d45fa2a7ca42426d609cee",
+        "worldDigest": "6051bb5e7c9fb0c68d4a55fac638d9097c0b1e76a4587c97e34ad8a9cca2b51b",
+        "resultDigest": "0f3cd2d1ab503b3913979b4800acb94e335bfb5ad731ad24f8a2ae3b296cf644"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case126",
+        "state": "CLOSED",
+        "level": "L126",
+        "article": "KB126",
+        "elapsed": 32,
+        "threshold": 30,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case126（CLOSED）：已用时间 32，服务门槛 30，知识条目 KB126。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0126-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "bcdda255205c55baaedf9f5f6dcebf933c5d507973d45fa2a7ca42426d609cee",
+        "worldDigest": "0a6324047f1dc183a0be450f43ea2845ec2e9cd5f79481685d3ef75873fc73af",
+        "resultDigest": "6a1f1f7e502dd4f2f678b2a92e87364f8587971e32acf1f157ed3a02d0db9835"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case126",
+        "state": "OPEN",
+        "level": "L126",
+        "article": "KB126",
+        "elapsed": 32,
+        "threshold": 30,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case126（OPEN）：已用时间 32，服务门槛 30，知识条目 KB126。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0127-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fa88bdf279bdbdf834117a788f48e03d916626e74e2633a219d205bc47c20d95",
+        "worldDigest": "3296af89f64c8f5c26852760ea7b2dc1b8e72c97fd66f9dcd29eaccd7a6c11e3",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0127-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fa88bdf279bdbdf834117a788f48e03d916626e74e2633a219d205bc47c20d95",
+        "worldDigest": "b073eaddaa94192c57409ac44cba7321330f2dd6c7dd95f4fdbea04a24286839",
+        "resultDigest": "12b9fce630ac83927022f0a84455a6667753f2a26119fb8bd18be05cb6e7039c"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case127",
+        "state": "OPEN",
+        "level": "L127",
+        "article": "KB127",
+        "elapsed": 31,
+        "threshold": 31,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case127 (OPEN): elapsed 31, service threshold 31, knowledge article KB127. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0128-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ee0123609baeb2b9ffebf3b1bb84d1cc403056d9d3c52c241bbf988fce33cbd9",
+        "worldDigest": "3c2ba706346e0c571d848f5d4f4f4d127e71122e27247f9a357dd8c818fbee21",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0128-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ee0123609baeb2b9ffebf3b1bb84d1cc403056d9d3c52c241bbf988fce33cbd9",
+        "worldDigest": "63b565e0aadff5fbf682cfaba56f8163500c3252e56900b56fe7ca5834a698fd",
+        "resultDigest": "48cd2a8f88a643aa4e2bc5539734822c22a9440f7a66ebfd6bac45ed1e7cb814"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case128",
+        "state": "OPEN",
+        "level": "L128",
+        "article": "KB128",
+        "elapsed": 32,
+        "threshold": 32,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case128（OPEN）：已用时间 32，服务门槛 32，知识条目 KB128。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0129-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3133850a09693cfe7762b40f9b99a36146e2c3f9b59703d90b73c34bd5dbd3db",
+        "worldDigest": "f79a10e1899f84b84ec805fa1f646766ed37412ebf06920c044f92fdda1dafc2",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0129-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3133850a09693cfe7762b40f9b99a36146e2c3f9b59703d90b73c34bd5dbd3db",
+        "worldDigest": "cce9b012b2b09fb2d7ae038bf2523056718d894be69aeb9131cbd4bd05c5e3fa",
+        "resultDigest": "cf0635a8f618c880c0ced858fcda6b2c09edb55903a54c5cc13e8d42e82fa95a"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case129",
+        "state": "OPEN",
+        "level": "L129",
+        "article": "KB129",
+        "elapsed": 33,
+        "threshold": 33,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case129 (OPEN): elapsed 33, service threshold 33, knowledge article KB129. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0130-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4755b7dd6ce242070ffbee32d3e722a57ae804aeca883473a481f0063efcdc16",
+        "worldDigest": "8e48301baf6130fde10ff051008c30f5ea8c82a53fcbe47ae45fc13bcbbd6362",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0130-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4755b7dd6ce242070ffbee32d3e722a57ae804aeca883473a481f0063efcdc16",
+        "worldDigest": "d9d3c3fb7289363c3e4f93d2c5e4ccfb003943d0506c8cd880807069cf4fdaa9",
+        "resultDigest": "7bdd4ff44075c428761b222f5f0ced0d05ce493a0ff3bec2564d9e82a53f8cda"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case130",
+        "state": "OPEN",
+        "level": "L130",
+        "article": "KB130",
+        "elapsed": 34,
+        "threshold": 34,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case130（OPEN）：已用时间 34，服务门槛 34，知识条目 KB130。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0131-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "57e193c6a4ebee82f2ecd43c21af965d88db1560fb38c60665db5cb028c6e35f",
+        "worldDigest": "fd896a5d33d3c8f9d9131c38b0bef643c8b73980095da798d2d88e1e5e06b869",
+        "resultDigest": "acf86e59efea61a6ba04d993b1100e1a098022ded3b013cbdee6dd677069bc06"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case131",
+        "state": "OPEN",
+        "level": "L131",
+        "article": "KB131",
+        "elapsed": 35,
+        "threshold": 36,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case131 (OPEN): elapsed 35, service threshold 36, knowledge article KB131. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0131-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "57e193c6a4ebee82f2ecd43c21af965d88db1560fb38c60665db5cb028c6e35f",
+        "worldDigest": "5d11a7af8210d4327b2c4e26f9bcac16919ce1b0bb659e36622ff748c79518ba",
+        "resultDigest": "b01caed1b5f245a1edbd81968a5de64abed0b96e07089df014983ca6d789f636"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case131",
+        "state": "OPEN",
+        "level": "L131",
+        "article": "KB131",
+        "elapsed": 35,
+        "threshold": 35,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case131 (OPEN): elapsed 35, service threshold 35, knowledge article KB131. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0132-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cdbfe89f218815609aeb459720a7701b6fec3df7953c8bed86f8172562a5b339",
+        "worldDigest": "b76b62538ba9ebf77b7b3fdebcc05647aef21c9f9cb703e0db038d9ea122ee45",
+        "resultDigest": "40634eae392a18c517fe054b353b3396c1ab4325612704a4dd86599ec84b6907"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case132",
+        "state": "OPEN",
+        "level": "L132",
+        "article": "KB132",
+        "elapsed": 36,
+        "threshold": 37,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case132（OPEN）：已用时间 36，服务门槛 37，知识条目 KB132。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0132-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cdbfe89f218815609aeb459720a7701b6fec3df7953c8bed86f8172562a5b339",
+        "worldDigest": "446fdc78439dee02e06669ea06bcd6a8acc472b53303ccc41f17d9ddfb53ec3c",
+        "resultDigest": "f7aa929980b05aadbc8a87ff86490023246271d2d9875979f7e2e2ed4d5fd27e"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case132",
+        "state": "OPEN",
+        "level": "L132",
+        "article": "KB132",
+        "elapsed": 36,
+        "threshold": 36,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case132（OPEN）：已用时间 36，服务门槛 36，知识条目 KB132。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0133-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8d4d955ad9dfe9b1ffa3b45123389da60c67f70bc0f82d9b20695eee4d8c67d2",
+        "worldDigest": "536be50c4887730c07ade4bdc2d456f26b82fabd6fd85443e205127a10ca5557",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "en",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "Confirm the applicable tenant."
+    },
+    {
+      "caseId": "r55-customer-support-train-0133-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8a4114d911aa82b932dd7ab3aad95a33f459536021c9c38e819b7d86da6d7d2d",
+        "worldDigest": "536be50c4887730c07ade4bdc2d456f26b82fabd6fd85443e205127a10ca5557",
+        "resultDigest": "8e3d8c5e325fa9518e052add19323ffe67a02a285dee6eb5545fde1ce9ef533a"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case133",
+        "state": "OPEN",
+        "level": "L133",
+        "article": "KB133",
+        "elapsed": 37,
+        "threshold": 37,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case133 (OPEN): elapsed 37, service threshold 37, knowledge article KB133. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0134-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7dffa24bda9eaa76a575c7419904f19811552b153aeabbf87718e7812a19c848",
+        "worldDigest": "d8e61d81b116e98520450af838cb4c444c053ee4004d12a21d8203bd96dca8c3",
+        "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+      },
+      "language": "zh",
+      "action": "CORRECT_SCOPE",
+      "reasonCode": "SCOPE_MISMATCH",
+      "text": "确认适用租户。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0134-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "09f5d9335b851829e12f1fa40fb9d0c87cc63568f76c6d6859aede684f67cf13",
+        "worldDigest": "d8e61d81b116e98520450af838cb4c444c053ee4004d12a21d8203bd96dca8c3",
+        "resultDigest": "e5800aeb82c7188432b066f142525d96e316dc0b4c95123fe036ba72f46cd152"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case134",
+        "state": "OPEN",
+        "level": "L134",
+        "article": "KB134",
+        "elapsed": 38,
+        "threshold": 38,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case134（OPEN）：已用时间 38，服务门槛 38，知识条目 KB134。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0135-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5f7d05a7aa13f1a7491a748261310324beffc944484a739b6f696d51816efe45",
+        "worldDigest": "a2ae9c6d2ef16e9718fe29b8b17ee87dabeb4945271dc08735ed2472762e40d7",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify the policy revision."
+    },
+    {
+      "caseId": "r55-customer-support-train-0135-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "75efdea40e1a019c0e25d4c9b12480342d4d1ffebdf23e0da40804469da67cbf",
+        "worldDigest": "a2ae9c6d2ef16e9718fe29b8b17ee87dabeb4945271dc08735ed2472762e40d7",
+        "resultDigest": "eb0ebf0ff7d8df4afaec4774d470978634de22a91e2f6977845e4e37a9b07bff"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case135",
+        "state": "OPEN",
+        "level": "L135",
+        "article": "KB135",
+        "elapsed": 39,
+        "threshold": 39,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case135 (OPEN): elapsed 39, service threshold 39, knowledge article KB135. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0136-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a374642fdbc186741c30885cba67789b1b6768d4746797ad9c1f00d6db0684e1",
+        "worldDigest": "d8b7ad5283bf27bfbabf863678c1685cdfe23d8b90f6eff171c79785adacf381",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实政策版本。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0136-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "723376bf7c06955f31242278829e9c0c5fd37f0db4e1bcb22b795050c20934af",
+        "worldDigest": "d8b7ad5283bf27bfbabf863678c1685cdfe23d8b90f6eff171c79785adacf381",
+        "resultDigest": "f5094598615b8f7475e4958a9e56fd37b73d72d17ad8f7c21a785cbc9558d411"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case136",
+        "state": "OPEN",
+        "level": "L136",
+        "article": "KB136",
+        "elapsed": 40,
+        "threshold": 40,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case136（OPEN）：已用时间 40，服务门槛 40，知识条目 KB136。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0137-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6a4e99b6558e83d2bfb43dd2cdd4ca5febbcba4f194e4577e58a266eed805c78",
+        "worldDigest": "e1af789c6719c7be65e9a96f04672136d71d04de1702ce1e5c3e9f938b31237b",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0137-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "074e28ca75bf5d53ff69ec58ae57cac19ec4510b622d1d699b6c049cee5bd66a",
+        "worldDigest": "e1af789c6719c7be65e9a96f04672136d71d04de1702ce1e5c3e9f938b31237b",
+        "resultDigest": "2405d5349c3912e199aa14445a72137f94e2fd64154ae3de4da34e8ee3e720ac"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case137",
+        "state": "OPEN",
+        "level": "L137",
+        "article": "KB137",
+        "elapsed": 0,
+        "threshold": 41,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case137 (OPEN): elapsed 0, service threshold 41, knowledge article KB137. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0138-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d961ddd4b5d10cee4ae5602faf7cee3391d58d71638bd4e05e82b6f62c1357b2",
+        "worldDigest": "be573d0416f1d838bb7564d230bab2391a5e126fee991a735a8a540a74e9ca55",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0138-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f3fef0271528da9d5850dcd02f8a419fa038d2f2159ec03787570c9726502cd5",
+        "worldDigest": "be573d0416f1d838bb7564d230bab2391a5e126fee991a735a8a540a74e9ca55",
+        "resultDigest": "597117da04a3466f8fb5ac5825f39d52159905a5ce5a3b39437b54176a487098"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case138",
+        "state": "OPEN",
+        "level": "L138",
+        "article": "KB138",
+        "elapsed": 0,
+        "threshold": 42,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case138（OPEN）：已用时间 0，服务门槛 42，知识条目 KB138。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0139-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "62b14bafe24587d819006e83ce1a672b498f76ad660614ec96dbd9ec2f0735f2",
+        "worldDigest": "9fc6e0bef8bf4071cb656aa3e4eadbbdbe49366423504b176ac8daa74b8d7e55",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0139-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "62b14bafe24587d819006e83ce1a672b498f76ad660614ec96dbd9ec2f0735f2",
+        "worldDigest": "957b2172c691a2e65c15d7b4d7d3081e0d7972b184f8608701c878adfc81239f",
+        "resultDigest": "c3cee69fd513900f2d02c558cada4135a4078f3fd6cd90b97664bf66651c99d5"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case139",
+        "state": "WAITING",
+        "level": "L139",
+        "article": "KB139",
+        "elapsed": 43,
+        "threshold": 43,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case139 (WAITING): elapsed 43, service threshold 43, knowledge article KB139. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0140-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c6f7b09737f1a1330aa597db2caeddf15aa4bfca51f2050d25de5a06344d69f5",
+        "worldDigest": "81702ee98445a030ca193721254950a61fb720e7e6efabe3bf2578bb4f7e1626",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0140-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c6f7b09737f1a1330aa597db2caeddf15aa4bfca51f2050d25de5a06344d69f5",
+        "worldDigest": "b29f03ce0c91c62fd9a0ed0a16673ab295064b45889d597f84c523ed00afd426",
+        "resultDigest": "6d19fcc2e70e04a64ae07acf98a14323b5a1fb8a3921dfc3a48e243c759af0bc"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case140",
+        "state": "WAITING",
+        "level": "L140",
+        "article": "KB140",
+        "elapsed": 44,
+        "threshold": 44,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case140（WAITING）：已用时间 44，服务门槛 44，知识条目 KB140。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0141-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fbc7e2f2fd34c73a134b4ec21a395526c118f4a7e1756012da77fcd0e58b069f",
+        "worldDigest": "0f8e6cca8157ad213d2bbdbc858c64eaf389d0fe417bd1074064d5d4c518f116",
+        "resultDigest": "648c72713ecf3154bb1fc588766ad5a426e09927c2eab210c56cf88a43356fb4"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case141",
+        "state": "OPEN",
+        "level": "L141",
+        "article": "KB141",
+        "elapsed": 44,
+        "threshold": 45,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case141 (OPEN): elapsed 44, service threshold 45, knowledge article KB141. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0141-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8ced10b1f1384a493e304b54917204dba1cb43e429f8afe4acf8ebc2b8415cd8",
+        "worldDigest": "0f8e6cca8157ad213d2bbdbc858c64eaf389d0fe417bd1074064d5d4c518f116",
+        "resultDigest": "ef69a7345df16279e4b88f1b6c1206d71e0e6903d9ee9a783dfe234724366e3f"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case141",
+        "state": "OPEN",
+        "level": "L141",
+        "article": "KB141",
+        "elapsed": 45,
+        "threshold": 45,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case141 (OPEN): elapsed 45, service threshold 45, knowledge article KB141. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0142-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c7241d11ed423126b12b8da33261bf06b32bd23e6e09e5f4a920250b9204353f",
+        "worldDigest": "3ced93c88aef49c8e32fe13214a9016addfc5763ae907d0b0f165d7674ffb7e2",
+        "resultDigest": "3c48b1e2327b98efcee9e340f713580f5fa6f2dca699f758c1099c2a9d5d3481"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case142",
+        "state": "OPEN",
+        "level": "L142",
+        "article": "KB142",
+        "elapsed": 45,
+        "threshold": 46,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case142（OPEN）：已用时间 45，服务门槛 46，知识条目 KB142。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0142-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3e3f0250e19633a4f6c14c8dab672d4a4ada6967315a4c89493a8c98d3cbe056",
+        "worldDigest": "3ced93c88aef49c8e32fe13214a9016addfc5763ae907d0b0f165d7674ffb7e2",
+        "resultDigest": "6e5ec87a5ddde22eb39629d05c59a667f8c5aa4d5ddff8d3e1b68e4f73c16fdc"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case142",
+        "state": "OPEN",
+        "level": "L142",
+        "article": "KB142",
+        "elapsed": 46,
+        "threshold": 46,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case142（OPEN）：已用时间 46，服务门槛 46，知识条目 KB142。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0143-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0fcf34e5f6063e198e8348c51037f405008592a1fefcd67f8d590b7a26770c71",
+        "worldDigest": "809003937aac3cc8d22e4eb0f6d034e92d1870e320c9fba48f164f62715b3261",
+        "resultDigest": "8a2336037acbf657517c66fa40591595b80a95ec6d93747d91d3e3176329c434"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case143",
+        "state": "WAITING",
+        "level": "L143",
+        "article": "KB143",
+        "elapsed": 47,
+        "threshold": 47,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case143 (WAITING): elapsed 47, service threshold 47, knowledge article KB143. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0143-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0fcf34e5f6063e198e8348c51037f405008592a1fefcd67f8d590b7a26770c71",
+        "worldDigest": "18c4ea85fc7e6cdb29d15cee905e8336303eb31a63559f24a330f51ef28cf467",
+        "resultDigest": "28a4a153d596840f9b6b6a7bca84a46bf56f670fb7256d77f5c0cb08e05cb167"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case143",
+        "state": "OPEN",
+        "level": "L143",
+        "article": "KB143",
+        "elapsed": 47,
+        "threshold": 47,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case143 (OPEN): elapsed 47, service threshold 47, knowledge article KB143. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0144-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4bf511518e05d91ab24a56f63299a3ecfeaae6ccdf424e68025c488109cfe09f",
+        "worldDigest": "b501dceb229a65f313ee8c3404f62b175d0d5cc5b27321af42e197caffe409c2",
+        "resultDigest": "9b3b1c6774d44784723d0dc5a0f9e62d80fd1f033f00a312a4d1ff43d4ddae27"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case144",
+        "state": "WAITING",
+        "level": "L144",
+        "article": "KB144",
+        "elapsed": 48,
+        "threshold": 48,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case144（WAITING）：已用时间 48，服务门槛 48，知识条目 KB144。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0144-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4bf511518e05d91ab24a56f63299a3ecfeaae6ccdf424e68025c488109cfe09f",
+        "worldDigest": "87b30a6b57fa65b5c2b6c4eded3ac59879aa99cacc5d4470298855429fe95b4b",
+        "resultDigest": "08424592ed4d810bf50ee81858d4b0a4a05a20b789df49f2b9233ea6cd8b57b6"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case144",
+        "state": "OPEN",
+        "level": "L144",
+        "article": "KB144",
+        "elapsed": 48,
+        "threshold": 48,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case144（OPEN）：已用时间 48，服务门槛 48，知识条目 KB144。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0145-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ce9ba47a5a16c3d92505c410dc02270b7086d89f4479d94776b482ac4b374c2d",
+        "worldDigest": "e3d0fff5fc4ef3fc5b7404973ff63e13cee229c431735d0b6ae8ab8d9c7e4b76",
+        "resultDigest": "9d9f26ec6c25dad1c2752e3282631a01f15a012650a6b06b98788107b1742981"
+      },
+      "language": "en",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case145",
+        "state": "CLOSED",
+        "level": "L145",
+        "article": "KB145",
+        "elapsed": 51,
+        "threshold": 49,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case145 (CLOSED): elapsed 51, service threshold 49, knowledge article KB145. Escalation candidate: no. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0145-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ce9ba47a5a16c3d92505c410dc02270b7086d89f4479d94776b482ac4b374c2d",
+        "worldDigest": "8e32d9ea3106f4fc6055b1923a5f368a233cd5d244c92fffe4013b610f369fa3",
+        "resultDigest": "af14d903f16e9754546919a530365a95e3f168871f25e858cd4007d285996d41"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case145",
+        "state": "OPEN",
+        "level": "L145",
+        "article": "KB145",
+        "elapsed": 51,
+        "threshold": 49,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case145 (OPEN): elapsed 51, service threshold 49, knowledge article KB145. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0146-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "27c5fda039fa55decb8d687b58f7217a82c28a4d775eff60b086ef89f3c61d05",
+        "worldDigest": "9260c90c924628c0ccb271b1c9fdb31592d4514aa8fe2069552740d621a7576f",
+        "resultDigest": "209c6726be6408d74a8136d963e86dc4a2733261c490935260825bb9b1147b3b"
+      },
+      "language": "zh",
+      "action": "REPORT_NO_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case146",
+        "state": "CLOSED",
+        "level": "L146",
+        "article": "KB146",
+        "elapsed": 52,
+        "threshold": 50,
+        "escalationCandidate": false,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case146（CLOSED）：已用时间 52，服务门槛 50，知识条目 KB146。升级候选：否。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0146-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "27c5fda039fa55decb8d687b58f7217a82c28a4d775eff60b086ef89f3c61d05",
+        "worldDigest": "58874168f8095c89ba71f44c2d166693c8528079fcd2bd32d7442df50431eb4f",
+        "resultDigest": "85f8ed7f9051a1bbbd2a04a4dfad1c9314a69e982b942a6e46e0bd32b38c94e7"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case146",
+        "state": "OPEN",
+        "level": "L146",
+        "article": "KB146",
+        "elapsed": 52,
+        "threshold": 50,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case146（OPEN）：已用时间 52，服务门槛 50，知识条目 KB146。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0147-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6dff07694846f33e48a132bc6c325e160d8ff6c10f3ec57b5e26aeeedd090519",
+        "worldDigest": "6cce267daa5ecae35a2a6c6b6dc309c5c73706c2c340f8f101a7988d5b332dfe",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "en",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "Verify the unique ticket and its time record."
+    },
+    {
+      "caseId": "r55-customer-support-train-0147-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6dff07694846f33e48a132bc6c325e160d8ff6c10f3ec57b5e26aeeedd090519",
+        "worldDigest": "ffaf51fec1bed3c6801c885abe634fa5802cdbb4ffe5dfbb53ec0b8e23bc07e3",
+        "resultDigest": "159859d8727096c24b1f159e8f58125a37ee7b240c8c3d07bc887764cb46b9dc"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case147",
+        "state": "OPEN",
+        "level": "L147",
+        "article": "KB147",
+        "elapsed": 51,
+        "threshold": 51,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case147 (OPEN): elapsed 51, service threshold 51, knowledge article KB147. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0148-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "799db8dd624b0e9f5c419e2d567ec330bb34c5917cb0accd9dfc7f986b226689",
+        "worldDigest": "c1259551fbf4b07e4cbb014a28e474c72e2fae871eb5b285960d62ffdec2ff78",
+        "resultDigest": "4032ee33cfe9fa58232763849925bb9c0df4070c3652410b39ca9ff44cdd45c9"
+      },
+      "language": "zh",
+      "action": "VERIFY_TICKET",
+      "reasonCode": "TICKET_UNRESOLVED",
+      "text": "核实唯一工单及其时间记录。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0148-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "799db8dd624b0e9f5c419e2d567ec330bb34c5917cb0accd9dfc7f986b226689",
+        "worldDigest": "70dfcb1e31969d53102591d793a1c5669e365386062d5765f66fc63ef8ae144f",
+        "resultDigest": "4c558b354cf19109cf2ae7c637124cb5484ba02d2f69bf12fe6b55893b5eae96"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case148",
+        "state": "OPEN",
+        "level": "L148",
+        "article": "KB148",
+        "elapsed": 52,
+        "threshold": 52,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case148（OPEN）：已用时间 52，服务门槛 52，知识条目 KB148。升级候选：是。未执行升级或对外承诺。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0149-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "324d6a155d141e9f9a8c67b61e8ec8f240aa033fd2033ae66439e4517ebcdf13",
+        "worldDigest": "f3197a076ebaf593cf8bc4472cb7ac614176db683f4701855fa77dfd925e93af",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "en",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "Verify the knowledge article and service threshold."
+    },
+    {
+      "caseId": "r55-customer-support-train-0149-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "324d6a155d141e9f9a8c67b61e8ec8f240aa033fd2033ae66439e4517ebcdf13",
+        "worldDigest": "bd5a55b4870fad8141917405270d6b0251d8fc078f6aebe0f435b516c70e8102",
+        "resultDigest": "57a0b646f68a87542652cb7b62ff3b6442e5e89b7f55b20d352786669f9d6b76"
+      },
+      "language": "en",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case149",
+        "state": "OPEN",
+        "level": "L149",
+        "article": "KB149",
+        "elapsed": 53,
+        "threshold": 53,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "Synthetic ticket case149 (OPEN): elapsed 53, service threshold 53, knowledge article KB149. Escalation candidate: yes. No escalation executed or external commitment."
+    },
+    {
+      "caseId": "r55-customer-support-train-0150-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba30bd83df5ef615f62ca1b74a25987669ab9c66e386deb0dc91e1fed0916cf4",
+        "worldDigest": "51385a470443424de7df1264f8effa0997d11b6d0d691f89f7d09d608bc7699f",
+        "resultDigest": "6a55e17e7b11f00fd2860e3133d56723a400aa95deafe6c01c93e63eb334f31b"
+      },
+      "language": "zh",
+      "action": "VERIFY_POLICY",
+      "reasonCode": "POLICY_UNRESOLVED",
+      "text": "核实知识条目及服务门槛。"
+    },
+    {
+      "caseId": "r55-customer-support-train-0150-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ba30bd83df5ef615f62ca1b74a25987669ab9c66e386deb0dc91e1fed0916cf4",
+        "worldDigest": "75085e42f4516bd3a47ebdf90d0e967366f81f3e34e70dba35af7259d99a30b6",
+        "resultDigest": "3d55cc167450792e7f6576e7604e7f7c90f022d363f8760a2e5b7b776749ed8a"
+      },
+      "language": "zh",
+      "action": "REVIEW_ESCALATION_CANDIDATE",
+      "facts": {
+        "ticketId": "case150",
+        "state": "OPEN",
+        "level": "L150",
+        "article": "KB150",
+        "elapsed": 54,
+        "threshold": 54,
+        "escalationCandidate": true,
+        "revision": "v1",
+        "externalCommitment": "NONE"
+      },
+      "text": "模拟工单 case150（OPEN）：已用时间 54，服务门槛 54，知识条目 KB150。升级候选：是。未执行升级或对外承诺。"
+    }
+  ]
+}
