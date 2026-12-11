@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r55-adapt10-independent-cal/v1",
+  "sourceHead": "886bd7d8592aadc4122a36e36bc376238173de65",
+  "scope": "CAL_SOURCE_ONLY_CAPTURE_NO_LABELS",
+  "capturePins": {
+    "adapt10-cal-visible.json": "92cedd09fa4a1f56f54beb1722ea3a2161232ebf13915729a72a607a8f1f08a0",
+    "adapt10-cal-render.py": "c814a86b94c91007ac9f44351ab17d9efb26909f0f6fce870cd1b7564af0c76e",
+    "adapt10-cal-run.py": "2c7caa2a266c18e928901bf34ade5c0f0aaeabce9e770a0e8e5a9f5eea728df7",
+    "adapt09-linkage-audit.json": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+    "scorer": "8400dce2cd11e1932bff691fb508aeda09d021a9db07b6726bf80167e846b8cc",
+    "r54_native_2b.py": "ef11daf8e88c9ae44ce688d86029d1886f380067c81764d75b07e4df81a8f9ce",
+    "adapt09-linkage-witness-receipt.json": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da"
+  },
+  "sourceAndHeadPins": {
+    "adapt10-independent-source.py": "73871f30841ee76116f2226d1a71a924cf914440350e723fc88ddce7e02ad3d1",
+    "adapt10-independent-reference-task.md": "6f4c2f1e9fe160512b7a44a6227eac00d9e57066892cacc740ca84835485a402",
+    "adapt10-cal-source.json": "09c0eae504ab16725ff9047e900da3dc7b75caf03df21ec2b3f8bdb790ae883c",
+    "adapt10-prospective-source.json": "282abe8f8a60ed0d6a750135c9abc40e7fd31a92a6176dd80f497f36e1738788",
+    "adapt10-cal-visible.json": "92cedd09fa4a1f56f54beb1722ea3a2161232ebf13915729a72a607a8f1f08a0",
+    "adapt10-prospective-visible.json": "3fa644c4b4f7b31dd74cbeee1b83a382522f25f7a0fb376025930fa3475f04bb",
+    "adapt10-factor-actual/heads.json": "b46cd3dd6fec9d72cb8c6e8651bd3656445db29d9c5654469d41b0a71fc05972",
+    "adapt10-balanced-actual/heads.npz": "8ef2899901dec3db6f0eb4df835347ef94d97efbd0ee95035a6824ea8c44c7af",
+    "adapt10-balanced-actual/heads-meta.json": "db4c2ae1d1233606660b7cfa8bd24169572523040e89131ebbf138895f91fb55"
+  },
+  "coordinates": 216,
+  "views": 216,
+  "retry": 0,
+  "fitAuthorized": false,
+  "calibrationAuthorized": false,
+  "prospectiveCaptureAuthorized": false,
+  "qualification": "NOT_QUALIFIED",
+  "entry": "Independent source-only reference must be accepted and verified before calibration. Freeze candidate routing/abstention policy after Cal and before prospective capture or label import. No deployment on this synthetic scope."
+}
