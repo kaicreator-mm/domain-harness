@@ -18,5 +18,11 @@ const s={active:true,domainOrder:[...domains],focus:'catalog',domain:'inventory-
 const sparse=[...domains];delete sparse[5];
 const mutated=Buffer.from(JSON.stringify({...j,files:[]}));
 const cases=[[s,b,p,'PREPARATION_CANDIDATE_ONLY'],[{...s,domainOrder:sparse},b,p,'HOLD'],[{...s,proposalSHA256:hash(mutated)},b,mutated,'HOLD'],[{...s,proposalSHA256:'0'.repeat(64)},b,p,'HOLD'],[{...s,domain:'repair-quote'},b,p,'HOLD'],[{...s,prepMode:'AUTHORIZED_TRAIN_CAL_DEV_PREPARATION'},b,p,'HOLD'],[{...s,operationAuthorized:false},b,p,'HOLD'],[{...s,deniedOperationOverlap:true},b,p,'HOLD'],[{...s,independentAccess:true},b,p,'HOLD'],[{...s,ledger:{...ledger,modelTurns:{spent:0,cap:10,requested:1}}},b,p,'HOLD'],[{...s,ledger:{...ledger,cpuMillis:{spent:0,cap:20000,requested:10001}}},b,p,'HOLD'],[{...s,ledger:{...ledger,failedAttempts:{spent:0,cap:10,requested:2}}},b,p,'HOLD'],[s,null,p,'HOLD'],[s,b,null,'HOLD']];
+for(const raw of ['null','{','[]','false','1','"wrong"','{}']){
+ const bytes=Buffer.from(raw);
+ cases.push([{...s,proposalSHA256:hash(bytes)},b,bytes,'HOLD']);
+}
+cases.push([{...s,ledger:{...ledger,peakRssMiB:{spent:0,cap:300,requested:256}}},b,p,'PREPARATION_CANDIDATE_ONLY']);
+cases.push([{...s,ledger:{...ledger,peakRssMiB:{spent:0,cap:300,requested:257}}},b,p,'HOLD']);
 for(const [x,c,m,want] of cases){const r=read(x,c,m);assert.equal(r.status,want);assert.equal(r.dispatch,false);assert.equal(r.authority,'NONE');assert.equal(r.qualification,false);}
 console.log(JSON.stringify({status:'R56_PREPARATION_ENTRY_PASS',fixtures:cases.length,sourceMetadataPins:j.files.length,dispatch:false,actualPreparationReady:false}));

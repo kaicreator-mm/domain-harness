@@ -1,0 +1,36 @@
+# Separate bounded, metadata/fixture-only check; never executes a research operation.
+when:
+  - event: pull_request
+    branch: 'implementation/v0.11.10-decision-model'
+    path:
+      include:
+        - '.woodpecker/r56-research-preuse.yaml'
+        - 'examples/evolution/decision-model/r56-design/**'
+        - 'examples/evolution/decision-model/r55-design/**'
+        - 'docs/product/DomainHarness_v0.11.10_TASK_DAG*.json'
+      on_empty: false
+  - event: manual
+    branch: 'implementation/v0.11.10-decision-model'
+labels:
+  backend: local
+clone:
+  git:
+    image: woodpeckerci/plugin-git
+    settings:
+      partial: true
+      depth: 1
+      tags: false
+      lfs: false
+      recursive: false
+      sparse:
+        - examples/evolution/decision-model/r55-design
+        - examples/evolution/decision-model/r56-design
+        - docs/product
+steps:
+  - name: r56-preuse-fixtures
+    image: bash
+    commands:
+      - test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
+      - printf 'DH_CI_TESTED_HEAD=%s\nDH_CI_TESTED_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
+      - node -e 'const [major,minor]=process.versions.node.split(".").map(Number); if (major < 22 || (major === 22 && minor < 13)) process.exit(1)'
+      - bash examples/evolution/decision-model/r56-design/check-preuse-ci.sh
