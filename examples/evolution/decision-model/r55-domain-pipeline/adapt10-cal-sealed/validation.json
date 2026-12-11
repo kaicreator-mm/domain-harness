@@ -1,0 +1,31 @@
+{
+  "status": "ACCEPT_SCOPED_SOURCE_ONLY_STRUCTURALLY_VERIFIED",
+  "referenceSHA256": "b858003cc797e0dd3c958eb5fd1298aa12524675f6cdef755c71e92adf561d6d",
+  "manifestSHA256": "d4d76fdb36971d4be003b8a25e9399317fb6770cedecec9b07a14273cad4faa6",
+  "sourceSHA256": "09c0eae504ab16725ff9047e900da3dc7b75caf03df21ec2b3f8bdb790ae883c",
+  "rows": 36,
+  "coordinates": 216,
+  "groups": 12,
+  "counts": {
+    "proposition": {
+      "MATCH": 90,
+      "OTHER": 126
+    },
+    "binding": {
+      "RELATED": 54,
+      "null": 126,
+      "UNRELATED": 24,
+      "UNKNOWN": 12
+    },
+    "relevance": {
+      "RELATED": 54,
+      "UNRELATED": 150,
+      "UNKNOWN": 12
+    },
+    "dispositions": {
+      "ACCEPT_SOURCE": 36
+    }
+  },
+  "reviewerVerdict": "ACCEPT_SCOPED_SOURCE_ONLY",
+  "limits": "Independent reviewer attestation and structural verification; source authorship not independent. No semantic relabeling or deployment qualification."
+}
