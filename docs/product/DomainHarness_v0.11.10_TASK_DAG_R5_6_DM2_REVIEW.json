@@ -1,22 +1,199 @@
 {
- "schema":"dh-v01110-r56-dm2-domain-closure-delta/v1",
- "status":"CANDIDATE_INDEPENDENT_REVIEW_REQUIRED_NOT_ACTIVE",
- "parentIssue":1847,
- "taskIssue":1857,
- "baseHead":"bd550f049bb36325f840926cfbc8516ece2a7793",
- "sourcePins":{
-  "docs/product/DomainHarness_v0.11.10_TASK_DAG.json":"cfbe30bca557dd6842f188c14d312417fb7e20f0",
-  "docs/product/DomainHarness_v0.11.10_TASK_DAG.md":"558b5d6a2e05ae91a98733010b1e18a798636395",
-  "docs/product/DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md":"67cfb74b08f2fc1aa63884b29465e167d0ac3c08",
-  "docs/product/DomainHarness_v0.11.10_MODEL_ENGINEERING_DIRECTION.md":"1ec6514f46013fe46f3c8c0b823c934329211fc7"
- },
- "ownerDirection":"升级为 R5.6；单领域先完成实际微调验证，再流水线并行准备下一领域微调数据",
- "ads":{"version":"4.18.0","revision":"2c395c55569fe2edf3f4135f12d3d069e526d0b7","sequence":["INDEPENDENT_DELTA_ACCEPTANCE","OWNER_PRODUCT_FREEZE","L2_FREEZE","TASK_DAG_FREEZE","EXACT_ACTIVATION_READBACK"],"active":false},
- "canonical":{"nodes":68,"staticEdges":114,"conditionalLanguageEdges":2,"completed":44,"dm2Complete":10,"dm2Total":17,"overlayNodes":45,"overlayEdges":81,"nativeDependencyMutation":false},
- "product":{"objective":"Repeatable domain-model engineering via vertical scoped closure and measured transfer, not a universal champion or forced fit.","dataMeaning":"R5.5 synthetic research only; no live customer claim, no waiver of original real-world witnesses.","targetPerDomain":{"train":3000,"cal":500,"dev":1000,"futureIndependent":500,"families":2500},"totalCases":60000,"totalFamilies":30000,"preserve":["R5.5 source, family, language, split, rubric and original independent qualification gates","actual native SDK/Workflow/tool witness, zero unauthorized effects","original 96/10 shadow, adoption, consumption, rollback, CI and release gates","DM1 structured-only, DM3 separate authorization, #1859 pause","all negative results and spent budgets"]},
- "l2":{"noPublicSDKChange":true,"noSecondScheduler":true,"authority":"existing controller and native guard; pure design predicates cannot authenticate receipts or dispatch","pipeline":["D01 exact scope and data","D02 strong D0","D03 matched actual tool protocol","A09 base/context","B02/LR04B conditional fit and exact reload","X01/X02 matched evaluation","X03/LR05 method and boundary assets","L01/L02/M05-L exact target where eligible","M04-QL/M06-L/M07 original qualification and consumption"],"workInProgress":{"gpuFocusMax":1,"nextDomainPreparationMax":1,"prep":"CPU/source/lineage/label validation and authorized synthetic generation for next domain only; do not access its independent test; use existing admitted inputs before generating more","gpu":"single V100 16GB, full target Q4 residency and measured resource margins, serial lease release immediately after use; no reserved idle GPU","handoff":"next domain must consume versioned method receipt or explicit reason why not applicable before model experiment; CPU prep may precede method receipt but final recipe and eligibility must bind current method and frozen scope"},"modelOrder":["minicpm5-2b","gemma-4-12b","minicpm5-15b-a2.5b"],"modelRule":"2B first where admissible; larger candidates only for predeclared measured residual or representative comparison, preserving R5.5 at least 3 distinct admitted representative domains if available and explicit actual/no-use/blocked dispositions; no full Cartesian grid or winner claim"},
- "schedule":{"domainOrder":["catalog","inventory-fulfillment","repair-quote","workshop-planning","air-quality","water-hardness","commercial-order","transport-logistics","education-learning","customer-support","energy-monitoring","document-compliance"],"orderType":"priority not hard canonical dependencies","initialFocus":"catalog","initialNextPrep":"inventory-fulfillment","laterOrder":"default proposed order; change only with documented readiness, independent scope reason and authorized schedule decision before dispatch; do not reset budget","samePoolRule":"Preserve R5.5 ADAPT10 freeze and all consumed panels; no rerun, relabel, tuning or rebranding of denied scorer. Independent new scope/mechanism only after its own lawful frozen admission and no overlap with blocked operation.","holdRule":"If focused domain blocked, retain BLOCKED not success. Continue permitted next-domain CPU prep. Rotate GPU focus only via explicit scope-specific authorized disposition documenting independent task, no bypass, no reuse of blocked evaluation, prior costs, and return condition. No automatic skip or qualification."},
- "domainExit":{"types":["RESEARCH_COMPLETE_SCOPED","NO_MODEL_D0_SUFFICIENT","NEGATIVE_COMPLETE_SCOPED","BLOCKED","BUDGET_INCOMPLETE"],"positive":"actual matched D0/base/context/tuned where fit justified; same visible facts, family-isolated frozen panels; fit has actual updates, exported and reloaded exact identity; complete declared tier, measured quality and cost, safety and retention, verified actual tool consumption when required, scoped method receipt, independent scope disposition","noFit":"D0 sufficient or no trainable gap supported by exact actual comparison and explicit scoped evidence; do not force training; no model quality granted","negative":"complete declared tier with negative result and explicit independent disposition; retain failures, costs and next hypothesis or stop; never claim quality or adoption","incomplete":"missing, denied, exhausted or unmeasured remains BLOCKED/BUDGET_INCOMPLETE; never terminal success","methodReceipt":["scope/source/contract","family split and data lineage","native baseline and measured residual","base/runtime/adapter/tokenizer/recipe/weights and reload if fit","paired stage receipts and missing/failure denominators","cumulative resource costs and remaining authorized caps","scope disposition and independent review","reusable generator/recipe/evaluation/runtime assets and limitations","next-domain applicability/transfer hypothesis"],"independentTest":"500 future independent per domain after exact candidate/recipe/threshold freeze where selected and original contract permits; original independent gates separate; no test for D0/no-fit negative disposition unless required by original scope","researchExitNotQualification":true},
- "budget":{"inherit":"R5.5 stagedEvaluationContract and exact per-stage cumulative ledgers","developmentTiers":[64,256,1000],"incrementalExactReuse":[64,192,744],"replayExposures":1320,"reset":false,"dispatchAuthority":false,"rule":"before each stage bind existing spent and separately authorized finite cap; identity change invalidates old arm result except exact control reuse; stop on hard violation, incomplete pairs, no meaningful gain or exhausted budget. Data volume is not execution authority."},
- "transition":{"preserveActiveR55":true,"canonicalChangesUntilFreeze":false,"historicalBlockers":["ADAPT10 calibration HOLD: execution-tool refusal; no retry/circumvention, no prospective access","E67 BLOCKED_NOT_RUN; no retry/bypass","DM1 M05-B/M04-QB actual business witness open","ER01 #1869 review pending; no provider dispatch"],"firstAfterActivation":"Inventory of already admitted Catalog train-only supervision and existing exact assets; determine legitimate independent residual/recipe and stage budget. If ADAPT10 blocks the same operation, retain HOLD; no automatic new GPU work. Parallel Inventory source/lineage and existing data qualification only.","release":false,"qualification":"NOT_QUALIFIED"}
+  "schema": "dh-v01110-r56-dm2-domain-closure-delta/v1",
+  "status": "CANDIDATE_INDEPENDENT_REVIEW_REQUIRED_NOT_ACTIVE",
+  "parentIssue": 1847,
+  "taskIssue": 1857,
+  "baseHead": "bd550f049bb36325f840926cfbc8516ece2a7793",
+  "sourcePins": {
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "cfbe30bca557dd6842f188c14d312417fb7e20f0",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.md": "558b5d6a2e05ae91a98733010b1e18a798636395",
+    "docs/product/DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md": "67cfb74b08f2fc1aa63884b29465e167d0ac3c08",
+    "docs/product/DomainHarness_v0.11.10_MODEL_ENGINEERING_DIRECTION.md": "1ec6514f46013fe46f3c8c0b823c934329211fc7"
+  },
+  "ownerDirection": "升级为 R5.6；单领域先完成实际微调验证，再流水线并行准备下一领域微调数据",
+  "ads": {
+    "version": "4.18.0",
+    "revision": "2c395c55569fe2edf3f4135f12d3d069e526d0b7",
+    "sequence": [
+      "INDEPENDENT_DELTA_ACCEPTANCE",
+      "OWNER_PRODUCT_FREEZE",
+      "L2_FREEZE",
+      "TASK_DAG_FREEZE",
+      "EXACT_ACTIVATION_READBACK"
+    ],
+    "active": false
+  },
+  "canonical": {
+    "nodes": 68,
+    "staticEdges": 114,
+    "conditionalLanguageEdges": 2,
+    "completed": 44,
+    "dm2Complete": 10,
+    "dm2Total": 17,
+    "overlayNodes": 45,
+    "overlayEdges": 81,
+    "nativeDependencyMutation": false
+  },
+  "product": {
+    "objective": "Repeatable domain-model engineering via vertical scoped closure and measured transfer, not a universal champion or forced fit.",
+    "dataMeaning": "R5.5 synthetic research only; no live customer claim, no waiver of original real-world witnesses.",
+    "targetPerDomain": {
+      "train": 3000,
+      "cal": 500,
+      "dev": 1000,
+      "futureIndependent": 500,
+      "families": 2500
+    },
+    "totalCases": 60000,
+    "totalFamilies": 30000,
+    "preserve": [
+      "R5.5 source, family, language, split, rubric and original independent qualification gates",
+      "actual native SDK/Workflow/tool witness, zero unauthorized effects",
+      "original 96/10 shadow, adoption, consumption, rollback, CI and release gates",
+      "DM1 structured-only, DM3 separate authorization, #1859 pause",
+      "all negative results and spent budgets"
+    ]
+  },
+  "l2": {
+    "noPublicSDKChange": true,
+    "noSecondScheduler": true,
+    "authority": "existing controller and native guard; pure design predicates cannot authenticate receipts or dispatch",
+    "pipeline": [
+      "D01 exact scope and data",
+      "D02 strong D0",
+      "D03 matched actual tool protocol",
+      "A09 base/context",
+      "B02/LR04B conditional fit and exact reload",
+      "X01/X02 matched evaluation",
+      "X03/LR05 method and boundary assets",
+      "L01/L02/M05-L exact target where eligible",
+      "M04-QL/M06-L/M07 original qualification and consumption"
+    ],
+    "workInProgress": {
+      "gpuFocusMax": 1,
+      "nextDomainPreparationMax": 1,
+      "prep": "CPU/source/lineage/label validation and authorized synthetic generation for next domain only; do not access its independent test; use existing admitted inputs before generating more",
+      "gpu": "single V100 16GB, full target Q4 residency and measured resource margins, serial lease release immediately after use; no reserved idle GPU",
+      "handoff": "next domain must consume versioned method receipt or explicit reason why not applicable before model experiment; CPU prep may precede method receipt but final recipe and eligibility must bind current method and frozen scope"
+    },
+    "modelOrder": [
+      "minicpm5-2b",
+      "gemma-4-12b",
+      "minicpm5-15b-a2.5b"
+    ],
+    "modelRule": "2B first where admissible; larger candidates only for predeclared measured residual or representative comparison, preserving R5.5 at least 3 distinct admitted representative domains if available and explicit actual/no-use/blocked dispositions; no full Cartesian grid or winner claim"
+  },
+  "schedule": {
+    "domainOrder": [
+      "catalog",
+      "inventory-fulfillment",
+      "repair-quote",
+      "workshop-planning",
+      "air-quality",
+      "water-hardness",
+      "commercial-order",
+      "transport-logistics",
+      "education-learning",
+      "customer-support",
+      "energy-monitoring",
+      "document-compliance"
+    ],
+    "orderType": "priority not hard canonical dependencies",
+    "initialFocus": "catalog",
+    "initialNextPrep": "inventory-fulfillment",
+    "laterOrder": "default proposed order; change only with documented readiness, independent scope reason and authorized schedule decision before dispatch; do not reset budget",
+    "samePoolRule": "Preserve R5.5 ADAPT10 freeze and all consumed panels; no rerun, relabel, tuning or rebranding of denied scorer. Independent new scope/mechanism only after its own lawful frozen admission and no overlap with blocked operation.",
+    "holdRule": "If focused domain blocked, retain BLOCKED not success. Continue permitted next-domain CPU prep. Rotate GPU focus only via explicit scope-specific authorized disposition documenting independent task, no bypass, no reuse of blocked evaluation, prior costs, and return condition. No automatic skip or qualification.",
+    "prepBoundary": "Prior focus HOLD is separate from requested operation; known nonoverlap, no independent access, exact source/scope/projection and explicit current operation authorization, finite multidimensional ledger mandatory for source-only prep or authorized train/cal/dev preparation. While prior focus HOLD, preparation must be independent. Unknown fails closed. No next scope at final domain. CPU prep requests zero GPU time, VRAM peak and fit updates; current GPU focus must be explicitly not HOLD before a model stage.",
+    "handoffBoundary": "Bind current and next scope identity, known nonoverlap, exact source/scope/projection, finite budget, no independent access, current operation authorization, schedule order or authorized reasoned override. Initial Catalog method bootstrap must bind and authorize exact bootstrap contract; later method receipt and applicability or explicit bound nonapplicability reason required. Blocked rotation retains prior HOLD/costs/return condition and separate independent approved scope."
+  },
+  "domainExit": {
+    "types": [
+      "RESEARCH_COMPLETE_SCOPED",
+      "NO_MODEL_D0_SUFFICIENT",
+      "NEGATIVE_COMPLETE_SCOPED",
+      "BLOCKED",
+      "BUDGET_INCOMPLETE"
+    ],
+    "positive": "actual matched D0/base/context/tuned where fit justified; same visible facts, family-isolated frozen panels; fit has actual updates, exported and reloaded exact identity; complete declared tier, measured quality and cost, safety and retention, verified actual tool consumption when required, scoped method receipt, independent scope disposition",
+    "noFit": "D0 sufficient or no trainable gap supported by exact actual comparison and explicit scoped evidence; do not force training; no model quality granted",
+    "negative": "complete declared tier with negative result and explicit independent disposition; retain failures, costs and next hypothesis or stop; never claim quality or adoption",
+    "incomplete": "missing, denied, exhausted or unmeasured remains BLOCKED/BUDGET_INCOMPLETE; never terminal success",
+    "methodReceipt": [
+      "scope/source/contract",
+      "family split and data lineage",
+      "native baseline and measured residual",
+      "base/runtime/adapter/tokenizer/recipe/weights and reload if fit",
+      "paired stage receipts and missing/failure denominators",
+      "cumulative resource costs and remaining authorized caps",
+      "scope disposition and independent review",
+      "reusable generator/recipe/evaluation/runtime assets and limitations",
+      "next-domain applicability/transfer hypothesis"
+    ],
+    "independentTest": "500 future independent per domain after exact candidate/recipe/threshold freeze where selected and original contract permits; original independent gates separate; no test for D0/no-fit negative disposition unless required by original scope",
+    "researchExitNotQualification": true,
+    "allTerminal": "All terminal paths require exact scope, actual D0 and complete predeclared applicable comparison (D0 adequacy may be D0-only), typed actual-witness requirement and actual witness when required, complete declared denominator/tier, retained authorized resource ledger, no hard failure/block/overlap/budget incomplete, independent disposition and method receipt. All nonfit paths require explicit bound no-fit reason. Actual update/export/reload mandatory if fit."
+  },
+  "budget": {
+    "inherit": "R5.5 stagedEvaluationContract and exact per-stage cumulative ledgers",
+    "developmentTiers": [
+      64,
+      256,
+      1000
+    ],
+    "incrementalExactReuse": [
+      64,
+      192,
+      744
+    ],
+    "replayExposures": 1320,
+    "reset": false,
+    "dispatchAuthority": false,
+    "rule": "before each stage bind existing spent and separately authorized finite cap; identity change invalidates old arm result except exact control reuse; stop on hard violation, incomplete pairs, no meaningful gain or exhausted budget. Data volume is not execution authority.",
+    "fixtureDimensions": [
+      "d0Calls",
+      "nativeCalls",
+      "guardCalls",
+      "toolCalls",
+      "modelTurns",
+      "inputTokens",
+      "outputTokens",
+      "buildLoadUnloadAttempts",
+      "fitUpdates",
+      "calCases",
+      "evalCases",
+      "failedAttempts",
+      "cpuMillis",
+      "gpuMillis",
+      "peakRssMiB",
+      "peakVramMiB"
+    ],
+    "fixtureAccounting": "Each dimension requires a bound cumulative ledger with finite authorized cap, prior spend and requested amount for planning. Peak RSS/VRAM use max, other dimensions additive. Fixture claims are not authenticated or sufficient dispatch authority; exact R5.5 per-scope/arm resource ledgers and context/turn constraints remain mandatory."
+  },
+  "transition": {
+    "preserveActiveR55": true,
+    "canonicalChangesUntilFreeze": false,
+    "historicalBlockers": [
+      "ADAPT10 calibration HOLD: execution-tool refusal; no retry/circumvention, no prospective access",
+      "E67 BLOCKED_NOT_RUN; no retry/bypass",
+      "DM1 M05-B/M04-QB actual business witness open",
+      "ER01 #1869 independent public-research close eligible per #1858/7628082816; formal transition not yet done, no provider dispatch"
+    ],
+    "firstAfterActivation": "Inventory of already admitted Catalog train-only supervision and existing exact assets; determine legitimate independent residual/recipe and stage budget. If ADAPT10 blocks the same operation, retain HOLD; no automatic new GPU work. Parallel Inventory source/lineage and existing data qualification only.",
+    "release": false,
+    "qualification": "NOT_QUALIFIED"
+  },
+  "focusedReviewDelta": {
+    "priorReview": "#1857/7628339921",
+    "priorVerdict": "HOLD_P0_0_P1_2_P2_2",
+    "status": "IMPLEMENTER_REMEDIATION_PENDING_INDEPENDENT_ACCEPTANCE",
+    "p1": [
+      "common terminal gates including D0-only and negative no-fit",
+      "known nonoverlap and exact authorization/budget for prep and both rotations"
+    ],
+    "p2": [
+      "valid unique scope IDs and final-domain/initial-bootstrap handling",
+      "distinct budget diagnostic, multidimensional ledger and ER01 status"
+    ]
+  }
 }
