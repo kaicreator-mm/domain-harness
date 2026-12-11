@@ -8,7 +8,11 @@ prior="$base/r56-inventory-author-pilot-7631662795"
 campaign="$base/r56-inventory-author-pilot-7631662795-recovery01"
 model="$base/r56-cpm2-fp16-42433e90"
 manifest="$model.manifest.json"
-python="$HOME/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python"
+python="$HOME/.cache/domain-harness/venvs/dm2-cu121/bin/python"
+test -x "$python"
+unset PYTHONPATH PYTHONHOME LD_LIBRARY_PATH VIRTUAL_ENV CONDA_PREFIX CONDA_DEFAULT_ENV
+export PYTHONNOUSERSITE=1 PIP_CACHE_DIR="$HOME/.cache/pip" PIP_DISABLE_PIP_VERSION_CHECK=1
+test "$(sha256sum "$HOME/.cache/domain-harness/venvs/dm2-cu121/requirements.lock" | cut -d' ' -f1)" = 337c387916309f8273b2e4f2d6b6c7cd3d855fcb883e4912c659d39e42880ae2
 # Recover only the previously interrupted pre-training phase. Never restart a
 # consumed GPU attempt; preserve old directory, zero verified actual step cost.
 test "$(cat "$prior/state")" = HOLD_EXIT_1_NO_RETRY
