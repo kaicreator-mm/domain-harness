@@ -1,0 +1,222 @@
+{
+  "schema": "dh-r55-lr05-historical-boundary/v1",
+  "status": "SCOPED_HISTORICAL_PREPARATION_ONLY",
+  "sources": {
+    "portfolio": {
+      "path": "../r53-modern-dm2/THREE_MODEL_PORTFOLIO.json",
+      "blob": "c3ce1943e9cf1cdbc996b85e4ea0226e35e5c5a4"
+    },
+    "diagnostic": {
+      "path": "./residual01-portfolio-actual-disposition.json",
+      "blob": "2a6f4d4354ad07a08d9f70b570d8a8619ffc48b8"
+    },
+    "balanced": {
+      "path": "./adapt10-balanced-disposition.json",
+      "blob": "91c03a8a0ae381cfbbcc9a6ebb28fc2773b1a7f7"
+    }
+  },
+  "diagnostic": {
+    "scope": {
+      "expressions": 48,
+      "groups": 12,
+      "claims": 360,
+      "spans": 820,
+      "substantive": 234
+    },
+    "ruleBaseline": {
+      "expressions": 48,
+      "validExpressions": null,
+      "spans": 820,
+      "spanMatched": 685,
+      "substantive": 234,
+      "substantiveMatched": 110,
+      "conflicts": 12,
+      "conflictsRetained": 4
+    },
+    "models": [
+      {
+        "id": "minicpm5-2b",
+        "architecture": "llama",
+        "metadataIdentity": {
+          "revision": "42433e90dad95123ab87729fd7011e7110629556",
+          "ggufSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+        },
+        "identityLimit": "HISTORICAL_METADATA_PIN_NOT_RUNTIME_QUALIFICATION",
+        "historicalDiagnostic": {
+          "expressions": 48,
+          "validExpressions": 48,
+          "spans": 820,
+          "spanMatched": 323,
+          "substantive": 234,
+          "substantiveMatched": 105,
+          "conflicts": 12,
+          "conflictsRetained": 0
+        },
+        "historicalGpu": {
+          "peakMiB": 2229,
+          "wallSeconds": 17.720802959011053,
+          "finalMiB": 0
+        },
+        "resourceLimit": "HISTORICAL_DIAGNOSTIC_ONLY",
+        "boundary": "NO_STANDALONE_SEMANTIC_QUALIFICATION_ON_THIS_DIAGNOSTIC",
+        "qualification": "NOT_QUALIFIED",
+        "candidateSelected": false,
+        "adoption": false,
+        "dispatch": false
+      },
+      {
+        "id": "gemma-4-12b",
+        "architecture": "gemma4_unified",
+        "metadataIdentity": {
+          "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+          "ggufSha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+        },
+        "identityLimit": "HISTORICAL_METADATA_PIN_NOT_RUNTIME_QUALIFICATION",
+        "historicalDiagnostic": {
+          "expressions": 48,
+          "validExpressions": 47,
+          "spans": 820,
+          "spanMatched": 421,
+          "substantive": 234,
+          "substantiveMatched": 50,
+          "conflicts": 12,
+          "conflictsRetained": 1
+        },
+        "historicalGpu": null,
+        "resourceLimit": "NOT_REPORTED_IN_THIS_AGGREGATE_RECEIPT",
+        "boundary": "NO_STANDALONE_SEMANTIC_QUALIFICATION_ON_THIS_DIAGNOSTIC",
+        "qualification": "NOT_QUALIFIED",
+        "candidateSelected": false,
+        "adoption": false,
+        "dispatch": false
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "architecture": "minicpm5_moe",
+        "metadataIdentity": {
+          "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+          "ggufSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+        },
+        "identityLimit": "HISTORICAL_METADATA_PIN_NOT_RUNTIME_QUALIFICATION",
+        "historicalDiagnostic": {
+          "expressions": 48,
+          "validExpressions": 48,
+          "spans": 820,
+          "spanMatched": 274,
+          "substantive": 234,
+          "substantiveMatched": 82,
+          "conflicts": 12,
+          "conflictsRetained": 0
+        },
+        "historicalGpu": {
+          "peakMiB": 9531,
+          "wallSeconds": 25.090706478993525,
+          "finalMiB": 0
+        },
+        "resourceLimit": "HISTORICAL_DIAGNOSTIC_ONLY",
+        "boundary": "NO_STANDALONE_SEMANTIC_QUALIFICATION_ON_THIS_DIAGNOSTIC",
+        "qualification": "NOT_QUALIFIED",
+        "candidateSelected": false,
+        "adoption": false,
+        "dispatch": false
+      }
+    ],
+    "limits": "Risk-enriched posthoc source-only panel, model-specific templates/tokenizers/quantization; Gemma historical missing fixed. Cached hybrid scoring not new calls or independent evidence. Train-only audit no causal attribution. Do not rank as universal model capability. No further use of scored ADAPT04 panel for prospective independent evaluation."
+  },
+  "trainControls": {
+    "majority": 171,
+    "denominator": 216,
+    "controls": [
+      {
+        "id": "block29",
+        "groupOut": {
+          "flat": 115,
+          "factor": 156,
+          "macroRecall": 0.636127355425601
+        },
+        "sourceFamilyOut": {
+          "flat": 118,
+          "factor": 145,
+          "macroRecall": 0.5753736192332684,
+          "propositionMatchRecall": 0.7407407407407407,
+          "bindingCorrect": 43,
+          "bindingTotal": 54
+        },
+        "denominator": 216,
+        "qualification": "NOT_QUALIFIED",
+        "candidateSelected": false,
+        "adoption": false,
+        "dispatch": false
+      },
+      {
+        "id": "final",
+        "groupOut": {
+          "flat": 107,
+          "factor": 154,
+          "macroRecall": 0.621832358674464
+        },
+        "sourceFamilyOut": {
+          "flat": 109,
+          "factor": 148,
+          "macroRecall": 0.6413255360623781,
+          "propositionMatchRecall": 0.8148148148148148,
+          "bindingCorrect": 41,
+          "bindingTotal": 54
+        },
+        "denominator": 216,
+        "qualification": "NOT_QUALIFIED",
+        "candidateSelected": false,
+        "adoption": false,
+        "dispatch": false
+      },
+      {
+        "id": "lightRaw",
+        "groupOut": {
+          "flat": 107,
+          "factor": 157,
+          "macroRecall": 0.5529564652371669
+        },
+        "sourceFamilyOut": {
+          "flat": 111,
+          "factor": 138,
+          "macroRecall": 0.26900584795321636,
+          "propositionMatchRecall": 0,
+          "bindingCorrect": 27,
+          "bindingTotal": 54
+        },
+        "denominator": 216,
+        "qualification": "NOT_QUALIFIED",
+        "candidateSelected": false,
+        "adoption": false,
+        "dispatch": false
+      },
+      {
+        "id": "lightContext",
+        "groupOut": {
+          "flat": 127,
+          "factor": 168,
+          "macroRecall": 0.8005198180636777
+        },
+        "sourceFamilyOut": {
+          "flat": 88,
+          "factor": 124,
+          "macroRecall": 0.24171539961013644,
+          "propositionMatchRecall": 0,
+          "bindingCorrect": 54,
+          "bindingTotal": 54
+        },
+        "denominator": 216,
+        "qualification": "NOT_QUALIFIED",
+        "candidateSelected": false,
+        "adoption": false,
+        "dispatch": false
+      }
+    ],
+    "limits": "Same author train pool; source-family-out retains claim identities. Not independent calibration. No further same-pool tuning."
+  },
+  "next": "INDEPENDENT_CALIBRATION_BLOCKED_PENDING_AUTHORIZED_TOOL_RESOLUTION",
+  "qualification": "NOT_QUALIFIED",
+  "candidateSelected": false,
+  "adoption": false,
+  "dispatch": false
+}
