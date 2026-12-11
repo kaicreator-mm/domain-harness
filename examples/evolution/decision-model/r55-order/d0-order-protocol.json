@@ -1,0 +1,18 @@
+{
+  "schema": "dh-r55-order-d0-technical/v1",
+  "sourceHead": "c342c59c39e9672747209673f70cf995edf0f738",
+  "pins": {
+    "./d0-order.mjs": "d1cbd006af7eaffc7d3f126a1ad778752786cd27a57e904453ef2d5bb64de4ba",
+    "./d0-order.test.mjs": "4b73482d51a9d5687c73cb20eead1cb7edd4438deb2d36ac852ab848185500af",
+    "./pilot-03-inputs.json": "7d7b436514212404450bb7f80b40e5146c17e22395265672bd30ea7d8f1e3e41",
+    "./pilot-03-native-check.json": "1b62b88605c79080c416900713526e1e740578a6ce7a9889b19a7f61cde7e491",
+    "./pilot-03-host-worlds.json": "4893bd4820e9de0ca2c28bb82eb5c9f128c637b7054da9803701ca89cfd22683",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa",
+    "../../../native-domain-app/data/order-policy.json": "1ed5dbd12cd9721e2f0e01ef906feab4a64ab9b72065a51eae7e2c1b99318291",
+    "../../../native-domain-app/data/order-policy-strict.json": "cb4926991ce9f3ac21b9e136159b9c83c343cf007f3d3fbb16f7528e4bcbf21b"
+  },
+  "scope": "TRAIN_CANDIDATE_ORDER_REPORT_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}
