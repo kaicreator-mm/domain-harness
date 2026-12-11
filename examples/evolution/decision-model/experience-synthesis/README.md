@@ -410,3 +410,7 @@ python3 query.py verify
 ### ADAPT10 类别均衡与跨家族命题失效
 
 [R55-35](deltas/adapt10-balanced.json)：12头固定均衡监督、上下文轻量对照与命题跨家族失效，累计49条经验、111处绑定。停止同池调参，独立校准待建设。
+
+### ADAPT10 独立源标注隔离与无标签Cal捕获
+
+[R55-36](deltas/adapt10-independent-cal.json)：两个隔离源包、Cal真实216捕获、独立标签及校准未完成。累计50条经验、114处绑定。
