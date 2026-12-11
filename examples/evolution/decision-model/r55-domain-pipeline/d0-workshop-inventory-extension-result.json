@@ -1,0 +1,48 @@
+{
+  "schema": "dh-r55-d0-evidence-extension-receipt/v1",
+  "testedHead": "f76a6c69358fb324b5cfa74dacc16807bb2581ba",
+  "jobId": "job_01M9JM2V6700QXPSSM8JXDVV18",
+  "server": "aliyun-sg",
+  "node": "24.21.0",
+  "exitCode": 0,
+  "status": "TRAIN_CANDIDATE_EVIDENCE_EXTENSION_TECHNICAL_PASS",
+  "cases": 440,
+  "negativeFixtures": 6,
+  "domains": [
+    {
+      "domain": "workshop",
+      "cases": 220,
+      "counts": {
+        "COMPLETE": 122,
+        "REJECT": 54,
+        "ASK": 12,
+        "UNKNOWN": 22,
+        "FAILED": 10
+      },
+      "details": {
+        "FEASIBLE_DRAFT": 122,
+        "NO_FEASIBLE_PLAN_REPORTED": 20,
+        "BUDGET_ADMISSION_FAILED": 10
+      }
+    },
+    {
+      "domain": "inventory",
+      "cases": 220,
+      "counts": {
+        "COMPLETE": 162,
+        "UNKNOWN": 46,
+        "REJECT": 12
+      },
+      "details": {
+        "positive": 140,
+        "zero": 22,
+        "absent": 34
+      }
+    }
+  ],
+  "newNativeCalls": 0,
+  "semanticScored": 0,
+  "modelCalls": 0,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}
