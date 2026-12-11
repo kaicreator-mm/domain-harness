@@ -1,0 +1,34 @@
+{
+  "schema": "dh-r55-d0-repair-water-evidence-extension/v1",
+  "baseHead": "41edebbcbc7500fdbe34ec0a5fe1164adaab5fa8",
+  "testedHead": "20e5f42ffb31913c4b0c7b167161320cef73fab1",
+  "job": "job_01M9JMR8EN007M71C96496F2QE",
+  "exitCode": 0,
+  "node": "24.21.0",
+  "summary": {
+    "repair": {
+      "train": 168,
+      "complete": 76,
+      "held": 12,
+      "overLimit": 12,
+      "queryEvidenceMissing": 120
+    },
+    "water": {
+      "train": 180,
+      "complete": 116,
+      "nearest": 116,
+      "directedPaths": 224
+    }
+  },
+  "negativeFixtures": 6,
+  "modelCalls": 0,
+  "newNativeCalls": 0,
+  "semanticScored": 0,
+  "qualification": "NOT_QUALIFIED",
+  "experience": [
+    "R55 gap triage: evidence extension is append-only and separate from independent semantic qualification.",
+    "Repair historical resultDigest cannot be recomputed from all raw records; retain submitted quote separately and never fabricate applicable-rule counts or rejected ceilings. Full host witness capture is still needed.",
+    "Water selected hardness, scaled L2 and directed path witnesses are reconstructed from the digest-bound synthetic host snapshot, not original returned paths or authentication. No safety or operational claims.",
+    "Preserve held cases, train-only scope and ADAPT10 tool-refused scoring boundary. No DAG advancement or integration."
+  ]
+}
