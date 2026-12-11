@@ -1,0 +1,16 @@
+{
+  "schema": "dh-r55-repair-d0-technical/v1",
+  "sourceHead": "66da260d06ac0148d5a7f23286907b5dc47794e9",
+  "pins": {
+    "./d0-handoff.mjs": "b382cd0d61b8a1bf337c67c771f3d41d69d33c58b3e33bd5ce47c2b624e301d8",
+    "./d0-handoff.test.mjs": "298c67f997ce5ea796987fa7296542d0a16c3d87610c677ec8274ce604a3d227",
+    "./pilot-03-inputs.json": "c372f9fa3ccb3e0c6c9990b2ea74bbdbfddfab771cba9e15f464e3348b5a679a",
+    "./pilot-03-native-check.json": "654d92e6ac3922141119fd89e4d831c9aa1dc9e87cdd37201b997c0153da28f8",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa"
+  },
+  "scope": "TRAIN_CANDIDATE_RECEIPT_RENDER_ONLY",
+  "dispatch": false,
+  "scoreAuthorized": false,
+  "qualification": "NOT_QUALIFIED"
+}
