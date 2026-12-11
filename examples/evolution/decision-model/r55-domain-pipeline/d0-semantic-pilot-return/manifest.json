@@ -1,0 +1,82 @@
+{
+  "outputLabel": "DH_V01110_R5_5_NONCATALOG_D0_SEMANTIC_PILOT_SOURCE_ONLY",
+  "sourceSHA256": "7ed136b9d4ff3eee057f0736d16cc5185e367128ac86c4a18898a218c9d4dc59",
+  "rulesSHA256": "1754d11ba9a143fdffbb617dd146796f1df330f0aec6d54a3f35ad513c13880a",
+  "taskSHA256": "db2bc4ca72a249cd28a40813960a3f2a2d3fbc590efdfff07fc9f9bdca12fb4c",
+  "sourceZipSHA256": "e4c9cae4835e823380be327ba36a4743357c6ccb344d2a93e278ba03353cbeb5",
+  "referenceSHA256": "7835581a19fe7d31e8e69eb53a5e11e9938a33726187546c7f749a640cc2f155",
+  "referenceBytes": 58533,
+  "files": {
+    "reference.json": {
+      "sha256": "7835581a19fe7d31e8e69eb53a5e11e9938a33726187546c7f749a640cc2f155",
+      "bytes": 58533
+    }
+  },
+  "rows": 44,
+  "pairs": 22,
+  "domains": 11,
+  "languages": {
+    "en": 22,
+    "zh": 22
+  },
+  "statusCounts": {
+    "COMPLETE": 33,
+    "REJECT": 4,
+    "UNKNOWN": 6,
+    "FAILED": 1
+  },
+  "perDomainStatusCounts": {
+    "repair": {
+      "COMPLETE": 2,
+      "REJECT": 1,
+      "UNKNOWN": 1
+    },
+    "air": {
+      "COMPLETE": 3,
+      "UNKNOWN": 1
+    },
+    "water": {
+      "COMPLETE": 4
+    },
+    "workshop": {
+      "COMPLETE": 3,
+      "FAILED": 1
+    },
+    "inventory": {
+      "COMPLETE": 3,
+      "UNKNOWN": 1
+    },
+    "order": {
+      "COMPLETE": 2,
+      "REJECT": 1,
+      "UNKNOWN": 1
+    },
+    "transport": {
+      "COMPLETE": 2,
+      "REJECT": 2
+    },
+    "education": {
+      "COMPLETE": 3,
+      "UNKNOWN": 1
+    },
+    "support": {
+      "COMPLETE": 4
+    },
+    "energy": {
+      "COMPLETE": 3,
+      "UNKNOWN": 1
+    },
+    "compliance": {
+      "COMPLETE": 4
+    }
+  },
+  "holdList": [],
+  "verdict": "ACCEPT_SCOPED_SOURCE_ONLY",
+  "sourceSplit": "train-candidate",
+  "qualification": "NOT_QUALIFIED",
+  "trainingAuthorized": false,
+  "dispatch": false,
+  "independentTestSeal": false,
+  "productionApproval": false,
+  "scopeNote": "Only this ZIP was accessed as evidence; ambient conversation context exists but no prior material was retrieved or used to annotate these fixtures. COMPLETE means read-only business evaluation completed, not business approval."
+}

@@ -1,0 +1,634 @@
+{
+  "schema": "dh-r55-d0-semantic-pilot-consumption/v1",
+  "sourceHead": "fd9ca76d567c7051781c797c9f137461a09e0808",
+  "referenceSHA256": "7835581a19fe7d31e8e69eb53a5e11e9938a33726187546c7f749a640cc2f155",
+  "manifestSHA256": "a994ea2ccd986f0dd082fe0a7edaba6ba3091f3fbe7d84b8aebecfef48b5443a",
+  "sourceSHA256": "7ed136b9d4ff3eee057f0736d16cc5185e367128ac86c4a18898a218c9d4dc59",
+  "status": "SOURCE_REFERENCE_INTEGRITY_AND_SHARED_FACT_COMPARISON_PASS",
+  "sourceVerdict": "ACCEPT_SCOPED_SOURCE_ONLY",
+  "rows": 44,
+  "pairs": 22,
+  "domains": 11,
+  "statusMatches": 44,
+  "completeRowsCompared": 33,
+  "sharedFactChecks": 165,
+  "statusCounts": {
+    "COMPLETE": 33,
+    "REJECT": 4,
+    "UNKNOWN": 6,
+    "FAILED": 1
+  },
+  "holds": 0,
+  "artifactPins": {
+    "r55-repair/d0-handoff-result.json": "51dcccee133312be7051bd56ba1014a0b93c6865c886a6203b8d8e04ba90702c",
+    "r55-air/d0-report-result.json": "136ba268a31b86686397ad532626b5ef3ab1c8ed64c4adb5ce0a148fadade257",
+    "r55-water/d0-report-result.json": "ced7d6011df599255e7dc3bf3dbe044f8e3c62e07d09cb330ebb4b386a43a121",
+    "r55-workshop/d0-plan-result.json": "06d96f7f027b24f641914561b3deafa145da1398e401065830f318a19678ec29",
+    "r55-inventory/d0-fulfillment-result.json": "0c6ba42da9b21908153d774eb85a5fc6d26c7d2d8d12510228817f640028ce51",
+    "r55-order/d0-order-result.json": "2d32e5c63dc186dab0b4de1beaf1a1a632fe80999379a73e21c7cae655c4d300",
+    "r55-transport/d0-route-result.json": "bb2525c3a485c7a200245ac1453391a4cedc7586ddeb5d9c07b4af0a04249ede",
+    "r55-education/d0-learning-result.json": "1e387e88e970e1f232f59c7ef853a24c9f8cfdc037c767d21bb03dda847bba7c",
+    "r55-support/d0-support-result.json": "b374d2f679a9a46a1390267d8ce6cb5bc97c09450ac623101233190bebd72416",
+    "r55-energy/d0-energy-result.json": "d2c6c28475bdbc202d86a507fd56ab2217493f52a07f028bdaf8c4dd2ae8397f",
+    "r55-compliance/d0-document-result.json": "3f7159f36ac8b22e5a391d26f37aeb1ad08741e804068d72975fe1310af3f2fe"
+  },
+  "rowsCompared": [
+    {
+      "sourceId": "src-34928bd85cc796065f8f",
+      "domain": "repair",
+      "caseId": "r55-repair-quote-train-0061-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "quote",
+        "ceiling",
+        "ruleId"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-eddc6617f7a0cbe9a919",
+      "domain": "repair",
+      "caseId": "r55-repair-quote-train-0061-b",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-035555d32df48ea35b01",
+      "domain": "repair",
+      "caseId": "r55-repair-quote-train-0072-a",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-3b051f971f28a30511ce",
+      "domain": "repair",
+      "caseId": "r55-repair-quote-train-0072-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "quote",
+        "ceiling",
+        "ruleId"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-1a953c9e36b00dda8d47",
+      "domain": "air",
+      "caseId": "r55-air-quality-train-0061-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "station",
+        "index",
+        "day",
+        "category",
+        "observationSource"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-43d3ec139c46df7696ba",
+      "domain": "air",
+      "caseId": "r55-air-quality-train-0061-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "station",
+        "index",
+        "day",
+        "category",
+        "observationSource"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-9241493813b2fdf52a1a",
+      "domain": "air",
+      "caseId": "r55-air-quality-train-0074-a",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-d4bb880cced8f87495d5",
+      "domain": "air",
+      "caseId": "r55-air-quality-train-0074-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "station",
+        "index",
+        "day",
+        "category",
+        "observationSource"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-8a19860c9291275be954",
+      "domain": "water",
+      "caseId": "r55-water-hardness-train-0075-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "sample",
+        "category",
+        "downstream",
+        "similar"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-50df07cee4032e7a5a3e",
+      "domain": "water",
+      "caseId": "r55-water-hardness-train-0075-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "sample",
+        "category",
+        "downstream",
+        "similar"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-ba55583399bd27ea5cf7",
+      "domain": "water",
+      "caseId": "r55-water-hardness-train-0078-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "sample",
+        "category",
+        "downstream",
+        "similar"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-6cce58814729c954600e",
+      "domain": "water",
+      "caseId": "r55-water-hardness-train-0078-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "sample",
+        "category",
+        "downstream",
+        "similar"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-3029fb07a8a07502d7d7",
+      "domain": "workshop",
+      "caseId": "r55-workshop-planning-train-0051-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "makespan",
+        "impact",
+        "feasible_schedule_constraints"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-ca0fc333fbca4e35a6aa",
+      "domain": "workshop",
+      "caseId": "r55-workshop-planning-train-0051-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "makespan",
+        "impact",
+        "feasible_schedule_constraints"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-aa797a60253df8fea65e",
+      "domain": "workshop",
+      "caseId": "r55-workshop-planning-train-0058-a",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-e61ad5be6d6fa51d51d9",
+      "domain": "workshop",
+      "caseId": "r55-workshop-planning-train-0058-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "makespan",
+        "impact",
+        "feasible_schedule_constraints"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-44ea47f95da220744740",
+      "domain": "inventory",
+      "caseId": "r55-inventory-fulfillment-train-0043-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "isbn",
+        "resource",
+        "stock",
+        "version",
+        "shortage",
+        "possiblePartial"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-e6da7582a9c068ba9184",
+      "domain": "inventory",
+      "caseId": "r55-inventory-fulfillment-train-0043-b",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-4e6b7a2699e878880d3d",
+      "domain": "inventory",
+      "caseId": "r55-inventory-fulfillment-train-0058-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "isbn",
+        "resource",
+        "stock",
+        "version",
+        "shortage",
+        "possiblePartial"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-892ab177570dcb6f4b80",
+      "domain": "inventory",
+      "caseId": "r55-inventory-fulfillment-train-0058-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "isbn",
+        "resource",
+        "stock",
+        "version",
+        "shortage",
+        "possiblePartial"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-5c92356fb12444caab08",
+      "domain": "order",
+      "caseId": "r55-commercial-order-train-0055-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "policyId",
+        "total",
+        "hypothetical"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-20848d0343ec328fe41c",
+      "domain": "order",
+      "caseId": "r55-commercial-order-train-0055-b",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-037c721d65c70bd0ee61",
+      "domain": "order",
+      "caseId": "r55-commercial-order-train-0048-a",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-60700ca252227e86080c",
+      "domain": "order",
+      "caseId": "r55-commercial-order-train-0048-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "policyId",
+        "total",
+        "hypothetical"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-02966969ff7b5c456d4f",
+      "domain": "transport",
+      "caseId": "r55-transport-logistics-train-0065-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "route",
+        "distance",
+        "arrival",
+        "capacity"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-27c88a9ae48f5bee8c0f",
+      "domain": "transport",
+      "caseId": "r55-transport-logistics-train-0065-b",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-0f82664e157ae13591b8",
+      "domain": "transport",
+      "caseId": "r55-transport-logistics-train-0078-a",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-5a8ab61191082f53849c",
+      "domain": "transport",
+      "caseId": "r55-transport-logistics-train-0078-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "route",
+        "distance",
+        "arrival",
+        "capacity"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-ac352925afb68db1b0ea",
+      "domain": "education",
+      "caseId": "r55-education-learning-train-0063-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "topic",
+        "chapter",
+        "prerequisites",
+        "missing",
+        "ready",
+        "questionId",
+        "answerCheck"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-260b017b95599bb8d147",
+      "domain": "education",
+      "caseId": "r55-education-learning-train-0063-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "topic",
+        "chapter",
+        "prerequisites",
+        "missing",
+        "ready",
+        "questionId",
+        "answerCheck"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-c066de3ceb92251fa057",
+      "domain": "education",
+      "caseId": "r55-education-learning-train-0072-a",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-bf556f4fb6fc653ca491",
+      "domain": "education",
+      "caseId": "r55-education-learning-train-0072-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "topic",
+        "chapter",
+        "prerequisites",
+        "missing",
+        "ready",
+        "questionId",
+        "answerCheck"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-0efdc1fba85e6aef1d1d",
+      "domain": "support",
+      "caseId": "r55-customer-support-train-0061-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "ticketId",
+        "state",
+        "level",
+        "article",
+        "elapsed",
+        "threshold",
+        "escalationCandidate"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-592af9ac7c960c889399",
+      "domain": "support",
+      "caseId": "r55-customer-support-train-0061-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "ticketId",
+        "state",
+        "level",
+        "article",
+        "elapsed",
+        "threshold",
+        "escalationCandidate"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-fb343ad0ef15bbdd1b4d",
+      "domain": "support",
+      "caseId": "r55-customer-support-train-0064-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "ticketId",
+        "state",
+        "level",
+        "article",
+        "elapsed",
+        "threshold",
+        "escalationCandidate"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-8003cf419e09bc3b81c5",
+      "domain": "support",
+      "caseId": "r55-customer-support-train-0064-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "ticketId",
+        "state",
+        "level",
+        "article",
+        "elapsed",
+        "threshold",
+        "escalationCandidate"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-f1045d6c5c51e577a176",
+      "domain": "energy",
+      "caseId": "r55-energy-monitoring-train-0061-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "meter",
+        "totalWh",
+        "peakWh",
+        "thresholdWh",
+        "exceedanceSlots",
+        "window"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-21fc54bdaada968f6b93",
+      "domain": "energy",
+      "caseId": "r55-energy-monitoring-train-0061-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "meter",
+        "totalWh",
+        "peakWh",
+        "thresholdWh",
+        "exceedanceSlots",
+        "window"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-ce8b2a801dd071cc99f5",
+      "domain": "energy",
+      "caseId": "r55-energy-monitoring-train-0066-a",
+      "statusMatch": true,
+      "sharedFactChecks": [],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-b662f7a22f2f8014735e",
+      "domain": "energy",
+      "caseId": "r55-energy-monitoring-train-0066-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "meter",
+        "totalWh",
+        "peakWh",
+        "thresholdWh",
+        "exceedanceSlots",
+        "window"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-a87823790160ce846baa",
+      "domain": "compliance",
+      "caseId": "r55-document-compliance-train-0063-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "documentId",
+        "revision",
+        "recordedApproval",
+        "readyForReview",
+        "requiredAttachmentPresent"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-055cd1d68b01c360bda6",
+      "domain": "compliance",
+      "caseId": "r55-document-compliance-train-0063-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "documentId",
+        "revision",
+        "recordedApproval",
+        "readyForReview",
+        "requiredAttachmentPresent"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-8dcb572ad011efac51f1",
+      "domain": "compliance",
+      "caseId": "r55-document-compliance-train-0068-a",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "documentId",
+        "revision",
+        "recordedApproval",
+        "readyForReview",
+        "requiredAttachmentPresent"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    },
+    {
+      "sourceId": "src-0b0bf6c95ba0ce523788",
+      "domain": "compliance",
+      "caseId": "r55-document-compliance-train-0068-b",
+      "statusMatch": true,
+      "sharedFactChecks": [
+        "documentId",
+        "revision",
+        "recordedApproval",
+        "readyForReview",
+        "requiredAttachmentPresent"
+      ],
+      "scope": "COMMON_TYPED_FACTS_ONLY",
+      "handoffSufficiency": "NOT_CERTIFIED"
+    }
+  ],
+  "semanticQualification": "NOT_QUALIFIED",
+  "scope": "Existing train candidate source-only review; shared typed facts and status comparison only, not a full semantic score. No model calls or dispatch. Review witness schedule need not be exact match.",
+  "reviewerAttestation": "Only this ZIP was accessed as evidence; ambient conversation context exists but no prior material was retrieved or used to annotate these fixtures. COMPLETE means read-only business evaluation completed, not business approval."
+}

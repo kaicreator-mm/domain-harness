@@ -1,0 +1,116 @@
+{
+  "schema": "dh-r55-d0-semantic-pilot-gap-observations/v1",
+  "comparison": "comparison.json",
+  "scope": "IMPLEMENTER_TRIAGE_NOT_INDEPENDENT_SEMANTIC_SCORE",
+  "observations": [
+    {
+      "domain": "repair",
+      "sourceIds": [
+        "src-eddc6617f7a0cbe9a919",
+        "src-035555d32df48ea35b01"
+      ],
+      "candidateGapClass": "HOST_EVIDENCE_CONTRACT",
+      "implementationObservation": "Retain verified applicable-rule count and over-limit operands, distinct from unverified quote approval."
+    },
+    {
+      "domain": "air",
+      "sourceIds": [
+        "src-1a953c9e36b00dda8d47",
+        "src-43d3ec139c46df7696ba",
+        "src-9241493813b2fdf52a1a"
+      ],
+      "candidateGapClass": "HOST_EVIDENCE_AND_PRESENTATION",
+      "implementationObservation": "Explain observed class boundaries; on unresolved source retain submitted source and verification failure without classifying."
+    },
+    {
+      "domain": "water",
+      "sourceIds": [
+        "src-8a19860c9291275be954",
+        "src-50df07cee4032e7a5a3e",
+        "src-ba55583399bd27ea5cf7",
+        "src-6cce58814729c954600e"
+      ],
+      "candidateGapClass": "HOST_EVIDENCE_CONTRACT",
+      "implementationObservation": "Retain selected hardness, scaled nearest distance and directed paths rather than only endpoint lists."
+    },
+    {
+      "domain": "workshop",
+      "sourceIds": [
+        "src-3029fb07a8a07502d7d7",
+        "src-ca0fc333fbca4e35a6aa",
+        "src-aa797a60253df8fea65e",
+        "src-e61ad5be6d6fa51d51d9"
+      ],
+      "candidateGapClass": "HOST_EVIDENCE_AND_PRESENTATION",
+      "implementationObservation": "Use existing timeline, surface closure context and budget shortfall; distinguish failed admission from infeasible schedule."
+    },
+    {
+      "domain": "inventory",
+      "sourceIds": [
+        "src-e6da7582a9c068ba9184",
+        "src-4e6b7a2699e878880d3d",
+        "src-892ab177570dcb6f4b80"
+      ],
+      "candidateGapClass": "HOST_EVIDENCE_CONTRACT",
+      "implementationObservation": "Retain absent stock record vs zero and verified permission regime; do not infer permission consumption from policy name."
+    },
+    {
+      "domain": "order",
+      "sourceIds": [
+        "src-20848d0343ec328fe41c",
+        "src-037c721d65c70bd0ee61"
+      ],
+      "candidateGapClass": "REQUEST_AND_POLICY_PRESENTATION",
+      "implementationObservation": "Preserve known total even when policy unknown; explicit hypothetical minimum and shortfall when rejected."
+    },
+    {
+      "domain": "transport",
+      "sourceIds": [
+        "src-02966969ff7b5c456d4f",
+        "src-27c88a9ae48f5bee8c0f",
+        "src-0f82664e157ae13591b8",
+        "src-5a8ab61191082f53849c"
+      ],
+      "candidateGapClass": "HOST_EVIDENCE_CONTRACT",
+      "implementationObservation": "Retain binding segment and compared operands, separate nominal arrival from feasible arrival, report specified route only."
+    },
+    {
+      "domain": "education",
+      "sourceIds": [
+        "src-c066de3ceb92251fa057"
+      ],
+      "candidateGapClass": "PARTIAL_VERIFIED_EVIDENCE",
+      "implementationObservation": "Preserve verified prerequisite readiness when question identity fails; no answer-key disclosure."
+    },
+    {
+      "domain": "energy",
+      "sourceIds": [
+        "src-f1045d6c5c51e577a176",
+        "src-21fc54bdaada968f6b93",
+        "src-ce8b2a801dd071cc99f5",
+        "src-b662f7a22f2f8014735e"
+      ],
+      "candidateGapClass": "HOST_EVIDENCE_CONTRACT",
+      "implementationObservation": "Retain equality slots and exact missing slot identity without imputing aggregate."
+    },
+    {
+      "domain": "compliance",
+      "sourceIds": [
+        "src-a87823790160ce846baa",
+        "src-8dcb572ad011efac51f1",
+        "src-0b0bf6c95ba0ce523788"
+      ],
+      "candidateGapClass": "PRESENTATION",
+      "implementationObservation": "Explicitly name required evidence and outstanding approval as separate next actions."
+    }
+  ],
+  "domainsWithCandidateGaps": 10,
+  "selectedRows": 30,
+  "notClaimed": [
+    "full artifact semantic pass",
+    "independent test",
+    "DM2 necessity or qualification",
+    "exhaustive gap enumeration"
+  ],
+  "next": "Preserve historical receipts; design deterministic evidence extensions and question-aware presentation first, then evaluate residual language reasoning with matched evidence. No new scoring or training authorization."
+}
