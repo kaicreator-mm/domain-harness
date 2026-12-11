@@ -73,7 +73,8 @@ export function extendWater(row,native,receipt,world){
    evidenceOrigin:'RECONSTRUCTED_FROM_BOUND_SYNTHETIC_SNAPSHOT',nativePathIdentity:'NOT_RETAINED',drinkingSafety:'NOT_ASSESSED'};
   text+=(en?' Bound observation hardness: ':' 绑定观测硬度：')+h+' '+rule.source.unit+
    (nearest?(en?'; scaled L2 distance: ':'；缩放 L2 距离：')+nearest.distance:'')+
-   (en?'; directed path witnesses: ':'；有向路径见证：')+JSON.stringify(witnesses.map(w=>w.path))+'.';
+   (en?'; directed path witnesses: ':'；有向路径见证：')+JSON.stringify(witnesses.map(w=>w.path))+
+   (en?'. Reconstructed from the bound synthetic snapshot; original native path identity not retained.':'。路径见证由绑定的模拟快照重建，未保留原生路径身份。');
  }
  return {...a,text,extension:{observation}};
 }

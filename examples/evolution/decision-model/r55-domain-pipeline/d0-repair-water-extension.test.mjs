@@ -25,7 +25,7 @@ for(const domain of ['repair','water']){
   }else{
    const o=a.extension.observation;
    assert.equal(Boolean(o),a.status==='COMPLETE');
-   if(o){assert.equal(o.drinkingSafety,'NOT_ASSESSED');if(o.nearest)counts.nearest++;counts.directedPaths+=o.directedWitnesses.length;}
+   if(o){assert.equal(o.drinkingSafety,'NOT_ASSESSED');assert(a.text.includes(row.language==='en'?'Reconstructed from the bound synthetic snapshot; original native path identity not retained.':'路径见证由绑定的模拟快照重建，未保留原生路径身份。')); if(o.nearest)counts.nearest++;counts.directedPaths+=o.directedWitnesses.length;}
   }
   return a;
  });
