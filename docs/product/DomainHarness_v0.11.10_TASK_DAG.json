@@ -30719,6 +30719,33 @@
       "dm2Terminal": 13
     },
     "productionFrontier": "UNCHANGED_HISTORICAL_FRONTIER_NO_R57_AUTHORITY",
-    "legacyPreuse": "HOLD_ON_SUCCESSOR_BYTES; HISTORICAL_EXACT_R56_ONLY"
+    "legacyPreuse": "HOLD_ON_SUCCESSOR_BYTES; HISTORICAL_EXACT_R56_ONLY",
+    "internalResearchAccounting": {
+      "status": "ACTIVE_OWNER_APPROVED_PERSONAL_RESEARCH",
+      "ownerComment": 7659578230,
+      "proposalHead": "573a37bd05c297e8b802f07d78b19fdac88216a2",
+      "priorDagBlob": "c7d6c80e62df2df76bfdb5fcfabc58b6c37515de",
+      "scope": "Future independently permitted personal synthetic research only",
+      "mandatoryHistoricalLedgerReconstruction": false,
+      "routineInternalBudgetApprovalRequired": false,
+      "financialBudgetRequired": false,
+      "preserveHistoricalKnownAndUnknownCosts": true,
+      "preserveExistingApplicableLimits": true,
+      "technicalStopConditionsRequired": true,
+      "recordActualFitStepsCallsCasesElapsedPeakAndRelease": true,
+      "singleGPUFocus": true,
+      "CPUParallel": true,
+      "releaseImmediately": true,
+      "noIdleReservation": true,
+      "noAutomaticRetry": true,
+      "noNewScheduler": true,
+      "platformRefusalsUnchanged": true,
+      "previousM04L2RefusedImplementation": "HOLD_NO_RETRY_OR_CIRCUMVENTION",
+      "operationAuthorizationGranted": false,
+      "dispatch": false,
+      "qualification": false,
+      "productionAdoption": false,
+      "precedence": "Supersedes only compulsory internal historical budget reconstruction and routine internal budget approval for separately permitted personal research. No authorization, cap reset, retry, override or alteration of existing applicable restrictions. Historical receipts/proposals and read-only guards remain evidence, not dispatch authority."
+    }
   }
 }

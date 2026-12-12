@@ -1,6 +1,8 @@
 # R5.7 active DM2 research convergence — current precedence
 
 STATUS=ACTIVE_R5_7
+
+Current internal accounting precedence: [Owner personal research clarification](DomainHarness_v0.11.10_R5_7_PERSONAL_RESEARCH_ACCOUNTING.md). No compulsory historical budget reconstruction or routine internal budget approval for independently permitted personal research. Actual resource evidence and existing applicable limits/holds retained. No dispatch or qualification change.
 OWNER=#1847/7657610518
 REVIEW=PR1874/6314691174 ACCEPT_SCOPED_DESIGN P0=0 P1=0 P2=2
 FREEZE=a2ef9b1d63b1ca79c2008038b8f2ee5acae598f9
