@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-31",
+      "version": "R5.5",
+      "topic": "ADAPT09 完整模型三态监督与轻量基线适用边界",
+      "trigger": "运行时历史见证通过，恢复已冻结的完整模型训练协议",
+      "observedEvidenceSummary": "216次完整GPU捕获、18.105秒峰值2917MiB最终0，6个头CPU训练冻结。Block29组留一90/86/90、家族91/93/91，final组92/74/92、家族93/81/93。同108条轻量组合核104/102；final双视图无总分收益。",
+      "method": "限定后继依赖入口、前后校验、一次模型加载采集不同视图及内部层，标签后置CPU固定监督，保留全部模型候选，配对比较强非LLM基线和成本。",
+      "applicability": "同一冻结合成训练池、固定全42层模型及两提示视图、固定分组评价",
+      "contraindications": "训练折不是独立泛化；轻量历史前瞻负结果未解除；不得将模型头训练等同于基础权重微调或部署资格。双视图成本不等价。",
+      "action": "在全部头冻结后建立新前瞻同信息对照和独立校准，验证适用机制，不选择冠军或回流已评分数据。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "7376a75df6ff0f3b65626d77a4d859357f894bce",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-tristate-full-disposition.json",
+          "sha256": "94f16ed646daf3c8beb5bc03addff21add330625192d3cbdd3a4e6696b6902c5"
+        },
+        {
+          "sourceHead": "7376a75df6ff0f3b65626d77a4d859357f894bce",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-tristate-actual/result.json",
+          "sha256": "5a0fd7d30a56ee9886f6051e93a14880bf47a384f6d22a8b2eec2a8f12225ec3"
+        },
+        {
+          "sourceHead": "7376a75df6ff0f3b65626d77a4d859357f894bce",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-tristate-actual/base/receipt.json",
+          "sha256": "a35a5d79cfdeaa3e4c02dafd2b52abf15eb9eccb838b62eac9e24d14223657a2"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "dependency, model depth, prompt, head, fold or domain scope changed"
+      ]
+    }
+  ]
+}

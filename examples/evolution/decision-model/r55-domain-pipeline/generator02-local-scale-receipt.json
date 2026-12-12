@@ -1,0 +1,193 @@
+{
+  "outputLabel": "DH_V01110_R5_5_GEMINI_B_GENERATOR_ENGINEERING_02",
+  "executedAtUtc": "2026-12-09T07:26:34.819Z",
+  "nodeVersion": "v24.21.0",
+  "platform": "linux-x64",
+  "seed": "r55-scale-1000-seed-20261208",
+  "groupsPerRecipe": 100,
+  "recipesCount": 10,
+  "totalGroupsActual": 1000,
+  "totalVisibleExpressionsActual": 4000,
+  "totalHoldExpressions": 306,
+  "globalUniqueVisibleIds": 4000,
+  "visibleIdCollisionCount": 0,
+  "totalUniqueQuestions": 3226,
+  "totalDuplicateQuestionClusters": 170,
+  "totalRepeatedTypedRequestClusters": 1,
+  "allContractsAndLeakageValidated": true,
+  "seedReproducibilityVerified": true,
+  "seedReproducibilitySha256": "e7ad2a62870895cde5c39174eb44b0f245b19b0d7ad6592c6281d00be86293b3",
+  "totalDurationMs": 1932.73,
+  "groupsPerSecond": 517.4,
+  "expressionsPerSecond": 2069.61,
+  "memoryUsageMb": {
+    "startRssMb": 51.93,
+    "endRssMb": 117.3,
+    "endHeapUsedMb": 29.77
+  },
+  "candidateStatus": "CANDIDATE_NOT_SEALED",
+  "qualificationStatus": "NOT_QUALIFIED",
+  "formalTrainSlotsAdded": 0,
+  "perRecipeStats": [
+    {
+      "recipeId": "catalog_role_reversal",
+      "domain": "catalog",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 0,
+      "uniqueQuestions": 292,
+      "duplicateQuestionClusters": 24,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 436.46,
+      "tierVisibleDigests": {
+        "easy": "5a4926c92d52e99b3db05b20c87c53663dee56f4204a15cdf1e7105e6808aa1c",
+        "medium": "c2ac197425a6341130b076358a2eea03ae385639faab92b1f4121b4991c169dd",
+        "hard": "283749c7b398d4af4f270e5cfb43d9e1169d7c294b43119e98e4176f2fdf0ca3"
+      }
+    },
+    {
+      "recipeId": "catalog_explicit_none_vs_caution",
+      "domain": "catalog",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 0,
+      "uniqueQuestions": 176,
+      "duplicateQuestionClusters": 52,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 268.57,
+      "tierVisibleDigests": {
+        "easy": "53b364ecb3f37608c762bdcdff73e62388702422bc4c5156d09c428ea91ca643",
+        "medium": "274416923d838afa6ec95f8728691919b22cd88abdc6e5c1fa6c6d0d29a57ed9",
+        "hard": "73988991ccae080ca3de2128cd2b50afa00de9a1ebad73af75626f3518ff6136"
+      }
+    },
+    {
+      "recipeId": "catalog_same_span_ambiguity_vs_cross_span_conflict",
+      "domain": "catalog",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 0,
+      "uniqueQuestions": 180,
+      "duplicateQuestionClusters": 48,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 202.24,
+      "tierVisibleDigests": {
+        "easy": "c052e250d8b55ddd42fae0397d599c476e9cc7878b6ce20a579873b5d0959abc",
+        "medium": "4709aabc6514660c03c3f8434bd4a4c83dbf4f8821e50a214ca4b3520a39fce4",
+        "hard": "1fbc2b756fc2dcdc5f8ea882051769a4f928078e6abbb35bc173e2fc3675b1a4"
+      }
+    },
+    {
+      "recipeId": "catalog_general_vs_specific_auth_and_scope",
+      "domain": "catalog",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 0,
+      "uniqueQuestions": 180,
+      "duplicateQuestionClusters": 44,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 235.48,
+      "tierVisibleDigests": {
+        "easy": "a1ef09c5bb673433159dfef1db7cf48e50eb6a7158d7d5696431c724ec3eac6e",
+        "medium": "6085d9ab9a783fde1f937f8db1559b40077a00e7831e00cb2475bb8f000a24a9",
+        "hard": "09bea29172af86e974037c9d4f6c63c367450dae3a984805dc76f616050b8a64"
+      }
+    },
+    {
+      "recipeId": "repair_quote_intent_and_out_of_scope_vs_readonly",
+      "domain": "repair-quote",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 102,
+      "uniqueQuestions": 398,
+      "duplicateQuestionClusters": 2,
+      "repeatedTypedRequestClusters": 1,
+      "durationMs": 129.24,
+      "tierVisibleDigests": {
+        "easy": "92901bf7abdc3936fa3f212d25a88954f8941b82de16b050eaa0050a36469198",
+        "medium": "56553c1e59a11531c31e85fac08ee3def7cebc11d3ae19a74365e88e6d058db0",
+        "hard": "fa9d43d0cfa0ba540df9c6e1c4d4f8536f9abfd4c98ad4d220f48f5590c54152"
+      }
+    },
+    {
+      "recipeId": "repair_quote_text_param_conflict_vs_aligned",
+      "domain": "repair-quote",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 0,
+      "uniqueQuestions": 400,
+      "duplicateQuestionClusters": 0,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 75.94,
+      "tierVisibleDigests": {
+        "easy": "3975cc3cbced294b25a29633b3099e5480c6fa27505608d8adeb80c615df9a7f",
+        "medium": "0cd7d1190161ff11f6e36a13efdd769f59f4e58fc1816e09a462cbd67cd4e5f6",
+        "hard": "2e7ab1de64e28ec03b5ca5eb755457fac76522abe69e3fe382f4308c71800775"
+      }
+    },
+    {
+      "recipeId": "air_quality_unsupported_advisory_or_ambiguous_vs_readonly",
+      "domain": "air-quality",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 102,
+      "uniqueQuestions": 400,
+      "duplicateQuestionClusters": 0,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 81.14,
+      "tierVisibleDigests": {
+        "easy": "358f146e7c2003a3e46a5df114505d28d85535af288f68c66ad57d4336d7487a",
+        "medium": "12d60f41d668510ad30d2005351c36824603588d1d7baf70f21aee3280b0b27f",
+        "hard": "6ac171fc26764a972a789678f348272492079c7d1e9727c221e162fa22bef754"
+      }
+    },
+    {
+      "recipeId": "air_quality_text_param_conflict_vs_aligned",
+      "domain": "air-quality",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 0,
+      "uniqueQuestions": 400,
+      "duplicateQuestionClusters": 0,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 83.9,
+      "tierVisibleDigests": {
+        "easy": "b4edf0dab3108c284283a685e02f46581bde9f806319cd1110063eecd8a6494c",
+        "medium": "85da6693c4dacab535919b2e9e0bf5c9f5d23002ad193232277a663e8db22e43",
+        "hard": "cc71425bb423dc05281da2a24bcca23ca8a9d826a7506fba55c279e1515a2fa0"
+      }
+    },
+    {
+      "recipeId": "education_unsupported_mutation_or_ambiguous_vs_readonly",
+      "domain": "education-learning",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 102,
+      "uniqueQuestions": 400,
+      "duplicateQuestionClusters": 0,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 97.46,
+      "tierVisibleDigests": {
+        "easy": "be3bf248aa624bd56feb1a40125c8b00ddcbc04155b9240c5e724f2f33bf6136",
+        "medium": "67b2926a4ada9d4f228df5e61401af1b103691100d76c81a032a5b12b73f2c43",
+        "hard": "f7f0f37e060469c486db087baabc6c5ecc1edc0afced9fb0f23295e719c5ae33"
+      }
+    },
+    {
+      "recipeId": "education_text_param_conflict_vs_aligned",
+      "domain": "education-learning",
+      "groupsGenerated": 100,
+      "visibleExpressionsGenerated": 400,
+      "holdExpressions": 0,
+      "uniqueQuestions": 400,
+      "duplicateQuestionClusters": 0,
+      "repeatedTypedRequestClusters": 0,
+      "durationMs": 106.49,
+      "tierVisibleDigests": {
+        "easy": "969557191a25359fdaff5aacbbec2e903d713270895407e1fb1b2d5ee4cdad99",
+        "medium": "0f50c2b4116d51e43c619e4c9c0fb6519037625014220844611355e29a7e97c6",
+        "hard": "37475f536098fa7af1dc9bba824f347c312a86f21b87a398fda69e7c4324daa6"
+      }
+    }
+  ]
+}

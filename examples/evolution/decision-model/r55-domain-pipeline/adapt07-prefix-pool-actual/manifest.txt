@@ -1,0 +1,16 @@
+T000
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T000.prompt
+T001
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T001.prompt
+T002
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T002.prompt
+T003
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T003.prompt
+T004
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T004.prompt
+T005
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T005.prompt
+T006
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T006.prompt
+T007
+/home/cc/.cache/domain-harness/v01110/r55-adapt06-fit-01/rendered/T007.prompt

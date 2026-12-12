@@ -1,0 +1,17 @@
+{
+  "schema": "dh-r55-support-d0-technical/v1",
+  "sourceHead": "c40522668e0c8dbae423133358bc334f65f6dae1",
+  "pins": {
+    "./d0-support.mjs": "626e2831195bbed0b4f14c6d1da9697a8d20e2176d941d5715862782b1aa02e0",
+    "./d0-support.test.mjs": "b381fe85d06d3e20d1ca1c852b8d9a171e8404f5d9a6d5734fc73e6656eeebc7",
+    "./pilot-03-inputs.json": "01ea6dcb61c3ad28de16f510e11a5e763d307d1fd73b69756872c671f1dc0f8b",
+    "./pilot-03-native-check.json": "cea6b294bf3a9bb1cfea479582815f56e300949bcad142a5a30cb675a51a63a9",
+    "./pilot-03-host-worlds.json": "b5996bf574edaf0783f14120d2ebfe81c6973cb8799247efc2917c5ad1ab6c78",
+    "../r55-domain-pipeline/portfolio-pair-disposition.json": "537ce3dd730be6896cadade97e369d3572a63b700a046c69654b842540d7fccd",
+    "../r55-domain-pipeline/pipeline.mjs": "dd5236bacd54dec92bf6b09bb1f58255129025a0881e4b80bd69131d47a97baa",
+    "../r55-wave3/wave3-native.mjs": "41bb1f36434b87aeba75762ce83799db1f3594efa023673bb392218187b290d5"
+  },
+  "scope": "TRAIN_CANDIDATE_SUPPORT_REPORT_ONLY",
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED"
+}

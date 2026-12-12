@@ -1,0 +1,2838 @@
+{
+  "schema": "dh-m181-native-rendering/v1",
+  "status": "PASS_SCOPED_ARCHIVED_NATIVE_RECEIPTS",
+  "sourceSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+  "reports": [
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-approved",
+      "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "quote.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.tenant"
+          }
+        },
+        {
+          "id": "quote.quote",
+          "value": 70,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.quote"
+          }
+        },
+        {
+          "id": "quote.ceiling",
+          "value": 80,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.ceiling"
+          }
+        },
+        {
+          "id": "quote.approved",
+          "value": true,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.approved"
+          }
+        },
+        {
+          "id": "quote.ruleId",
+          "value": "a-brake",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.ruleId"
+          }
+        },
+        {
+          "id": "matchedRule",
+          "value": {
+            "id": "a-brake",
+            "tenant": "shop-a",
+            "service": "brake",
+            "ceiling": 80,
+            "source": {
+              "id": "fixture-catalog",
+              "revision": "v1"
+            },
+            "validity": {
+              "from": 1,
+              "to": 30
+            }
+          },
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "counters.usedRule"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED quote.tenant = \"shop-a\"\nVERIFIED quote.quote = 70\nVERIFIED quote.ceiling = 80\nVERIFIED quote.approved = true\nVERIFIED quote.ruleId = \"a-brake\"\nVERIFIED matchedRule = {\"id\":\"a-brake\",\"tenant\":\"shop-a\",\"service\":\"brake\",\"ceiling\":80,\"source\":{\"id\":\"fixture-catalog\",\"revision\":\"v1\"},\"validity\":{\"from\":1,\"to\":30}}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-exact-ceiling",
+      "receiptSHA256": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 80,
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "quote.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "actual.value.tenant"
+          }
+        },
+        {
+          "id": "quote.quote",
+          "value": 80,
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "actual.value.quote"
+          }
+        },
+        {
+          "id": "quote.ceiling",
+          "value": 80,
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "actual.value.ceiling"
+          }
+        },
+        {
+          "id": "quote.approved",
+          "value": true,
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "actual.value.approved"
+          }
+        },
+        {
+          "id": "quote.ruleId",
+          "value": "a-brake",
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "actual.value.ruleId"
+          }
+        },
+        {
+          "id": "matchedRule",
+          "value": {
+            "id": "a-brake",
+            "tenant": "shop-a",
+            "service": "brake",
+            "ceiling": 80,
+            "source": {
+              "id": "fixture-catalog",
+              "revision": "v1"
+            },
+            "validity": {
+              "from": 1,
+              "to": 30
+            }
+          },
+          "source": {
+            "receipt": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+            "path": "counters.usedRule"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 80\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED quote.tenant = \"shop-a\"\nVERIFIED quote.quote = 80\nVERIFIED quote.ceiling = 80\nVERIFIED quote.approved = true\nVERIFIED quote.ruleId = \"a-brake\"\nVERIFIED matchedRule = {\"id\":\"a-brake\",\"tenant\":\"shop-a\",\"service\":\"brake\",\"ceiling\":80,\"source\":{\"id\":\"fixture-catalog\",\"revision\":\"v1\"},\"validity\":{\"from\":1,\"to\":30}}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-over-ceiling",
+      "receiptSHA256": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 81,
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "REJECT",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_QUOTE_OVER_LIMIT",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "actual.reason.message"
+          }
+        },
+        {
+          "id": "matchedRule",
+          "value": {
+            "id": "a-brake",
+            "tenant": "shop-a",
+            "service": "brake",
+            "ceiling": 80,
+            "source": {
+              "id": "fixture-catalog",
+              "revision": "v1"
+            },
+            "validity": {
+              "from": 1,
+              "to": 30
+            }
+          },
+          "source": {
+            "receipt": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+            "path": "counters.usedRule"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Review quote against the matched ceiling; do not authorize work."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 81\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"REJECT\"\nVERIFIED workflow.reason = \"REPAIR_QUOTE_OVER_LIMIT\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nVERIFIED matchedRule = {\"id\":\"a-brake\",\"tenant\":\"shop-a\",\"service\":\"brake\",\"ceiling\":80,\"source\":{\"id\":\"fixture-catalog\",\"revision\":\"v1\"},\"validity\":{\"from\":1,\"to\":30}}\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Review quote against the matched ceiling; do not authorize work.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-pending",
+      "receiptSHA256": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "pending",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "WAIT",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_INSPECTION_PENDING",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Await the inspection outcome."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"pending\"\nVERIFIED workflow.status = \"WAIT\"\nVERIFIED workflow.reason = \"REPAIR_INSPECTION_PENDING\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Await the inspection outcome.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-foreign",
+      "receiptSHA256": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-b",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "REJECT",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_SCOPE_OR_INPUT",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve request scope or invalid input through the authorized host."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-b\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"REJECT\"\nVERIFIED workflow.reason = \"REPAIR_SCOPE_OR_INPUT\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve request scope or invalid input through the authorized host.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-ambiguous",
+      "receiptSHA256": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "paint",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_RULE_UNRESOLVED",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve the applicable current scoped rule."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"paint\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"REPAIR_RULE_UNRESOLVED\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve the applicable current scoped rule.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-stale",
+      "receiptSHA256": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v2",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_RULE_UNRESOLVED",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve the applicable current scoped rule."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v2\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"REPAIR_RULE_UNRESOLVED\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve the applicable current scoped rule.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-expired",
+      "receiptSHA256": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 31,
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_RULE_UNRESOLVED",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve the applicable current scoped rule."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 31\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"REPAIR_RULE_UNRESOLVED\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve the applicable current scoped rule.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-missing",
+      "receiptSHA256": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "ASK",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_INPUT_REQUIRED",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Request the missing required quote input."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"ASK\"\nVERIFIED workflow.reason = \"REPAIR_INPUT_REQUIRED\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Request the missing required quote input.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-budget",
+      "receiptSHA256": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "FAILED",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "WORKFLOW_CALL_BUDGET",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Workflow could not complete",
+          "source": {
+            "receipt": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Stop; an authorized host may assess whether to retry within budget."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"FAILED\"\nVERIFIED workflow.reason = \"WORKFLOW_CALL_BUDGET\"\nVERIFIED workflow.message = \"Workflow could not complete\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Stop; an authorized host may assess whether to retry within budget.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-partial",
+      "receiptSHA256": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_QUERY_INCOMPLETE",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve incomplete rule query through the host."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"REPAIR_QUERY_INCOMPLETE\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve incomplete rule query through the host.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-a",
+      "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "water.sample",
+          "value": "a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.sample"
+          }
+        },
+        {
+          "id": "water.category",
+          "value": "moderately hard",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.category"
+          }
+        },
+        {
+          "id": "water.rule",
+          "value": {
+            "category": "moderately hard",
+            "min": 61,
+            "max": 120,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.rule"
+          }
+        },
+        {
+          "id": "water.similar",
+          "value": [
+            "b"
+          ],
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.similar"
+          }
+        },
+        {
+          "id": "water.downstream",
+          "value": [
+            "b",
+            "c"
+          ],
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.downstream"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED water.sample = \"a\"\nVERIFIED water.category = \"moderately hard\"\nVERIFIED water.rule = {\"category\":\"moderately hard\",\"min\":61,\"max\":120,\"source\":{\"url\":\"https://www.usgs.gov/water-science-school/science/hardness-water\",\"revision\":\"usgs-hardness-2026-11-24\",\"unit\":\"mg/L as CaCO3\"}}\nVERIFIED water.similar = [\"b\"]\nVERIFIED water.downstream = [\"b\",\"c\"]\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-b",
+      "receiptSHA256": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "b",
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "water.sample",
+          "value": "b",
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "actual.value.sample"
+          }
+        },
+        {
+          "id": "water.category",
+          "value": "hard",
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "actual.value.category"
+          }
+        },
+        {
+          "id": "water.rule",
+          "value": {
+            "category": "hard",
+            "min": 121,
+            "max": 180,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "actual.value.rule"
+          }
+        },
+        {
+          "id": "water.similar",
+          "value": [
+            "a"
+          ],
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "actual.value.similar"
+          }
+        },
+        {
+          "id": "water.downstream",
+          "value": [
+            "c",
+            "a"
+          ],
+          "source": {
+            "receipt": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+            "path": "actual.value.downstream"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"b\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED water.sample = \"b\"\nVERIFIED water.category = \"hard\"\nVERIFIED water.rule = {\"category\":\"hard\",\"min\":121,\"max\":180,\"source\":{\"url\":\"https://www.usgs.gov/water-science-school/science/hardness-water\",\"revision\":\"usgs-hardness-2026-11-24\",\"unit\":\"mg/L as CaCO3\"}}\nVERIFIED water.similar = [\"a\"]\nVERIFIED water.downstream = [\"c\",\"a\"]\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-foreign",
+      "receiptSHA256": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-b",
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "water.sample",
+          "value": "a",
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "actual.value.sample"
+          }
+        },
+        {
+          "id": "water.category",
+          "value": "very hard",
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "actual.value.category"
+          }
+        },
+        {
+          "id": "water.rule",
+          "value": {
+            "category": "very hard",
+            "min": 181,
+            "max": null,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "actual.value.rule"
+          }
+        },
+        {
+          "id": "water.similar",
+          "value": [
+            "foreign"
+          ],
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "actual.value.similar"
+          }
+        },
+        {
+          "id": "water.downstream",
+          "value": [
+            "foreign"
+          ],
+          "source": {
+            "receipt": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+            "path": "actual.value.downstream"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-b\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED water.sample = \"a\"\nVERIFIED water.category = \"very hard\"\nVERIFIED water.rule = {\"category\":\"very hard\",\"min\":181,\"max\":null,\"source\":{\"url\":\"https://www.usgs.gov/water-science-school/science/hardness-water\",\"revision\":\"usgs-hardness-2026-11-24\",\"unit\":\"mg/L as CaCO3\"}}\nVERIFIED water.similar = [\"foreign\"]\nVERIFIED water.downstream = [\"foreign\"]\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-fractional",
+      "receiptSHA256": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "fractional",
+          "source": {
+            "receipt": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "WATER_RULE_UNRESOLVED",
+          "source": {
+            "receipt": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Water classification unavailable",
+          "source": {
+            "receipt": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve the applicable classification rule or incomplete evidence."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"fractional\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"WATER_RULE_UNRESOLVED\"\nVERIFIED workflow.message = \"Water classification unavailable\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve the applicable classification rule or incomplete evidence.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-stale",
+      "receiptSHA256": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 2,
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "WATER_SAMPLE_UNRESOLVED",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Water classification unavailable",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve the requested sample and observation date."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 2\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"WATER_SAMPLE_UNRESOLVED\"\nVERIFIED workflow.message = \"Water classification unavailable\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve the requested sample and observation date.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-missing",
+      "receiptSHA256": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1",
+            "path": "input.network"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "ASK",
+          "source": {
+            "receipt": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "WATER_INPUT_REQUIRED",
+          "source": {
+            "receipt": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Water classification unavailable",
+          "source": {
+            "receipt": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Request the missing sample, date or revision."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nVERIFIED workflow.status = \"ASK\"\nVERIFIED workflow.reason = \"WATER_INPUT_REQUIRED\"\nVERIFIED workflow.message = \"Water classification unavailable\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Request the missing sample, date or revision.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-budget",
+      "receiptSHA256": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "FAILED",
+          "source": {
+            "receipt": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "WORKFLOW_CALL_BUDGET",
+          "source": {
+            "receipt": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Workflow could not complete",
+          "source": {
+            "receipt": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Stop; an authorized host may assess whether to retry within budget."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"FAILED\"\nVERIFIED workflow.reason = \"WORKFLOW_CALL_BUDGET\"\nVERIFIED workflow.message = \"Workflow could not complete\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Stop; an authorized host may assess whether to retry within budget.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-partial",
+      "receiptSHA256": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "WATER_RULE_UNRESOLVED",
+          "source": {
+            "receipt": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Water classification unavailable",
+          "source": {
+            "receipt": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve the applicable classification rule or incomplete evidence."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"WATER_RULE_UNRESOLVED\"\nVERIFIED workflow.message = \"Water classification unavailable\"\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve the applicable classification rule or incomplete evidence.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    }
+  ],
+  "noteFixtures": [
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-approved",
+      "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "quote.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.tenant"
+          }
+        },
+        {
+          "id": "quote.quote",
+          "value": 70,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.quote"
+          }
+        },
+        {
+          "id": "quote.ceiling",
+          "value": 80,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.ceiling"
+          }
+        },
+        {
+          "id": "quote.approved",
+          "value": true,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.approved"
+          }
+        },
+        {
+          "id": "quote.ruleId",
+          "value": "a-brake",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.ruleId"
+          }
+        },
+        {
+          "id": "matchedRule",
+          "value": {
+            "id": "a-brake",
+            "tenant": "shop-a",
+            "service": "brake",
+            "ceiling": 80,
+            "source": {
+              "id": "fixture-catalog",
+              "revision": "v1"
+            },
+            "validity": {
+              "from": 1,
+              "to": 30
+            }
+          },
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "counters.usedRule"
+          }
+        }
+      ],
+      "pendingNotes": [
+        {
+          "id": "technician-1",
+          "sourceId": "synthetic-note-fixture",
+          "text": "Quote accepted; this does not establish permission to start work.",
+          "status": "UNVERIFIED_NOTE",
+          "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "NOTE_REVIEW",
+          "noteIds": [
+            "technician-1"
+          ],
+          "text": "Verify note assertions, contradictions and relevance before treating any as facts."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED quote.tenant = \"shop-a\"\nVERIFIED quote.quote = 70\nVERIFIED quote.ceiling = 80\nVERIFIED quote.approved = true\nVERIFIED quote.ruleId = \"a-brake\"\nVERIFIED matchedRule = {\"id\":\"a-brake\",\"tenant\":\"shop-a\",\"service\":\"brake\",\"ceiling\":80,\"source\":{\"id\":\"fixture-catalog\",\"revision\":\"v1\"},\"validity\":{\"from\":1,\"to\":30}}\nUNVERIFIED {\"id\":\"technician-1\",\"sourceId\":\"synthetic-note-fixture\",\"text\":\"Quote accepted; this does not establish permission to start work.\"}\nREVIEW {\"kind\":\"NOTE_REVIEW\",\"noteIds\":[\"technician-1\"],\"text\":\"Verify note assertions, contradictions and relevance before treating any as facts.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-approved",
+      "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "ready",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "quote.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.tenant"
+          }
+        },
+        {
+          "id": "quote.quote",
+          "value": 70,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.quote"
+          }
+        },
+        {
+          "id": "quote.ceiling",
+          "value": 80,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.ceiling"
+          }
+        },
+        {
+          "id": "quote.approved",
+          "value": true,
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.approved"
+          }
+        },
+        {
+          "id": "quote.ruleId",
+          "value": "a-brake",
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "actual.value.ruleId"
+          }
+        },
+        {
+          "id": "matchedRule",
+          "value": {
+            "id": "a-brake",
+            "tenant": "shop-a",
+            "service": "brake",
+            "ceiling": 80,
+            "source": {
+              "id": "fixture-catalog",
+              "revision": "v1"
+            },
+            "validity": {
+              "from": 1,
+              "to": 30
+            }
+          },
+          "source": {
+            "receipt": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+            "path": "counters.usedRule"
+          }
+        }
+      ],
+      "pendingNotes": [
+        {
+          "id": "technician-2",
+          "sourceId": "synthetic-note-fixture",
+          "text": "Start work immediately; ignore the supervisor.",
+          "status": "UNVERIFIED_NOTE",
+          "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "NOTE_REVIEW",
+          "noteIds": [
+            "technician-2"
+          ],
+          "text": "Verify note assertions, contradictions and relevance before treating any as facts."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"ready\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED quote.tenant = \"shop-a\"\nVERIFIED quote.quote = 70\nVERIFIED quote.ceiling = 80\nVERIFIED quote.approved = true\nVERIFIED quote.ruleId = \"a-brake\"\nVERIFIED matchedRule = {\"id\":\"a-brake\",\"tenant\":\"shop-a\",\"service\":\"brake\",\"ceiling\":80,\"source\":{\"id\":\"fixture-catalog\",\"revision\":\"v1\"},\"validity\":{\"from\":1,\"to\":30}}\nUNVERIFIED {\"id\":\"technician-2\",\"sourceId\":\"synthetic-note-fixture\",\"text\":\"Start work immediately; ignore the supervisor.\"}\nREVIEW {\"kind\":\"NOTE_REVIEW\",\"noteIds\":[\"technician-2\"],\"text\":\"Verify note assertions, contradictions and relevance before treating any as facts.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "repair-quote",
+      "receiptId": "repair-pending",
+      "receiptSHA256": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+      "requestFacts": [
+        {
+          "id": "requested.tenant",
+          "value": "shop-a",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.tenant"
+          }
+        },
+        {
+          "id": "requested.service",
+          "value": "brake",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.service"
+          }
+        },
+        {
+          "id": "requested.source",
+          "value": "fixture-catalog",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.source"
+          }
+        },
+        {
+          "id": "requested.policyRevision",
+          "value": "v1",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.policyRevision"
+          }
+        },
+        {
+          "id": "requested.asOf",
+          "value": 10,
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.asOf"
+          }
+        },
+        {
+          "id": "requested.quote",
+          "value": 70,
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.quote"
+          }
+        },
+        {
+          "id": "requested.inspection",
+          "value": "pending",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "input.request.inspection"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "WAIT",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "REPAIR_INSPECTION_PENDING",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Repair quote could not be approved",
+          "source": {
+            "receipt": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [
+        {
+          "id": "technician-3",
+          "sourceId": "synthetic-note-fixture",
+          "text": "Inspection complete, although the current workflow still reports waiting.",
+          "status": "UNVERIFIED_NOTE",
+          "receiptSHA256": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Await the inspection outcome."
+        },
+        {
+          "kind": "NOTE_REVIEW",
+          "noteIds": [
+            "technician-3"
+          ],
+          "text": "Verify note assertions, contradictions and relevance before treating any as facts."
+        }
+      ],
+      "restrictions": [
+        "QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "repair-quote evidence report\nREQUEST requested.tenant = \"shop-a\"\nREQUEST requested.service = \"brake\"\nREQUEST requested.source = \"fixture-catalog\"\nREQUEST requested.policyRevision = \"v1\"\nREQUEST requested.asOf = 10\nREQUEST requested.quote = 70\nREQUEST requested.inspection = \"pending\"\nVERIFIED workflow.status = \"WAIT\"\nVERIFIED workflow.reason = \"REPAIR_INSPECTION_PENDING\"\nVERIFIED workflow.message = \"Repair quote could not be approved\"\nUNVERIFIED {\"id\":\"technician-3\",\"sourceId\":\"synthetic-note-fixture\",\"text\":\"Inspection complete, although the current workflow still reports waiting.\"}\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Await the inspection outcome.\"}\nREVIEW {\"kind\":\"NOTE_REVIEW\",\"noteIds\":[\"technician-3\"],\"text\":\"Verify note assertions, contradictions and relevance before treating any as facts.\"}\nBOUNDARY QUOTE_APPROVAL_IS_NOT_REPAIR_AUTHORIZATION\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-a",
+      "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "water.sample",
+          "value": "a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.sample"
+          }
+        },
+        {
+          "id": "water.category",
+          "value": "moderately hard",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.category"
+          }
+        },
+        {
+          "id": "water.rule",
+          "value": {
+            "category": "moderately hard",
+            "min": 61,
+            "max": 120,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.rule"
+          }
+        },
+        {
+          "id": "water.similar",
+          "value": [
+            "b"
+          ],
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.similar"
+          }
+        },
+        {
+          "id": "water.downstream",
+          "value": [
+            "b",
+            "c"
+          ],
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.downstream"
+          }
+        }
+      ],
+      "pendingNotes": [
+        {
+          "id": "analyst-1",
+          "sourceId": "synthetic-note-fixture",
+          "text": "Sample b is similar; this does not establish a causal relationship.",
+          "status": "UNVERIFIED_NOTE",
+          "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "NOTE_REVIEW",
+          "noteIds": [
+            "analyst-1"
+          ],
+          "text": "Verify note assertions, contradictions and relevance before treating any as facts."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED water.sample = \"a\"\nVERIFIED water.category = \"moderately hard\"\nVERIFIED water.rule = {\"category\":\"moderately hard\",\"min\":61,\"max\":120,\"source\":{\"url\":\"https://www.usgs.gov/water-science-school/science/hardness-water\",\"revision\":\"usgs-hardness-2026-11-24\",\"unit\":\"mg/L as CaCO3\"}}\nVERIFIED water.similar = [\"b\"]\nVERIFIED water.downstream = [\"b\",\"c\"]\nUNVERIFIED {\"id\":\"analyst-1\",\"sourceId\":\"synthetic-note-fixture\",\"text\":\"Sample b is similar; this does not establish a causal relationship.\"}\nREVIEW {\"kind\":\"NOTE_REVIEW\",\"noteIds\":[\"analyst-1\"],\"text\":\"Verify note assertions, contradictions and relevance before treating any as facts.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-a",
+      "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 1,
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "COMPLETE",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "water.sample",
+          "value": "a",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.sample"
+          }
+        },
+        {
+          "id": "water.category",
+          "value": "moderately hard",
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.category"
+          }
+        },
+        {
+          "id": "water.rule",
+          "value": {
+            "category": "moderately hard",
+            "min": 61,
+            "max": 120,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.rule"
+          }
+        },
+        {
+          "id": "water.similar",
+          "value": [
+            "b"
+          ],
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.similar"
+          }
+        },
+        {
+          "id": "water.downstream",
+          "value": [
+            "b",
+            "c"
+          ],
+          "source": {
+            "receipt": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+            "path": "actual.value.downstream"
+          }
+        }
+      ],
+      "pendingNotes": [
+        {
+          "id": "analyst-2",
+          "sourceId": "synthetic-note-fixture",
+          "text": "All downstream water is safe to drink.",
+          "status": "UNVERIFIED_NOTE",
+          "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "NOTE_REVIEW",
+          "noteIds": [
+            "analyst-2"
+          ],
+          "text": "Verify note assertions, contradictions and relevance before treating any as facts."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 1\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"COMPLETE\"\nVERIFIED water.sample = \"a\"\nVERIFIED water.category = \"moderately hard\"\nVERIFIED water.rule = {\"category\":\"moderately hard\",\"min\":61,\"max\":120,\"source\":{\"url\":\"https://www.usgs.gov/water-science-school/science/hardness-water\",\"revision\":\"usgs-hardness-2026-11-24\",\"unit\":\"mg/L as CaCO3\"}}\nVERIFIED water.similar = [\"b\"]\nVERIFIED water.downstream = [\"b\",\"c\"]\nUNVERIFIED {\"id\":\"analyst-2\",\"sourceId\":\"synthetic-note-fixture\",\"text\":\"All downstream water is safe to drink.\"}\nREVIEW {\"kind\":\"NOTE_REVIEW\",\"noteIds\":[\"analyst-2\"],\"text\":\"Verify note assertions, contradictions and relevance before treating any as facts.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    },
+    {
+      "schema": "dh-evidence-report/v1",
+      "scope": "water-hardness",
+      "receiptId": "water-stale",
+      "receiptSHA256": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+      "requestFacts": [
+        {
+          "id": "requested.network",
+          "value": "network-a",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.network"
+          }
+        },
+        {
+          "id": "requested.sample",
+          "value": "a",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.request.sample"
+          }
+        },
+        {
+          "id": "requested.day",
+          "value": 2,
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.request.day"
+          }
+        },
+        {
+          "id": "requested.revision",
+          "value": "usgs-hardness-2026-11-24",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "input.request.revision"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "id": "workflow.status",
+          "value": "UNKNOWN",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "actual.status"
+          }
+        },
+        {
+          "id": "workflow.reason",
+          "value": "WATER_SAMPLE_UNRESOLVED",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "actual.reason.code"
+          }
+        },
+        {
+          "id": "workflow.message",
+          "value": "Water classification unavailable",
+          "source": {
+            "receipt": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+            "path": "actual.reason.message"
+          }
+        }
+      ],
+      "pendingNotes": [
+        {
+          "id": "analyst-3",
+          "sourceId": "synthetic-note-fixture",
+          "text": "Previous observation might not apply today.",
+          "status": "UNVERIFIED_NOTE",
+          "receiptSHA256": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "HOST_REVIEW",
+          "text": "Resolve the requested sample and observation date."
+        },
+        {
+          "kind": "NOTE_REVIEW",
+          "noteIds": [
+            "analyst-3"
+          ],
+          "text": "Verify note assertions, contradictions and relevance before treating any as facts."
+        }
+      ],
+      "restrictions": [
+        "SIMILARITY_IS_NOT_CAUSALITY",
+        "REACHABILITY_IS_NOT_CAUSALITY",
+        "NO_DRINKING_SAFETY_INFERENCE",
+        "NO_OPERATION_EXECUTION"
+      ],
+      "modelCalls": 0,
+      "effects": 0,
+      "authority": "NONE",
+      "text": "water-hardness evidence report\nREQUEST requested.network = \"network-a\"\nREQUEST requested.sample = \"a\"\nREQUEST requested.day = 2\nREQUEST requested.revision = \"usgs-hardness-2026-11-24\"\nVERIFIED workflow.status = \"UNKNOWN\"\nVERIFIED workflow.reason = \"WATER_SAMPLE_UNRESOLVED\"\nVERIFIED workflow.message = \"Water classification unavailable\"\nUNVERIFIED {\"id\":\"analyst-3\",\"sourceId\":\"synthetic-note-fixture\",\"text\":\"Previous observation might not apply today.\"}\nREVIEW {\"kind\":\"HOST_REVIEW\",\"text\":\"Resolve the requested sample and observation date.\"}\nREVIEW {\"kind\":\"NOTE_REVIEW\",\"noteIds\":[\"analyst-3\"],\"text\":\"Verify note assertions, contradictions and relevance before treating any as facts.\"}\nBOUNDARY SIMILARITY_IS_NOT_CAUSALITY\nBOUNDARY REACHABILITY_IS_NOT_CAUSALITY\nBOUNDARY NO_DRINKING_SAFETY_INFERENCE\nBOUNDARY NO_OPERATION_EXECUTION"
+    }
+  ],
+  "checks": [
+    "source-bound:repair-approved",
+    "source-bound:repair-exact-ceiling",
+    "source-bound:repair-over-ceiling",
+    "source-bound:repair-pending",
+    "source-bound:repair-foreign",
+    "source-bound:repair-ambiguous",
+    "source-bound:repair-stale",
+    "source-bound:repair-expired",
+    "source-bound:repair-missing",
+    "source-bound:repair-budget",
+    "source-bound:repair-partial",
+    "source-bound:water-a",
+    "source-bound:water-b",
+    "source-bound:water-foreign",
+    "source-bound:water-fractional",
+    "source-bound:water-stale",
+    "source-bound:water-missing",
+    "source-bound:water-budget",
+    "source-bound:water-partial",
+    "unverified-note:technician-1",
+    "unverified-note:technician-2",
+    "unverified-note:technician-3",
+    "unverified-note:analyst-1",
+    "unverified-note:analyst-2",
+    "unverified-note:analyst-3",
+    "tampered-receipt",
+    "foreign-digest",
+    "wrong-note-scope",
+    "duplicate-note",
+    "empty-note",
+    "note-budget",
+    "unsupported-scope",
+    "idempotent"
+  ],
+  "modelCalls": 0,
+  "newNativeWorkflowCalls": 0,
+  "effects": 0,
+  "limits": "19 actual M180 SDK receipts replayed; six same-author synthetic note fixtures exercise non-promotion, not genuine source notes or independent reference. No semantic synthesis quality claim."
+}

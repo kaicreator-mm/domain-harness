@@ -1,0 +1,133 @@
+{
+  "schema": "dh-r55-domain-candidate-manifest/v3",
+  "outputLabel": "DH_V01110_R5_5_GEMINI_BATCH_003_FIX",
+  "batch": "BATCH-003-FIX",
+  "rectificationOf": "BATCH-003",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "assignmentPackageSha256": "78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e",
+  "domain": "catalog",
+  "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+  "candidateStatus": "CANDIDATE_NOT_SEALED",
+  "qualificationStatus": "NOT_QUALIFIED",
+  "authority": "NONE",
+  "externalEffects": 0,
+  "newCases": 0,
+  "rectifiedCases": 500,
+  "cases": 500,
+  "pairedFamilies": 250,
+  "languageCounts": {
+    "en": 250,
+    "zh": 250
+  },
+  "sourceProvenance": {
+    "sourceBatch": "BATCH-003",
+    "sourceRootManifestSHA256": "74641d99323e0a6b8e53e5e5b715eb2e8e0da17762a2e465f20edc62e324c26c",
+    "sourceDomainManifestSHA256": "f458258a8390bdc82d59581ce7c63d2398c707ed7e59eae6de0ee775ce76b4cf",
+    "sourceZipSHA256": "a097e61b1082bfbdac52e3bc1cdef0f910b75068f6cfe30c06cca4ae63b7378f",
+    "sourceReferencesSHA256": "6b5e01bd53afdc52d6c396f94c35f5e9e6d20c093d3d6b0b818976a60b24caf8",
+    "verifiedAgainstLocalSourceBytes": true
+  },
+  "changeLog": [
+    {
+      "file": "references.json",
+      "field": "effects",
+      "oldValue": "NONE",
+      "newValue": 0,
+      "casesUpdated": 500,
+      "oldSha256": "6b5e01bd53afdc52d6c396f94c35f5e9e6d20c093d3d6b0b818976a60b24caf8",
+      "newSha256": "29e96cd4afaaddf92085849bd11b7f588b25821079ac136a8eb8e7f3d23557ce",
+      "note": "Type rectification only (string 'NONE' -> JSON number 0). All other fields, case IDs, referenceStatus, authority, inputs.json, host-worlds, sidecars, and documentation preserved byte-identically."
+    }
+  ],
+  "actualTests": {
+    "compactValidateTaskAndBind": {
+      "status": "PASSED",
+      "result": {
+        "ok": true,
+        "validated": 500,
+        "bound": 500,
+        "total": 500
+      }
+    },
+    "effectsNumericZeroTypeCheck": {
+      "status": "PASSED",
+      "checkedCases": 500
+    },
+    "nonReferencesByteIdentityCheck": {
+      "status": "PASSED",
+      "preservedFiles": 9
+    },
+    "sdkSqliteFullReplay": {
+      "status": "NOT_RUN",
+      "reason": "@kaicreator/domain-harness not installed in sandbox"
+    },
+    "crossSplitCalDevIndependentIsolation": {
+      "status": "NOT_RUN",
+      "reason": "Held-out splits excluded from train-only author environment"
+    }
+  },
+  "files": [
+    {
+      "path": "capability-gaps.json",
+      "bytes": 350,
+      "sha256": "4e4ee000a0794cfb3663740c921db5076524ba155ea9b6f7bc92b34323c1d4b1",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "decision-supervision.json",
+      "bytes": 665885,
+      "sha256": "6b680fa42ff61d2a8c2584e97372304d01f2c37dbec07e8a4289bee24fdc6572",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "family-index.json",
+      "bytes": 239071,
+      "sha256": "c2728caee7338cfdabfff24ce8ce9f2a9254478fc397da18189f7ea675c5d5b7",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "generation-method.md",
+      "bytes": 249,
+      "sha256": "f466f83aa1ee75668177bff0eff1bc53a95a49e20520ea617188bedb9c818903",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "generator/common_b003.py",
+      "bytes": 20505,
+      "sha256": "cec46835fd1a53c62e70585e87cfda9c762fa90a88963ddce29bdd6ce3f2818c",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "generator/gen_b003_wave1.py",
+      "bytes": 50535,
+      "sha256": "88cd3f161d2e46efe307c3bf4010cbad9703d574e355a786a7045880e543bf6b",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "inputs.json",
+      "bytes": 564829,
+      "sha256": "055d5596f2bb5d3a24156f10ea42f1519811fdfc501a4217af33f7ff09572138",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "mechanism-register.json",
+      "bytes": 10410,
+      "sha256": "87fb104c98ce9f7772f0998183187fe1383ce2132af75fc4454201d6261f426a",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "quality-report.json",
+      "bytes": 2062,
+      "sha256": "b2dc81f2a94a52dbb68f003f5b2d4fd11d60243b655a425c0dc91bc2922a96f1",
+      "preservedByteIdentical": true
+    },
+    {
+      "path": "references.json",
+      "bytes": 455470,
+      "sha256": "29e96cd4afaaddf92085849bd11b7f588b25821079ac136a8eb8e7f3d23557ce",
+      "preservedByteIdentical": false
+    }
+  ],
+  "generatedAt": "2026-12-08T23:50:20Z"
+}

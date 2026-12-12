@@ -1,0 +1,25 @@
+{
+  "schema": "dh-r55-adapt08-frozen-prospective/v1",
+  "scope": "AUTHOR_PROSPECTIVE_FROZEN_HEAD",
+  "sourceHead": "71616dcd3991b0ed04635d8229f9e6e6595f3176",
+  "pins": {
+    "adapt08-frozen-panel.py": "e3fa6958d8545d17afeba15ff0067a80793ed60d52938d108b40a0d5946d40a7",
+    "adapt08-frozen-native.cpp": "ad431115e62ed73d1bc32a28f13679782a88c9f5d069cb10861f95531b4b06ca",
+    "adapt08-frozen-render.py": "a4e43e160b277ac9ef945d46d03dc6bab8bfe8096120b0ed0ed57149112117ee",
+    "adapt08-frozen-run.py": "33630b49b480adf307806ab32dfb043bc13584bfa3821ac69b1fdfcc6f4c1c64",
+    "adapt08-frozen-visible.json": "cf27be47fb9bb1f3e6880dff0a2410d31fedfe95999e0863621419f54f98f955",
+    "adapt08-frozen-assess.py": "0dcbcaa690493e07a25bd5487b67267d3db9aa6132ae76ad1648c35a0462b0f5"
+  },
+  "headSHA256": "a9d869246ef5e68197769144999319bcd5e09b7f119a4a9db6b9c8d8f527a92d",
+  "referenceSHA256": "990adbfbf5a8d43b8eca69415a63e7468f0ead6e77a093c20316b8a94c819f94",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "arms": [
+    "base"
+  ],
+  "rows": 96,
+  "groups": 12,
+  "fitAuthorized": false,
+  "retry": 0,
+  "referenceStagedOnGPU": false,
+  "qualification": "NOT_QUALIFIED"
+}

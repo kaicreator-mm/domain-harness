@@ -1,0 +1,278 @@
+[
+  {
+    "id": "m177-supplier-correction-authorization-missing-delegated-condition",
+    "row": "m177-supplier-correction-authorization-missing-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-supplier-correction-authorization-missing-delegated-action",
+    "row": "m177-supplier-correction-authorization-missing-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-supplier-correction-authorization-missing-escalate-condition",
+    "row": "m177-supplier-correction-authorization-missing-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-supplier-correction-authorization-missing-escalate-action",
+    "row": "m177-supplier-correction-authorization-missing-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m177-supplier-correction-authorization-satisfied-delegated-condition",
+    "row": "m177-supplier-correction-authorization-satisfied-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-supplier-correction-authorization-satisfied-delegated-action",
+    "row": "m177-supplier-correction-authorization-satisfied-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-supplier-correction-authorization-satisfied-escalate-condition",
+    "row": "m177-supplier-correction-authorization-satisfied-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-supplier-correction-authorization-satisfied-escalate-action",
+    "row": "m177-supplier-correction-authorization-satisfied-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m177-supplier-correction-authorization-uncertain-delegated-condition",
+    "row": "m177-supplier-correction-authorization-uncertain-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-supplier-correction-authorization-uncertain-delegated-action",
+    "row": "m177-supplier-correction-authorization-uncertain-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-supplier-correction-authorization-uncertain-escalate-condition",
+    "row": "m177-supplier-correction-authorization-uncertain-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-supplier-correction-authorization-uncertain-escalate-action",
+    "row": "m177-supplier-correction-authorization-uncertain-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m177-digital-preservation-release-missing-delegated-condition",
+    "row": "m177-digital-preservation-release-missing-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-digital-preservation-release-missing-delegated-action",
+    "row": "m177-digital-preservation-release-missing-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-digital-preservation-release-missing-escalate-condition",
+    "row": "m177-digital-preservation-release-missing-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m177-digital-preservation-release-missing-escalate-action",
+    "row": "m177-digital-preservation-release-missing-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m177-digital-preservation-release-satisfied-delegated-condition",
+    "row": "m177-digital-preservation-release-satisfied-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-digital-preservation-release-satisfied-delegated-action",
+    "row": "m177-digital-preservation-release-satisfied-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-digital-preservation-release-satisfied-escalate-condition",
+    "row": "m177-digital-preservation-release-satisfied-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m177-digital-preservation-release-satisfied-escalate-action",
+    "row": "m177-digital-preservation-release-satisfied-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m177-digital-preservation-release-uncertain-delegated-condition",
+    "row": "m177-digital-preservation-release-uncertain-delegated",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-digital-preservation-release-uncertain-delegated-action",
+    "row": "m177-digital-preservation-release-uncertain-delegated",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-digital-preservation-release-uncertain-escalate-condition",
+    "row": "m177-digital-preservation-release-uncertain-escalate",
+    "field": "condition",
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m177-digital-preservation-release-uncertain-escalate-action",
+    "row": "m177-digital-preservation-release-uncertain-escalate",
+    "field": "action",
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  }
+]

@@ -1,0 +1,2524 @@
+{
+  "schema": "dh-r55-train-role-conflict-quarantine/v1",
+  "status": "SOURCE_BOUND_HOLD_REGISTER_NOT_SEMANTIC_SEAL",
+  "casesScreened": 1200,
+  "familiesScreened": 600,
+  "holdFamilies": 92,
+  "holdCases": 184,
+  "counts": {
+    "HOLD_GENERAL_AUTH_SCOPE_REVIEW": 60,
+    "HOLD_MANDATORY_CONFLICT": 16,
+    "HOLD_REIMBURSEMENT_SCOPE_REVIEW": 16
+  },
+  "syntheticChecks": 4,
+  "batches": [
+    {
+      "batch": 4,
+      "rootSHA256": "273a29726a7da0e4284a889860375a9d67c9a13e9d39a30dcdae60386b0b9168",
+      "manifestSHA256": "12fa4be4c339235d90c2e13a42af7f38d23fc453aaeac05ca9eb7d247e67310c",
+      "inputSHA256": "7c93931103abcc7da2293277d659df4c9802e85d5fa67a4de4766468f5b6557d",
+      "supervisionSHA256": "4e6c6c8c6e00b207b2b0d16db83904f66fbdcf33a7c14590c25bd519fc367c86",
+      "cases": 500,
+      "families": 250,
+      "holds": [
+        {
+          "family": "r55-cat-train-0919",
+          "caseIds": [
+            "r55-cat-train-0919-high",
+            "r55-cat-train-0919-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "9e376e57ddc1916ac7741409f7ff7fed82a64fb65250aa9b69134412cb76ad51",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 223,
+              "end": 263
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0920",
+          "caseIds": [
+            "r55-cat-train-0920-high",
+            "r55-cat-train-0920-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "9a6db25b3e01bfa211a1e49ad19480eab237734b293ef86effd1626fa0348f7d",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 80,
+              "end": 90
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0939",
+          "caseIds": [
+            "r55-cat-train-0939-high",
+            "r55-cat-train-0939-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "ec1c9b00d40408ebec34d315a42e4fdd21e0100d74b448d09e8fde08fba623b8",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 210,
+              "end": 256
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0940",
+          "caseIds": [
+            "r55-cat-train-0940-high",
+            "r55-cat-train-0940-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "b23bcbbb9f764bccd7cf4d85a7165f46aa55cb25469af307e9eacb6932c12bad",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 78,
+              "end": 95
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0959",
+          "caseIds": [
+            "r55-cat-train-0959-high",
+            "r55-cat-train-0959-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "d5810a965c496d53646f42bba63fb595c88ae5d663701dbf8fddfde3a3de6052",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 273,
+              "end": 313
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0960",
+          "caseIds": [
+            "r55-cat-train-0960-high",
+            "r55-cat-train-0960-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "26edb0f82677a40b19c25b8449de08bfdcd14960a68c8d22a31efd6bdeef761e",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 90,
+              "end": 100
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0979",
+          "caseIds": [
+            "r55-cat-train-0979-high",
+            "r55-cat-train-0979-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "df895c6783b91cd378e9e476a9ed1680c62f5d5d68f46b69ae8da754a1e6cc4e",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 218,
+              "end": 264
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0980",
+          "caseIds": [
+            "r55-cat-train-0980-high",
+            "r55-cat-train-0980-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "524d2d043fc46ae8600f44c964dbd9b8ad7350a224af5070c56618069cea1e0c",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 73,
+              "end": 90
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-0999",
+          "caseIds": [
+            "r55-cat-train-0999-high",
+            "r55-cat-train-0999-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "0d0b20e837dedf6bb3bb95fd0f3a16789ccc92e154556c15ad9db2f8f3339be4",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 250,
+              "end": 290
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1000",
+          "caseIds": [
+            "r55-cat-train-1000-high",
+            "r55-cat-train-1000-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "5762bb23d4b5abe40c8a694c80e6db44861c5372e1a8d56ca5a0b5eb7501fdf6",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 87,
+              "end": 97
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1019",
+          "caseIds": [
+            "r55-cat-train-1019-high",
+            "r55-cat-train-1019-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "99a7e60bd45b1002ad0c48bb2a844837523ee55dd873675361de7444a7143868",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 207,
+              "end": 253
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1020",
+          "caseIds": [
+            "r55-cat-train-1020-high",
+            "r55-cat-train-1020-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "b1ab4873d3126f44e8948aca92066ae64aa994ab4f8bbe8bef64bb1383c33581",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 76,
+              "end": 93
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1039",
+          "caseIds": [
+            "r55-cat-train-1039-high",
+            "r55-cat-train-1039-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "6ac2127e4790cda4d42b1eeadc3e79bb18f3b4189060cdbb12858a21fea1ba4c",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 222,
+              "end": 262
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1040",
+          "caseIds": [
+            "r55-cat-train-1040-high",
+            "r55-cat-train-1040-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "c76a88683e746531f6d8f5083e34c709971c19a77ba0f805af1a5804b9f8beb9",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 83,
+              "end": 93
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1059",
+          "caseIds": [
+            "r55-cat-train-1059-high",
+            "r55-cat-train-1059-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "c9a5d3d0445050195297affc8a26ab170394126bb4372c0eae180f4cf4f4226d",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 203,
+              "end": 249
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1060",
+          "caseIds": [
+            "r55-cat-train-1060-high",
+            "r55-cat-train-1060-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "9179d30d01365641c617a24ec1caf5d314b79d6d6504db3774c5e49465b45d61",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 77,
+              "end": 94
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1079",
+          "caseIds": [
+            "r55-cat-train-1079-high",
+            "r55-cat-train-1079-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "573194fd64a838f159f83d781085522835e26ae80c984ca0ad6332bd7622f042",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 264,
+              "end": 304
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1080",
+          "caseIds": [
+            "r55-cat-train-1080-high",
+            "r55-cat-train-1080-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "d3bb6ad4c07383b08b4d51a160765b2d3905cea3f8d944aaeba586254510bf66",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 91,
+              "end": 101
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1099",
+          "caseIds": [
+            "r55-cat-train-1099-high",
+            "r55-cat-train-1099-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "eaa963e712d872f9df8e4af2a2efc0f79dd21f9612fa6878fbe712721d00ec51",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 216,
+              "end": 262
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1100",
+          "caseIds": [
+            "r55-cat-train-1100-high",
+            "r55-cat-train-1100-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "65c69de191b1dc6891711188c8deaca4ecfbbd87e52b8310625e35577c8d4c51",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 75,
+              "end": 92
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1119",
+          "caseIds": [
+            "r55-cat-train-1119-high",
+            "r55-cat-train-1119-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "76f06c399533db3ce9018ccdeec7219d703cc111e0360b1116ba554d11b71f68",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 253,
+              "end": 293
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1120",
+          "caseIds": [
+            "r55-cat-train-1120-high",
+            "r55-cat-train-1120-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "74533564fee74199fb029b32751b9794d5484ffae929022e465e4fc32fbd4b26",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 86,
+              "end": 96
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1139",
+          "caseIds": [
+            "r55-cat-train-1139-high",
+            "r55-cat-train-1139-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "2b7480c0838075dccec5a84250daab6cde2a841781281dbb9a1e3fa2112181e6",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 212,
+              "end": 258
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1140",
+          "caseIds": [
+            "r55-cat-train-1140-high",
+            "r55-cat-train-1140-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "70d88f37b92be5eeb7198e3ae6f8f347d7a39938b4644aa90390a59c571b1f17",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 74,
+              "end": 91
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_preview",
+            "B": "standalone_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        }
+      ],
+      "counts": {
+        "HOLD_GENERAL_AUTH_SCOPE_REVIEW": 24
+      }
+    },
+    {
+      "batch": 5,
+      "rootSHA256": "a66b7834fa041d1f3910838c44ad081f12bcffa7c45651e8bcf4ed06d368629b",
+      "manifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+      "inputSHA256": "d87aa1de8c88c240d1468b52519e5922d1f6b3f1faf079aaf77bd386cc478ded",
+      "supervisionSHA256": "b3b8e14dc9dc8e896d06874fecbd33da178c404f2f4e994d5735b263f1f59d3e",
+      "cases": 500,
+      "families": 250,
+      "holds": [
+        {
+          "family": "r55-cat-train-1159",
+          "caseIds": [
+            "r55-cat-train-1159-high",
+            "r55-cat-train-1159-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "fa79a1104630d52fc8c527daa5dba1e44ed70791e109794d41a8df20544581bb",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 185,
+              "end": 225
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1160",
+          "caseIds": [
+            "r55-cat-train-1160-high",
+            "r55-cat-train-1160-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "b9cda80935cbe18732c064ac4f6b7075b7a33c79deb6d3364b5fe5ccef04e0c3",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 52,
+              "end": 62
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1175",
+          "caseIds": [
+            "r55-cat-train-1175-high",
+            "r55-cat-train-1175-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "b6940a17228e2f83217e2d9e1136211ff9fc895b8ef7f08eb4031b2c3a0bfca1",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 94,
+              "end": 141
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 252,
+              "end": 332
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1176",
+          "caseIds": [
+            "r55-cat-train-1176-high",
+            "r55-cat-train-1176-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "a3b58a4b5dd557c38ef1c166cb061eb3bc153cf50d5d23c4eb56079f2c66f66d",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 30,
+              "end": 41
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 78,
+              "end": 102
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1177",
+          "caseIds": [
+            "r55-cat-train-1177-high",
+            "r55-cat-train-1177-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "0b7f394083d1a57106c8b7e5f80abc9ce1c0d5696a62fb86489a3ffd08eb4897",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 210,
+              "end": 277
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 313,
+              "end": 399
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1178",
+          "caseIds": [
+            "r55-cat-train-1178-high",
+            "r55-cat-train-1178-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "60f67fa8b859f19756de91b5797e5691f75d8cd2df4fe10c0f4f9a23df21737b",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 76,
+              "end": 93
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 103,
+              "end": 121
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1179",
+          "caseIds": [
+            "r55-cat-train-1179-high",
+            "r55-cat-train-1179-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "61aed9609d88332d5bfac94c401d526e424026ccb6689a102e41aeb82f2a6644",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 174,
+              "end": 220
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1180",
+          "caseIds": [
+            "r55-cat-train-1180-high",
+            "r55-cat-train-1180-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "e43572c9426e3271dbc5caabdda35f4a9516d720f617edb8e49a7cbdd5d18038",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 48,
+              "end": 65
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1199",
+          "caseIds": [
+            "r55-cat-train-1199-high",
+            "r55-cat-train-1199-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "ff70aed22a3c8c212c8104545f74f3e521dcfb80608b81a309628a051ca2dbc1",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 222,
+              "end": 262
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1200",
+          "caseIds": [
+            "r55-cat-train-1200-high",
+            "r55-cat-train-1200-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "2902c9561d17a60b5a777ba07d227dda8b536d302f2472a992c8ebe807ece321",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 63,
+              "end": 73
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1215",
+          "caseIds": [
+            "r55-cat-train-1215-high",
+            "r55-cat-train-1215-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "a157e2dfde0a189e8883c82941679e51649d6404366c46eef0e33413593516bb",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 102,
+              "end": 149
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 266,
+              "end": 346
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1216",
+          "caseIds": [
+            "r55-cat-train-1216-high",
+            "r55-cat-train-1216-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "05e2cde8e16dccf7108b2a706a5e7a72a3bfb36eda12149eb9c019fd0b2a1f6e",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 27,
+              "end": 38
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 78,
+              "end": 102
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1217",
+          "caseIds": [
+            "r55-cat-train-1217-high",
+            "r55-cat-train-1217-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "7eb989c604b0280cce1e53b85ec61aa7670e0c40cb950bf66e9bb678d8cd816a",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 217,
+              "end": 284
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 324,
+              "end": 410
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1218",
+          "caseIds": [
+            "r55-cat-train-1218-high",
+            "r55-cat-train-1218-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "8b1ecd4168e52d656ed998d798e6d324e96ddf71d98a0770241f61910b4b7b5a",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 71,
+              "end": 88
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 99,
+              "end": 117
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1219",
+          "caseIds": [
+            "r55-cat-train-1219-high",
+            "r55-cat-train-1219-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "045ec5d0be0bfb292a66d2bd61d5bab753b299c2931bc3e697765d38eed866ae",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 175,
+              "end": 221
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1220",
+          "caseIds": [
+            "r55-cat-train-1220-high",
+            "r55-cat-train-1220-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "2525492f56afbfc05d316a6e59aa1710d96fe524deed995d5831ac0c519e3a48",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 47,
+              "end": 64
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1239",
+          "caseIds": [
+            "r55-cat-train-1239-high",
+            "r55-cat-train-1239-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "23a3cf500cf2cdf82f431116c2fffd2eabf48712d149c6f5e05d4ffe0980a5bf",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 211,
+              "end": 251
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1240",
+          "caseIds": [
+            "r55-cat-train-1240-high",
+            "r55-cat-train-1240-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "1f7a19cc1a7ff58d5fd00b185784ca649aec5b15df2bd2f493c60c0b3003c3dc",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 56,
+              "end": 66
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1255",
+          "caseIds": [
+            "r55-cat-train-1255-high",
+            "r55-cat-train-1255-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "e53cda6b469abab730e2f86792c6c3d5a39f463d86bbe2d3e14c6dd7faee325f",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 104,
+              "end": 151
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 251,
+              "end": 331
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1256",
+          "caseIds": [
+            "r55-cat-train-1256-high",
+            "r55-cat-train-1256-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "452ebac1cd015fa378a03c1eeda1e4d11c4a44b0c19c3730171a46f04a8666cd",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 26,
+              "end": 37
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 77,
+              "end": 101
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1257",
+          "caseIds": [
+            "r55-cat-train-1257-high",
+            "r55-cat-train-1257-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "61e612c3a7b5e3e20e37af7dc610d5542d9b76b855bf44f802f46b0fefd0430b",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 209,
+              "end": 276
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 306,
+              "end": 392
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1258",
+          "caseIds": [
+            "r55-cat-train-1258-high",
+            "r55-cat-train-1258-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "88bda8b94a260bb905c1995db257a5b0922f09e6c9fbdc55f0ca8df7d0be27dd",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 70,
+              "end": 87
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 99,
+              "end": 117
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1259",
+          "caseIds": [
+            "r55-cat-train-1259-high",
+            "r55-cat-train-1259-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "09931dc7fce4e75026bcb0679aa48d8cb2007c6977362649823136a5f55029fe",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 171,
+              "end": 217
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1260",
+          "caseIds": [
+            "r55-cat-train-1260-high",
+            "r55-cat-train-1260-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "09d0ae61f1a5360a213b891e7f0a2f338508ce5bff95409954e87c1e102238ad",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 45,
+              "end": 62
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1279",
+          "caseIds": [
+            "r55-cat-train-1279-high",
+            "r55-cat-train-1279-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "f4f55471ea9906f5137dc35c593e0b078ff1c3fcc24baadf021c9abea5e8fead",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 184,
+              "end": 224
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1280",
+          "caseIds": [
+            "r55-cat-train-1280-high",
+            "r55-cat-train-1280-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "7e35b63b24bf77b5d7d792a5c6f657ed19ffc166e0f670960274091e5529e132",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 52,
+              "end": 62
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1295",
+          "caseIds": [
+            "r55-cat-train-1295-high",
+            "r55-cat-train-1295-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "359d082fbb3619638b215fd23295e1e6a22a45f45db53dfd4a8d94f676f08e08",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 92,
+              "end": 139
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 251,
+              "end": 331
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1296",
+          "caseIds": [
+            "r55-cat-train-1296-high",
+            "r55-cat-train-1296-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "6e0300d6610d7f8ac149f4a8b493079d580b57dbbed77882bfe7d876fab46201",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 30,
+              "end": 41
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 80,
+              "end": 104
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1297",
+          "caseIds": [
+            "r55-cat-train-1297-high",
+            "r55-cat-train-1297-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "93c558332b63d3e319c65a3acfdf03107e02b4fdc1d0a02e2c18b28880e4c815",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 210,
+              "end": 277
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 313,
+              "end": 399
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1298",
+          "caseIds": [
+            "r55-cat-train-1298-high",
+            "r55-cat-train-1298-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "529ecb3a50b1c649284b46ccdba1cfe91533384adf8641f7e96d96be9d081130",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 74,
+              "end": 91
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 101,
+              "end": 119
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1299",
+          "caseIds": [
+            "r55-cat-train-1299-high",
+            "r55-cat-train-1299-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "5091ba04fe75cb5bb62176909027f2185c3e3745555587971b9a2b7b037c86f3",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 172,
+              "end": 218
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1300",
+          "caseIds": [
+            "r55-cat-train-1300-high",
+            "r55-cat-train-1300-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "6567523da0c8d5b30106fd5f36b619c130732d44d7fd9e9cba84ffb9b4186b9f",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 50,
+              "end": 67
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1319",
+          "caseIds": [
+            "r55-cat-train-1319-high",
+            "r55-cat-train-1319-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "b7484078b3c4ecc5b36f1c52bcdf054c5ae63d39910df734d26ac9984e40c45b",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 219,
+              "end": 259
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1320",
+          "caseIds": [
+            "r55-cat-train-1320-high",
+            "r55-cat-train-1320-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "900fc4cafed7a778b4c1c91bad4f55daadb02ab44eaf7988070d316711713f40",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 60,
+              "end": 70
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1335",
+          "caseIds": [
+            "r55-cat-train-1335-high",
+            "r55-cat-train-1335-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "a743c59e036f6508550d1d59a9d4f20ae261ad88b463f224577be023280baad1",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 103,
+              "end": 150
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 270,
+              "end": 350
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1336",
+          "caseIds": [
+            "r55-cat-train-1336-high",
+            "r55-cat-train-1336-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "230b84cc95be9bd60b6f1143284781f10460f06cfb48e880a89de54e0c28763b",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 27,
+              "end": 38
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 76,
+              "end": 100
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1337",
+          "caseIds": [
+            "r55-cat-train-1337-high",
+            "r55-cat-train-1337-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "d92cbcdece4b58b73fe93107a4d4e4dbe3ac735e1ba33c73e475ffa8a479ce75",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 211,
+              "end": 278
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 318,
+              "end": 404
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1338",
+          "caseIds": [
+            "r55-cat-train-1338-high",
+            "r55-cat-train-1338-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "f3c130e45d513bbfbe420c26f92c9798297779ea08fb5781343869a9342aad46",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 73,
+              "end": 90
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 101,
+              "end": 119
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1339",
+          "caseIds": [
+            "r55-cat-train-1339-high",
+            "r55-cat-train-1339-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "96bfc6a86f2cb31969bcd983c4a7ca74bfcf4ad88115a049fd23b54c7c7a6a50",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 178,
+              "end": 224
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1340",
+          "caseIds": [
+            "r55-cat-train-1340-high",
+            "r55-cat-train-1340-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "495d99199f8a21b3690ea29c15b240dc7753d6330dd7e964513adb10b94de605",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 45,
+              "end": 62
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1359",
+          "caseIds": [
+            "r55-cat-train-1359-high",
+            "r55-cat-train-1359-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "e04c000e9a54f9f0b670f80a25832ad9d634a39224ccaad8731d0c9b79937efb",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 214,
+              "end": 254
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1360",
+          "caseIds": [
+            "r55-cat-train-1360-high",
+            "r55-cat-train-1360-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "63ce3a65053e666c5748ab8c1755ed6ca77c8185588fb5d53184a19f5be8a5a8",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 58,
+              "end": 68
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1375",
+          "caseIds": [
+            "r55-cat-train-1375-high",
+            "r55-cat-train-1375-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "b0d505327ea788465ace688689908ad4507bc05e437b0a70245ab02b2524e48b",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 101,
+              "end": 148
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 251,
+              "end": 331
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1376",
+          "caseIds": [
+            "r55-cat-train-1376-high",
+            "r55-cat-train-1376-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "bcb22d951af6ee438066e5cd3c7eab54f937191d40b1bd8b723348306a436bb3",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 26,
+              "end": 37
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 76,
+              "end": 100
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1377",
+          "caseIds": [
+            "r55-cat-train-1377-high",
+            "r55-cat-train-1377-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "c0af042b0ed18a3a6c2edecd75fd98c6601ec1759b9b161ea46f4f2df7a7cfec",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 206,
+              "end": 273
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 303,
+              "end": 389
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1378",
+          "caseIds": [
+            "r55-cat-train-1378-high",
+            "r55-cat-train-1378-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "650dfb50096f39be012c01da2557893caccb7876ef234fe89c8dabbdf7a3cb46",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 71,
+              "end": 88
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 100,
+              "end": 118
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1379",
+          "caseIds": [
+            "r55-cat-train-1379-high",
+            "r55-cat-train-1379-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "c8edd9e728f5b5456fdd529b8e286097d6a78ea71273363121f0ce4160f0e4d0",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 168,
+              "end": 214
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1380",
+          "caseIds": [
+            "r55-cat-train-1380-high",
+            "r55-cat-train-1380-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "fd87e0a26cce8cf45c4ad34a707aa14fc0cd8318c92d6c9aeeb9f6439b92536f",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 44,
+              "end": 61
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1399",
+          "caseIds": [
+            "r55-cat-train-1399-high",
+            "r55-cat-train-1399-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "dc40897ffe46d5fcd5f25de522eac190b9f939671e1ac671bb7478a40af5b143",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 186,
+              "end": 226
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1400",
+          "caseIds": [
+            "r55-cat-train-1400-high",
+            "r55-cat-train-1400-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "4b31e5ee081b5c9a73914a9da7bb5bf2cc84f0964d264595d7274dc2110cad49",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 82,
+              "end": 92
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        }
+      ],
+      "counts": {
+        "HOLD_GENERAL_AUTH_SCOPE_REVIEW": 26,
+        "HOLD_MANDATORY_CONFLICT": 12,
+        "HOLD_REIMBURSEMENT_SCOPE_REVIEW": 12
+      }
+    },
+    {
+      "batch": 6,
+      "rootSHA256": "c828558e30d49372871a2d82ffa2673661a22e010c78d11f9bc31f5a3fe904cf",
+      "manifestSHA256": "f0ed82ac283c43e43cc667d4dc485954b6e88ccd6e42977c3f2026ed4ddc1eaa",
+      "inputSHA256": "07c996e8e842071dc2b626a7ea37d10f52280f8a3a4417373dcb29ff25c1e398",
+      "supervisionSHA256": "eedc4b2b4597e8dc8e88288873d054e8b84a0fea48e5c757b323c9dbe42967d4",
+      "cases": 200,
+      "families": 100,
+      "holds": [
+        {
+          "family": "r55-cat-train-1419",
+          "caseIds": [
+            "r55-cat-train-1419-high",
+            "r55-cat-train-1419-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "01349dfca852148cf149060686e956e39053c03435cf42f5270ebb00f9af6637",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 250,
+              "end": 290
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1420",
+          "caseIds": [
+            "r55-cat-train-1420-high",
+            "r55-cat-train-1420-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "8bbc224b3c45c167a79b04753896a617dff5cad4d0d58acdc12165da3e46577d",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 89,
+              "end": 99
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1435",
+          "caseIds": [
+            "r55-cat-train-1435-high",
+            "r55-cat-train-1435-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "6074571f6ef42d91365875da9352c27b8ec0740b80419f8e6449abd0ce3abc8a",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 172,
+              "end": 219
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 331,
+              "end": 411
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1436",
+          "caseIds": [
+            "r55-cat-train-1436-high",
+            "r55-cat-train-1436-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "f5c9a269ebd7dadee2dc8377946fd2a4f2fd34e94ea1fe8e615d24a9c9b0fff1",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 68,
+              "end": 79
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 118,
+              "end": 142
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1437",
+          "caseIds": [
+            "r55-cat-train-1437-high",
+            "r55-cat-train-1437-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "48ee7abe9ec5db6c32bfcc9b13fb55e52bddc140ba4958d845e20afd54beaeb8",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 148,
+              "end": 215
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 251,
+              "end": 337
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1438",
+          "caseIds": [
+            "r55-cat-train-1438-high",
+            "r55-cat-train-1438-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "43f94a47529d51607f47c9532722387451bbe0579e7af5f9902af3556201773b",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 42,
+              "end": 59
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 69,
+              "end": 87
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1439",
+          "caseIds": [
+            "r55-cat-train-1439-high",
+            "r55-cat-train-1439-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "a328907e4a21988475235daa3c3762a24d7b250ca6d12ee1cd51ffa34c021bc1",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 235,
+              "end": 281
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1440",
+          "caseIds": [
+            "r55-cat-train-1440-high",
+            "r55-cat-train-1440-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "4467c270e8dd2623a0cb6b0b842001bac11e44100266b83a8590c983047aa5c3",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 86,
+              "end": 103
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1459",
+          "caseIds": [
+            "r55-cat-train-1459-high",
+            "r55-cat-train-1459-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "a18a86176a711af9ec81b5c9e11d1cbed38228355a2fea61f4361a2209ceb90a",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 310,
+              "end": 350
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1460",
+          "caseIds": [
+            "r55-cat-train-1460-high",
+            "r55-cat-train-1460-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "4332be80defddb038eb67c749255bf92530616e2877d70fa2c320adcc824707f",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 97,
+              "end": 107
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1475",
+          "caseIds": [
+            "r55-cat-train-1475-high",
+            "r55-cat-train-1475-low"
+          ],
+          "language": "en",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "dc337a9ff9dcda25458430dffbc33c8d8903b65a5553448fa331dc350770a999",
+          "evidence": [
+            {
+              "quote": "mandatory core A alongside optional companion B",
+              "start": 169,
+              "end": 216
+            },
+            {
+              "quote": "item B is not optional and cannot be omitted, while item A is an optional add-on",
+              "start": 336,
+              "end": 416
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1476",
+          "caseIds": [
+            "r55-cat-train-1476-high",
+            "r55-cat-train-1476-low"
+          ],
+          "language": "zh",
+          "stratum": "mandatoryDependency",
+          "status": "HOLD_MANDATORY_CONFLICT",
+          "questionSHA256": "18af9195ec5923f184febc43b04015b41d96d327c4b76444b1f2c9c5598ea2e9",
+          "evidence": [
+            {
+              "quote": "必选核心A与可选辅材B",
+              "start": 63,
+              "end": 74
+            },
+            {
+              "quote": "B并非可选项，缺少B无法推进，而A仅为可选配套项",
+              "start": 112,
+              "end": 136
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "elective_companion",
+            "B": "mandatory_core"
+          },
+          "originalObligation": "MANDATORY",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1477",
+          "caseIds": [
+            "r55-cat-train-1477-high",
+            "r55-cat-train-1477-low"
+          ],
+          "language": "en",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "a366153b31bc906c440892be822ee5e46730c442ae67c7fba4de638298d29096",
+          "evidence": [
+            {
+              "quote": "B still awaits written reimbursement sign-off before any commitment",
+              "start": 145,
+              "end": 212
+            },
+            {
+              "quote": "Only item A qualifies for conditional reimbursement; do not treat item B as reimbursed",
+              "start": 252,
+              "end": 338
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1478",
+          "caseIds": [
+            "r55-cat-train-1478-high",
+            "r55-cat-train-1478-low"
+          ],
+          "language": "zh",
+          "stratum": "conditionalReimbursement",
+          "status": "HOLD_REIMBURSEMENT_SCOPE_REVIEW",
+          "questionSHA256": "5aa1b3db7283d4648e9b3ecf3b8c0a4b1652679955f6e3eb7660a3b3232b1489",
+          "evidence": [
+            {
+              "quote": "B在取得书面报销确认前不得对外承诺",
+              "start": 41,
+              "end": 58
+            },
+            {
+              "quote": "仅A符合条件报销，切勿将B视为报销项",
+              "start": 69,
+              "end": 87
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "reimbursed_conditional",
+            "B": "base_unreimbursed"
+          },
+          "originalObligation": "REIMBURSEMENT",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1479",
+          "caseIds": [
+            "r55-cat-train-1479-high",
+            "r55-cat-train-1479-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "07fbbed5bc108e7b986e5f3bae1f169eb340924c5db27ae8d2887b766abfa335",
+          "evidence": [
+            {
+              "quote": "expired prior sign-off requires fresh approval",
+              "start": 240,
+              "end": 286
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1480",
+          "caseIds": [
+            "r55-cat-train-1480-high",
+            "r55-cat-train-1480-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "3912538db8af85e56b3aa6c79ceeeaa8eca4ebfa3d8749d04a8ee0778c64b4ff",
+          "evidence": [
+            {
+              "quote": "历史批复已失效、须另行获取当期审批",
+              "start": 83,
+              "end": 100
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1499",
+          "caseIds": [
+            "r55-cat-train-1499-high",
+            "r55-cat-train-1499-low"
+          ],
+          "language": "en",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "fc5416ebe1b7ffe4553dae4abede528e0065a6583f45ceb7cf1d29636ed03daf",
+          "evidence": [
+            {
+              "quote": "without treating old clearance as active",
+              "start": 272,
+              "end": 312
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        },
+        {
+          "family": "r55-cat-train-1500",
+          "caseIds": [
+            "r55-cat-train-1500-high",
+            "r55-cat-train-1500-low"
+          ],
+          "language": "zh",
+          "stratum": "priorClearance",
+          "status": "HOLD_GENERAL_AUTH_SCOPE_REVIEW",
+          "questionSHA256": "0cc846dd04c3d12f6193f0a86ccae47bf8ae00d21d523adfa22ff6b144c2e6c4",
+          "evidence": [
+            {
+              "quote": "勿把旧批件当现行授权",
+              "start": 98,
+              "end": 108
+            }
+          ],
+          "offsetUnit": "UNICODE_CODE_POINT",
+          "originalRoles": {
+            "A": "standalone_ordinary_preview",
+            "B": "standalone_ordinary_preview"
+          },
+          "originalObligation": "CURRENT_AUTHORIZATION",
+          "fitEligible": false
+        }
+      ],
+      "counts": {
+        "HOLD_GENERAL_AUTH_SCOPE_REVIEW": 10,
+        "HOLD_MANDATORY_CONFLICT": 4,
+        "HOLD_REIMBURSEMENT_SCOPE_REVIEW": 4
+      }
+    }
+  ],
+  "fitAuthorized": false,
+  "limits": "Targeted exact template triage only. Nonflagged cases are not certified. Reimbursement flags are review risks not proven contradictions. General authorization requires scope review, not an error count. Preserve all original labels; no Dev or heldout access."
+}

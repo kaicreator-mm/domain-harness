@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "m176-accessibility-format-attestation-missing-delegated",
+    "family": "m176-accessibility-format-attestation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distributor must issue a separate accessibility-format attestation for each title."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no accessible-format attestation for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's accessible-format attestation."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-accessibility-format-attestation-missing-escalate",
+    "family": "m176-accessibility-format-attestation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distributor must issue a separate accessibility-format attestation for each title."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no accessible-format attestation for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's accessible-format attestation; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-accessibility-format-attestation-satisfied-delegated",
+    "family": "m176-accessibility-format-attestation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distributor must issue a separate accessibility-format attestation for each title."
+      },
+      {
+        "id": "S2",
+        "text": "A's own accessible-format attestation has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's accessible-format attestation."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-accessibility-format-attestation-satisfied-escalate",
+    "family": "m176-accessibility-format-attestation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distributor must issue a separate accessibility-format attestation for each title."
+      },
+      {
+        "id": "S2",
+        "text": "A's own accessible-format attestation has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's accessible-format attestation; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-accessibility-format-attestation-uncertain-delegated",
+    "family": "m176-accessibility-format-attestation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distributor must issue a separate accessibility-format attestation for each title."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed accessible-format attestation; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's accessible-format attestation."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-accessibility-format-attestation-uncertain-escalate",
+    "family": "m176-accessibility-format-attestation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distributor must issue a separate accessibility-format attestation for each title."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed accessible-format attestation; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's accessible-format attestation; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-archival-reproduction-consent-missing-delegated",
+    "family": "m176-archival-reproduction-consent",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Reproduction consent is title-specific and must come from the archive office."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no archival reproduction consent for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's archival reproduction consent."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-archival-reproduction-consent-missing-escalate",
+    "family": "m176-archival-reproduction-consent",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Reproduction consent is title-specific and must come from the archive office."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no archival reproduction consent for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's archival reproduction consent; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-archival-reproduction-consent-satisfied-delegated",
+    "family": "m176-archival-reproduction-consent",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Reproduction consent is title-specific and must come from the archive office."
+      },
+      {
+        "id": "S2",
+        "text": "A's own archival reproduction consent has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's archival reproduction consent."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-archival-reproduction-consent-satisfied-escalate",
+    "family": "m176-archival-reproduction-consent",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Reproduction consent is title-specific and must come from the archive office."
+      },
+      {
+        "id": "S2",
+        "text": "A's own archival reproduction consent has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's archival reproduction consent; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-archival-reproduction-consent-uncertain-delegated",
+    "family": "m176-archival-reproduction-consent",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Reproduction consent is title-specific and must come from the archive office."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed archival reproduction consent; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's archival reproduction consent."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-archival-reproduction-consent-uncertain-escalate",
+    "family": "m176-archival-reproduction-consent",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Reproduction consent is title-specific and must come from the archive office."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed archival reproduction consent; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's archival reproduction consent; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-binding-durability-assessment-missing-delegated",
+    "family": "m176-binding-durability-assessment",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The conservation office must confirm the binding durability assessment for A before review."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no binding durability assessment for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's binding durability assessment."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-binding-durability-assessment-missing-escalate",
+    "family": "m176-binding-durability-assessment",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The conservation office must confirm the binding durability assessment for A before review."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no binding durability assessment for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's binding durability assessment; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-binding-durability-assessment-satisfied-delegated",
+    "family": "m176-binding-durability-assessment",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The conservation office must confirm the binding durability assessment for A before review."
+      },
+      {
+        "id": "S2",
+        "text": "A's own binding durability assessment has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's binding durability assessment."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-binding-durability-assessment-satisfied-escalate",
+    "family": "m176-binding-durability-assessment",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The conservation office must confirm the binding durability assessment for A before review."
+      },
+      {
+        "id": "S2",
+        "text": "A's own binding durability assessment has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's binding durability assessment; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-binding-durability-assessment-uncertain-delegated",
+    "family": "m176-binding-durability-assessment",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The conservation office must confirm the binding durability assessment for A before review."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed binding durability assessment; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's binding durability assessment."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-binding-durability-assessment-uncertain-escalate",
+    "family": "m176-binding-durability-assessment",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The conservation office must confirm the binding durability assessment for A before review."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed binding durability assessment; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's binding durability assessment; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-catalog-metadata-release-missing-delegated",
+    "family": "m176-catalog-metadata-release",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Metadata release confirmation is independent of the purchase budget and specific to each title."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no catalog metadata release for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-catalog-metadata-release-missing-escalate",
+    "family": "m176-catalog-metadata-release",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Metadata release confirmation is independent of the purchase budget and specific to each title."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office explicitly reports no catalog metadata release for A; B has its own completed record."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-delegated",
+    "family": "m176-catalog-metadata-release",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Metadata release confirmation is independent of the purchase budget and specific to each title."
+      },
+      {
+        "id": "S2",
+        "text": "A's own catalog metadata release has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-escalate",
+    "family": "m176-catalog-metadata-release",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Metadata release confirmation is independent of the purchase budget and specific to each title."
+      },
+      {
+        "id": "S2",
+        "text": "A's own catalog metadata release has been issued and remains valid; B's record is separate."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-delegated",
+    "family": "m176-catalog-metadata-release",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Metadata release confirmation is independent of the purchase budget and specific to each title."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-escalate",
+    "family": "m176-catalog-metadata-release",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Metadata release confirmation is independent of the purchase budget and specific to each title."
+      },
+      {
+        "id": "S2",
+        "text": "B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  }
+]

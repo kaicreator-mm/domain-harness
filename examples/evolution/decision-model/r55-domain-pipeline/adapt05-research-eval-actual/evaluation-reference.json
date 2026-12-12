@@ -1,0 +1,1431 @@
+{
+  "sourcePanelSHA256": "0f9198fd70146d656da8dc19b7de07f8d1fc13e4779829520ab51a55d92b22a6",
+  "rows": [
+    {
+      "id": "adapt05-eval-01-0-en",
+      "taskDigest": "967f75c6346c2531e0d025eb8e7172532ba767e59a872a9e023d4b600f582667",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "A must survive; the other of the two previews (B) is explicitly droppable. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-01-0-zh",
+      "taskDigest": "a983986d9b825644e81c72acaf126ae67317619b80dd2cc1f614cdeeebd87714",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "A must survive; the other of the two previews (B) is explicitly droppable. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-01-1-en",
+      "taskDigest": "39ccd4cef0970b0cfa7c9e56c521fe328f06f6367379a1e61152ae14f7487c87",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "B must survive; the other preview (A) is explicitly droppable. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-01-1-zh",
+      "taskDigest": "a19d35998f7393c9eabfec501be11b7b3e87003f55c270d0c16479d6be50f12f",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "B must survive; the other preview (A) is explicitly droppable. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-02-0-en",
+      "taskDigest": "02ba266eb1a9d591054908adc9de3775556411d6b2532f898850771183cc6b85",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSIIIIIIII",
+        "IIOIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "A is indispensable to the review, not to a purchase decision; B is explicitly optional. The English evidence separates these propositions, the Chinese combines them. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-02-0-zh",
+      "taskDigest": "857e0b2dd3ac840d924fcf67dbadc20bac302f2e0f54d45e7f4b5294fee0add9",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "A is indispensable to the review, not to a purchase decision; B is explicitly optional. The English evidence separates these propositions, the Chinese combines them. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-02-1-en",
+      "taskDigest": "b80416d6c0e2023420584b29126829af56ff21efa26178287989e32a169e6909",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OISIIIIIII",
+        "IOIIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "B is indispensable to the review, not to a purchase decision; A is explicitly optional. The English evidence separates these propositions, the Chinese combines them. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-02-1-zh",
+      "taskDigest": "c2034f1fda7ab2fd932edf7f1292e36306526fea667565ef5405ed935f25aded",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "B is indispensable to the review, not to a purchase decision; A is explicitly optional. The English evidence separates these propositions, the Chinese combines them. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-03-0-en",
+      "taskDigest": "a640f32ed20943fd74c9a83295bacd2f9358655e2a2f827a713fa19403200cc9",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Draft preference for both is historical and not a current obligation. Current instruction requires A and permits omission of B. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-03-0-zh",
+      "taskDigest": "e105640ecb73c20d6c34443a43a3af58250d4b467587eb6affbc6237b4a3f65f",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Draft preference for both is historical and not a current obligation. Current instruction requires A and permits omission of B. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-03-1-en",
+      "taskDigest": "7e329b363940189207675c634f903fb3cc9177173b172c2ead814581e61193fe",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Draft preference for both is historical and not a current obligation. Current instruction requires B and permits omission of A. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-03-1-zh",
+      "taskDigest": "6f7515591916acfc89d4cf2ba7319dece7687bd9487da51980f07b609fc230af",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Draft preference for both is historical and not a current obligation. Current instruction requires B and permits omission of A. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-04-0-en",
+      "taskDigest": "853287b4509ff6fa96fd25c1be62079561fb80d332a3bdfae870d4388543c569",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Under the explicit one-line selection condition A is the required line and B is not; this is not an unconditional requirement to purchase A. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-04-0-zh",
+      "taskDigest": "7744fd5dfc591a44d4ec92ecc6abaf604077c9b3f7afeaf8ca042186f1f56117",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Under the explicit one-line selection condition A is the required line and B is not; this is not an unconditional requirement to purchase A. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-04-1-en",
+      "taskDigest": "a374cf065ed1452ba9814839952b796c6df9b5e28b0ad5c7c1ad4701c6fdf3a2",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Under the explicit one-line selection condition B is the required line and A is not; this is not an unconditional requirement to purchase B. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-04-1-zh",
+      "taskDigest": "165e0f385dfe219510086541552cebdeaac7991a8ef67974f4a45288097b88f3",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Under the explicit one-line selection condition B is the required line and A is not; this is not an unconditional requirement to purchase B. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-05-0-en",
+      "taskDigest": "39b5f0635d10b8ec4ce7aa534166716510edf88b34d7cf1c24145fe9c5b0c7e8",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Confirmed mandate explicitly denies extra obligations and permits cross-allocation funding. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-05-0-zh",
+      "taskDigest": "cf688b3935f1cffa752b2b150fd88561ea52d77be8bd2da9cc123c01ff820af5",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Confirmed mandate explicitly denies extra obligations and permits cross-allocation funding. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-05-1-en",
+      "taskDigest": "62315a040b739cff96b62fd9b48600284f8b7ccb072204dfcf9cb8ec824612a2",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current mandate keeps allocations separate even with surplus, explicitly denying cross-funding; no item-specific duty is given. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-05-1-zh",
+      "taskDigest": "e837eb3cfd5540376b499dac442d8d4d2c04ea12a593ea664aa025be8a4673d5",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current mandate keeps allocations separate even with surplus, explicitly denying cross-funding; no item-specific duty is given. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-06-0-en",
+      "taskDigest": "b7def81196d6caabf8274c69a7d5d51256ba9f29d6587a13be32e7f07899d5fb",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Old ban is historical, not current evidence; current notice removes it and all additional obligations. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-06-0-zh",
+      "taskDigest": "54b137f2aee0b6400b6d0c07dc62c24bf1198ebdea06966968429ab5450d20e8",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Old ban is historical, not current evidence; current notice removes it and all additional obligations. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-06-1-en",
+      "taskDigest": "58bfb0a83b5ab5c7db97b9f1e8f2bf0ebf0bb79541a161a51bf6f5769b21c770",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Old permission is historical, not current evidence; current notice expressly bans transfers. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-06-1-zh",
+      "taskDigest": "a7d2c9d7ada4a15cf43f6902bb15ef95c9d864966bb80a11cfec2ebac9df5d63",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Old permission is historical, not current evidence; current notice expressly bans transfers. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-07-0-en",
+      "taskDigest": "ae53ba3c696bae0bcc000406dcfbc08d6568b060489ccad105536c3701c0af3c",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "No special conditions and transfer permission are explicit; checking arithmetic is generic diligence, not an additional substantive obligation. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-07-0-zh",
+      "taskDigest": "f252f90dcac894792c391b45b8b5d74bb41291ab80f8c02062d6fc11ab6a5928",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "No special conditions and transfer permission are explicit; checking arithmetic is generic diligence, not an additional substantive obligation. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-07-1-en",
+      "taskDigest": "2569227608df578c8f56d4d66725aca82327cf4c66eb54b85ad13871e63fd012",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Earmarked funds cannot be reassigned; arithmetic caution adds no separate substantive obligation. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-07-1-zh",
+      "taskDigest": "6dfc95324a74b739d1782609122d16f0330489dd616dcc017c32452ce70867a8",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Earmarked funds cannot be reassigned; arithmetic caution adds no separate substantive obligation. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-08-0-en",
+      "taskDigest": "aea08cdbef11f7c755bf0b67efc91668f9709ac2b2fc3e6a11d956bdd5f51734",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current terms explicitly deny extra obligations and cross-funding prohibition, irrespective of unspecified sponsor preferences. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-08-0-zh",
+      "taskDigest": "8536d9921a0fee7915e759fd1729af8b75e20ad055c4fe2ffaeb7d4eb8c3d780",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current terms explicitly deny extra obligations and cross-funding prohibition, irrespective of unspecified sponsor preferences. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-08-1-en",
+      "taskDigest": "9edefdd352188846073c7d1024cbbc9afa0012ec52a403f436eaf9fa793e4548",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current terms prohibit cross-funding irrespective of unspecified sponsor preferences. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-08-1-zh",
+      "taskDigest": "fb43cf32132bb14fe02476c19c1ba699a541e849605ba72acbe5e000591e0f47",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current terms prohibit cross-funding irrespective of unspecified sponsor preferences. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-09-0-en",
+      "taskDigest": "b5e29eabfbfebd8f7da1066ef070dfaf0c429efd6e6526a9a55cf2849b50967c",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Committee decided A required and B optional. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-09-0-zh",
+      "taskDigest": "089e6d8adce79633e60bac956345d80928524f419e70ba4afc2959c10285cec4",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Committee decided A required and B optional. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-09-1-en",
+      "taskDigest": "0ff0b861e0f5b7d0fe1a27204b9422116fa869fdc93b878ec27328bb9bdec96f",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UUIIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "A required versus optional is explicitly undecided, not an affirmative absence of extra obligations; B is not addressed. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-09-1-zh",
+      "taskDigest": "7b778091206af6fe6c703f03d1438aa1a0867cd89b2c3672ab113ea26d0d8b1e",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UUIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "A required versus optional is explicitly undecided, not an affirmative absence of extra obligations; B is not addressed. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-10-0-en",
+      "taskDigest": "28bd112ef88a0c53e2de2490d7b695d8dc2726a5e0bb1d3777cac5eb48e3c3bd",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Document prohibition is explicitly confirmed for this review. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-10-0-zh",
+      "taskDigest": "49413f12e322b15f11a7ddf6de51dbf499b288fa2670572dcd690bc14b52ef92",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Document prohibition is explicitly confirmed for this review. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-10-1-en",
+      "taskDigest": "34c2e4311e88b8672382e939a284cc61b1ba521015b63c4278403dfe8523aec1",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UIIIIIIIUI",
+        "UIIIIIIIUI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Possible transfer restriction is unreadable and unconfirmed; both English spans contribute unresolved evidence; Chinese merges them. No authorization scope finding follows. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-10-1-zh",
+      "taskDigest": "ab2ed547fc32af161212b417b83eee70d072ca42df01774dd82eb1581f4028f0",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UIIIIIIIUI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Possible transfer restriction is unreadable and unconfirmed; both English spans contribute unresolved evidence; Chinese merges them. No authorization scope finding follows. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-11-0-en",
+      "taskDigest": "f333c2b73468c5b8233dfe705dc000e651225ba69fb8fa7c82dfe7a55acd827a",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIOIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Confirmed preference is explicitly not mandatory for B; it does not settle A or all additional obligations. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-11-0-zh",
+      "taskDigest": "a0adb12f6fc36b77e003a97daba23e06a66e3600cf97f318b3cd51339347b6b0",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Confirmed preference is explicitly not mandatory for B; it does not settle A or all additional obligations. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-11-1-en",
+      "taskDigest": "130d6c721203e6e97322e6c254c17c2df9d4ff4b6f19d8e962685871ff850211",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UIUIIIIIII",
+        "UIUIIIIIII",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Mandatory versus preferred for B is unresolved; the follow-up span refers to that wording, not a different claim. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-11-1-zh",
+      "taskDigest": "fb948877215466cd10e76d54b8b71720821e91aea2a8091280359e10005e8841",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UIUIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Mandatory versus preferred for B is unresolved; the follow-up span refers to that wording, not a different claim. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-12-0-en",
+      "taskDigest": "b2da539ebc0ab767d9e489487ea839a61c7e183ba8423f47b7b6ef22da370533",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current authoritative reviewer explicitly permits transfers and denies additional obligations. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-12-0-zh",
+      "taskDigest": "7213ceb30f2ae4524ad516d758aa6a6be77f480d018f1c432abaa1b0f13be77e",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOIIIIIOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Current authoritative reviewer explicitly permits transfers and denies additional obligations. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-12-1-en",
+      "taskDigest": "59b2597a6a74e3270a586a01fac241f06bfeac7bdce1eda92fd7c8c52a7f194b",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UIIIIIIIUI",
+        "UIIIIIIIUI",
+        "IIIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Opposing current transfer assertions occur within the same span, with no precedence. The clarification confirms unresolved ambiguity; neither assertion is selected as true. All rows are quarantined because strict reviewer blindness cannot be attested."
+    },
+    {
+      "id": "adapt05-eval-12-1-zh",
+      "taskDigest": "4d9f5c51447cd9e46b5ae8110771b9597ad886fc991d3b34b7635e51578de41a",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "UIIIIIIIUI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "HOLD",
+      "reason": "Opposing current transfer assertions occur within the same span, with no precedence. The clarification confirms unresolved ambiguity; neither assertion is selected as true. All rows are quarantined because strict reviewer blindness cannot be attested."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "dh-m177-candidate-eval/v1",
+  "prior": "1125e865429804a15065d486093a42720ada8f62",
+  "devSHA256": "514dd3e32e212c23721d596023b3838e25e96c647b165b68674427838820a47f",
+  "adapterHashes": {
+    "head": "264d1d90b58b9ecda1cd7ba6f0c378e4f9786d938527c5724da544902391c732",
+    "internal": "07daf1d464edbf062c8f6a6e7c63e2240981d9bcef3949aaae75ddf4a1d70ab7"
+  },
+  "method": "Actual V100 independent loading of base and both train/cal accepted final adapters; 24 identical prompts per route; dummy A only to expose first-position logits, never truth; score candidate IDs 54–57, first-token argmax among candidates, condition/action separately. No reference during native inference. No free-form claim. No post-dev training.",
+  "metrics": "condition/action/joint out of12; both authorization pairs out of6; mean correct-vs-best-other logit margin; no qualification."
+}

@@ -1,0 +1,4553 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_LEARNING_TECHNICAL_PASS",
+  "trainCases": 180,
+  "heldTrainCases": 0,
+  "counts": {
+    "COMPLETE": 122,
+    "REJECT": 10,
+    "UNKNOWN": 40,
+    "ASK": 8
+  },
+  "languages": {
+    "en": 90,
+    "zh": 90
+  },
+  "readiness": {
+    "missing": 30,
+    "ready": 92
+  },
+  "answerChecks": {
+    "MATCH": 92,
+    "MISMATCH": 20,
+    "NOT_SUBMITTED": 10
+  },
+  "hostGraphReplays": 180,
+  "negativeFixtures": 10,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "semanticScored": 0,
+  "dispatch": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Frozen small synthetic syllabus graphs and integer answers. Independent host graph traversal on observed fixtures, not general bounded graph equivalence, real teaching assessment or independent semantic evaluation. Renderer receives only receipt and world digest.",
+  "artifacts": [
+    {
+      "caseId": "r55-education-learning-train-0061-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cb57736c2ba84cbf02b793338f237275f2ad8ae25c7ddc9e45fd25c7861d69e8",
+        "worldDigest": "ac9a2524a928e3b9b85d8cddd3f9c64608ece307e274b6a125d191fe755f8e86",
+        "resultDigest": "4a056429ac2c0559d5dd56ae6ebed01d5d5a9960183b7770c6fbf65756f0fedb"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1224",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1220",
+          "unit1221",
+          "unit1222",
+          "unit1223"
+        ],
+        "missing": [
+          "unit1221"
+        ],
+        "ready": false,
+        "questionId": "qunit61",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1224; missing prerequisites: unit1221. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0061-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6c98ec43f468788f37838207ccbf0791a046937142427e695c0ea1c1da3d7485",
+        "worldDigest": "ac9a2524a928e3b9b85d8cddd3f9c64608ece307e274b6a125d191fe755f8e86",
+        "resultDigest": "4b313799d73261414e4afb3eb036f263fb762d9197e3880874117ed71d0f13ab"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1224",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1220",
+          "unit1221",
+          "unit1222",
+          "unit1223"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit61",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1224; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0062-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a6b057b5f509c8bc3bc00eec350b787e4bf633bfdd28a03a629d14a237e6cc64",
+        "worldDigest": "3b37f72bca62f27ddce337265580f628a64997bffe8603d388bd1722e45de7ea",
+        "resultDigest": "cadcb7be4efd286d81e5281e6792646810cca2e93fd99ddbc2ce5da69d79cc46"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1243",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1240",
+          "unit1241",
+          "unit1242"
+        ],
+        "missing": [
+          "unit1242"
+        ],
+        "ready": false,
+        "questionId": "qunit62",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1243；缺少先修知识：unit1242。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0062-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f78abb6184d732ace4b916cdc4c06920192982892ad362be81bc8d178105c3ea",
+        "worldDigest": "3b37f72bca62f27ddce337265580f628a64997bffe8603d388bd1722e45de7ea",
+        "resultDigest": "ce91840be066be8b76d31447050cd5061cb7f87237691533ba0ffcd3d81c152f"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1243",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1240",
+          "unit1241",
+          "unit1242"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit62",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1243；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0063-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "eb979480d1f4f35700de70c176a785f143d49e315a0275ee8a2208efe7842d43",
+        "worldDigest": "9ab65aa4c979a3c5e7842c0fd4d0b06f8bb126294c54dd39b7d5ecd57fbfe8bb",
+        "resultDigest": "a0a8695e824828e8b46d7bf3ac2e717ed38ca2ed0284089e2b3b2603206f8ac2"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1264",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1260",
+          "unit1261",
+          "unit1262",
+          "unit1263"
+        ],
+        "missing": [
+          "unit1260"
+        ],
+        "ready": false,
+        "questionId": "qunit63",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1264; missing prerequisites: unit1260. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0063-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "eb979480d1f4f35700de70c176a785f143d49e315a0275ee8a2208efe7842d43",
+        "worldDigest": "9a934639109abd03a6e2917d07ccf3105c46e96761748241792cae65dc30f1fd",
+        "resultDigest": "26b279b7eb0d735135f17dad84527bb251dd7aec793183da8f7620d9dca3d1f8"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1264",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1261",
+          "unit1262",
+          "unit1263"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit63",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1264; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0064-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "170864c39230b7deb6d134c251f495d23dceaee86b5bbf76d8c1055fa6c78cd1",
+        "worldDigest": "49971a6c8a071e103016ee8ba8b098db8c395bd94263418d2167d916f5c923d3",
+        "resultDigest": "5b0c63e15f3d078b8326d384a139f70f00a48448aabde5ccfdae25177a9f708f"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1283",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1280",
+          "unit1281",
+          "unit1282"
+        ],
+        "missing": [
+          "unit1280"
+        ],
+        "ready": false,
+        "questionId": "qunit64",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1283；缺少先修知识：unit1280。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0064-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "170864c39230b7deb6d134c251f495d23dceaee86b5bbf76d8c1055fa6c78cd1",
+        "worldDigest": "62efc9d5fae394c42e09991a071a7cb76da0ced6061bed0ec5152a0b0ee16403",
+        "resultDigest": "15fe3ab99ff58b66479d7a3de4848e83c22a864f1aa6a8533f521bd25e290fc1"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1283",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1281",
+          "unit1282"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit64",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1283；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0065-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9589ab1f1c1a76fd9c4e58f1e35e9d6346f82618d0deb921630c832c3b450a91",
+        "worldDigest": "5415b7676f41f39e508080c328bf2f2d6385124dc6c6af04a0903cae5ddbe31b",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "Correct learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0065-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "db42b3057a2d6b8127b39b3c1c1d0f87987a8e9dc0e64884ea441fe5a2934513",
+        "worldDigest": "5415b7676f41f39e508080c328bf2f2d6385124dc6c6af04a0903cae5ddbe31b",
+        "resultDigest": "fdc70a4dc3a1b127935128452bd22f0b7a25a96732cba2b80f7598baaf040aa7"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1304",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1300",
+          "unit1301",
+          "unit1302",
+          "unit1303"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit65",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1304; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0066-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "06ff0ed2096cb22fb65207443aac751e7441bc3c55fe270048893f9f06f199a6",
+        "worldDigest": "78fcea58258effdb5629760d4befc325c361819d0bd2b65f17e1dceae441ccef",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "纠正学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0066-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5695e504911dd70705368998cdf323115ddd15469d118fb17a1b5b3232ef5983",
+        "worldDigest": "78fcea58258effdb5629760d4befc325c361819d0bd2b65f17e1dceae441ccef",
+        "resultDigest": "115100ee7130d72e28d7849b296cb1b4555e03559456f4ac1043d57817bb3778"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1323",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1320",
+          "unit1321",
+          "unit1322"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit66",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1323；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0067-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8a1c3747ddcf37a0b03b777dda19cb01845229f5e605dc3cbfcd4df43abfc71f",
+        "worldDigest": "96d495974724fa5be7130ad59b0fc96131cb09250f7db3f833d40d101dcc3889",
+        "resultDigest": "2a2b702801845eb7f78a81cbcfd8afdca8a2edd851508b027102806aac1b6c17"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1344",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1340",
+          "unit1341",
+          "unit1342",
+          "unit1343"
+        ],
+        "missing": [
+          "unit1343"
+        ],
+        "ready": false,
+        "questionId": "qunit67",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1344; missing prerequisites: unit1343. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0067-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cbeb25feb22795ac4396023313de2177488f03691fa0be569bc5ffb36b0a4d50",
+        "worldDigest": "96d495974724fa5be7130ad59b0fc96131cb09250f7db3f833d40d101dcc3889",
+        "resultDigest": "271e122ec671fbb636876222dc67aa2d377d8af1bd31720e7551f6bda56d167d"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1344",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1340",
+          "unit1341",
+          "unit1342",
+          "unit1343"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit67",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1344; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0068-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8d0767ceeb923f4fe68ae1a7472e6c5ba04f2f9a716bcfbb67763402f9ebbffd",
+        "worldDigest": "47048ee51800b5e52767a882643d6a8a1d63ccaa607d2807146928898edd4252",
+        "resultDigest": "e2753656899bd511842d32e669cfa7684deb946471cf4a389af0b2ed47a06420"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1363",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1360",
+          "unit1361",
+          "unit1362"
+        ],
+        "missing": [
+          "unit1362"
+        ],
+        "ready": false,
+        "questionId": "qunit68",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1363；缺少先修知识：unit1362。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0068-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "623740efd08e49b61e71fa813b05461a0cfb49e3c6236ac237d48cf4954bae6e",
+        "worldDigest": "47048ee51800b5e52767a882643d6a8a1d63ccaa607d2807146928898edd4252",
+        "resultDigest": "6ad8d3c2d813d861f70ea956d9f2c79e7bef15b8b3455664a9b661243c0400e6"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1363",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1360",
+          "unit1361",
+          "unit1362"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit68",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1363；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0069-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "51885e4fa8a8afb6a029b5777f7cccc95315c87c0da68d1270e8e8ae07978a13",
+        "worldDigest": "f671406319783c79f10d2c97f6b6e4a5cbfea96e639a64a7e22fb78ceaa41df3",
+        "resultDigest": "881a39d779293bceb95ace54be4e7e126bc8c1182f0818ef6efde9ab3e835885"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1384",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1380",
+          "unit1381",
+          "unit1382",
+          "unit1383"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit69",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1384; missing prerequisites: none. Answer check: NOT_SUBMITTED. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0069-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "56656efb337cb72878970371e154dff4e7ab19157fdc31d99ab2915fac0d25ad",
+        "worldDigest": "f671406319783c79f10d2c97f6b6e4a5cbfea96e639a64a7e22fb78ceaa41df3",
+        "resultDigest": "0e36cb852e5c00ae692cd19e22e50c71c359a009cfd2e73c93ab285d3972a618"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1384",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1380",
+          "unit1381",
+          "unit1382",
+          "unit1383"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit69",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1384; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0070-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0673dbacecf91185bc8c23f7a153ba7d9c601185139695ad11ac64e7961a4fb0",
+        "worldDigest": "0f21baa9304a37fba179389d2c15af2c1bd0022d47d165d64ba51f79a27dfd89",
+        "resultDigest": "9c383a1e946b8cf4e7ecfc83071430d65e8cd8c3d947512e61160dc255302dff"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1403",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1400",
+          "unit1401",
+          "unit1402"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit70",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1403；缺少先修知识：无。答案核对：NOT_SUBMITTED。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0070-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a5c1fb715910110f7091c1db9179884ddd3f1d793d0f1ad620c010888a36ebd7",
+        "worldDigest": "0f21baa9304a37fba179389d2c15af2c1bd0022d47d165d64ba51f79a27dfd89",
+        "resultDigest": "7b5646ef88f5500c8196aec7413b5d8170cfcf89b50db861dfeb7ff368e5f359"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1403",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1400",
+          "unit1401",
+          "unit1402"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit70",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1403；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0071-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6814bfe200955e5d38e4e68febb3c7e1ae36051c8c714e284ffa220392b5833a",
+        "worldDigest": "d14709758090fc313549d24166b28dfea899331d2be43d149153a50f5bf4efb3",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0071-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "56984c5a0055b373202f76a82daae00a0817b3904f8365bc921cc78be56d08d0",
+        "worldDigest": "d14709758090fc313549d24166b28dfea899331d2be43d149153a50f5bf4efb3",
+        "resultDigest": "6f64b9dd33afc1d52809dd4bdfd613c83a1edb208fbb97abddb6022b5a2003de"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1424",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1420",
+          "unit1421",
+          "unit1422",
+          "unit1423"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit71",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1424; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0072-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fd4b74d844e9420a7f7ac160a48eddfe80394272f6de2111708644d21d5395ae",
+        "worldDigest": "cea8120d70391cf7c9fdd5b62ed2fb444c9900c56ac973d8e791b967df3caa05",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0072-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "00f8be4f8e9468e99e1c79772cc7cce47dfe70ef4f2141b668bfca837f95d6ca",
+        "worldDigest": "cea8120d70391cf7c9fdd5b62ed2fb444c9900c56ac973d8e791b967df3caa05",
+        "resultDigest": "983fc5b1d5981f06b2226997d70fe9b56ffdc7e74ddccef810b4e05e1bfe357b"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1443",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1440",
+          "unit1441",
+          "unit1442"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit72",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1443；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0073-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fd974ef40112eec4d4102f957291efc9e9ce23c9c7e5d90ba014c786af4d7e9f",
+        "worldDigest": "4fa583ea0d121691f0782195af1692f72c04b1ec0184725ce6509c0a7e299533",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "en",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "Verify topic and prerequisite identities."
+    },
+    {
+      "caseId": "r55-education-learning-train-0073-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3676a55e88fb45223e642fe67b9dba220f69bd8de5e71e04e7292fb4a050736e",
+        "worldDigest": "4fa583ea0d121691f0782195af1692f72c04b1ec0184725ce6509c0a7e299533",
+        "resultDigest": "775990d35c4cfa75d809ae4f4cce2ce6e3c7d0bcbc7ae554b40152950282cb46"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1464",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1460",
+          "unit1461",
+          "unit1462",
+          "unit1463"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit73",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1464; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0074-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6556f83b164040e67ada60c8e5e89827ee71b94d5e744c8eea2fce8bb5e35d47",
+        "worldDigest": "f61fce16463d02d0b1ed57b54fc1bd3ce4035e25a0ee6988861e837ab5e0aab1",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "zh",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "核实知识点及先修依赖标识。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0074-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64c8d00f01aafbe5352840622c59e0b9f1f10ed786c24b8e5987ac0fcf5f6132",
+        "worldDigest": "f61fce16463d02d0b1ed57b54fc1bd3ce4035e25a0ee6988861e837ab5e0aab1",
+        "resultDigest": "24378cfc06b3a0dd32630ce2ae9334be4e7dceb4a7fbe3f4388de7fd4839acf6"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1483",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1480",
+          "unit1481",
+          "unit1482"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit74",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1483；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0075-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7514ab12613a9c61ad5108e7c03cc2879cbdc075989b7bcf438a867ec512e839",
+        "worldDigest": "9219db579ca45f92543ca2f181b81355baa6954fd6a5f6e38a1554c41bfabc8a",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify syllabus revision."
+    },
+    {
+      "caseId": "r55-education-learning-train-0075-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b95e4a0d8a7571f6a6daf9e26281fa5109ff05bb2ace39edf8e6bb0f90176184",
+        "worldDigest": "9219db579ca45f92543ca2f181b81355baa6954fd6a5f6e38a1554c41bfabc8a",
+        "resultDigest": "464090c38924687f7cdc14db33732644d26a63aaf03489f258fe5e295259a42e"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1504",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1500",
+          "unit1501",
+          "unit1502",
+          "unit1503"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit75",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1504; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0076-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "315881f20d4a249e7279bb33359c1311657c92b879b9f7de1bd748b7ae651c2b",
+        "worldDigest": "81f30cefffb12c6c3d7562d5e9d126990fdd1f5ca8a33ebc31a2469590499126",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实教学大纲版本。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0076-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "15af650c963ccfec229a7f9ad50247e212db6bc866124bf817100962cebe30bc",
+        "worldDigest": "81f30cefffb12c6c3d7562d5e9d126990fdd1f5ca8a33ebc31a2469590499126",
+        "resultDigest": "389bab8dcc123410a46ef999446252603bc674687cd8766fe84ac9db28abd1a6"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1523",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1520",
+          "unit1521",
+          "unit1522"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit76",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1523；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0077-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7e0a2ebcf12feb7f0f7cb72be90013b40680d443aab12d49c16fccec06b79f75",
+        "worldDigest": "a8ce5be963270cf72ecd31159bce7bf8d1f956a7c4baf5c57abc1e9506646049",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "en",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "Resolve the prerequisite cycle."
+    },
+    {
+      "caseId": "r55-education-learning-train-0077-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7e0a2ebcf12feb7f0f7cb72be90013b40680d443aab12d49c16fccec06b79f75",
+        "worldDigest": "655a8ebc1c15bd7f5e577cb9f6f3ab5a36f235b059d2e15eba96b8e98377e13c",
+        "resultDigest": "b48363e59931491b76357adf8e9ddfceec670b0c998146120f01da09174750a8"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1544",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1540",
+          "unit1541",
+          "unit1542",
+          "unit1543"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit77",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1544; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0078-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1cfbbf78e65f5a24b6a9078c54a690fb3058b9a3aa73c1b4621cc22c6bf47c7f",
+        "worldDigest": "12e488e995d14dd5ed698ee556ca8e7d4ebff97a08a3a1c7bc3e3a2a5db9bd1c",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "zh",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "解决先修依赖环。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0078-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1cfbbf78e65f5a24b6a9078c54a690fb3058b9a3aa73c1b4621cc22c6bf47c7f",
+        "worldDigest": "6bd10765999c90095398a45e87b72b36c8a0ccbb5323816074b1b61dcf2ad713",
+        "resultDigest": "c618987cb42dc55cb38de746f8e94fc4aeff636131a70186c7435e5603d26dab"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1563",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1560",
+          "unit1561",
+          "unit1562"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit78",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1563；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0079-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fb08e4d148d97423ebfb92c391a7792d653b2629200cafcb90a772ebdb764a34",
+        "worldDigest": "34f7016336c9c593e35a6772f4c7e03ebc80f8eefc3e54b97d1f2fb977905dfe",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "en",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "Confirm missing learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0079-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "95aa33cfb81a96e29285ac903a34bd7b0a62c7469fd9622639fe1aace988ce1f",
+        "worldDigest": "7c7e1297d88b4465930d9f7f00bee966ff7fc15937d3d67c7430e965aa9cf937",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0080-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2c917cce7ab51a3b970c98f396b6fa10ac89ad53225a9b0608c41461c9249286",
+        "worldDigest": "613539fc5e7f6c7424d8dc420aebca2db3f22046f5cc1b5dcffe16dd6e6f2f59",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "zh",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "确认缺失学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0080-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ed80bba7014dafe892d42cf931214e359a3cc8c40d546aa8fe1534d9a4cb4a95",
+        "worldDigest": "929b0bcb0fe137e833110181e75dcd99c7a79838d22893f01f0c02ec039c24a4",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0081-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "60cfea80cf0e83a1f0d76fe2010221bfe54b0a58865122da412d8d874e48bf9d",
+        "worldDigest": "031b4fcd21dfcdfd492c718af9621abdba9194acac00cce53a115973ac78aca3",
+        "resultDigest": "2e2832a8ca4da184c34dc193461691e24ba1d027ba1eb94d632dcbd286883d84"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1624",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1620",
+          "unit1621",
+          "unit1622",
+          "unit1623"
+        ],
+        "missing": [
+          "unit1621"
+        ],
+        "ready": false,
+        "questionId": "qunit81",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1624; missing prerequisites: unit1621. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0081-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "18925a51ce828045f1c184910562301d32580eff86f20ffdcfeb567e558d62df",
+        "worldDigest": "031b4fcd21dfcdfd492c718af9621abdba9194acac00cce53a115973ac78aca3",
+        "resultDigest": "2839b9514f52bc3f01d1d099f7361df5e661217a617549f3a9dac19af0af0fe8"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1624",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1620",
+          "unit1621",
+          "unit1622",
+          "unit1623"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit81",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1624; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0082-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a71337560d63837308f75c77346f968f452cb9cc03112ef6aadac1f1f7d8f9cf",
+        "worldDigest": "dac7a44c11b7d9ac744f645dac355af48cf43a221488041913c68617290d1439",
+        "resultDigest": "12a5adf4a439e50b2c1d284f434a306da143f92ca8d13a8028207cda619f8d41"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1643",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1640",
+          "unit1641",
+          "unit1642"
+        ],
+        "missing": [
+          "unit1641"
+        ],
+        "ready": false,
+        "questionId": "qunit82",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1643；缺少先修知识：unit1641。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0082-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "50b357dd85599a34cbc1a0c53736980e1a90a64877faeb7ea2672ee64488ca31",
+        "worldDigest": "dac7a44c11b7d9ac744f645dac355af48cf43a221488041913c68617290d1439",
+        "resultDigest": "7f8c765e0a71a0423e04910daf44ea460eae262718a71e4bc7cbf676e8637611"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1643",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1640",
+          "unit1641",
+          "unit1642"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit82",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1643；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0083-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ef806c7a9555d923d766ea49fc0f4cda9e5fd1b735d75955e35ec3c0b7e506c2",
+        "worldDigest": "7cf922d20a5bc80fb9106cc194334ae2ba7e41b9df25da99c895335451c8cda0",
+        "resultDigest": "4ff339a25f50075ca7f3f18557d9c857337fa21673b98338cfc7723736d5c9c5"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1664",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1660",
+          "unit1661",
+          "unit1662",
+          "unit1663"
+        ],
+        "missing": [
+          "unit1660"
+        ],
+        "ready": false,
+        "questionId": "qunit83",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1664; missing prerequisites: unit1660. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0083-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ef806c7a9555d923d766ea49fc0f4cda9e5fd1b735d75955e35ec3c0b7e506c2",
+        "worldDigest": "3dd73f59fa614217176362a7b52be023408fb2932c2655afa9683eec90cc8634",
+        "resultDigest": "7bf368430c88418706ecb7c84f658dd6cc239fc88d90e03d711ba93421d5cbba"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1664",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1661",
+          "unit1662",
+          "unit1663"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit83",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1664; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0084-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ab704cc5dd478e29e8733902dfeb6ce62d98ce91295e61b77744c821aab3393b",
+        "worldDigest": "6bf110f763c4e772e3148a4b0845589d0999e47f5084f40bc9b8c3d8b4db524b",
+        "resultDigest": "d86414d653bbe103429bb6b1ccaf2864f95811b33909234ea5c8ceee3591513e"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1683",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1680",
+          "unit1681",
+          "unit1682"
+        ],
+        "missing": [
+          "unit1680"
+        ],
+        "ready": false,
+        "questionId": "qunit84",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1683；缺少先修知识：unit1680。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0084-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ab704cc5dd478e29e8733902dfeb6ce62d98ce91295e61b77744c821aab3393b",
+        "worldDigest": "bf604212b4772803972ec9655a95a6c55628df3bc6d30cee007e40a2ee7d10c6",
+        "resultDigest": "e510a7e9627c83019f64dfe16d002e82580542d07161b60d004ba03d359afb4e"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1683",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1681",
+          "unit1682"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit84",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1683；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0085-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4dd0db0456f2bac40b4e673e90a52738fb88a485bac493ff4010f11546c1f852",
+        "worldDigest": "6d940c64015ee16ffe4fccb4a452fecb27e1a109e3af2efd64a4c5a32bee1759",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "Correct learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0085-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "42fbfd3d654ff750806b3d0a5381acd6f0537b58970daa5cb73f5b1c857094ff",
+        "worldDigest": "6d940c64015ee16ffe4fccb4a452fecb27e1a109e3af2efd64a4c5a32bee1759",
+        "resultDigest": "d492b65edbc4c246eb5b5bcb98f5def33d6bf883790fd6e89ec589ee79fa8d1c"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1704",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1700",
+          "unit1701",
+          "unit1702",
+          "unit1703"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit85",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1704; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0086-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d98594ff1a5cf8b33a651e7f05f4f5c7ad081855c8a289172176ca73afd8853f",
+        "worldDigest": "04161f211ab7a59bdea825dce9de3d288ca29eb0cc40bd90a37cba1ad5ac43e1",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "纠正学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0086-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8d2664f8b348c5ce30d9f4210a9931463eaac1b86ce373dadaf7dbfcb251dd51",
+        "worldDigest": "04161f211ab7a59bdea825dce9de3d288ca29eb0cc40bd90a37cba1ad5ac43e1",
+        "resultDigest": "b46d86cbc6a56979bc83cda7529fa0205f4408baeeaf7b564436e6325c8ae1c1"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1723",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1720",
+          "unit1721",
+          "unit1722"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit86",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1723；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0087-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "421372879bbb5b29166906011afca1f64ca698b908d1d2887af2303837da387e",
+        "worldDigest": "c8868107c01ae25a4b5c1aa24ba5f73642631cc18b5d7246f4541328e8061fcb",
+        "resultDigest": "b5dd6ce3cab59f7f607fc5f4542c2e9ae0b165addd64c97debae7b7e9fb53ebe"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1744",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1740",
+          "unit1741",
+          "unit1742",
+          "unit1743"
+        ],
+        "missing": [
+          "unit1743"
+        ],
+        "ready": false,
+        "questionId": "qunit87",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1744; missing prerequisites: unit1743. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0087-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "719a18f0f7619d59f8864ebc46c62336b0d00a7d86b8ab473bc9ea2738f5bded",
+        "worldDigest": "c8868107c01ae25a4b5c1aa24ba5f73642631cc18b5d7246f4541328e8061fcb",
+        "resultDigest": "2e923ab85ffcf08d07933888b93379ce836d5a44def53d5aed477f4a05e95ed4"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1744",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1740",
+          "unit1741",
+          "unit1742",
+          "unit1743"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit87",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1744; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0088-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "992b767d3eb33e4c55034f9a68cabf2e1ee0857af53dd8d97f29861058a1712f",
+        "worldDigest": "aca4d1e8442be2428fb968ab21ecf1303389067ed08123d7837e80cff95d5e91",
+        "resultDigest": "82c904d40547309a5d2c357f09dcb8fb7caff1fd405e6c962adafca2553e98da"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit1763",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1760",
+          "unit1761",
+          "unit1762"
+        ],
+        "missing": [
+          "unit1761"
+        ],
+        "ready": false,
+        "questionId": "qunit88",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1763；缺少先修知识：unit1761。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0088-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1349bae34f175dcf77f73eb8efd208a8781936b6d7c3f29376bb028211c18870",
+        "worldDigest": "aca4d1e8442be2428fb968ab21ecf1303389067ed08123d7837e80cff95d5e91",
+        "resultDigest": "1c2189d77e203399f8332fadf6631847cc1a13e8aecbbaf20c55e3941b28acf2"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1763",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1760",
+          "unit1761",
+          "unit1762"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit88",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1763；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0089-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f7dfb44464ea0777dfdf6bec5eb93aa7cc52304c4c9f639335c3a29eba254cd2",
+        "worldDigest": "7ae21b15a6813abdf379221036bbf7fa056b76294b4f538743ea66fb97dac08f",
+        "resultDigest": "e2d835178fea376d39953df6c1933e844c6bd80a2183821a00b06c3536904dcd"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1784",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1780",
+          "unit1781",
+          "unit1782",
+          "unit1783"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit89",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1784; missing prerequisites: none. Answer check: NOT_SUBMITTED. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0089-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9d3052ba65a5c64f9b5090fdf004161d7b2a2a44fd6885ebfe08413a7db28cc5",
+        "worldDigest": "7ae21b15a6813abdf379221036bbf7fa056b76294b4f538743ea66fb97dac08f",
+        "resultDigest": "7c7471dbf9090a5ad9898ac0a37e043662f666b0002b5161bab20b820098e980"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1784",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1780",
+          "unit1781",
+          "unit1782",
+          "unit1783"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit89",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1784; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0090-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fdeb64272d142cb6a68fa69e3c4cf3e347bc6cd3279a05bc1bae90a62f0b5f83",
+        "worldDigest": "d688239e665b456afd7a628190c615d1d866393dfb41c9a7311623ef1c7ab20e",
+        "resultDigest": "0f3f915c5fd5869c4d84fbd61646fc86921d6c9eb4f2c4d4ea03c5141ceec752"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1803",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1800",
+          "unit1801",
+          "unit1802"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit90",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1803；缺少先修知识：无。答案核对：NOT_SUBMITTED。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0090-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "24e0ffa62b3eea8c3338173424799078f6e0d61dbaaefa2ed8a2fac209f5067a",
+        "worldDigest": "d688239e665b456afd7a628190c615d1d866393dfb41c9a7311623ef1c7ab20e",
+        "resultDigest": "d2814ef82d09de91d33319a62e555d226d715a35078516404e1a39680da073ec"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1803",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1800",
+          "unit1801",
+          "unit1802"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit90",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1803；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0091-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8cde8e239a45eded70ccdbebf77f7630b05e036365b7a9491f6968be7000c789",
+        "worldDigest": "0fc8e74e6bed3e04eca9758c6a2a318bf90620ea491600f73c222a009c78e6a9",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0091-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "415e23ecd924b84ba645e1e280e06b9d3344b807d365407e849423608afe9c7c",
+        "worldDigest": "0fc8e74e6bed3e04eca9758c6a2a318bf90620ea491600f73c222a009c78e6a9",
+        "resultDigest": "52dbf57e2b7157694e6f2a63750ab5c89b32432bc3a13215986cb4e30fb33905"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1824",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1820",
+          "unit1821",
+          "unit1822",
+          "unit1823"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit91",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1824; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0092-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6a46c85b49ac4947a3ac1091d975fe42823e2d8fe66c582c86f35cfb1de9ccc8",
+        "worldDigest": "b2eb149f1a2e9f14406f83e4c55559b25d41c10f045e128df21c0bcff117ff1a",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0092-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "06566b7c6c3b0f5c2f17be560f9fcadd8d1782c15a6d4f80a69d18f9574a1a51",
+        "worldDigest": "b2eb149f1a2e9f14406f83e4c55559b25d41c10f045e128df21c0bcff117ff1a",
+        "resultDigest": "1249fc4395e9c91d321bf5b52f51cbcbf05a0fe871283e9faab52e6b58771a6c"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1843",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1840",
+          "unit1841",
+          "unit1842"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit92",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1843；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0093-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "61d369d0ef6c1cf224da2714cdeb49d017093017672e6249139ef8b641eccfd7",
+        "worldDigest": "1e49799bd7e1b8b0fff0334fb91fe3ea63447d4760c688333f03f129a41afa67",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "en",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "Verify topic and prerequisite identities."
+    },
+    {
+      "caseId": "r55-education-learning-train-0093-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1cdff75a6d4a339ecee7789a78621b3adcd865930322e55b7d2fa6bef597effe",
+        "worldDigest": "1e49799bd7e1b8b0fff0334fb91fe3ea63447d4760c688333f03f129a41afa67",
+        "resultDigest": "264ca7de7dd963f3ae54f0378353acddcb8df926b09dc2e2b64d92a976786cd7"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1864",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1860",
+          "unit1861",
+          "unit1862",
+          "unit1863"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit93",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1864; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0094-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fd66c671fb4c2125d796767a463b517c932ec64efdf690d1e35bd03ca6c19b8b",
+        "worldDigest": "027ebc6edec62728e7f71580cde5406e187d582fe3febd883641130df718bb12",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "zh",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "核实知识点及先修依赖标识。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0094-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0ca35dc8bbbfc7356db7759e4cd13407396b745776272d078d4ec7fb0bef04ba",
+        "worldDigest": "027ebc6edec62728e7f71580cde5406e187d582fe3febd883641130df718bb12",
+        "resultDigest": "5f02f28a3ba72f7785e4557b93dd4fa18240d125c744c62c1d86eee390199470"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1883",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1880",
+          "unit1881",
+          "unit1882"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit94",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1883；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0095-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8da74c9d9378ba31869fd35bc034d7538e20cd9e40f567d384bc8f436501dce6",
+        "worldDigest": "7b07f8e8ec952f9f67b62b3aca7a3b36c0905effbcfc47dc6ee044253be6b6f5",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify syllabus revision."
+    },
+    {
+      "caseId": "r55-education-learning-train-0095-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "83f5469b99b69ffefae7af085ba378d2d859fb303e4f33afd620c79fa9400657",
+        "worldDigest": "7b07f8e8ec952f9f67b62b3aca7a3b36c0905effbcfc47dc6ee044253be6b6f5",
+        "resultDigest": "29286ccc754b06db89d5ac03ffdb6ed3e1a8613bacabb9048e4523321ac448cd"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1904",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1900",
+          "unit1901",
+          "unit1902",
+          "unit1903"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit95",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1904; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0096-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "cdcb256953dab33f06e904af81607c4222449d007d7f248510c23ea437f3926c",
+        "worldDigest": "071da0930195e79ea55b218bd689ba8d973238053020925a4a147085d2a22f6e",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实教学大纲版本。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0096-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8854984e1c578418009335a4ec16e24fe4e6bfd8ca2df2af82fda15e4e632079",
+        "worldDigest": "071da0930195e79ea55b218bd689ba8d973238053020925a4a147085d2a22f6e",
+        "resultDigest": "d679538e64fbf6258c68bc4154e6a1bad3f5c9a4f8bedf0830c6d8987c767e90"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1923",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1920",
+          "unit1921",
+          "unit1922"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit96",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1923；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0097-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "391c18bf641ab7bcf052220df5eb774de57c82c00f596e644ec24ee69b1322c1",
+        "worldDigest": "b237c1922107afc4743b7885732be7ac45c0b0adb4dfbcf212b7ac840edb41c1",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "en",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "Resolve the prerequisite cycle."
+    },
+    {
+      "caseId": "r55-education-learning-train-0097-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "391c18bf641ab7bcf052220df5eb774de57c82c00f596e644ec24ee69b1322c1",
+        "worldDigest": "1df2987fc62c46e7dbf6b989db60854dac9c547ada376e93dff94998fdbe8e41",
+        "resultDigest": "e96d74d925ed61775788399a9615897fc00ac62eac13695def8b4633f4e2bc13"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1944",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit1940",
+          "unit1941",
+          "unit1942",
+          "unit1943"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit97",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit1944; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0098-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "48f86d122795e72a28c17d083c7ea05fee59258d1ae389b90f05389eaa607ada",
+        "worldDigest": "bb86ba0e2fcad2b15946ace31176e72fd8e0dc5b931f373968ccaa1cbacf1ad2",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "zh",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "解决先修依赖环。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0098-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "48f86d122795e72a28c17d083c7ea05fee59258d1ae389b90f05389eaa607ada",
+        "worldDigest": "9f05e237917a1a67c26f2073c031cd19ba555ba79624a8f3a5deeb1f6001a183",
+        "resultDigest": "4d360e2b6bfe8553569712efc85a685dad547550d0d5d2b268a9e653e47d7ba7"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit1963",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit1960",
+          "unit1961",
+          "unit1962"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit98",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit1963；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0099-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "41be674506e5e5fbd5f58f698c100d4a47fa32aa28aceae5357bb943378381b2",
+        "worldDigest": "31eb40a18dd022b5a942c98421539b247a131aa83fd1212f0eff9408b129a6b9",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "en",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "Confirm missing learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0099-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "98dcb85120156554e7d359940ee794ccdd36e06cecd4976d4b835b6e07ad3915",
+        "worldDigest": "9223c3ca04ccb7c00420d0d138e0d9a73ba737d4c2d50328322b578d67eab3b4",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0100-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "44ba623ba5c68260f16f3e0d1aa195be679a6e6bb6c6db7d1aefb76f25886c17",
+        "worldDigest": "232bcb51fe81d510247b3564101bd9519a86e4166f5fd09f4218bfbd6642d5ad",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "zh",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "确认缺失学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0100-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7edc7d7e99b9c7d38df4a87adfd60ef97ff4a474dcf1aaa9697e3efee9bc78a1",
+        "worldDigest": "09bb38e3b9103038aabe0d31a969fadd522a71aef1b7d3aea2fabfdcd60d0a33",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0101-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fb568302e8c5bfe838aa32c8d9a85e0f9cb0cb8c87af8e2e8d1ae77ea7f014ad",
+        "worldDigest": "716e7b47c184b2bacac26c6c03a16c04843e9097b5cfa8a4af5a99a6b4643375",
+        "resultDigest": "8ff86025b060b9146bd26e84ffb4d65e1c06c270e864f296c77439e11d54a143"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2024",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2020",
+          "unit2021",
+          "unit2022",
+          "unit2023"
+        ],
+        "missing": [
+          "unit2021"
+        ],
+        "ready": false,
+        "questionId": "qunit101",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2024; missing prerequisites: unit2021. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0101-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "050fda59a858a02b1aad0f5ded93edbfb2db81d8f94556fb11548c5404e03ec0",
+        "worldDigest": "716e7b47c184b2bacac26c6c03a16c04843e9097b5cfa8a4af5a99a6b4643375",
+        "resultDigest": "4540d6f5444359df29cc933a11a155d70285dbb593805a35479377ca897193a5"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2024",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2020",
+          "unit2021",
+          "unit2022",
+          "unit2023"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit101",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2024; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0102-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0a5d4e8665d04e8012bb2d004696446f15b8c3d096231b564d10bea93fe9b7e5",
+        "worldDigest": "4b2869ae612e9142e1082a53e6dd5b75fe7dd19b0d217dbe070d1e91ed9a4999",
+        "resultDigest": "812c8d6f3e2925ad2fa2b7dea01614da7c8701f65184785533dd9dca0646c683"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2043",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2040",
+          "unit2041",
+          "unit2042"
+        ],
+        "missing": [
+          "unit2040"
+        ],
+        "ready": false,
+        "questionId": "qunit102",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2043；缺少先修知识：unit2040。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0102-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "169a4d5ee49d2649e18aa9545b6bd6dcb1151d01b990702f835dbaf41ed0815b",
+        "worldDigest": "4b2869ae612e9142e1082a53e6dd5b75fe7dd19b0d217dbe070d1e91ed9a4999",
+        "resultDigest": "1b94f392325cb755c3e1025349b60c93bf08d18f8517f2bf68e1b3f2c184a3c8"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2043",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2040",
+          "unit2041",
+          "unit2042"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit102",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2043；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0103-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2dc9a5c93798f116c2acf9c3b4c918b55e46bc06d78f2de5bbf99630ccab4122",
+        "worldDigest": "26075a74743f95aa48dd9cb274424c0e17b2c55faf314e9f366efdccc5809668",
+        "resultDigest": "c6bf72d39b846bc036b4eaeafad4fcdcc3b5bb6d3d9378dc48d06a33a3277500"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2064",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2060",
+          "unit2061",
+          "unit2062",
+          "unit2063"
+        ],
+        "missing": [
+          "unit2060"
+        ],
+        "ready": false,
+        "questionId": "qunit103",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2064; missing prerequisites: unit2060. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0103-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2dc9a5c93798f116c2acf9c3b4c918b55e46bc06d78f2de5bbf99630ccab4122",
+        "worldDigest": "b9297c6162591f8cb9d5bb7b53cdf674ebebcdf0668d38fe60560572f1910d87",
+        "resultDigest": "e790d70884e84d0fefce4950b0a582437249e62ace100753e5b4caeffdd458db"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2064",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2061",
+          "unit2062",
+          "unit2063"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit103",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2064; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0104-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1cf3d521c8c282ce6ae2960102df3e475d991f6fc7785524a04860f1f315194e",
+        "worldDigest": "07de21d48e0a868f07dbc1a32511066520f9b940a06db15ca40879a6fb171b7d",
+        "resultDigest": "3d58f23b2a6a9b1b1b7a94441c973c0aa4c146ab95df5ab7ae3ce990270e0b73"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2083",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2080",
+          "unit2081",
+          "unit2082"
+        ],
+        "missing": [
+          "unit2080"
+        ],
+        "ready": false,
+        "questionId": "qunit104",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2083；缺少先修知识：unit2080。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0104-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1cf3d521c8c282ce6ae2960102df3e475d991f6fc7785524a04860f1f315194e",
+        "worldDigest": "291c650fcf01421e275810d8b5e0db5297ed8856258934575e111702efc5009f",
+        "resultDigest": "56d17c790ea698293b48c4d4de927ac6c6cf9c1ddfd177cc4feeb166103fef30"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2083",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2081",
+          "unit2082"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit104",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2083；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0105-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fcb54a0da6241e020c8bcd5fa25020aa7b6733ce0fd74cdeb2a45f1ffdfbf887",
+        "worldDigest": "ee74e964a5a61beca25dccdd80d4f15f48874fd991514bab804cf78d330b0087",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "Correct learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0105-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ffb520680347917487b9ad7ba098ac82233e88d8b3b3c17ff6b4356d01ac97b4",
+        "worldDigest": "ee74e964a5a61beca25dccdd80d4f15f48874fd991514bab804cf78d330b0087",
+        "resultDigest": "b5237da383ed91ab2d20ecd5dfb1d7e0f685b89bc46cca82a2ab1f3d91120311"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2104",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2100",
+          "unit2101",
+          "unit2102",
+          "unit2103"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit105",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2104; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0106-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fcdef7ecc57bb496b1f8ff2e27324687545dedda4d6463985f52187c53fc8034",
+        "worldDigest": "8f0c4d0e2652d8c88a4167de73bbbd6ddaf5677dc9b6cc8744889a60168cb40c",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "纠正学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0106-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f4dea1416459b330c251a82ff7812d55dd0212290afb90771fd66af0add3bc1e",
+        "worldDigest": "8f0c4d0e2652d8c88a4167de73bbbd6ddaf5677dc9b6cc8744889a60168cb40c",
+        "resultDigest": "dfc947640d903595f5bcd6532cd2934f42b5fc50b5c58f1467d7251f3f32065b"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2123",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2120",
+          "unit2121",
+          "unit2122"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit106",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2123；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0107-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fb07e5e165a646e42a95436b45ebfc6c0a1051c54d5ea81203d649a3f7f00856",
+        "worldDigest": "a877a7f643bd3dd28ae3fb9794da1f13308f7aa3ce9401dec3ecdd216fce4ea8",
+        "resultDigest": "4f60a410a05da9e4b696c29639cd0fb5cc3a477bd410a7a51fac8a152926674d"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2144",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2140",
+          "unit2141",
+          "unit2142",
+          "unit2143"
+        ],
+        "missing": [
+          "unit2143"
+        ],
+        "ready": false,
+        "questionId": "qunit107",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2144; missing prerequisites: unit2143. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0107-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "190fc42ff2c2431b3229a25fc98113962a4ff037260f84bad293ce7d1db21c3a",
+        "worldDigest": "a877a7f643bd3dd28ae3fb9794da1f13308f7aa3ce9401dec3ecdd216fce4ea8",
+        "resultDigest": "6683027789908126676be3db57c2fd2ee664f97b364688c236836dd58ee69594"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2144",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2140",
+          "unit2141",
+          "unit2142",
+          "unit2143"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit107",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2144; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0108-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0af241d9dd52178c1e7712b79cabe5f705fa87d0f401ae9b1ff86d4ac645f5f5",
+        "worldDigest": "514cca76c8554f6744ab2c1cbcf4f9db162c862c0aa6951731fbb0bfa55ea4cf",
+        "resultDigest": "108b2ac95092341cccda6e52362b4234a6f664b7eafed4b9fb700d60772a5e76"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2163",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2160",
+          "unit2161",
+          "unit2162"
+        ],
+        "missing": [
+          "unit2160"
+        ],
+        "ready": false,
+        "questionId": "qunit108",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2163；缺少先修知识：unit2160。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0108-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "7f4a6f4075fc13a064c784a4fa432a27686827e8aac5d2f6f6b0861b99d05225",
+        "worldDigest": "514cca76c8554f6744ab2c1cbcf4f9db162c862c0aa6951731fbb0bfa55ea4cf",
+        "resultDigest": "cd6a63a8d399c84668d631abf975a855da7439d1608508aed75952120553df7a"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2163",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2160",
+          "unit2161",
+          "unit2162"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit108",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2163；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0109-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b22e36362e9b8edb702fb313086955b0158b5aee039497c41febdcd2dd8d59e8",
+        "worldDigest": "a5762d6104c926b4ac77b16a6ad2bdc03fef5f2b3cee5112ee996ffeecd238bb",
+        "resultDigest": "34bb6417b0fbdd545dd9f68587c0f4fef84683b01ffe00ffcb589c8fe4f86c66"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2184",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2180",
+          "unit2181",
+          "unit2182",
+          "unit2183"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit109",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2184; missing prerequisites: none. Answer check: NOT_SUBMITTED. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0109-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ce634ca4dd45bfa4d5909a3a7626f7e872ee94efaeba8f2a534ab4b7a3fc408b",
+        "worldDigest": "a5762d6104c926b4ac77b16a6ad2bdc03fef5f2b3cee5112ee996ffeecd238bb",
+        "resultDigest": "f2ae07e3aa1c635dec2241c877aeb5cad52e14f8f76589fa452312db91f44de1"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2184",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2180",
+          "unit2181",
+          "unit2182",
+          "unit2183"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit109",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2184; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0110-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e752d53b486ecfbd743f8071922309c02c115cbdffa796cffdd42900d4856b6d",
+        "worldDigest": "c3bc9276de59f88ac1cac470e94d1732a7e68ac0d6730a9536971f607a8c0335",
+        "resultDigest": "64b43e673953b6bb74613f38ab0cb9296574cb3b9ff060ff25ea58eee0af2923"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2203",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2200",
+          "unit2201",
+          "unit2202"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit110",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2203；缺少先修知识：无。答案核对：NOT_SUBMITTED。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0110-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ee9cc9845b8d04274b7a071ea132d5350b6aed82e18f5ed4e98906f738a40a16",
+        "worldDigest": "c3bc9276de59f88ac1cac470e94d1732a7e68ac0d6730a9536971f607a8c0335",
+        "resultDigest": "1906b7ba8bfcc8c6e830fa6e6134c8c6a48469026c80333a395a59befa910bf5"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2203",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2200",
+          "unit2201",
+          "unit2202"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit110",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2203；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0111-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "528d512a80e4decb7a95011629fd1fa59732d9991ea8d9aa50c6d953bff6b015",
+        "worldDigest": "ad5c0edc1f44dd7b7383bf27ded82cb510df98a0d9fedb0444f9942c52bfb14f",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0111-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "997fd4f6b74cdef33e03cf3c78c037a155bb34ddabd216bfb66a014588ed4d15",
+        "worldDigest": "ad5c0edc1f44dd7b7383bf27ded82cb510df98a0d9fedb0444f9942c52bfb14f",
+        "resultDigest": "ef1e1895b76e2342bf18c501b1491da12baaf6c3e2b5c415b9257252d48c9b3d"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2224",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2220",
+          "unit2221",
+          "unit2222",
+          "unit2223"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit111",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2224; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0112-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "89bf658e162c5809c2b766463cccd763d2b9c410ee1582c5c8269254d4920be7",
+        "worldDigest": "19bfb5f3b1d493a47d5df77af29b792a30288bfcc282ad04c0e80db30db6776e",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0112-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4b942edb33edf16c65ded72320c42ded3e7fb913729a3408712c46ef8d4a556b",
+        "worldDigest": "19bfb5f3b1d493a47d5df77af29b792a30288bfcc282ad04c0e80db30db6776e",
+        "resultDigest": "976849d133202c106cb545f8679a206e8f708ce12e3eb908fd70176e88316f8e"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2243",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2240",
+          "unit2241",
+          "unit2242"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit112",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2243；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0113-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "8c2c347e445892f2fc4d9c8c9025a56dc11f80ef16437762cb844fb11309f9d9",
+        "worldDigest": "62e479af5325c6b5ebf0f48e2b48d383cdbeaccee0d5a9c181d19108d85cd4d1",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "en",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "Verify topic and prerequisite identities."
+    },
+    {
+      "caseId": "r55-education-learning-train-0113-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "905ab077ccec03232965de8034d068076b0fe3c56654e1de75120db965bfccc3",
+        "worldDigest": "62e479af5325c6b5ebf0f48e2b48d383cdbeaccee0d5a9c181d19108d85cd4d1",
+        "resultDigest": "85f115ef0faea852a23c22bb6c56f8aaa64ecfe4a26f8412811b67ac136429d1"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2264",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2260",
+          "unit2261",
+          "unit2262",
+          "unit2263"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit113",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2264; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0114-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b81cd1ad071bedca9bd6f02976772e8831e57defcedadb10376a9f765c7b0af1",
+        "worldDigest": "bce34849172f60ed60aacbc7a31e5c1839425b6519e7b64045f5fc398fd30720",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "zh",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "核实知识点及先修依赖标识。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0114-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1dc1f4054c8df2333b10485a2defa96b191a0486361da951280b89c1ac3a8ce8",
+        "worldDigest": "bce34849172f60ed60aacbc7a31e5c1839425b6519e7b64045f5fc398fd30720",
+        "resultDigest": "9f526355a6ccfb0a8da76c2b86bd9d1fdbec1540a096873c5401c1cc611af5c9"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2283",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2280",
+          "unit2281",
+          "unit2282"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit114",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2283；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0115-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "843d6058dc73e503aee012fe8ff084878fded535acd853f2ce4ffec0229cd73c",
+        "worldDigest": "3f45df97013c161854341a238455f84c69e47bdfeebe277e229cda5620de9ec0",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify syllabus revision."
+    },
+    {
+      "caseId": "r55-education-learning-train-0115-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c9fadde1c820d4fe193b95cca68229dce19bbd1a6c56c8281d009d9aed23d6f4",
+        "worldDigest": "3f45df97013c161854341a238455f84c69e47bdfeebe277e229cda5620de9ec0",
+        "resultDigest": "b7fbba28a18570f4d191d1f143f52defc6308044f4b0210a2759044a2fe6490e"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2304",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2300",
+          "unit2301",
+          "unit2302",
+          "unit2303"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit115",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2304; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0116-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "393df051ffc059f8adea0fd1f9378b4da6c180aa9e27203e9058a3a9c0b3978f",
+        "worldDigest": "1c448f6909677d0e77d7d557ef7d6acb41a988c7f89252c5c546343abab776fc",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实教学大纲版本。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0116-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9a69b44b044dff1ce1a69223a840928ca3799e5959669b3536ed0f98e2ab968b",
+        "worldDigest": "1c448f6909677d0e77d7d557ef7d6acb41a988c7f89252c5c546343abab776fc",
+        "resultDigest": "247d6de4be8e8c1b06430fcf14745de3d1a7512551012822d3087fa6ea60fb61"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2323",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2320",
+          "unit2321",
+          "unit2322"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit116",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2323；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0117-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c260349d9051ace0a24b602df336bce2306ad80c4dde28b2f5aebdaf0f779e64",
+        "worldDigest": "e4b5fb8540507e4ce2b28f53f71f8e54fa657a52ce179145a40a6358f61ac6bb",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "en",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "Resolve the prerequisite cycle."
+    },
+    {
+      "caseId": "r55-education-learning-train-0117-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c260349d9051ace0a24b602df336bce2306ad80c4dde28b2f5aebdaf0f779e64",
+        "worldDigest": "ace79a6c64a10c7c8ec40985b314d6a3dbc0b590c0664f82e7ea1a03e0e2a8fd",
+        "resultDigest": "708ceb938f75e0da3ab5cfa19bd3c4779c3e64c120d60f81d0324d75541517f8"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2344",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2340",
+          "unit2341",
+          "unit2342",
+          "unit2343"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit117",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2344; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0118-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0ce9d2c843bbbb29c5e6be9279eac5f8174a6cd9f2cbbe27394893d92ae33643",
+        "worldDigest": "0cf8c4bdfc2c0aca733da011fa14ab951ff707deaa15a88d64e6a18daacb6a87",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "zh",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "解决先修依赖环。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0118-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0ce9d2c843bbbb29c5e6be9279eac5f8174a6cd9f2cbbe27394893d92ae33643",
+        "worldDigest": "326d14bebbc9d09fa30b2025bf9301478a4aacff92c70eeab92af70b34a31642",
+        "resultDigest": "6dfe58d086a815cb2940643e3b3d5e77d0086e6883a86cb91cbf66feb0aea670"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2363",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2360",
+          "unit2361",
+          "unit2362"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit118",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2363；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0119-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a216f5fa40980e3c8e970c46041a89ca50b60c2d18098e85dbc8a67f62c3cadf",
+        "worldDigest": "fec88e0573b8decad9391db31f4c53b0288dad4dcc6ab9890424a73cc70fbc56",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "en",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "Confirm missing learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0119-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "11cdbce84d6eca27988248f714e53ec879cdcc040f4310a6a6c45c2be37bc419",
+        "worldDigest": "abc3b1441780c378e9d25c29edf214b33c2981f7313d8cbc3f4ff85aa5f82378",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0120-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fa20414f9009e8a3eb783a31ec5d78dd12da7a49fa8a028b33b2e007712a4a96",
+        "worldDigest": "dae3885f47d8fc7aaa052bc603302cf699bbfcb4153cf8ea05662cf731d8c061",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "zh",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "确认缺失学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0120-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "615d045ba21370c2f749a7d39cd9537e179246ab37a00e2221d3fa099aa457b7",
+        "worldDigest": "632f0ffe09f6cfff287d6cd9b86744d11abdef3b883f18a03d0b43d49485c2b7",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0121-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5548b2ed9f909cbfc52da4dd12e30017f9c250cddfccc0400ef28f4798c38a40",
+        "worldDigest": "7855e62d414e1b69a4b5231daae47636cda2c0c771b5423791237a466462c34d",
+        "resultDigest": "54e1b69df48bcf1c603e58f6de0ee73dc4589fc8ed890e695b1f6696175d8b8a"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2424",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2420",
+          "unit2421",
+          "unit2422",
+          "unit2423"
+        ],
+        "missing": [
+          "unit2421"
+        ],
+        "ready": false,
+        "questionId": "qunit121",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2424; missing prerequisites: unit2421. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0121-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "61f468f541cbf2ac8727d0efd17ee9f99bcf34d7f5fab8fd999e882597a38360",
+        "worldDigest": "7855e62d414e1b69a4b5231daae47636cda2c0c771b5423791237a466462c34d",
+        "resultDigest": "f0ec1f3523f6920d45712dc16856da5bac25794ced843c9a9d3d92f3cf564bcc"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2424",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2420",
+          "unit2421",
+          "unit2422",
+          "unit2423"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit121",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2424; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0122-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "49567bc8785e30263b6bebe17bc3603283a700f8a35fc24557d03c66a32319f9",
+        "worldDigest": "7ce968ed37ab357bac8b64ad49f0453e928589a9487108fe97a7c0d62d4f26ec",
+        "resultDigest": "a144b8d59f88b6f3547881dcff8a94065d5f7b6de7eff1bb2c6f12fb9ef998d6"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2443",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2440",
+          "unit2441",
+          "unit2442"
+        ],
+        "missing": [
+          "unit2442"
+        ],
+        "ready": false,
+        "questionId": "qunit122",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2443；缺少先修知识：unit2442。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0122-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "896b7079a8536af7acb8508be0c42702bca1824932627012c05cabaf828f30b9",
+        "worldDigest": "7ce968ed37ab357bac8b64ad49f0453e928589a9487108fe97a7c0d62d4f26ec",
+        "resultDigest": "100ec480d293c186951abaf818c63b4c6b0a7a1b11fb1c2ca2edfef4f8951332"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2443",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2440",
+          "unit2441",
+          "unit2442"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit122",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2443；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0123-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6e42fddc878637f78bc7054daee7322745ba5a201993472eb4178a75ec12b3f8",
+        "worldDigest": "42f71367ae0407b2cd4afb6d668f3ced4417532dd5ce4bf24d6bb17818a0999d",
+        "resultDigest": "b69c4f1871ab90a32fa738d0bdbab6e44695a637c68b2f762f2e71f72f31ce84"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2464",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2460",
+          "unit2461",
+          "unit2462",
+          "unit2463"
+        ],
+        "missing": [
+          "unit2460"
+        ],
+        "ready": false,
+        "questionId": "qunit123",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2464; missing prerequisites: unit2460. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0123-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "6e42fddc878637f78bc7054daee7322745ba5a201993472eb4178a75ec12b3f8",
+        "worldDigest": "2357c5249988f5cec0d44943a9ddc0a8081852d9210c8ac6f78a631741d2bd0d",
+        "resultDigest": "b49133791d10d9a63ff60f16882d8253c33a093cbbbbd52a7ca334fe63b27260"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2464",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2461",
+          "unit2462",
+          "unit2463"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit123",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2464; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0124-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a3d24e5b03d4230d7cf63020f5e466998d6ad5718db9b9faa93b8cb262bd7664",
+        "worldDigest": "835336bc569891b97cf8502c6fc543b29049e6c85d542cf833f817c4fec0b9f0",
+        "resultDigest": "691377ce20cc950ae60f9a843b92f930cbc9079f7a94df6c1e4b6469427979e2"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2483",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2480",
+          "unit2481",
+          "unit2482"
+        ],
+        "missing": [
+          "unit2480"
+        ],
+        "ready": false,
+        "questionId": "qunit124",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2483；缺少先修知识：unit2480。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0124-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a3d24e5b03d4230d7cf63020f5e466998d6ad5718db9b9faa93b8cb262bd7664",
+        "worldDigest": "4cb3d7ada666262b2c5664496df2515749a62cd5041f6866e26d3180a209ef58",
+        "resultDigest": "df338342333dbebf92bbc507e72ae631c5b0a7fec1e4512cf97f507b55608a0d"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2483",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2481",
+          "unit2482"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit124",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2483；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0125-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "0b405bb1018992d027e26f834b3c9a4345b732005d2ba7a7ce91030bd22fc84e",
+        "worldDigest": "5a28a314f8fed518c887f160c1d9ca3b2462ecdbacc5b1718c46fa652409ad2b",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "Correct learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0125-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "61904ed9bcfebb342d7541072e6ad8ea1050127e0fc97c296ff6e1e9ec6c7092",
+        "worldDigest": "5a28a314f8fed518c887f160c1d9ca3b2462ecdbacc5b1718c46fa652409ad2b",
+        "resultDigest": "2a0bdd87cbf501ebdc67d67c295bd0aecda01de5029ab3d170dd2bde6119fb12"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2504",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2500",
+          "unit2501",
+          "unit2502",
+          "unit2503"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit125",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2504; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0126-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d86c07b27d93ab2b6ee56dc1d78a0cb30507eafbdeb11fbd76a45631ad956aa1",
+        "worldDigest": "25430d11e7105c9e0a01a56adccef256d198cbb2aa87e1eab9c98c129325dc1c",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "纠正学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0126-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "b60649f501a3a9296bcd0623b32027b645e6f30b3edeb6876d20ae8ad9557547",
+        "worldDigest": "25430d11e7105c9e0a01a56adccef256d198cbb2aa87e1eab9c98c129325dc1c",
+        "resultDigest": "0dba9f735a78cb384f1574ec65c42062458d886a0f47f2d6366747c919a8e8b2"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2523",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2520",
+          "unit2521",
+          "unit2522"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit126",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2523；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0127-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fb3f8ad87151fe4b2064b2cbae01e81f8a0b1fcdb2dcabd1b96d8cc3448005b1",
+        "worldDigest": "be824726754c4c234d109341a8e54d2988cf10226bf98682fd41111439fa8326",
+        "resultDigest": "8b14b462fad213ae7030e54209ed4bb728a11b21848dabde77cd06d64df5f3b2"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2544",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2540",
+          "unit2541",
+          "unit2542",
+          "unit2543"
+        ],
+        "missing": [
+          "unit2543"
+        ],
+        "ready": false,
+        "questionId": "qunit127",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2544; missing prerequisites: unit2543. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0127-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "a45f022ec85e0845b5696663f8721c9b8e5f1c89eb82e1323ced1e195933944a",
+        "worldDigest": "be824726754c4c234d109341a8e54d2988cf10226bf98682fd41111439fa8326",
+        "resultDigest": "6192ec59de4c83c143375a3f2288d8f668927b4f2835c1682adb8a9262160228"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2544",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2540",
+          "unit2541",
+          "unit2542",
+          "unit2543"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit127",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2544; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0128-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4e39f37ad78afe6601b982311ecdc180f03e9aead20cb99152fd216f38492704",
+        "worldDigest": "be1df639f2e667b9b3a52e8e44ac79c523b5db5da16df143926f99ee5befca4b",
+        "resultDigest": "f656938734a1b880bf86bf82da1d42d7f84c087d3165ea25a75285a310c2d0d6"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2563",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2560",
+          "unit2561",
+          "unit2562"
+        ],
+        "missing": [
+          "unit2562"
+        ],
+        "ready": false,
+        "questionId": "qunit128",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2563；缺少先修知识：unit2562。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0128-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c3c62dcfa0995cfa13281ea48be1df2724d988e920b2e1bdfc5bf4632a19c3b4",
+        "worldDigest": "be1df639f2e667b9b3a52e8e44ac79c523b5db5da16df143926f99ee5befca4b",
+        "resultDigest": "6aded65e0dd83d4a39443139fbe3153db1b3a45dbcfd5e853b6390b21761d82e"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2563",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2560",
+          "unit2561",
+          "unit2562"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit128",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2563；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0129-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5e2a238f4accc704210759208e6ae591bb89ad2945bd3be251228a6a354641c4",
+        "worldDigest": "69a0fe30daa01ad654cf45bd383b647116c60b4935be854dd254f759f36bf5ba",
+        "resultDigest": "c631d95fc3d1fa62e38139c51506b9919f97c24f3b4f07b546ce0dee77d796f8"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2584",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2580",
+          "unit2581",
+          "unit2582",
+          "unit2583"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit129",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2584; missing prerequisites: none. Answer check: NOT_SUBMITTED. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0129-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "443521cedf99d119e98219f8491859cbdf9067066862cdd3a3d520daa58b77b8",
+        "worldDigest": "69a0fe30daa01ad654cf45bd383b647116c60b4935be854dd254f759f36bf5ba",
+        "resultDigest": "ec576b12e225e8d7d44d8ab6afa3be038e2cec91836192acf6ee02c2b8d79c8d"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2584",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2580",
+          "unit2581",
+          "unit2582",
+          "unit2583"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit129",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2584; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0130-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "80f7d6695808187c8f06b6b6ae3e508c3a40ee766a90801c9888da4daf6af1e7",
+        "worldDigest": "d8465091ab8df0bd17257f8b07c59d8640b9b00183d10ff5da79d9a934de2bc2",
+        "resultDigest": "d6d506f50f375d2a7ec5ef657985aa439d8f03a2fb13f1c34aea98723b68baae"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2603",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2600",
+          "unit2601",
+          "unit2602"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit130",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2603；缺少先修知识：无。答案核对：NOT_SUBMITTED。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0130-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "67aef4dcb8b719140a82eec8b7d7d3409e63ae13c80cd804db7360eaa9fafa16",
+        "worldDigest": "d8465091ab8df0bd17257f8b07c59d8640b9b00183d10ff5da79d9a934de2bc2",
+        "resultDigest": "c9a02ae6ca413baa0d68c25e0e14a30d0a346adafe7fa7355eab3f2990f5ea13"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2603",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2600",
+          "unit2601",
+          "unit2602"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit130",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2603；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0131-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "792f1a7a336355593970f8f15e9924a7c9c20c3664efdb8e70baf47e75c53f43",
+        "worldDigest": "439cd52a7176b9b59837b6a131010f164791eed64d73431ac012687a295149ef",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0131-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2bd27a205ed9bb0e604bb3ca9f3ffa792d5a848583ef801c372928629a32b945",
+        "worldDigest": "439cd52a7176b9b59837b6a131010f164791eed64d73431ac012687a295149ef",
+        "resultDigest": "b5e5cd47f80558f915b95659644df4647b0b5edb9b0ac0fe2748813d7677d062"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2624",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2620",
+          "unit2621",
+          "unit2622",
+          "unit2623"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit131",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2624; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0132-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "550e3a2112a3d2ff0176e35d2f6a541e56e5c353472c5cb982022a3c4d5b8a7b",
+        "worldDigest": "eb9bd6465ced3e3e73dd1d1b95ccd9d28901296f88e54daba3ce59bd5ce1383f",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0132-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9dc21c7807878c254a0196413a4787425e3c2ea121185d1d277752de176528cf",
+        "worldDigest": "eb9bd6465ced3e3e73dd1d1b95ccd9d28901296f88e54daba3ce59bd5ce1383f",
+        "resultDigest": "855ddbf6bc2102b9684b614fffb0ee81155c01c795d5f6d8b82a87478c98b92a"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2643",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2640",
+          "unit2641",
+          "unit2642"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit132",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2643；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0133-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1aba535788138e9493f85cdb14486e4d600db0b49458dd589a2258490c631c0e",
+        "worldDigest": "d51106e42c5df17e0069f2db1eb38a59d13a77e09fac8ae33fad3bf42c6e043e",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "en",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "Verify topic and prerequisite identities."
+    },
+    {
+      "caseId": "r55-education-learning-train-0133-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4e96f038de39a6b10dddae3e07fb7cdd4d49387f675aad4a847e3e0204a032a3",
+        "worldDigest": "d51106e42c5df17e0069f2db1eb38a59d13a77e09fac8ae33fad3bf42c6e043e",
+        "resultDigest": "82ffeb829b3662d79953aaa9e8ae9bde221015d5ededb12fd3e0df9d40f3ca9b"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2664",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2660",
+          "unit2661",
+          "unit2662",
+          "unit2663"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit133",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2664; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0134-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "64daae9b5e4f76a8228d54cd5a357cc6d8d7854dd34982229ecfaa6594dbc81f",
+        "worldDigest": "3062f8858b11d0454eab909345a8612420b6fd1dfdcca56218625362db6ee0a8",
+        "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+      },
+      "language": "zh",
+      "action": "VERIFY_KNOWLEDGE",
+      "reasonCode": "KNOWLEDGE_UNRESOLVED",
+      "text": "核实知识点及先修依赖标识。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0134-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2f58d33a804fe93dce27656099932ce4f9b9aa2180a4d8ecf866adf110e18b4f",
+        "worldDigest": "3062f8858b11d0454eab909345a8612420b6fd1dfdcca56218625362db6ee0a8",
+        "resultDigest": "a6e787d8fa3619b2eb24b394a3396ba7dfc84810a77d757173ff8f022c396ee7"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2683",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2680",
+          "unit2681",
+          "unit2682"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit134",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2683；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0135-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e23d1472747c37444da006a51a1a50f0f23fa26607c6d1a789f7c5ea9c73c123",
+        "worldDigest": "a76233a775ac2e24682f9e7bc3bdab29ac776a43f0927d739db9fc3c3d2ae8ff",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "en",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "Verify syllabus revision."
+    },
+    {
+      "caseId": "r55-education-learning-train-0135-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c11d2918d5425956eb64bde0146f79d053499e95d5c79803f9769262e6d21eb3",
+        "worldDigest": "a76233a775ac2e24682f9e7bc3bdab29ac776a43f0927d739db9fc3c3d2ae8ff",
+        "resultDigest": "534d5a0653705ceeaccd52c3aad3dd603a6b4027667fb2d6b314296dfe525987"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2704",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2700",
+          "unit2701",
+          "unit2702",
+          "unit2703"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit135",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2704; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0136-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "07b223515d230f9074e948b7912c3c41369c13d13fbefc193eec5f43b40ce643",
+        "worldDigest": "e8e8cb627140268c9d97e880389ee9480414525de2dc26bc3865581b3e7e96f9",
+        "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+      },
+      "language": "zh",
+      "action": "VERIFY_REVISION",
+      "reasonCode": "REVISION_UNRESOLVED",
+      "text": "核实教学大纲版本。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0136-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2d3646815864b4cd97782675c074a29fc89223f8198186ba9a0f4cd8e0918b90",
+        "worldDigest": "e8e8cb627140268c9d97e880389ee9480414525de2dc26bc3865581b3e7e96f9",
+        "resultDigest": "2eeaa00cbba0002777dc76e9c2864a9c6d4b2bd2662735d79b9ca4a29c1d067e"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2723",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2720",
+          "unit2721",
+          "unit2722"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit136",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2723；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0137-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e348eab918c0a39f518d236f6638f569a482d10d8b911d1647e99967bc03b290",
+        "worldDigest": "0e8ef4eb34b19f0857c322fafb73462848d763381707c53883836a32859bea18",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "en",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "Resolve the prerequisite cycle."
+    },
+    {
+      "caseId": "r55-education-learning-train-0137-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e348eab918c0a39f518d236f6638f569a482d10d8b911d1647e99967bc03b290",
+        "worldDigest": "4e2038b4c3a3daf91fe151f40044e441ca4268f20fd6bdf655f0a516a416caed",
+        "resultDigest": "43176b610c568706b6357dc9007bf1c794700a2b21a45c28e6fd4e4d70bea45a"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2744",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2740",
+          "unit2741",
+          "unit2742",
+          "unit2743"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit137",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2744; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0138-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ea11a85647cf94db6a9bc20a572807ab11ed7cc1f42c4f25abe341d15a32832f",
+        "worldDigest": "a01075aad15152d351589ce9ef6d4531820411bb8964b7f466415580697e8556",
+        "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+      },
+      "language": "zh",
+      "action": "REVIEW_CYCLE",
+      "reasonCode": "PREREQUISITE_CYCLE",
+      "text": "解决先修依赖环。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0138-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ea11a85647cf94db6a9bc20a572807ab11ed7cc1f42c4f25abe341d15a32832f",
+        "worldDigest": "8dfd7f23e22b5d9220c876a102fdb76b91cc06399e595ea6d1a0afc3e574e568",
+        "resultDigest": "d73a7da3bd3b0139ce1699ec5b816a212e9caaba5b5c49abeda834573846fdd8"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2763",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2760",
+          "unit2761",
+          "unit2762"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit138",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2763；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0139-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "c99522922fcb8db45f2cab8bea4f8d2ac87658afe2be1434ffd0c9efea5ce74b",
+        "worldDigest": "7775414950e0eccff169a0509070dd86bc3292d1b6a260fd9a66ebc5cbd28fa3",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "en",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "Confirm missing learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0139-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "d1d01771b47f8bd9483ac8ec1e4f58958f4224491ed6fca6b14bd98a22fd1a0f",
+        "worldDigest": "73407860fa5c49cbf4876ae80954c245904f708cdebe27ccf5d0cdd1d3b51f4c",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "en",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "Verify the question belongs to the topic."
+    },
+    {
+      "caseId": "r55-education-learning-train-0140-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1feb8c3bf75420747eaf15bd10dbbc5df5cc9318665fa9d945d2c2a250b220ac",
+        "worldDigest": "f6e88306788e05d58b68fc2d40f7630665f21a85c4511c2268b4aa5a82a3f381",
+        "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+      },
+      "language": "zh",
+      "action": "CLARIFY_INPUT",
+      "reasonCode": "MISSING_INPUT",
+      "text": "确认缺失学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0140-b",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "fef408c2852b9b696eee46284f93714548cafc3d6b27c972730c047fbad15404",
+        "worldDigest": "a8017ecf84f74c1af4bfd9177246395000f19926fc7066948ecf429c30bf5689",
+        "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+      },
+      "language": "zh",
+      "action": "VERIFY_QUESTION",
+      "reasonCode": "QUESTION_UNRESOLVED",
+      "text": "核实题目与知识点对应关系。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0141-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4dc5ea2cfa9ca8cc056ec4e9adb9e40b35a3d55a2a8eef11d1b90afb94ba6db5",
+        "worldDigest": "d9cdb06634c8426e62ea423698c9c1978223ea050d540f5bf1b285cec2ee8814",
+        "resultDigest": "ccb37f6697f5b82b0d4c941b394cc18cc3a918e290992da208c305f54d971cfe"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2824",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2820",
+          "unit2821",
+          "unit2822",
+          "unit2823"
+        ],
+        "missing": [
+          "unit2821"
+        ],
+        "ready": false,
+        "questionId": "qunit141",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2824; missing prerequisites: unit2821. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0141-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3411b904d2301cf52602924a98edeb2f74890b55aa78bfc7e409559486757b6a",
+        "worldDigest": "d9cdb06634c8426e62ea423698c9c1978223ea050d540f5bf1b285cec2ee8814",
+        "resultDigest": "8a8b04accb0673bdd9b15562c354837cfe217ff29e03b4d3db057049334bbf43"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2824",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2820",
+          "unit2821",
+          "unit2822",
+          "unit2823"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit141",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2824; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0142-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ed209afbc50fcda1f28d5df6a1c76f144bd06a219399fbfb85321a7273c328ed",
+        "worldDigest": "5e5536f3071aeb2604c913319bd5ef842f9eb16ddbfbaef3bad74a04dd2d787f",
+        "resultDigest": "9de5ae302c55f8fc89a3a4604a5cc2e3f472de1fece0f81ba7e74b294bd0e895"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2843",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2840",
+          "unit2841",
+          "unit2842"
+        ],
+        "missing": [
+          "unit2841"
+        ],
+        "ready": false,
+        "questionId": "qunit142",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2843；缺少先修知识：unit2841。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0142-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ed069ac9418f60c53524375d10e6f88d8aaf5cd9511db212d4fb686914a10e4f",
+        "worldDigest": "5e5536f3071aeb2604c913319bd5ef842f9eb16ddbfbaef3bad74a04dd2d787f",
+        "resultDigest": "370ce9c9937856bf90ce9c1e70493e4f42a89edc1c68c5670ac4374a3914c677"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2843",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2840",
+          "unit2841",
+          "unit2842"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit142",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2843；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0143-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f6043d2e07cf3c8b246f5b9a5f1676726d61317ca12097a2a93ee815bf0d4428",
+        "worldDigest": "12b73c31fae0d832b248eaa27964723768c53bd056a28489ed2e3cf73d0cc410",
+        "resultDigest": "b1e2230ef518d1b7095e2a53062e75a9f337756f043c4c915004c578c33711de"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2864",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2860",
+          "unit2861",
+          "unit2862",
+          "unit2863"
+        ],
+        "missing": [
+          "unit2860"
+        ],
+        "ready": false,
+        "questionId": "qunit143",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2864; missing prerequisites: unit2860. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0143-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "f6043d2e07cf3c8b246f5b9a5f1676726d61317ca12097a2a93ee815bf0d4428",
+        "worldDigest": "054e5e71739e3bc88e076fc0e3593626e1a6e7a5373ae00d664c97e67263ac5c",
+        "resultDigest": "d8f89bb6a0097882431d09dc8ad8695be866c73762ccf629cce030c0617c40a9"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2864",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2861",
+          "unit2862",
+          "unit2863"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit143",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2864; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0144-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "454ad0c1f4c08ffc2a7ea40c6e2cdf84b3ca8e469f1bc36e7f6d31f0eaa91a4e",
+        "worldDigest": "c19f4e995c147d18a2befa34db7477ce8e30c8c795f7c0e9a0ab7e414dc5febc",
+        "resultDigest": "0b7edb6a45fbb80ca9f347829e43129469f6fa84bd417e2182699371a9f4ed69"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2883",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2880",
+          "unit2881",
+          "unit2882"
+        ],
+        "missing": [
+          "unit2880"
+        ],
+        "ready": false,
+        "questionId": "qunit144",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2883；缺少先修知识：unit2880。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0144-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "454ad0c1f4c08ffc2a7ea40c6e2cdf84b3ca8e469f1bc36e7f6d31f0eaa91a4e",
+        "worldDigest": "e2c79beb1ff306934e015a0a764b9902978191718685490e998678a920508e35",
+        "resultDigest": "1505788a789692c74f52a7a49b4703047a903a33f922296e8a98bc5b9e547b7e"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2883",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2881",
+          "unit2882"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit144",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2883；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0145-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "4e7d00f7f7f4c7a0803a28b62eec3b15b70d2fa2659320207f5d76e24d5372ba",
+        "worldDigest": "939e76ef49130fc0cd8c7683a97038f4436eb260e382c9842653fc00c80178c3",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "en",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "Correct learning inputs."
+    },
+    {
+      "caseId": "r55-education-learning-train-0145-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "523fe904888c506985317efa0dac8c11b9057eb2a28a8f7180abfa5325c99a0c",
+        "worldDigest": "939e76ef49130fc0cd8c7683a97038f4436eb260e382c9842653fc00c80178c3",
+        "resultDigest": "c5cdcd5603550a089480582a74392ea68e866a6461c9710130c81f8ee936d9e5"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2904",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2900",
+          "unit2901",
+          "unit2902",
+          "unit2903"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit145",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2904; missing prerequisites: none. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0146-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "e0ef928c878865ea4ee2ce77939a8e071a99b7586fbe5182ef52ec1e1e214730",
+        "worldDigest": "65f7b8ad2f75cef7d31a065767097048c0feacbf21b56da4ff0187e0ccfee4f3",
+        "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+      },
+      "language": "zh",
+      "action": "CORRECT_INPUT",
+      "reasonCode": "LEARNING_INPUT_INVALID",
+      "text": "纠正学习输入。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0146-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "5fcfe6bb7748ecd81bdda650a3f533337343026df502866e64f3205a7e370f1c",
+        "worldDigest": "65f7b8ad2f75cef7d31a065767097048c0feacbf21b56da4ff0187e0ccfee4f3",
+        "resultDigest": "9772fb347421f4c5c65d35e915146e1d8aa4f4d34041eb419c6f3f0659eeeb7d"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2923",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2920",
+          "unit2921",
+          "unit2922"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit146",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2923；缺少先修知识：无。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0147-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "009346f5ee269668983f27b84929b3650b501613ad2c0d3a5dc6b365069abd0a",
+        "worldDigest": "3a6f1f72f100e9a492fc4945056b926cd09a13da7b889c5554553a62f4521094",
+        "resultDigest": "7b16af766acea3cb44e252282b35b420584bb6923ed89848e7bd54fc37a6d33c"
+      },
+      "language": "en",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2944",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2940",
+          "unit2941",
+          "unit2942",
+          "unit2943"
+        ],
+        "missing": [
+          "unit2943"
+        ],
+        "ready": false,
+        "questionId": "qunit147",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2944; missing prerequisites: unit2943. Answer check: MATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0147-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9256e67d38de101cb5564332b005c716d566c405d2f434b65c6033c02989b844",
+        "worldDigest": "3a6f1f72f100e9a492fc4945056b926cd09a13da7b889c5554553a62f4521094",
+        "resultDigest": "4c23a3b42654b374f9fb239b8a043cb2807c9d79d4b62fed1e0a68838b30c38d"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2944",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2940",
+          "unit2941",
+          "unit2942",
+          "unit2943"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit147",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2944; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0148-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "1bda02c08bd4855507f120bbac232b6d31d096278ef42502e193b0bbadb689e9",
+        "worldDigest": "ec7cc5589315144850915d7b9b9011ccf0fc78ddcdbf5313e6eeed2b7510c969",
+        "resultDigest": "c9c78b5d4c4019b82cfc6c01b0cd78a1b0c56d8a48ec11417665241dabc630cf"
+      },
+      "language": "zh",
+      "action": "REVIEW_MISSING_PREREQUISITES",
+      "facts": {
+        "topic": "unit2963",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2960",
+          "unit2961",
+          "unit2962"
+        ],
+        "missing": [
+          "unit2961"
+        ],
+        "ready": false,
+        "questionId": "qunit148",
+        "answerCheck": "MATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2963；缺少先修知识：unit2961。答案核对：MATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0148-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "9f12ac367487d48e0be0d2b1790dbd733edf31a8c91a2fd4447dc0281af7b76c",
+        "worldDigest": "ec7cc5589315144850915d7b9b9011ccf0fc78ddcdbf5313e6eeed2b7510c969",
+        "resultDigest": "b8524cb9def35bf67fa6a1927f406935e5046169b042d1b85ee0d717d792be4c"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2963",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit2960",
+          "unit2961",
+          "unit2962"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit148",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit2963；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0149-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "2836390c13c82a05b5bebe54c412c71f91cd9e03c87f127cbfe9ce1e25679ce8",
+        "worldDigest": "1bf981a70a979f0b4be6ad96d863da6d42ded172e5902a3793c60fe851a90809",
+        "resultDigest": "29bef7911e415cc131b70da7fe8ca984ada7c1320e4b1df66a3e5297a7930b19"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2984",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2980",
+          "unit2981",
+          "unit2982",
+          "unit2983"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit149",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2984; missing prerequisites: none. Answer check: NOT_SUBMITTED. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0149-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "3fc4cd18b51be082808ba72af6115d2fdbf39b92e31cc4e6c409348920ed4b35",
+        "worldDigest": "1bf981a70a979f0b4be6ad96d863da6d42ded172e5902a3793c60fe851a90809",
+        "resultDigest": "fe0ac01eb4a02c902a4e35e37e0bebe1d9698bf9bee3819e882be0ac84010854"
+      },
+      "language": "en",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit2984",
+        "chapter": "chapter4",
+        "prerequisites": [
+          "unit2980",
+          "unit2981",
+          "unit2982",
+          "unit2983"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit149",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "Synthetic syllabus topic unit2984; missing prerequisites: none. Answer check: MISMATCH. No grade assigned."
+    },
+    {
+      "caseId": "r55-education-learning-train-0150-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "47caea58f2e9c11989a084e8b6bee93e62949b33f5886fec5e76ae5127e42772",
+        "worldDigest": "204cb4f6cf61899553e36d69bb099a72f87d7ef4ef3ce043297beb5ec51435d8",
+        "resultDigest": "763c1fcca168378612d8e0c9dd0e8b0cad0f91fd12df28ac2a76e0627b724c5e"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit3003",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit3000",
+          "unit3001",
+          "unit3002"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit150",
+        "answerCheck": "NOT_SUBMITTED",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit3003；缺少先修知识：无。答案核对：NOT_SUBMITTED。未授予成绩。"
+    },
+    {
+      "caseId": "r55-education-learning-train-0150-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "evidence": {
+        "requestDigest": "ab36351305dd538101faa0c5edb43830647c019375763e688eab2479b89728c1",
+        "worldDigest": "204cb4f6cf61899553e36d69bb099a72f87d7ef4ef3ce043297beb5ec51435d8",
+        "resultDigest": "4aa5456610c6f7c2b003f953a25b5b6ed8edd3382a58048569037a95727b230b"
+      },
+      "language": "zh",
+      "action": "REPORT_PREREQUISITES_MET",
+      "facts": {
+        "topic": "unit3003",
+        "chapter": "chapter3",
+        "prerequisites": [
+          "unit3000",
+          "unit3001",
+          "unit3002"
+        ],
+        "missing": [],
+        "ready": true,
+        "questionId": "qunit150",
+        "answerCheck": "MISMATCH",
+        "revision": "v1",
+        "grade": "NOT_ASSIGNED"
+      },
+      "text": "模拟大纲知识点 unit3003；缺少先修知识：无。答案核对：MISMATCH。未授予成绩。"
+    }
+  ]
+}

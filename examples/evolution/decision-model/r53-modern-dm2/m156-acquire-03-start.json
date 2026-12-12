@@ -1,0 +1,10 @@
+{
+  "status": "ATTEMPT_STARTED",
+  "attempt": 3,
+  "offset": 6452600153,
+  "prefixVerified": "bec6beb1ceb8a0663bc4546b3d0e0b1e2df2f76f641741ef8f2dd352ebb65c41",
+  "priorSeconds": 1931.7214506529854,
+  "deadlineSeconds": 5208,
+  "size": 9115883936,
+  "expectedSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+}

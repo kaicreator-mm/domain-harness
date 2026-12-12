@@ -1,0 +1,22 @@
+{
+  "schema": "dh-r55-adapt05-fresh-eval-receipt/v1",
+  "status": "SOURCE_ONLY_FRESH_EVAL_CANDIDATES_UNSEALED",
+  "groups": 12,
+  "expressions": 48,
+  "claims": 480,
+  "positions": 1850,
+  "exactAndNumericMaskCollisionWithScannedSources": 0,
+  "typedCollisionWithScannedSources": 0,
+  "files": {
+    "evaluation-visible-panel.json": {
+      "sha256": "0f9198fd70146d656da8dc19b7de07f8d1fc13e4779829520ab51a55d92b22a6",
+      "bytes": 220050
+    },
+    "evaluation-lineage.json": {
+      "sha256": "a0cafdfdb5306f616738554178508262a025621c2d2968c93d4215f0da793d25",
+      "bytes": 5095
+    }
+  },
+  "fitAuthorized": false,
+  "limits": "Fresh implementer-authored wording after train-only technical fit, before any new evaluation inference or reference labels. Role/scope same parent mechanisms; uncertainty/conflict boundary is a separate diagnostic stratum, no fabricated U labels. Collision check covers scanned auxiliary catalog sources plus scored ADAPT04 evaluation, not formal cross-split proof."
+}

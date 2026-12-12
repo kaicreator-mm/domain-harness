@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-33",
+      "version": "R5.5",
+      "topic": "ADAPT09 冻结完整模型前瞻迁移与绑定命题互补边界",
+      "trigger": "完整模型六头冻结后需要同坐标轻量与上下文机制比较",
+      "observedEvidenceSummary": "216次GPU捕获17.932秒峰值2929MiB最终0。108前瞻坐标Block29三头54/64/59，final41/46/39；最佳25/54对5/18组，冲突2/18未决16/18。匹配72完整最高48，规范化literalRole63；错误命题完整各18/18，轻量literalRole9/18。",
+      "method": "冻结全部模型、同坐标按机制评价并明确输入消费和成本差异；保留冲突与未决负结果；原评分仅修复JSON标量序列化，不重复GPU。",
+      "applicability": "三种已知声明家族、明确映射合成作者控制和固定模型头",
+      "contraindications": "非独立盲测，错误命题高分可能来自无关类别偏置，互补性尚非集成收益；不把转交当正确、不回流评分面板、不选部署阈值。",
+      "action": "建立独立源数据校准与新机制参考；在新训练控制上研究绑定和命题条件组合，冻结路由再验证。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "eb7a744884db9726890fd3030d0bd902361e4d45",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-transfer-full-disposition.json",
+          "sha256": "fc9f0c0771a9be5f42d16c347fa067918547ec77036f206598316293f81fcec4"
+        },
+        {
+          "sourceHead": "eb7a744884db9726890fd3030d0bd902361e4d45",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-transfer-actual/result.json",
+          "sha256": "1566eaf1c120e8265d925f8ecd4ab48b319b0e4ae7f415f2c9a8d5cb73ae3c2b"
+        },
+        {
+          "sourceHead": "eb7a744884db9726890fd3030d0bd902361e4d45",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-transfer-assess-serialize.py",
+          "sha256": "6a16563acf87d104d3353dd5e211f7d3228ba5531ba04bb4e4fb9a10e50f2928"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "model head, mapping grammar, prompt, calibration or evaluation scope changed"
+      ]
+    }
+  ]
+}

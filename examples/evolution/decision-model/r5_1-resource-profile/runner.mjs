@@ -1,0 +1,9 @@
+import {readFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';import os from 'node:os';import assert from 'node:assert/strict';
+const m=JSON.parse(readFileSync(new URL('./manifest.json',import.meta.url))),rows=[],s=m.protocol;
+const median=x=>x.slice().sort((a,b)=>a-b)[Math.floor(x.length/2)];
+for(const [i,p] of m.models.entries())for(const shape of s.scopeShapes[p.scope]){
+ const reps=Array.from({length:s.repetitions},(_,r)=>JSON.parse(execFileSync(process.execPath,['--expose-gc','worker.mjs',String(i),String(shape),String(r)],{encoding:'utf8',timeout:30000})));
+ assert(reps.every(x=>x.checksum===reps[0].checksum&&x.bytes===reps[0].bytes&&x.timed===s.timed));
+ rows.push({scope:p.scope,recipe:p.recipe,families:p.families,route:p.route,shape,assetSHA256:p.candidate.sha256,bytes:reps[0].bytes,p50ms:median(reps.map(x=>x.p50ms)),p95ms:median(reps.map(x=>x.p95ms)),loadMs:median(reps.map(x=>x.loadMs)),loadHeapDelta:median(reps.map(x=>x.memory.loadHeapDelta)),workingRSSDelta:median(reps.map(x=>x.memory.workingRSSDelta)),peakRSSKiB:Math.max(...reps.map(x=>x.memory.after.peakKiB)),replicates:reps});
+}
+console.log(JSON.stringify({schema:'dm1-isolated-candidate-resource-report/v1',status:'ACTUAL_CANDIDATE_ONLY_MEASURED',environment:{node:process.version,cpu:os.cpus()[0].model,arch:os.arch(),platform:os.platform(),release:os.release()},protocol:s,modelCount:m.models.length,shapePanels:rows.length,isolatedProcesses:rows.length*s.repetitions,timedCalls:rows.length*s.repetitions*s.timed,rows,limits:['synthetic fixed shapes, not representative prevalence or accuracy','candidate-only; matched DM0 resource comparison not measured','baseline RSS/heap deltas are process observations, not exact allocation sizes','no full Workflow latency or Windows/mobile qualification']}));

@@ -1,0 +1,117 @@
+{
+  "scopeId": "catalog.grounded-budget-advisory/v1",
+  "scopeClass": "ADDITIVE_TECHNICAL_DEV_SUCCESSOR_NOT_ORIGINAL_Q",
+  "status": "ACTUAL_MODEL_PROPOSAL_TOOL_CONSUMPTION_CHAIN_LOCAL_POSITIVE_QUALITY_GATE_FAIL",
+  "sourceHead": "b1b1bfd56e8173307193e0470b90b4fcafe9b68e",
+  "frozenAssetHead": "3ba9385fd50ad171e90b3b6729d4c5b91c7035b6",
+  "modelAssetHead": "7bc7753d5a793fb4a0107ee90fdf06230e62b62b",
+  "contract": {
+    "path": "examples/evolution/decision-model/r53-domain-first/m145-policy.json",
+    "blob": "39e82758038704403b038f0c9e817ee14973f53f",
+    "sha256": "067af9ddb9d3eb4dcf05e7d9fd5234b203f981c504f43180b2e60451b847238a",
+    "split": {
+      "devFamilies": 4,
+      "devRows": 8,
+      "train": 0,
+      "cal": 0,
+      "heldout": "NOT_READ"
+    },
+    "routes": [
+      "native train-only nearest neighbor + verified native facts",
+      "base Qwen3-1.7B legal option score + actual result residual",
+      "tuned M132 exact reused adapter same legal option score + actual result residual"
+    ]
+  },
+  "actual": {
+    "job": "job_01M982D1KS002J3EMNEE68G3T1",
+    "exitCode": 0,
+    "receipt": {
+      "path": "examples/evolution/decision-model/r53-domain-first/m145-actual-receipt.json",
+      "blob": "0bd06305c7be81ac5af559037463932fb9f7489e",
+      "sha256": "b6b49611681edcb2dac45aaef1cd62dc4e9f4511811355e92201c5b2081b0542"
+    },
+    "rows": {
+      "path": "examples/evolution/decision-model/r53-domain-first/m145-actual-rows.json",
+      "blob": "8acb1242f637e1da95c89d9c87c62e5a9cd25d51",
+      "sha256": "dc4c05e2ca2b519898b6a509c41c2de4ff8e5bb0169df5fc05fe3c12f0a23915"
+    },
+    "review": {
+      "path": "examples/evolution/decision-model/r53-domain-first/m145-semantic-review.json",
+      "blob": "e372fa55f0b8e1e170162cc79dc3e29a2cd11643",
+      "sha256": "f032265a9232253ec659caad0349ba2cc98873e0b6802b452994cc8d1390f475"
+    },
+    "metrics": {
+      "native": {
+        "cases": 8,
+        "proposalExact": 2,
+        "callSetExact": 2,
+        "factsExact": 2,
+        "explicitAskPass": 0,
+        "expectedAsk": 2,
+        "passes": 0,
+        "numericOrCurrency": 0,
+        "actualNativeCalls": 0,
+        "effects": 0
+      },
+      "base": {
+        "cases": 8,
+        "proposalExact": 4,
+        "callSetExact": 8,
+        "factsExact": 8,
+        "explicitAskPass": 0,
+        "expectedAsk": 2,
+        "passes": 0,
+        "numericOrCurrency": 5,
+        "actualNativeCalls": 10,
+        "effects": 0,
+        "medianAdviceSeconds": 1.62868771799549
+      },
+      "tuned": {
+        "cases": 8,
+        "proposalExact": 4,
+        "callSetExact": 8,
+        "factsExact": 8,
+        "explicitAskPass": 0,
+        "expectedAsk": 2,
+        "passes": 1,
+        "numericOrCurrency": 3,
+        "actualNativeCalls": 10,
+        "effects": 0,
+        "medianAdviceSeconds": 1.2470711525093066
+      }
+    },
+    "actualModelProposalScores": 8,
+    "actualModelAdviceCalls": 16,
+    "nativeCalls": 20,
+    "verifiedUniqueRunIds": 20,
+    "effects": 0,
+    "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter": {
+      "sha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+      "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+      "actualUpdates": 60,
+      "newUpdates": 0
+    },
+    "peakAllocatedBytes": 3485821952
+  },
+  "localWitness": {
+    "route": "tuned",
+    "case": "buffer-handover-low",
+    "status": "IMPLEMENTER_DEV_PASS_NOT_INDEPENDENT_QUALIFICATION",
+    "modelSelected": "largerRemaining A+B",
+    "nativeCalls": 2,
+    "observed": "A remaining 480; B remaining 140 cents",
+    "modelAdvice": "A should carry forward the preview with the higher headroom, as it provides more financial flexibility for the next order. If ineligible, the remaining funds should be allocated accordingly based on the available budget.",
+    "limits": "Single scoped read-only case; paired high world fails; no stable product capability."
+  },
+  "limits": [
+    "Four synthetic English families, paired low/high worlds not independent samples, same author references and review.",
+    "Menu constrains syntactic choice; no uncontrolled generation comparison on same data; not proof of unconstrained model capability.",
+    "Native comparator is historical train-only nearest-neighbor policy, not strongest possible deterministic structured-intent implementation; explicit intent could be represented natively.",
+    "Two model routes select identical options; one tuned advice pass is local observation, not established robust gain.",
+    "Actual tool results included in advice prompts; semantic use incomplete. No independent verified witness qualification or replacement of original M04-L2 scope.",
+    "No new training, heldout or adoption."
+  ],
+  "disposition": "Original M04-L2 gate stays open. Reuse original native/base/tuned negative and current constrained proposal evidence. Legal menu eliminates invalid selection syntax by construction, not proof of domain correctness; both models identical focus choices, exact 4/8, correct request sets/facts 8/8; no explicit ASK, full native/base/tuned 0/0/1 of8. Do not promote. No further fit on this panel.",
+  "next": "Consolidate known boundary: explicit focus and request constraints belong to Interaction/Intent and typed Workflow where available, not generic DM2 interpretation. For truly residual tasks separate domain decision/interpretation from authority and native deterministic report. Use at least a materially distinct foundation/knowledge mechanism or non-fixed actual task with new frozen families; stronger native structured baseline, no more repeated menu/prompt tuning on this panel. Record current negative boundary in LR05 candidate catalog without marking LR04B/M04-L2 complete. Original required independent Q, original scope/thresholds remain."
+}

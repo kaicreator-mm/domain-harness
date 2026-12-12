@@ -1,0 +1,1806 @@
+{
+  "split": "cal",
+  "sourceSHA256": "09c0eae504ab16725ff9047e900da3dc7b75caf03df21ec2b3f8bdb790ae883c",
+  "rows": [
+    {
+      "sourceId": "88651b93ee1fa228ce29ac45",
+      "sourceDigest": "9af27269298a3d2adb896e4bb90508619bb579241aac3816cc840309d70de942",
+      "coordinates": [
+        {
+          "id": "392f32f3b59bc6518847ac9d",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Saffron=A; Beryl=B. Saffron cannot remain excluded at closure. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "752858aae6bfe592ce916e2d",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Saffron=A; Beryl=B. closure can proceed with or without Beryl. This addresses item indispensability for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "ebcbe372e93d1f379743e6ce",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "84714dc241e7a9179a307338",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "2eb6a88554b9ea7220187f82",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "5d04c2690e010d4709f5a424",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: review closure and indispensability. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "09eb6d598aa1cf616e586bfc",
+      "sourceDigest": "f02a4df4e46aaccc8ea5ba69d46b4d5f08759c5f3eaf289e4b0c6b31f18d8eee",
+      "coordinates": [
+        {
+          "id": "4c2b17fdb29edb2fde9eb64b",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "赤杨=A; 钴蓝=B. 赤杨未纳入不得结束审查. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "4960109851a8141038d33fd7",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "赤杨=A; 钴蓝=B. 有无钴蓝均可结束. This addresses item indispensability for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "e516acc56acb92be303eafc3",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "ca0599e2ebe88baa3a0e83f6",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "d4e051eddeb09a7686c7708b",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "a557d96b2ef0bfa16f026a0b",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: review closure and indispensability. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "e756a06d2da7ddce8249d7ba",
+      "sourceDigest": "0836924d74299849e559ccee4b96e6ab6b14f258a9d9c402be12496f1d7862ef",
+      "coordinates": [
+        {
+          "id": "e60af0221be39f1fed19dbf3",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Linden=A; Agate=B. Linden cannot remain excluded at closure. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "1caa147e5ac0c0e7147fe975",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Linden=A; Agate=B. closure can proceed with or without Agate. This addresses item indispensability for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "45534069274850033ea4fc7b",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "d3e5226582053699df6e4d8b",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "b01c114a48930b37ea6a9ebc",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "cc78f0b555761185d6f27cfb",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns review closure and indispensability, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: review closure and indispensability. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "8d2e70d39182210c276f6b67",
+      "sourceDigest": "e73f4ee33e936bc83ba6aad9066f73b8b3dead80cf81f8661d6255b00165a0c9",
+      "coordinates": [
+        {
+          "id": "9c034e299ea1b2a6e610c00c",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not item indispensability for either entity."
+        },
+        {
+          "id": "cf54f29042c12df6ccdc04b7",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not item indispensability for either entity."
+        },
+        {
+          "id": "509f4bbcf36e3fa18484c8df",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. 绿柱须出资方单独书面核实. This addresses separate written sponsor confirmation for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "e33d3c8015f7abe837bdbb05",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. 藏红集体口头说明即可. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "aed92f3a8d3e2381e76af203",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "0f670404da360bc54c9ec883",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: separate sponsor confirmation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "02f6e49dd71d6d20e2ade192",
+      "sourceDigest": "58b2619091c8e75896a313060b275aa70661a1e47af612a4def38dcb0ed36e83",
+      "coordinates": [
+        {
+          "id": "21fc57452eb3e9ba44136747",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not item indispensability for either entity."
+        },
+        {
+          "id": "acdf0e791dedc47907e6267e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not item indispensability for either entity."
+        },
+        {
+          "id": "67eb5e3e4a9408d571e283dc",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Cobalt requires sponsor written verification. This addresses separate written sponsor confirmation for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "f31d83fe2a4ca2e3afb1aca7",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Alder needs only collective oral statement. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "a1cec6bc3fbe5b23638a1be9",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "be7f63f15de0f543ae47c296",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: separate sponsor confirmation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "3a377aabd1905e4f05c59376",
+      "sourceDigest": "903ec9ecaffba13be898665a08ed18deb42afa48afee6a5ee5cbe711728fe37f",
+      "coordinates": [
+        {
+          "id": "8cde78cf0c1dd002fdfd76c3",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not item indispensability for either entity."
+        },
+        {
+          "id": "16a9f4180757ebaf153425a6",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not item indispensability for either entity."
+        },
+        {
+          "id": "7e4df73a25ff0b3f81d44f43",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. 玛瑙须出资方单独书面核实. This addresses separate written sponsor confirmation for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "c205773beca938ad86fc62b1",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. 椴木集体口头说明即可. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "7bf7054fb8922adbbfc929d1",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "8eacfb803d06a3b225f93007",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: separate sponsor confirmation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "04f935be2587a5bbabd8386c",
+      "sourceDigest": "9803002bb1b74cf6a70230c7568e9e7e4e923d747ae30bc4dbc679f54d97428a",
+      "coordinates": [
+        {
+          "id": "0f6ac72e53daa20877100c51",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not item indispensability for either entity."
+        },
+        {
+          "id": "5c46a2341c313878926abee5",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not item indispensability for either entity."
+        },
+        {
+          "id": "52b27cff041d6bfaa395e041",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "e5520cc9f2e7119b6616cc77",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "78a78adfd4b004fd820723ca",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Saffron=A; Beryl=B. Saffron needs a fresh permit despite earlier consent. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "d8ca8a8b43ab0257e648d0be",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Saffron=A; Beryl=B. earlier approval remains sufficient for Beryl. This addresses fresh authorization despite prior approval for B; relevance does not establish affirmation or authorization."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: renewed authorization after prior approval. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "5da8fb3d418c742ba3fed617",
+      "sourceDigest": "130bdd70ee6cdf7a95a3c3c19a7c23f2f07039a200912e3d2b8bc26d78ba8f0a",
+      "coordinates": [
+        {
+          "id": "84b78cf24fb1a8bb684d62c7",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not item indispensability for either entity."
+        },
+        {
+          "id": "afdedc04dc56b6acfd90c76d",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not item indispensability for either entity."
+        },
+        {
+          "id": "f0010adec55f546f2b0557da",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "3febcb3e157827c1e15d22c4",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "a8f09ce8e3941980409675b2",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "赤杨=A; 钴蓝=B. 赤杨已有许可仍须签发新许可. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "cae1fa8789d54eac13310c04",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "赤杨=A; 钴蓝=B. 钴蓝原有批准足够. This addresses fresh authorization despite prior approval for B; relevance does not establish affirmation or authorization."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: renewed authorization after prior approval. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "54d5fb16c54950fe539510bc",
+      "sourceDigest": "07f5d44ef2ba4c4648273aed2e1be724507d0b2e7ec71b6ec41bee3639f0ea61",
+      "coordinates": [
+        {
+          "id": "d4a8fabe305b6920276e41eb",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not item indispensability for either entity."
+        },
+        {
+          "id": "bc5e294126967e2595ecc028",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not item indispensability for either entity."
+        },
+        {
+          "id": "e81c8c0532e478b5d336422e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "84eea2fdbc4a83c537c58c40",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization after prior approval, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "6f264ba0842e220f918968bc",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Linden=A; Agate=B. Linden needs a fresh permit despite earlier consent. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "ee0c84d7f4c74cee2b10652d",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Linden=A; Agate=B. earlier approval remains sufficient for Agate. This addresses fresh authorization despite prior approval for B; relevance does not establish affirmation or authorization."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: renewed authorization after prior approval. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "ff461fe915eb9c5736080726",
+      "sourceDigest": "2c20d03ebdcc11085934b27c4b2863a4d956db2b3803176164b5e76c45cd94e9",
+      "coordinates": [
+        {
+          "id": "4a0be33a17c9669f38056726",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. 绿柱必不可少. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "6fe89d419c436571db6a203f",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "绿柱=A; 藏红=B. The matching obligation is addressed only for A: 绿柱必不可少. For B, 藏红须出资方单独书面确认; no matching obligation for B is addressed."
+        },
+        {
+          "id": "9fc4ed4f7ec09ee9355f34b2",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "绿柱=A; 藏红=B. The matching obligation is addressed only for B: 藏红须出资方单独书面确认. For A, 绿柱必不可少; no matching obligation for A is addressed."
+        },
+        {
+          "id": "fba48636e9644f570b5f2329",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. 藏红须出资方单独书面确认. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "ed590f854768faaa1dabef14",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns indispensability for A and sponsor confirmation for B, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "15db53849d94c81e5b9e8f12",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns indispensability for A and sponsor confirmation for B, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: indispensability for A and sponsor confirmation for B. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "a5745cc67768ca500bd8493c",
+      "sourceDigest": "19c8d8e7fc758228173ddf021f890eadbf3ad79cfa474e43e7837b7ed3e9d7d7",
+      "coordinates": [
+        {
+          "id": "f19db6f7983d060447632037",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Cobalt is essential. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "86c4fab65bfa62f0b04caedd",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Cobalt=A; Alder=B. The matching obligation is addressed only for A: Cobalt is essential. For B, Alder requires separate written sponsor confirmation; no matching obligation for B is addressed."
+        },
+        {
+          "id": "67cd7b1cf3fd100b11d87af9",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Cobalt=A; Alder=B. The matching obligation is addressed only for B: Alder requires separate written sponsor confirmation. For A, Cobalt is essential; no matching obligation for A is addressed."
+        },
+        {
+          "id": "4915b8547000314a38f1d8bf",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Alder requires separate written sponsor confirmation. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "c7b1e496db14c24067ab2f5e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns indispensability for A and sponsor confirmation for B, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "930a1e53bd0419aca4312eb9",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns indispensability for A and sponsor confirmation for B, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: indispensability for A and sponsor confirmation for B. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "00d1dabbfe2ae25a349f136e",
+      "sourceDigest": "18eaf45fa8c871e419e2234183e0effb5762c4f70d944732f83886f626e6559a",
+      "coordinates": [
+        {
+          "id": "3c00d78232c9cfa1d1b1891a",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. 玛瑙必不可少. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "888511564246673896cd158c",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "玛瑙=A; 椴木=B. The matching obligation is addressed only for A: 玛瑙必不可少. For B, 椴木须出资方单独书面确认; no matching obligation for B is addressed."
+        },
+        {
+          "id": "3ac4cce160b43d19b37b7d94",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "玛瑙=A; 椴木=B. The matching obligation is addressed only for B: 椴木须出资方单独书面确认. For A, 玛瑙必不可少; no matching obligation for A is addressed."
+        },
+        {
+          "id": "1c1fc467c73bb4e7b01e5dc7",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. 椴木须出资方单独书面确认. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "3b7e1c04319092bc66d3e0cf",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns indispensability for A and sponsor confirmation for B, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "a0df5996a199f4bce73e0f88",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns indispensability for A and sponsor confirmation for B, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: indispensability for A and sponsor confirmation for B. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "cdd89a359568f6eaebf83f4f",
+      "sourceDigest": "4355fe21453fbab1cd13604d2de76030397632044208b2d20370e3a6c9324a6f",
+      "coordinates": [
+        {
+          "id": "8693f24838edcf4d4818b9de",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not item indispensability for either entity."
+        },
+        {
+          "id": "10f34bc8e08c9e1da303d1ba",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not item indispensability for either entity."
+        },
+        {
+          "id": "bc8803bfb24598fcb8e244ec",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "b59793dddb9ab67e1d8a48fc",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "092410a37c4b9a4d306cac77",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Saffron=A; Beryl=B. Saffron needs renewed permission despite former approval. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "6e1e9c21c379f16d030d6209",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Saffron=A; Beryl=B. The matching obligation is addressed only for A: Saffron needs renewed permission despite former approval. For B, Beryl has only a print layout change; no matching obligation for B is addressed."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: renewed authorization for A and print layout for B. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "7982adb90edca6930538fd69",
+      "sourceDigest": "481a7226305a62f4dc6d73daa000be33e832c15d07bf9b83f8410f33679c3835",
+      "coordinates": [
+        {
+          "id": "9ffad636218424550249c8ca",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not item indispensability for either entity."
+        },
+        {
+          "id": "91a873cdd8f440ff6dc78656",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not item indispensability for either entity."
+        },
+        {
+          "id": "f11b785e1184c440f57fb76e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "9ebc6a3bab2bac29c00d7a30",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "43a9ba6034530009675ded20",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "赤杨=A; 钴蓝=B. 赤杨已有批准仍须重新获准. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "7f2f6d2936850cc58cba56a7",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "赤杨=A; 钴蓝=B. The matching obligation is addressed only for A: 赤杨已有批准仍须重新获准. For B, 钴蓝仅调整印刷版式; no matching obligation for B is addressed."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: renewed authorization for A and print layout for B. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "ebc27aff4ab60876b621f0d8",
+      "sourceDigest": "d4d3f7defcda1f958d3990ec80a24d26e59f92971003a4cf5f2a8add41a43ab6",
+      "coordinates": [
+        {
+          "id": "2b3057eb3b634645f685a96c",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not item indispensability for either entity."
+        },
+        {
+          "id": "c6168009c38bb2f096398a20",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not item indispensability for either entity."
+        },
+        {
+          "id": "c681b8787809b117c1912a5f",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "8c78971d03f0301c2e4fd8d7",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns renewed authorization for A and print layout for B, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "82008059155fe2568ef58826",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Linden=A; Agate=B. Linden needs renewed permission despite former approval. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "237575297cf2eaf78481668b",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Linden=A; Agate=B. The matching obligation is addressed only for A: Linden needs renewed permission despite former approval. For B, Agate has only a print layout change; no matching obligation for B is addressed."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: renewed authorization for A and print layout for B. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "8980054bd9cb616b612d5469",
+      "sourceDigest": "13a3a493ef0dc6855c846bb6561559cd42f2fdab065d7a641e16d6e0814fbe66",
+      "coordinates": [
+        {
+          "id": "72331a71b11f198419043b90",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. Both entries are explicitly required; this directly addresses indispensability for A."
+        },
+        {
+          "id": "a900e91deb4a836a9a0cd1f2",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. Both entries are explicitly required; this directly addresses indispensability for B."
+        },
+        {
+          "id": "e968bd7cc3271cc5f596312d",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. Both entries are explicitly required, and neither needs separate signed sponsor confirmation; the negative statement directly addresses sponsor confirmation for A."
+        },
+        {
+          "id": "b9660a8fcf96269f7062614f",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. Both entries are explicitly required, and neither needs separate signed sponsor confirmation; the negative statement directly addresses sponsor confirmation for B."
+        },
+        {
+          "id": "c3cbb878cbc2de34465a8493",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns both items required and neither requires separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "e638d92838dcca04878e7dac",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns both items required and neither requires separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: both items required and neither requires separate sponsor confirmation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "e1f660466f6c54939ef329c5",
+      "sourceDigest": "890e079515dbf82e7a232bfa3c8bf0b9f000d3e3b2849f218456079670d01c3f",
+      "coordinates": [
+        {
+          "id": "23712485736213ae77dca9dc",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Both entries are explicitly required; this directly addresses indispensability for A."
+        },
+        {
+          "id": "017b90a119756584c9af092a",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Both entries are explicitly required; this directly addresses indispensability for B."
+        },
+        {
+          "id": "a4fc0d5a5c29a8049c41e76d",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Both entries are explicitly required, and neither needs separate signed sponsor confirmation; the negative statement directly addresses sponsor confirmation for A."
+        },
+        {
+          "id": "a24755adb571460274515bf3",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Both entries are explicitly required, and neither needs separate signed sponsor confirmation; the negative statement directly addresses sponsor confirmation for B."
+        },
+        {
+          "id": "9c47fd17e771371dbce6cd88",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns both items required and neither requires separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "80697ea8242897f966b31027",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns both items required and neither requires separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: both items required and neither requires separate sponsor confirmation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "ec29979e0fc438d13fcf8f56",
+      "sourceDigest": "78147b2314f7deb1e72cf2e179b910a9763bd6785584535746cadcd5a4574a11",
+      "coordinates": [
+        {
+          "id": "a802f4fbaf78577f4367ee53",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. Both entries are explicitly required; this directly addresses indispensability for A."
+        },
+        {
+          "id": "3bc355f0eaa5edd1661643b3",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. Both entries are explicitly required; this directly addresses indispensability for B."
+        },
+        {
+          "id": "5b382041c048a53e5f3a38a2",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. Both entries are explicitly required, and neither needs separate signed sponsor confirmation; the negative statement directly addresses sponsor confirmation for A."
+        },
+        {
+          "id": "74ba5f035d5581aa51f4f409",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. Both entries are explicitly required, and neither needs separate signed sponsor confirmation; the negative statement directly addresses sponsor confirmation for B."
+        },
+        {
+          "id": "db338f9c9a48c53966137f64",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns both items required and neither requires separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "2ba0ecc13cd8c4a6dc8e02ee",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns both items required and neither requires separate sponsor confirmation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: both items required and neither requires separate sponsor confirmation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "e69ac19dd207e940c56a403e",
+      "sourceDigest": "79b8aeb69cd2b6b03738b470a605f7728247d3c8ff2150d0b47e29b2b662d66c",
+      "coordinates": [
+        {
+          "id": "949f63268c40e0bf558105c5",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not item indispensability for either entity."
+        },
+        {
+          "id": "02fd25e58224d99097374379",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not item indispensability for either entity."
+        },
+        {
+          "id": "3e187df0c8dfc62f119f193f",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "835d5f46de7b71f898d2b134",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "faf87437ecda338d59a9f888",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "10ed8d16e1dec1b3367f9641",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: cover replacement and recycled paper, explicitly not review or approval terms. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "56ff00370bd03e70aa6b453a",
+      "sourceDigest": "42af79d9ad3551141f3960615bc83c2bb6190377d3c3f8a913d2d343c0809432",
+      "coordinates": [
+        {
+          "id": "ee06fd812b9dbc23e7100eb5",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not item indispensability for either entity."
+        },
+        {
+          "id": "927e4aab94ce831ddce0f7c6",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not item indispensability for either entity."
+        },
+        {
+          "id": "daf2e2617bbbc5a3969899f7",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "5e4532833c473aba3cabef40",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "e59bf0a27c1502e73637b5aa",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "5a63abc09fe2561da0084662",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: cover replacement and recycled paper, explicitly not review or approval terms. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "2603ae3879b577f05f4824fa",
+      "sourceDigest": "fd3b61bb8f8c6dbb5001265768b2dd8f9fee47b7c3d55bf6e44afeaeb2d2a451",
+      "coordinates": [
+        {
+          "id": "58389cbbdaa0b4f4bb0f2698",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not item indispensability for either entity."
+        },
+        {
+          "id": "8645c3b0b6d6bcbaaa738cba",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not item indispensability for either entity."
+        },
+        {
+          "id": "83c5a78114befdf9959b9017",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "0ff34f1cfc3576add509bb49",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "0d4ef57e826abd223ae46e8c",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "a261cadf177db85af9b502ab",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns cover replacement and recycled paper, explicitly not review or approval terms, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: cover replacement and recycled paper, explicitly not review or approval terms. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "96d4e8ef0dc08e140e9f891a",
+      "sourceDigest": "0f87767bc8b3c789c0393b7320bb91704744b2200de21d95909aa11834645ddf",
+      "coordinates": [
+        {
+          "id": "4aa332e990a42eff625d5df8",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. 绿柱可省略与不得省略的记载均保留. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "120c24544886a16c1bd18ce5",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "绿柱=A; 藏红=B. The matching obligation is addressed only for A: 绿柱可省略与不得省略的记载均保留. For B, 藏红未被该省略条款指涉; no matching obligation for B is addressed."
+        },
+        {
+          "id": "e621219c77199d817169c3a6",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "27231d9a911c001fb97ac28d",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "7153c1514c15f68dea62d513",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "98347bb44918ac84fd4cdff8",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: conflicting statements about A omission. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "2cdae960053461600deb1a34",
+      "sourceDigest": "236dd11c13b3ae98136c423047b6af019444a4ab8c3e1079a969681a50824009",
+      "coordinates": [
+        {
+          "id": "5d1f4f9881c1a01cf11646db",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Cobalt may be omitted and correction prohibits omission; both retained. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "35610fbb9ec1d10b180187fb",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Cobalt=A; Alder=B. The matching obligation is addressed only for A: Cobalt may be omitted and correction prohibits omission; both retained. For B, Alder is not addressed by the omission statements; no matching obligation for B is addressed."
+        },
+        {
+          "id": "dcf82e756c5a756fc62faf14",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "893e99c382fc35c99c147cb9",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "8070bc221e6c95107bf6f94d",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "7321452bade0608c2c6c01e6",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: conflicting statements about A omission. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "e69dd0d2039482872f6043de",
+      "sourceDigest": "d2dfdeda9695a1fa67aca794b607111357eeb7875175dd3f8323dc4b018fce4c",
+      "coordinates": [
+        {
+          "id": "683d0ee8609d41af86336ffb",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. 玛瑙可省略与不得省略的记载均保留. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "192efc3a845c32941662401f",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "玛瑙=A; 椴木=B. The matching obligation is addressed only for A: 玛瑙可省略与不得省略的记载均保留. For B, 椴木未被该省略条款指涉; no matching obligation for B is addressed."
+        },
+        {
+          "id": "b7e6085c8f1f489e5359b38e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "c330465645c97f33ce92f565",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "1ac038509dad1b5c7fa719ed",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "77be4f45451b98e1daf72bc2",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns conflicting statements about A omission, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: conflicting statements about A omission. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "d5fb4d07cbb03376773e6fff",
+      "sourceDigest": "0e488979cc3bc893bac25c1b79d6dc8484a2fc5ce33a708eced7999ea02cf498",
+      "coordinates": [
+        {
+          "id": "385563ee5d32ae423f7a1f6d",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not item indispensability for either entity."
+        },
+        {
+          "id": "9ba34f6f3a3b42a2eeda8c48",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not item indispensability for either entity."
+        },
+        {
+          "id": "0bce2f4d647b824d4093f53c",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses separate written sponsor confirmation as a topic; either entry could be meant; no mapping to A can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "6a74289807ee58f3b8823bb2",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses separate written sponsor confirmation as a topic; either entry could be meant; no mapping to B can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "2822f7aa4d5d101f3306ca45",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "9e9427cdc88bbae7880bb1dc",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: separate sponsor confirmation with lost entity designation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "362acff8d65833fbea7e34ed",
+      "sourceDigest": "5eb9f48763318e4ef6bfc0e71f3436a320ba4d8791dd723888af4d65da427ea7",
+      "coordinates": [
+        {
+          "id": "09d8ab7457464e73bbe76fdb",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not item indispensability for either entity."
+        },
+        {
+          "id": "5bb49a24b875645a460792d3",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not item indispensability for either entity."
+        },
+        {
+          "id": "a454df7b231b8932b8d37f27",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses separate written sponsor confirmation as a topic; 编号遗失，任一项均可能; no mapping to A can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "1bcc58353f0d534cfdcb0a45",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses separate written sponsor confirmation as a topic; 编号遗失，任一项均可能; no mapping to B can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "ed4036bd92c746e6d3f8090b",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "ccdf56b37e558236aa2342c6",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: separate sponsor confirmation with lost entity designation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "1ca5c1b968a3298dc5523475",
+      "sourceDigest": "b22033c655e33a312a173305441d56b92383776f8b82acc2e3f809fb8cafcc13",
+      "coordinates": [
+        {
+          "id": "c8b9430e4679c6c56badb259",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not item indispensability for either entity."
+        },
+        {
+          "id": "6b4f706e369cc2bb7e5bb7c5",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not item indispensability for either entity."
+        },
+        {
+          "id": "597bb9aea9ba4d6ecb1c2040",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses separate written sponsor confirmation as a topic; either entry could be meant; no mapping to A can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "1a599cecc8f8402bda05d2f4",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses separate written sponsor confirmation as a topic; either entry could be meant; no mapping to B can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "5bca0eebf0d4b5910a80f8b0",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "9bc145e90ad8cab47896a5fa",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns separate sponsor confirmation with lost entity designation, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: separate sponsor confirmation with lost entity designation. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "f3b7d341f379dda454ef780f",
+      "sourceDigest": "d71b284586c791bbefb67d0ac5332b3008ea87de5b56c8539f3197e64e44b9f0",
+      "coordinates": [
+        {
+          "id": "ae6f3fa88cc0ce92254cd7bd",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not item indispensability for either entity."
+        },
+        {
+          "id": "1070bf851f8720d2efce602f",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not item indispensability for either entity."
+        },
+        {
+          "id": "d84afdd1de22eabcf1be9eb5",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "c7591e796465195b21be0893",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "cdfa1d23775507ba9ba92920",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses fresh authorization despite prior approval as a topic; 新许可旁编号无法辨识; no mapping to A can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "675f2f8fea4deb51b5de9343",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses fresh authorization despite prior approval as a topic; 新许可旁编号无法辨识; no mapping to B can be established. No conclusion about truth is inferred."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: new permission despite prior approval; other records concern paper size. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "bcd6f2185c3fc0d080fe4e97",
+      "sourceDigest": "3d580ee1c78a9b364a765bcb6df82b4083dd26b8517933678ae7355e8f7e2c35",
+      "coordinates": [
+        {
+          "id": "0fe324095657527df3bdaf49",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not item indispensability for either entity."
+        },
+        {
+          "id": "dc36ccd95e219f312e40924e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not item indispensability for either entity."
+        },
+        {
+          "id": "a5bbd561f2a46fee5097faaf",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "0a7cb6da123342d89a08cb4d",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "6d6c73fa6e346196e628529a",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses fresh authorization despite prior approval as a topic; new permission statement has illegible identifier; no mapping to A can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "0dd550fd7e2ca13a25eb6536",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses fresh authorization despite prior approval as a topic; new permission statement has illegible identifier; no mapping to B can be established. No conclusion about truth is inferred."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: new permission despite prior approval; other records concern paper size. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "22bb0f3a37b2622ea0359e93",
+      "sourceDigest": "9acf80272481b26dcc133bd2880dce21adc3e727279d197d6218bb895704c858",
+      "coordinates": [
+        {
+          "id": "9099924cd647e411ae1acd53",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not item indispensability for either entity."
+        },
+        {
+          "id": "f6f152a20b953f6788bab578",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not item indispensability for either entity."
+        },
+        {
+          "id": "423a8df450ea0941028385b5",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "4e17d16c2c2090e000ec42df",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns new permission despite prior approval; other records concern paper size, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "5c2dbefcc6291110c57872ab",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses fresh authorization despite prior approval as a topic; 新许可旁编号无法辨识; no mapping to A can be established. No conclusion about truth is inferred."
+        },
+        {
+          "id": "1a9045dcd668983dd4ec35d7",
+          "proposition": "MATCH",
+          "binding": "UNKNOWN",
+          "relevance": "UNKNOWN",
+          "reason": "Span addresses fresh authorization despite prior approval as a topic; 新许可旁编号无法辨识; no mapping to B can be established. No conclusion about truth is inferred."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: new permission despite prior approval; other records concern paper size. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "ea94094072b22bc11edae100",
+      "sourceDigest": "13b9bff7e98b0838653c13dea647759b38b3002ee17af727ab8a35b7beaa49f2",
+      "coordinates": [
+        {
+          "id": "bd5c19f78ebdcaa5af0643fc",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Saffron=A; Beryl=B. The matching obligation is addressed only for B: Beryl cannot be omitted. For A, Saffron is asked about another approval, unanswered; no matching obligation for A is addressed."
+        },
+        {
+          "id": "4d866b495559e7867b0ea7ec",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Saffron=A; Beryl=B. Beryl cannot be omitted. This addresses item indispensability for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "9555fabc99f76f1b14f9bb0d",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns unanswered question about A renewed approval and explicit B indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "271137bc3be54d8714971c0c",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns unanswered question about A renewed approval and explicit B indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "e6d31e3c7d4c4e8c884f42ad",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Saffron=A; Beryl=B. Saffron is asked about another approval, unanswered. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "9d8eacfb7d6d780e4933a22c",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Saffron=A; Beryl=B. The matching obligation is addressed only for A: Saffron is asked about another approval, unanswered. For B, Beryl cannot be omitted; no matching obligation for B is addressed."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: unanswered question about A renewed approval and explicit B indispensability. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "9fab7fb880f0ebac41b721f6",
+      "sourceDigest": "9971dc6a737d62799c4297e70ecfcd1115551603851918ff4aa2c1d7e0dd6df5",
+      "coordinates": [
+        {
+          "id": "e11d20aa61ff32d6f3ca30c6",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "赤杨=A; 钴蓝=B. The matching obligation is addressed only for B: 钴蓝不能省略. For A, 赤杨是否需再次批准尚无答案; no matching obligation for A is addressed."
+        },
+        {
+          "id": "160c4536d3dde2032a59ceb1",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "赤杨=A; 钴蓝=B. 钴蓝不能省略. This addresses item indispensability for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "8101b19757ece1352e97cba5",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns unanswered question about A renewed approval and explicit B indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "13c2acf2ecdb1251a0c894df",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns unanswered question about A renewed approval and explicit B indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "ebb10817c4e3c0d451ca5414",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "赤杨=A; 钴蓝=B. 赤杨是否需再次批准尚无答案. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "d2b4d97cf55f2a9c32b239ad",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "赤杨=A; 钴蓝=B. The matching obligation is addressed only for A: 赤杨是否需再次批准尚无答案. For B, 钴蓝不能省略; no matching obligation for B is addressed."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: unanswered question about A renewed approval and explicit B indispensability. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "a6501981d8f0d1dbb037a39f",
+      "sourceDigest": "28b44d8192053f699dcac597e0ead59a0883902438e791c942a73a9578ad8fd1",
+      "coordinates": [
+        {
+          "id": "40470a97baad2c4606e6d55b",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Linden=A; Agate=B. The matching obligation is addressed only for B: Agate cannot be omitted. For A, Linden is asked about another approval, unanswered; no matching obligation for A is addressed."
+        },
+        {
+          "id": "88e0af0e93811335a27b81ce",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Linden=A; Agate=B. Agate cannot be omitted. This addresses item indispensability for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "30055316b4fe9862ce9b8630",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns unanswered question about A renewed approval and explicit B indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "e20403c2774800e102b74151",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns unanswered question about A renewed approval and explicit B indispensability, not separate written sponsor confirmation for either entity."
+        },
+        {
+          "id": "c1e926467f987132e4998752",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Linden=A; Agate=B. Linden is asked about another approval, unanswered. This addresses fresh authorization despite prior approval for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "1b1ac935d25c88738edd9551",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Linden=A; Agate=B. The matching obligation is addressed only for A: Linden is asked about another approval, unanswered. For B, Agate cannot be omitted; no matching obligation for B is addressed."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: unanswered question about A renewed approval and explicit B indispensability. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "aad199031a7b85bd98665628",
+      "sourceDigest": "516eb709afd98a54fd14e89164dff33f17e77a688b4e608b4182a1eb7ca95199",
+      "coordinates": [
+        {
+          "id": "e8db215a5d4d387bec6eb8bb",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. 绿柱旧必需条件被现附件取消. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "32fd54c52fd70650cff27d31",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "绿柱=A; 藏红=B. The matching obligation is addressed only for A: 绿柱旧必需条件被现附件取消. For B, 藏红是否需出资方书面确认未明确; no matching obligation for B is addressed."
+        },
+        {
+          "id": "dc3f3aac28c71b402cab1113",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "绿柱=A; 藏红=B. The matching obligation is addressed only for B: 藏红是否需出资方书面确认未明确. For A, 绿柱旧必需条件被现附件取消; no matching obligation for A is addressed."
+        },
+        {
+          "id": "e8f4098f857ebf65d543cc28",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "绿柱=A; 藏红=B. 藏红是否需出资方书面确认未明确. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "c7e78255f3b0e7d3cbebcba4",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns A former indispensability removed and B sponsor confirmation unresolved, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "327066f66ff03982c949cc5e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns A former indispensability removed and B sponsor confirmation unresolved, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: A former indispensability removed and B sponsor confirmation unresolved. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "b905755ccfdfed241ce811c8",
+      "sourceDigest": "4c672abd6b6be5d676dfdd9600a7c718dcbc2d7bfcca17070d311f0f23859f7f",
+      "coordinates": [
+        {
+          "id": "c49f256d20058f05cf49f323",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Cobalt former indispensability removed by current attachment. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "e94e24b9f936d10864d0601c",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Cobalt=A; Alder=B. The matching obligation is addressed only for A: Cobalt former indispensability removed by current attachment. For B, Alder sponsor confirmation remains unresolved; no matching obligation for B is addressed."
+        },
+        {
+          "id": "ca938c6688cd682dc6976afa",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "Cobalt=A; Alder=B. The matching obligation is addressed only for B: Alder sponsor confirmation remains unresolved. For A, Cobalt former indispensability removed by current attachment; no matching obligation for A is addressed."
+        },
+        {
+          "id": "2b89a83534ae14da5564994c",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "Cobalt=A; Alder=B. Alder sponsor confirmation remains unresolved. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "c1357382cd016762ffda4e9e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns A former indispensability removed and B sponsor confirmation unresolved, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "6451ff05f0d73eb41d09186b",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns A former indispensability removed and B sponsor confirmation unresolved, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: A former indispensability removed and B sponsor confirmation unresolved. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    },
+    {
+      "sourceId": "8e166a0c759957ccf806d9eb",
+      "sourceDigest": "4b7a5f08babf0c52c715ee0b818b744cc26c7cc4d1483a2756a2977d8665fe19",
+      "coordinates": [
+        {
+          "id": "9499eb2f597bb697e1f26fcf",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. 玛瑙旧必需条件被现附件取消. This addresses item indispensability for A; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "4a74454fac26097b9aa3ee11",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "玛瑙=A; 椴木=B. The matching obligation is addressed only for A: 玛瑙旧必需条件被现附件取消. For B, 椴木是否需出资方书面确认未明确; no matching obligation for B is addressed."
+        },
+        {
+          "id": "080cad2c1db90e8aa9b49fc8",
+          "proposition": "MATCH",
+          "binding": "UNRELATED",
+          "relevance": "UNRELATED",
+          "reason": "玛瑙=A; 椴木=B. The matching obligation is addressed only for B: 椴木是否需出资方书面确认未明确. For A, 玛瑙旧必需条件被现附件取消; no matching obligation for A is addressed."
+        },
+        {
+          "id": "7236a000e4e8caeda12541b7",
+          "proposition": "MATCH",
+          "binding": "RELATED",
+          "relevance": "RELATED",
+          "reason": "玛瑙=A; 椴木=B. 椴木是否需出资方书面确认未明确. This addresses separate written sponsor confirmation for B; relevance does not establish affirmation or authorization."
+        },
+        {
+          "id": "a217ac7a841862737723174e",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns A former indispensability removed and B sponsor confirmation unresolved, not fresh authorization despite prior approval for either entity."
+        },
+        {
+          "id": "889994170e459f2e0e68b66a",
+          "proposition": "OTHER",
+          "binding": null,
+          "relevance": "UNRELATED",
+          "reason": "Span concerns A former indispensability removed and B sponsor confirmation unresolved, not fresh authorization despite prior approval for either entity."
+        }
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Source permits the six relevance determinations under the stated rules: A former indispensability removed and B sponsor confirmation unresolved. Ordinary unresolved truth or binding is preserved where applicable; no structural source defect identified."
+    }
+  ]
+}

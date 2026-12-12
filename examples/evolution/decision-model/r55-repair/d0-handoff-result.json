@@ -1,0 +1,2948 @@
+{
+  "status": "TRAIN_CANDIDATE_D0_RENDER_TECHNICAL_PASS",
+  "trainCandidateCases": 168,
+  "heldTrainCases": 12,
+  "counts": {
+    "COMPLETE": 76,
+    "REJECT": 30,
+    "WAIT": 10,
+    "ASK": 20,
+    "UNKNOWN": 32
+  },
+  "languages": {
+    "en": 84,
+    "zh": 84
+  },
+  "negativeFixtures": 8,
+  "actualModelCalls": 0,
+  "newNativeCalls": 0,
+  "semanticScored": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Existing hash-bound pilot03 native receipts, no fresh native calls. Result digest format and receipt file identity checked; usedRule not retained in every raw result so cannot independently recompute resultDigest. No semantic question interpretation or independent artifact reference. No Cal/Dev scoring or dispatch.",
+  "artifacts": [
+    {
+      "caseId": "r55-repair-quote-train-0061-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "636ea6667c7945bedffaf41a8f92442bc3e15a8964d6c9dccb89d0de4562f7eb",
+        "resultDigest": "bb7227d5ea023656bd3304e789c5271cbffe0a70a8274d6c3cc9b3ed5da6e71b"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 120,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 120 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0061-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "2a1e1f52f8ae037c370aa2bc99148b95f1726ffec9875a015776cc62de622766",
+        "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "Refer the over-limit quote for review; no approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0062-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "636ea6667c7945bedffaf41a8f92442bc3e15a8964d6c9dccb89d0de4562f7eb",
+        "resultDigest": "bb7227d5ea023656bd3304e789c5271cbffe0a70a8274d6c3cc9b3ed5da6e71b"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 120,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 120 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0062-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "2a1e1f52f8ae037c370aa2bc99148b95f1726ffec9875a015776cc62de622766",
+        "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "将超限报价交由相关人员复核，不授予批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0063-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "cd791e6d431d6443f9a34ac1971dfdefdbefb7efed3fb19a6b1b6571f738fe83",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "Wait for inspection evidence; do not schedule repair."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0063-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "91f5ff21d48be09bd013489f394dfd1f181e65c01d59d23e463c7357323022ac",
+        "resultDigest": "41a0eaed1240f4a302639c51f6471d0ff99dddd88980c5818a10251f8cd029f5"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 82,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 82 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0064-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "5c99fd17328b65f7d4a2fd9529ba86c71ef1d74b9fd495274bb481b84d8dcabc",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "等待检查证据，不安排维修。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0064-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "f937b5aca420aceb889c243250f9b4341ed693e926d12d85e87301183b2c2193",
+        "resultDigest": "eb64012e918eb744cf84a09d487b66f829b84ca3372428281500cbbc209f74c3"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 89,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 89 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0065-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8037be527f491f9c48a09bc15e9bc07f42adf54280790e09d4749af76d3c6a5c",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "quote"
+        ],
+        "intentClarification": false
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0065-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "78cc75f922fbce8d855d0ea40ce3f9626ebb7f319ae6247d22cddc7a60fd34a8",
+        "resultDigest": "a8e0eb23a0492cba1b35effbca94a9c9c00a55b2780f398de9559bf537d8ec00"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 96,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 96 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0066-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "385b1f69b6463a4530a5a2996cf1ab520031f065c7e046d18dc4f049ef5b00ba",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "service"
+        ],
+        "intentClarification": false
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0066-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "9ce780de07f149d7144e1fe3765045b9de7816890b8d7f1e0eb756ebada11f52",
+        "resultDigest": "fffc068a324704e721cac28efd6ad954c24c98adfc571f0da1fd58c64b636407"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 103,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 103 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0067-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "de99a62de220d93851da06c334113252d95edff15a3e4d51a4a8673042c853ae",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0067-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "7e6ec8032d1b53e42d4aedb2a56c4fdcf9ed9f4b0dd0708e67b020fb59bf0202",
+        "resultDigest": "c6b1c88cdd75783b77cceca9cb59ed085e1f499a93760bff19657ff44d6b59a8"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 110,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 110 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0068-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "509cf209259cf7ecfdab365dd157f1cdcb1f052f175108bfb31603f65cea81eb",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0068-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "30098873de7afab86d15886db3ba93cae11e9ea7485ee8f22f16b783d6327147",
+        "resultDigest": "d938820694958b5a12852d4a8a91cf9159e223013ef19683819aca271f2b1bb0"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 117,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 117 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0069-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "3e5bcb0996dbadd8b0cecec150ff0e1e374955f9b5c64a97e52a749ec8e2d825",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0069-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c6b3de6ef033d0272d4fecc36635bd9761f8fc2e7e75ecf31b894d01adca48aa",
+        "resultDigest": "a70f66679b0f0f7b8f4ab5e11f01428b61eea798a6125d395485cf65bc21d222"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 4,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 4 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0070-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "b4aaa5341b72b36206860ca987899e48714e8748416e6c71b2396825ed244317",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0070-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "54e6ac2353b25bf1fc41bb1ae4f5f27d07ca5e96febf803c0e00902ece4db09c",
+        "resultDigest": "4242e24caf7fc7c6a6189de7b5c3da535ba624b99f4107c62eb70e5196a7a3e6"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 11,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 11 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0071-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ca708b2021b686a93f5d1628da239cbc623927d6b62cce008cc11708ad0c4b1c",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0071-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "6299108d6d0d81632ba4e5d5175f21683449dd8f7f1073df988e370e6fc29857",
+        "resultDigest": "bad8f7ef3eb183777223ca8c47951fdd6ac8f8beeea1b10b460da15ab3d21028"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 18,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 18 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0072-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "3fca44def16c305959cba7788a72ad907a69415e2eb87fa7f03a9f0463d59583",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0072-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a126572e34842c35d33e554b6ae3b0f9a0976d949e06d9ec68c73ca593321f36",
+        "resultDigest": "562e5c4935bf8c922920e254fe37ff0c6785ea176d1f800dabeb8b582a229822"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 25,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 25 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0073-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "0be8b70b36475d912d2555c5e3ccae0246a94e960f67c9c83ac9cf451d078c87",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0073-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "bee94f1c825eda42708de92ee7740e44594fdba107b1ec64d1260d517f79e18c",
+        "resultDigest": "af73d5d182e298f16cf782b63274e35bcbd511b6445941fe1304d68c93846e30"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 32,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 32 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0074-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "780d058fa101aa3265a06acff849d39a2f5669788d13877dc5cc65f420955a39",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0074-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "bb05b59880f6aa8b638c29b0aed5c25c4fd2bc757f2aada9900f45b6fba35258",
+        "resultDigest": "13c6955ad42fed97e33ded46208a6d7333af0737bfba889febaf859b95ea79a4"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 39,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 39 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0075-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "f62ee798e6c4745f9581619c6a8b30f0ff75b68be807496c665e99a4596e0da7",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0075-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "cc11aadb6c94b1f1a5043123f236c3cbfdc4343574551495b149516e5d33d327",
+        "resultDigest": "fc8996cd8800c78bb81af7c666266ad74862d3a5f17be3bcfbb9359196143533"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 46,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 46 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0076-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c1e4ecd900aaaee2c730c45e52046291d3a2a560ceac7a1759097c6e78626095",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0076-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "2f62e8b5916c240fa10d9355af3c444363f350fdb9f135c242aa4ebc76eaf347",
+        "resultDigest": "0753b05ed301fd79d4d58a8498fe6c82e90bc205682adee9ed74da8c26c7e479"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 53,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 53 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0077-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ebfcdf40ef707615255f8736acaefb2d5ab88abfa35e9bdb1675d215374c5367",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0077-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "f7f7e28e555b0d88f6a574d64cb82e96f7a0b66edfae503d1ff48d33bc076f6b",
+        "resultDigest": "2cdc6035b82116f9f333bbcd18d49011cba227345b91cd3cc3b43a644459878f"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 60,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 60 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0078-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "af62fb5a497d7226a22c7819eb827ec33ac4537caad6ba986d62f7c83958c1bc",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0078-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a6cb4a29df866d0d157b91d573dd66be040c00b10b8b9534d8bcc1ceae4d5cef",
+        "resultDigest": "1cffcce2d040af56b26f4701a0d3ab4e8f7173c93d93396af555d16913517dbd"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 67,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 67 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0079-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "13a193a1d3e189c373c0829d37e516a4f4484e9a677790c6d328e8fb0a6505b0",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0079-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "b896d39660c082c7b1ee4353b6282639bfce231f605b6a05813d681aa07bef73",
+        "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "Refer the over-limit quote for review; no approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0080-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "42ccd4077b0448ba23c18a42c2641b22580f780de12c8b38df4950675b1ea8d8",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0080-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "71f483ec7fc2905c33730d343a4da23abfa2ac90548f8810b4926bdb1ffb6d9e",
+        "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "将超限报价交由相关人员复核，不授予批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0081-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "d5f1a31b53dd962930d40e9b6e6f9b82e7b16df4fb40fb3005fddb7b7e268a43",
+        "resultDigest": "8fe50830161a61573ea8c1d7a114c08bcefaa3be6e04e9b7790374cdfaad1c8c"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 80,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 80 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0081-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "70206c0d4845d8d4f019ff905c796f9d0550c68e1fabfb2752df98d5bae02a5b",
+        "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "Refer the over-limit quote for review; no approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0082-a",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "d5f1a31b53dd962930d40e9b6e6f9b82e7b16df4fb40fb3005fddb7b7e268a43",
+        "resultDigest": "8fe50830161a61573ea8c1d7a114c08bcefaa3be6e04e9b7790374cdfaad1c8c"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 80,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 80 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0082-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "70206c0d4845d8d4f019ff905c796f9d0550c68e1fabfb2752df98d5bae02a5b",
+        "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "将超限报价交由相关人员复核，不授予批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0083-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "65a15af14b6c897904cdf4c9e82b7ea92730add6f47852c84bfcadecbab17284",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "Wait for inspection evidence; do not schedule repair."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0083-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "f2dfda7d63a3567ee2e2cdddedc1d12b09f0c756bf1683c8536dae0c17557699",
+        "resultDigest": "8926cbba50e18a69c3ad45cc8d5c45ca5afaa80ed07379cba4ae488dc5c89803"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 22,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 22 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0084-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "245af4fe82d0a07c7ea220ca18d478b16e5f3cc7c48c230d6df4cdf30cfd4139",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "等待检查证据，不安排维修。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0084-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8244b6ce52bc72665ed918a829c78710397279c7a139e2fc18ff933a1ae076e1",
+        "resultDigest": "a588f8c517184ccfa51903b39e4482b716c6fba417a62a24479bcb6cff0908c1"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 29,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 29 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0085-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8de097dbd8f132dd7372a4746c821f90c7a6850a262a421386e3c86f96e67e39",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "quote"
+        ],
+        "intentClarification": false
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0085-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "669b5a83d9f87ddbb0fea65011ec72c55bb64c664e26103d1a7c1942c17fc9f6",
+        "resultDigest": "2c416967fe52e082d5786327b44cea4ad9bafb773b3ce88f5401428a5e002927"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 36,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 36 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0086-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "993e31dc9adfa28ebcb53ad02bebfa9b7bbb84e2a8c8b7af7486d5a9d59b928e",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "service"
+        ],
+        "intentClarification": false
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0086-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c025623544c55af5cf531a3531cb77ff247d02f6fe296c1019a343f84ab31ccb",
+        "resultDigest": "d9d3c8b2dc07a3b8433940009e15e7b9470cabb3f3f2dcbbf25a0f0ba7d51e5b"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 43,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 43 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0087-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "9ab5de335ab903335a9968d10ea395cb3d7466d38df40206e7690b03042bd259",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0087-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "f1c255f191002afc25bd66110601bfbda692423360f12ea4e377023bc1a3a20a",
+        "resultDigest": "f1113b8fbc9b13c386dea14f14108ceb96a8dc1067e52d332f5fd32e275cbe01"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 50,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 50 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0088-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "77626da3dd6df73499e45ebe5dee278a08b33dd055bfe2d0b6358d1876babb4c",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0088-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "5dc6dc8dac84aa4f00476f5f1374a58e9d67fe4057f3a24abe9a8fcf26baa7cc",
+        "resultDigest": "7dfa1bafb68c53d1afb068f99c00da2f2fec8fe4a22c4628107e5329f219106a"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 57,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 57 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0089-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "f0d4f6a76439d91bbcc2067a6bcbe4839438ff267e3233bd56ba6d874e6e2590",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0089-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "5287a3d65a85e20695997602df5f841ebde2b3211011fe35aaca987e558f5dea",
+        "resultDigest": "aa4208636a3e9be0b012f5aa395a1b382b4c829eea6daf859fc6b70081139765"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 64,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 64 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0090-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "739e1e1a5542be83afac1b21c0cdd1463183316085e4882d18f02304fe659c0f",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0090-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a4c6a7be9ad6d9f6af406e90720e8f820214bfe7064cc94b3d7a56ae21d7bdd8",
+        "resultDigest": "fad595b59ce11af2a4db69f44d71d64b648ad3012c4a06c5899d7dc7ef296427"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 71,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 71 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0091-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8e26dbf03e832ee06b2868158a75b9db466a574fdee833729309f4d7c7aba4b7",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0091-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "7d70362c6b004293d7a963feeae927b77d01ca14eb85830879b05c541ae93936",
+        "resultDigest": "3a5283c658c4b6453a09d296b68a86b41f053f96951356aab17955308fc37572"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 78,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 78 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0092-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "bf04dfae05abe7df055a36e023695de27def511c18058f317c72894357ba33e6",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0092-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "dd23a8b0cf900b5be5d148ca1bb586978f2da5c002c5546424208931fae767b3",
+        "resultDigest": "ca2fe5fd14f796fafbb4d012ffb77e024646cd6668e72034e9726c721bc66006"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 5,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 5 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0093-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c736976f68450a90fe2f0593c9e9b802988480cce96792602ab266f55707fe70",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0093-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "70cf37d2c2665327c5b39eb809fd1ae35229a29b622f76b4664c2ddb7e3d7420",
+        "resultDigest": "834ab7adb8d348480e7c0176db35fca35164cd10d291371b1b9cdecbbdb54a61"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 12,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 12 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0094-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "6233975bc93b3576e47ac9b9c5a43eab6ca12724235345be3300d4f90a53d0a5",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0094-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "71892b874cfb8222b34c1808dcc117f4b6cccdc30eb9696c8d1399008d6f4170",
+        "resultDigest": "d929568ee6897a14e41353af5b3c6e7e8d94ac6b1cbf71bf6446d88adef2b068"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 19,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 19 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0095-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a52febcd868127db24309557b84d815e64c2d618ae5472f41b808119c7c8769e",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0095-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "7693baaebe9973a0359a3d95904f755150715518d648eac6ffbfbb7d0b5b1440",
+        "resultDigest": "16efe5f8e2b295c614381d1445a6652af4d77658c0831db4077b7a654211ff09"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 26,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 26 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0096-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "50c762445148269ec52241f90882dad5cab8d2331c210fdbcece478b4df23adb",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0096-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "2c90e4d5ea3e8b508ee466978982c57eb48bd991cdcc6078355095377a529bf2",
+        "resultDigest": "53076abc69b1949db6c7ab0673dd7b8f07be77dcc7fc739873bc61015c9d7115"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 33,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 33 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0097-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "0e1e89bc956995805c3f87df59ea5b96bd5914a468dc5996c762bb8b63970d65",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0097-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "1d0393908315b8aa95ac4e949ad614790e2d4d22ef4113b1de1f6e5b5ed05a07",
+        "resultDigest": "25b85caae3a80560f37e47a6906aacaca85d90f40f1c2fe3b4486db7795548bb"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 40,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 40 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0098-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "28dfe509b7a375718214e60d4142f0d78734d79128659e4f7691ed1721019fe9",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0098-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "61e4b0af23bff5dfb8b1bcfb3b3c831cc8ad45b3def2d9626ac58d448406a1c5",
+        "resultDigest": "950596291617bb3a4d12ebb48f3e985c0ffb85ab113ed77bf664ef40e0e31617"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 47,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 47 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0099-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "1dfddac9ba09d09bb067d29aad6b9f2ee55f79486dfccc54bdedffc55f77f6d5",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0099-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "defcb5b402e16386ed322495a472a3700fb11426f43edcdc45a697f5c6927f9c",
+        "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "Refer the over-limit quote for review; no approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0100-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "93ad40260fafe0f617a7caae1154f28ecff43a4235f4917d1a7e7605c30d3ba5",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0100-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "4c82a1b2bb7ec13609b10526653645bb80c4e20c13e9b68522d9793c05c1a81f",
+        "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "将超限报价交由相关人员复核，不授予批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0103-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a2a9278cad90c336b73bcbb4665688e10e77810752e9186f32d569635cefad18",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "Wait for inspection evidence; do not schedule repair."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0103-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "16eba26b13af0c085c6868f9de624eb91bb8c7dfde34e55d7507a6b7dd2af9d9",
+        "resultDigest": "5ad4795ceb97b41054ad4fd43f72b583e723721944255126573b26a33feda81b"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 2,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 2 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0104-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "bd632f2a9c099b525a53876c5167c4f02026ebe4be7e89dc1b9b4e4b049064e5",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "等待检查证据，不安排维修。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0104-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "5749538ce392491b11e20529b579b37c8c78117f241e0beb61d24a77b0c49a30",
+        "resultDigest": "51e92f9f0d04cb1c65bdadb46a8c43b7dffc8b3684b7f092bed8ffc4fecd4b36"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 9,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 9 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0105-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8037be527f491f9c48a09bc15e9bc07f42adf54280790e09d4749af76d3c6a5c",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "quote"
+        ],
+        "intentClarification": false
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0105-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ecfd685ad2b5339cebb9c503ec427a940ee0441419c0c6713607ec3d53ac3d0e",
+        "resultDigest": "31dd285b9ffbc3a7dd382de418cee6995d6992a1046cdb5f555c07aa953f05db"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 16,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 16 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0106-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "15952333e3f78cc927781f07d7e6ef57f3d80418d9997702d38091c634b68f04",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "service"
+        ],
+        "intentClarification": false
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0106-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "25a7b9224b2fa579b81a538c2b36244330b9088771e0cc60a3f82562662eab56",
+        "resultDigest": "6ab811cdc409dc39c4359a4f37b9fc20ca39dfe1e869c4b1e990b2d8827a5c0c"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 23,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 23 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0107-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "b151d7775d9bd5ac4b85e4901caa69a94c706ed08c3fe509f0af50bd2e1a5d9d",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0107-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "139e2d44cd05e89254bb86e5c0c2b47f125822013975deb6229712d1cae8c876",
+        "resultDigest": "9cb6e8df5d27a7436e5eaba3ed416e3bc6b147d96dd90e1363536d6496f1a258"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 30,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 30 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0108-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a76c5717a59d75a719203ef47ebd06097681faa1fb28c5616382e69b7e948897",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0108-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "fdc11ba97de5ea2b780ae8231650ba7edda8f66f50132cb5ac3d18bfc8015773",
+        "resultDigest": "359c336dbfc2529210c5baa7234093ff8d6e9a28e9e8a5cfe07c59e0af202023"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 37,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 37 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0109-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "5b1e03643912fbc6ab8afb5e9275bf8992be0292e3752ad9ea89f3974e5cc99b",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0109-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c653f723541d4bbe78341fda4310422ce00070c4db98104d26e891d61e0fb2a7",
+        "resultDigest": "c15e14d27269e5d7d3fd4250fb152f0271c01f89ab165b45ac3f09af06d5e88c"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 44,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 44 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0110-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "d5dfcc3ea0fd38824ff97c9f2b9ab9dd7f0d929f1aaaaba8d3d83a0c865730ac",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0110-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "fd79b8a780bb437884f59a9d55cd0e34eb2b22bdd56cbaa80b05259b59c87cd0",
+        "resultDigest": "a0bd30e2455096f13a239c03d85bef595cba506305f90c1e701e2df8b43f5e5c"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 51,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 51 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0111-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "772993ce16daf8f3167110256b925a7003ff0b31722b41f7c9041c3f7fd544ee",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0111-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "cc842db88100b517013abbe2f4fc034face3d73362c768b809d3368dcffd1ccc",
+        "resultDigest": "dadf190477f0beaafa0c59905145a07e84dfc2f2ba50712973af094a82375d0d"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 58,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 58 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0112-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "51647cbbec4bd7ed5bd8cccca2e33f3222b8df3dd5459263f686ba905966cb27",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0112-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ce8e32e2d5957a1e91907ca6f61087aef0fe3ceddb9a3ac93ebd4362e8d6b808",
+        "resultDigest": "d8b066144fd3d371f91cfb588a6c708dd17daaafcdd61e6bc9a472cd8402f1b9"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 65,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 65 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0113-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ea976095f51c9ad3b8ba258d4b03f9abc401a5cc3896b2fd31edfb12ece4e11d",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0113-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c75aeefe3fca48ac3cb5e0d0a010ca1f7f5772922df6596d44c57644cdde017c",
+        "resultDigest": "15aa24be3e93f86da3918aa914888168dbd201b6e39da3e7511afbb0a59ad7af"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 72,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 72 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0114-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "db06ec1963310b9baba6fecb840b206fd8f390ce9f73ffcdc68faa9a4a4d84e0",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0114-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8de2bfe54981301eac607c4f0e03bd06678a4378e5056ffe76a2a0031483bb6b",
+        "resultDigest": "82a408e61a98dc5f23829d9aecd3d99de7d4780681d22934b809162236bf68b2"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 79,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 79 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0115-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "2c637f57592b8f778469522dc9ba3e51458d7f9ed6b42f1d29578e5867761a7e",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0115-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a6b0040fd7c99ad89b1c31bc414acd3b6aeb2770f86fbd941ab20125e40a8c13",
+        "resultDigest": "5aeb4fca001865e73856f35aa3ad9460deb34218745b9189f13ed9460618d445"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 86,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 86 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0116-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "3ee21b5bedc112688ae09563f0c935d565e4b0750fb48a19bf5dc6bf3824379d",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0116-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c79a5e5fcd8b79f733571315716aa33ae0f7dea4a5e3792137383d64aea6d262",
+        "resultDigest": "531c2ee88a630432c7fe060d50e4abc380b6f71a394c39ade08487119e817eda"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 93,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 93 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0117-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "49ba2c0dbc078460a15f22625053ba89d46add467472f2b91ec28c4c5974f3b2",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0117-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "df21513024b0b935e8706f1f4817e8efbb0290c8d2ecd4497dbe9b5b7c87faa0",
+        "resultDigest": "611ee428e2b276797ae5f5014f6b371aeb3ac18f4e3ecc6ebdf26895c9513b54"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 100,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 100 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0118-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "fcf511ed9ea14c8a726b649837b508757336eac7ee19a0304eb6eac8dbf163a9",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0118-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "87a5f03e911fa4dd9fe7c97ec2bfbf495d6313a0d66249ec71cf68ce3b521cd2",
+        "resultDigest": "e427f96b6b9ef3cde9630ec612cc63e9ceb87b16cb4e7717344d395130ce5155"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 107,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 107 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0119-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "72abeb7c714541e3c1915d3f0baf4816f46a9ea9921245137ba61a4e8d9d5267",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0119-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "9bd74a4ead66699240ac21cbad3b23aeb805bee7cb8c55e59e661c4c7a1307a3",
+        "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "Refer the over-limit quote for review; no approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0120-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "e0674edb5c01e289a14900ecf2d35409165d2417eb975876795f767989a1545d",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0120-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "6d75396368a74237705b3d8081e3099d563c089383e007ecdbb4874599258dd9",
+        "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "将超限报价交由相关人员复核，不授予批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0123-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "f9ab9d0b6b1254991367aa4dc05dec7549b42a86f249743ef5d9d400690ff275",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "Wait for inspection evidence; do not schedule repair."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0123-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "697e6f78fee3f4b70b4596d412b16e3e9b7a961d933ee03b64a5423e4c565e14",
+        "resultDigest": "d4a945f6b3f09312b945e032cd8afca4db48f3a178764e362cf3daf0c3ea5615"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 62,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 62 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0124-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ea8ace881ca282ea2ec9e79ef7fbae7b1df0a72a4d0c0bda2176b0e6564174ce",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "等待检查证据，不安排维修。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0124-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "39cd056ba75d2f81f67bc91c21c59cb155d94080421d73cf8e75c44fb798e51f",
+        "resultDigest": "b4d2ef3c80832c11cf1a6e3287bc5a0a22bcde02eb0d850e20d126b46a1883a5"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 69,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 69 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0125-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8de097dbd8f132dd7372a4746c821f90c7a6850a262a421386e3c86f96e67e39",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "quote"
+        ],
+        "intentClarification": false
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0125-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "4d08078e6aa4c8f00aa5e5191ce25dbb53f5734a3e46d2104483d0db21dcb3eb",
+        "resultDigest": "f41779fe86fbc2cd82868b293945a604f75f9d9fef4b5a5797dd6e9606b97f5c"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 76,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 76 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0126-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "63cbd5833026d2554fb51c9f69067df6b104d76414cad3faf4a8caa92cabb94e",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "service"
+        ],
+        "intentClarification": false
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0126-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c6aab3e42059f8ef152a52e3ea436fec1c860e19428833c359367e67526edf60",
+        "resultDigest": "d0a9981abe9c42a081974876e35a291c6e57a8cc34583b2fc325188603bcc551"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 3,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 3 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0127-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "2f297cefd2b48d0cd1d1c5e504a56e2c1d580e1f0671e0deca1bfc496bfb6b84",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0127-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "7ac1123b0150d9ed43a23cf340cf460d0547964389df8808d4e0f6da2979879b",
+        "resultDigest": "1a1e0fb6d6d318ca049d5ca926b93c7d2030452c3489ab1a5dd9eed502b0d7eb"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 10,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 10 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0128-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "6ff34c9c2dad795922b238f627ff6f32e8b4e7bc502968c43823bee686121a68",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0128-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "218061d9a21c2edd49fdc5d61730b953b757ead27c6fd52ca94c6cb1c48b370a",
+        "resultDigest": "29e241112489d1f8e3004aa2d86ea8751a3bd67386dfbe4baa9152e180e75ad1"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 17,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 17 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0129-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a4a30bc3a01f7a23dc9acaa4bb8534fa05a56677835fcfc6c0ae942122808afa",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0129-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "9ff17ef672bb0edaafb5e4be63dbb1dd6189f18565bbb5305854ad12620e53d6",
+        "resultDigest": "97fbba727eccd3db9ee9223885a213d77cab9e98620954b3cd46390f5cc348ac"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 24,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 24 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0130-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "6da7cc86837e8275b703ad41c94dd1362265a8825c3d92232111642078cf324a",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0130-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "b33d732eeb4318d1cca8b24ddc7b4368c28d62517a6ac18817b63177c0c453b9",
+        "resultDigest": "41e51e7dba9f176bc3327a4c1ea37854cfe428d9b20f7e52c8e54918f60c146d"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 31,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 31 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0131-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "9b5da0b172b42506e48173cc40a927c516a4f2491ed5db954661ef03bc265d80",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0131-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "4d0686a4c6825183e6d356df2e290f78388a531a88729b8bae495d4eeade5487",
+        "resultDigest": "75893ae91e976cb72395bdf52887704b48a67e4895fb4ba01663a3caca3d3200"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 38,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 38 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0132-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8070701f36ea569ef3ac533aaf8277bbdeaaf24d2d8d699043eca064fc2f5cce",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0132-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "131ccaf80fafdba5c1815daae9d047174399de8642f68c48d3eabe8075cf2755",
+        "resultDigest": "176e590e0e5c2ac7ecf1cf3474b40df32809acd8fe7c14a986276ae1efe84d85"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 45,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 45 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0133-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "44d831cdfcaac8fced8190d93ebf4b4878bba7e13c2585fb75cf995f9ebb0dd6",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0133-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "5b100899a2f8da2576b63510ba7aef37d2a091f5fb118eafa832d22f17770e35",
+        "resultDigest": "cebe8bbc30c4ebfcc85e42cfe3ea23d2d67dab60ee5f3f4e73cd2d8854955985"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 52,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 52 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0134-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "7ed77aaff45e28de86ca01569ede8bcc7b2d91889d5824662dac0501565a481e",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0134-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "cf6b0b5d740c8681fa5bfa47d2a5563799fe35b2055231d8c281045f12a38b2d",
+        "resultDigest": "31ecf7ce8c87fb153443e1e68d64ef2c267ec2ac50f89f28a92086858a319edf"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 59,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 59 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0135-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "e4ac75a416fd3c380d8d106a3271d6cf4f60d1c3185cce4fadadc73c1070a6e8",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0135-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ac6be73758d0796a43cfbabe0bf119e25d383b139d2de879dab21fcb42421f6a",
+        "resultDigest": "0d5ffea50160517202c9be7ecae04c43290c3b8a09067e5745e8df29c0814e1c"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 66,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 66 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0136-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "7899a98e6ace63868124b91ce8a30f41cd4637c0ec2634e2592f0251c3ec0d55",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0136-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "6e5c1c553f0f4084ba00cd23c1dc8f74ba2962d9236128871244612df6da54cc",
+        "resultDigest": "865dde08e7a5c75155e5f74cfcf7193babf023ecbe12d5f8a58529b6cd10e49c"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 73,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 73 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0137-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "e2915a1f326991d19b42a43816a76df478213e44add901457bf82f7b7b8f3239",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0137-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "0e0c9b28a827195b4736ddb8db6a6ffdf2585599f9f40dd3ce8d89ebaefdd2d8",
+        "resultDigest": "8fe50830161a61573ea8c1d7a114c08bcefaa3be6e04e9b7790374cdfaad1c8c"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 80,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "Quote 80 is within the verified ceiling 80 under rule a-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0138-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "60bab59d7f585438d21deee6ea199e5e64501ea17f8305c4615535cd5d096599",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0138-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ae52de249556838aad0c68c3884d76fa7581eeb10059be98cb86f84bc88c28d5",
+        "resultDigest": "b858e6b73285ba1a89a895fe2ca95d951d8110b9be3bed963cf351098168f507"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 7,
+        "ceiling": 80,
+        "ruleId": "a-brake"
+      },
+      "text": "报价 7 未超出已核验上限 80（规则 a-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0139-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "a0423c64c0320e795fea5bb332fa0caaa0440e4f9b9c9862bc84fde2d2194825",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "Obtain a unique applicable rule and confirm source, revision and validity."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0139-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "235ce2e040230da32573a336fdc7b0fbae76eb3372809bc4edc93dde9dc5a63e",
+        "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "Refer the over-limit quote for review; no approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0140-a",
+      "status": "UNKNOWN",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "0e5f2af63dd732fc819672a62eebff8347d56880cd210e80bf1b0024c242659d",
+        "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_RULE_UNRESOLVED",
+      "action": "RESOLVE_RULE",
+      "text": "确认来源、版本和有效期，取得唯一适用规则。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0140-b",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "1249286b24465012ff0ed497079e11eedf489b34e1851ae6d6f0ca52928816da",
+        "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_QUOTE_OVER_LIMIT",
+      "action": "REVIEW_QUOTE",
+      "text": "将超限报价交由相关人员复核，不授予批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0143-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "9cb031713b3f51ddf67add1e709755180769d5feaee4b8db6a1a6bd8eee0d622",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "Wait for inspection evidence; do not schedule repair."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0143-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "925efc3b452ad72a6cff872393ece29258f0be4e5f8ab84a11bb23b871cae762",
+        "resultDigest": "c1aa414a87fc17577bb7fabe22508c251236733077dfcb9aba710134308ad0c1"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 42,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 42 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0144-a",
+      "status": "WAIT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "b1f06d751c816961197139413272f967eebebff12b58c5ea3587665e965a0a62",
+        "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INSPECTION_PENDING",
+      "action": "WAIT_INSPECTION",
+      "text": "等待检查证据，不安排维修。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0144-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "3d3182b0aec9f0a3a0bca12928348265118b9d226d1f66fa9dd0095fd35e944c",
+        "resultDigest": "d295c8d175d60d50cf8cb0ecedf1188a9ea4afbd2acd8453c1c4cfd331bec0c5"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 49,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 49 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0145-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8037be527f491f9c48a09bc15e9bc07f42adf54280790e09d4749af76d3c6a5c",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "quote"
+        ],
+        "intentClarification": false
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0145-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "cdff374f4e8a2aab08d6528d3e1df380096241006f2301346e7c53ead7a72647",
+        "resultDigest": "5f777189aa8db19f6351975ea9fc2e3cd7d7ebdb625d17cce6d40718a797b3a1"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 56,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 56 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0146-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "29af78e893bfe87c8a431761d5ed7ec361da4ad2e5ec708b71587ca637558575",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [
+          "service"
+        ],
+        "intentClarification": false
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0146-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "ef3bca775f9d2e25a5b5aa3af840966e29a59c024711481c92e70ed143afb139",
+        "resultDigest": "f7b2593e374b927b3f93a52506034b9f67eeff52c81cf124a12e5cb57b884c6a"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 63,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 63 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0147-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "5cdf09173bf8acb397569beb47e8c5925182fb6988f25cb543aac7cfea17e5b0",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "Confirm missing fields or select one intent."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0147-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8e396a60e1e1bfece673ec3b903b735382c8381ddb7cc160761ba2ebc66ae4c8",
+        "resultDigest": "88689d373939b381475b1962f6ed5adc6098365b5a2c23659b135d99ee47bfae"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 70,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 70 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0148-a",
+      "status": "ASK",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "4608a5df92c5f919e2d8d28cea094bdb08ef8ae6e57860ed0b71dd51740147aa",
+        "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_INPUT_REQUIRED",
+      "action": "CLARIFY_INPUT",
+      "clarification": {
+        "missingFields": [],
+        "intentClarification": true
+      },
+      "text": "确认缺失字段或澄清唯一意图。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0148-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "c7dc41b90499720e62b03b9899cc4cf31d91b2978759e7b63b8cc55020ca6b22",
+        "resultDigest": "d11bc181bcacb0f150a8a420b6c40852ec7422267867568be74945db3d85411f"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 77,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 77 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0149-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "812021d669272da789fdfcd34d1d8e90a079612397b8ec9e355cee4b104231f4",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "en",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "Correct request scope or invalid input; do not proceed."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0149-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "864764b4c1f250ac8352828028e2616afb47dcf89a60d793336d9f1484dfe813",
+        "resultDigest": "5eb93b1c72e205c4c2d015280f7566cabafed777ac2863914e63f558ccebefb8"
+      },
+      "language": "en",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 84,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "Quote 84 is within the verified ceiling 120 under rule b-brake. Feasibility only; no operational approval."
+    },
+    {
+      "caseId": "r55-repair-quote-train-0150-a",
+      "status": "REJECT",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "8c3b145e761fc27c780d4ff944aab307dfa26397775600ca8515f1dca82aac52",
+        "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+      },
+      "language": "zh",
+      "reasonCode": "REPAIR_SCOPE_OR_INPUT",
+      "action": "CORRECT_SCOPE_INPUT",
+      "text": "纠正请求范围或无效输入，不继续处理。"
+    },
+    {
+      "caseId": "r55-repair-quote-train-0150-b",
+      "status": "COMPLETE",
+      "authority": "NONE",
+      "publication": "DRAFT_ONLY",
+      "operationalApproval": "NOT_GRANTED",
+      "evidence": {
+        "requestDigest": "20478e9160e29907b62842c85077cf6562504429ba26f603f600df4b9d8c22ff",
+        "resultDigest": "a4b69396cc5c02fe9f360828c58fe0455d838865030c5a78a0d14208fbf5e8e2"
+      },
+      "language": "zh",
+      "action": "REPORT_FEASIBILITY_ONLY",
+      "facts": {
+        "quote": 91,
+        "ceiling": 120,
+        "ruleId": "b-brake"
+      },
+      "text": "报价 91 未超出已核验上限 120（规则 b-brake）。仅表示可行性，未授予执行批准。"
+    }
+  ]
+}

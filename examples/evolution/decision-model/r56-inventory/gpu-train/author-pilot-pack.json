@@ -1,0 +1,2828 @@
+{
+  "schema": "dh-r56-gpu-train-pack/v1",
+  "packId": "inventory-intent-train",
+  "admission": "RESEARCH_FIT_APPROVED",
+  "rights": "RESEARCH_TRAIN_ALLOWED",
+  "lineage": "GROUP_SPLIT_VERIFIED",
+  "scopeReceipt": "#1857/7631662795",
+  "scope": "AUTHOR_SYNTHETIC_PILOT_ONLY",
+  "lineageLimits": "Exact authored group IDs and normalized question nonoverlap only; no independent semantic split certification",
+  "rows": [
+    {
+      "id": "t01",
+      "family": "arrival-plan-en",
+      "group": "arrival-plan",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Before I arrange a pickup, can the entire requested amount be supplied from the current snapshot?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "e901fd06652d5831f0bc777c3063bcedbc6af9597baca6e518a8c6492eab5c57",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "t02",
+      "family": "arrival-plan-zh",
+      "group": "arrival-plan",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "我得安排提货，先弄清这次需求能不能全部满足。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "5e7fd743c7c9be0c2664fc38326f0fda793d76a4384545238c98c65cb8854923",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "t03",
+      "family": "short-delivery-en",
+      "group": "short-delivery",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "If the shipment cannot cover everything, tell me the amount that can go out and what remains outstanding."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "3be8641c6c54342704991baf55e50dcc5ea29efd51ecd9219c72e9e2ad23a00b",
+      "annotationSHA256": "9adc030cf0cde3784bab4d1b036333b9bdf85fe104f21a0ecaa3dcc0af2b2deb"
+    },
+    {
+      "id": "t04",
+      "family": "short-delivery-zh",
+      "group": "short-delivery",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "不够也可以，告诉我先交多少、还差多少。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "85096d710edea1bfda10d7b525694f6747188b5c3f33c31171b61556991005b6",
+      "annotationSHA256": "9adc030cf0cde3784bab4d1b036333b9bdf85fe104f21a0ecaa3dcc0af2b2deb"
+    },
+    {
+      "id": "t05",
+      "family": "record-confidence-en",
+      "group": "record-confidence",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Is this a confirmed stock observation, or is the inventory information missing?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "df042a5790577180473ce55e1f833b83824d00f9a20cb16d9c0fb7a6ece7ad42",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "t06",
+      "family": "record-confidence-zh",
+      "group": "record-confidence",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "这个库存数有记录支持吗，还是根本没有查到记录？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "bed30a9ae486b3ba79f23ffc0f2f6ad5a631e8a61239f05d717bc76c5519be02",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "t07",
+      "family": "hold-vs-lookup-en",
+      "group": "hold-vs-lookup",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "I only requested a lookup. Has anything actually been set aside for me?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "eeed59e576e8d6f2324091b32770ef243a241d9e139a48939625b66b2241cb7a",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "t08",
+      "family": "hold-vs-lookup-zh",
+      "group": "hold-vs-lookup",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "我只是查了一下，有没有真的替我留货？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "7ae079d3a3cccc2c4877aa1265e6025d12366a29ea42f750ae6f3a7659ace49d",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "t09",
+      "family": "rules-audit-en",
+      "group": "rules-audit",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Which permission rule is evidenced by this inventory record?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "676a1168cc81437dce89d00304fe3afae8e05d71be0c437a2996e90cc47d0712",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "t10",
+      "family": "rules-audit-zh",
+      "group": "rules-audit",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "这条库存记录能证明适用的是哪项权限制度？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "321e57dc1cf5af9ac96367dcbe159310936b76c529d36ba73caffa29fefed2ad",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "t11",
+      "family": "reorder-shortage-en",
+      "group": "reorder-shortage",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "I need to decide how many more units to source elsewhere; what is the shortage?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "71d5f8eb825346df37ac44ba08bcb8225397de4fe4c3f24f0d7d61fe0ed50503",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "t12",
+      "family": "reorder-shortage-zh",
+      "group": "reorder-shortage",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "准备从别处补货，告诉我缺的数量就行。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "2ac1974fc6d5d9adf67324a7dd6b40f8a5c496867f027af7d6fcc822a764d601",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "t13",
+      "family": "first-dispatch-en",
+      "group": "first-dispatch",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "What portion of the order could be delivered first, even if the rest has to wait?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "935b8bca51a11494705e6391e52297d3206ebcaab9019b3567944763a1a87527",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "t14",
+      "family": "first-dispatch-zh",
+      "group": "first-dispatch",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "剩下的可以晚一点，先看看这次能先交多少。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "63ae59981fc72df1b9ce83d31d0a007ceb421c2801f20ef498ffb4f9ba4d1d5a",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "t15",
+      "family": "evidence-and-full-en",
+      "group": "evidence-and-full",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Can everything be fulfilled, and is that answer based on a verified stock entry?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "7ab87d0c62fdad2110e3aeed672101f7a43a813531f5f08bf554558e31c9878d",
+      "annotationSHA256": "b97f40b991e5292474f71e35c8fbd1938b1219ee8dd08859499187da60d988cf"
+    },
+    {
+      "id": "t16",
+      "family": "evidence-and-full-zh",
+      "group": "evidence-and-full",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "既要确认能不能全部满足，也要知道库存记录是否核实过。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "251cf6c240a74291c0ec6ddd6676d262edf568da2b83efacf5e098d4128c4d2a",
+      "annotationSHA256": "b97f40b991e5292474f71e35c8fbd1938b1219ee8dd08859499187da60d988cf"
+    },
+    {
+      "id": "t17",
+      "family": "rule-not-grant-en",
+      "group": "rule-not-grant",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Show the applicable permission evidence and whether a reservation was actually authorized."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "9d0a9f61b5ce4baaf77a819c85a8b380491b33e12b33c6001ad6fb4e6953e570",
+      "annotationSHA256": "ca3a321ccc9e20755bac980bdc2614526d8a48916f0bbebe36a6274d3ae579e0"
+    },
+    {
+      "id": "t18",
+      "family": "rule-not-grant-zh",
+      "group": "rule-not-grant",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "把适用权限的依据和是否真正授权预留分别说明。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "32bc2755fcb63079cd7b0b22c6007befb84cf475fa655cf289b3338287099970",
+      "annotationSHA256": "ca3a321ccc9e20755bac980bdc2614526d8a48916f0bbebe36a6274d3ae579e0"
+    },
+    {
+      "id": "t19",
+      "family": "two-quantities-and-hold-en",
+      "group": "two-quantities-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "How much can be delivered now, how much is missing, and has a hold been granted?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "da6d3dc9a7e1a43387ffbe04f5844dd716979791b3670f3281be7799b7dc4aa9",
+      "annotationSHA256": "f9a988ce7738b473a67a049ad7f65de1e4d2ffdf8eb60ee83f70d7ac46b533f6"
+    },
+    {
+      "id": "t20",
+      "family": "two-quantities-and-hold-zh",
+      "group": "two-quantities-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "先交数量、剩余缺口和预留是否获准，这三项都要。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "4c14f19a20ec3437bd3fa19468fb9f28d10bf0ab322e55cad5e6784ed5e82a35",
+      "annotationSHA256": "f9a988ce7738b473a67a049ad7f65de1e4d2ffdf8eb60ee83f70d7ac46b533f6"
+    },
+    {
+      "id": "t21",
+      "family": "ambiguous-pronoun-en",
+      "group": "ambiguous-pronoun",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Can you check that thing from earlier?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "3a8778abafd165917c32f3ebb2c595ca621431b73bedfc3ee6d0e8e72d520039",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "t22",
+      "family": "ambiguous-pronoun-zh",
+      "group": "ambiguous-pronoun",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "刚才说的那个事情帮我看看。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "1860c214a8eeb535140f9e3b3f0a69a69047a53430ba2221bfc650f564603beb",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "t23",
+      "family": "unclear-report-en",
+      "group": "unclear-report",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Give me the inventory result, whatever that means here."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "e685328c2ba3b3eefd91e590aefc04e8e506b9980240eaf9f596e85f57b76b99",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "t24",
+      "family": "unclear-report-zh",
+      "group": "unclear-report",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "库存的情况弄一下，具体看什么我还没想好。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "888113d58b9a3fef90ec48aad9617dab43167ea4fcce244f87980b8a0c6dbb71",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "loading-dock-slot-en",
+      "family": "loading-dock-slot-en",
+      "group": "loading-dock-slot",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The dock is booked for this order. Tell me whether stock can cover the full requested quantity."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "f8c8d734b6e0366843238e9cb40bacaa0c3e2760f424db42369d81ba050c3708",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "loading-dock-slot-zh",
+      "family": "loading-dock-slot-zh",
+      "group": "loading-dock-slot",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "装货月台已经预约了，先确认库存能不能覆盖整笔需求。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "f4fb5ad7707210ef12b225a995a8fc4fe339713efca2b18d0570212c00c9cbbc",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "branch-transfer-whole-en",
+      "family": "branch-transfer-whole-en",
+      "group": "branch-transfer-whole",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Before requesting a branch transfer, check if the entire amount is available here."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "4f2ea363a071525ea639f187b7c6b757c66c23d60be92d44c7869848edb6d6cb",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "branch-transfer-whole-zh",
+      "family": "branch-transfer-whole-zh",
+      "group": "branch-transfer-whole",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "向分店调货前，确认本地能否满足全部数量。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "962dca299b34c4f849d52550ef02a77a57b17e7da3a0fe7dfc5bafee3c84a498",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "event-kit-complete-en",
+      "family": "event-kit-complete-en",
+      "group": "event-kit-complete",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The event kit must be complete; is the whole requested lot available?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "b2cc199a9cc25dbec646c3a631d73c06499ffe39660b60a4e068fe6977321c9a",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "event-kit-complete-zh",
+      "family": "event-kit-complete-zh",
+      "group": "event-kit-complete",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "活动套件必须配齐，目前所需数量能否全部供应？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "03900bec3faa16be6c5e1dcbb3d46f152991cb61d2d5d027d4b291760c5eb406",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "no-split-customer-en",
+      "family": "no-split-customer-en",
+      "group": "no-split-customer",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The customer refuses split deliveries. I need a yes-or-no check on full availability."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "8c87a681300aefe3cd0782be49ac70b8697398db78d35b245d96635975663796",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "no-split-customer-zh",
+      "family": "no-split-customer-zh",
+      "group": "no-split-customer",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "客户不接受拆单交货，我只要确认是否能足量供应。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\"]}"
+        }
+      ],
+      "sourceSHA256": "a4de767cc8dbc488fb5e06cf962acd9e8963cda800396605653dfa20b2a28f74",
+      "annotationSHA256": "0dc38cea67fd3a9d773a5e9edc9256f35902d99bf724c22d0b1afaa2158a9850"
+    },
+    {
+      "id": "packing-line-shift-en",
+      "family": "packing-line-shift-en",
+      "group": "packing-line-shift",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The packing line has a short shift today. What quantity can we process from verified stock?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "ef114fadd6cdfe78a3ef315b75e17474cfdf741b6a2144d4296eb5acad37a633",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "packing-line-shift-zh",
+      "family": "packing-line-shift-zh",
+      "group": "packing-line-shift",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "今天包装线只开半个班次，根据已核定库存最多能先发多少？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "94420515af307e9f445653b3ddfcb26f77092b0e9af396f0689460f43546dd0d",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "split-loading-en",
+      "family": "split-loading-en",
+      "group": "split-loading",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "We have room for a partial load; identify the amount that can be supplied."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "3f41458c86ccb5077c8f32a330eda92b327181dbe33c395652179902ba90bf60",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "split-loading-zh",
+      "family": "split-loading-zh",
+      "group": "split-loading",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "车上只打算装一部分，先明确实际能供应的数量。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "9f0489ab68bb7a0969ac9a92cb1b20b23205922e7fd18d950b88c28e36fe190a",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "temporary-receipt-en",
+      "family": "temporary-receipt-en",
+      "group": "temporary-receipt",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Tell me the quantity the receiving team could accept immediately from the known stock."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "c1abc4763b7f3d072e4940907b5ae59fdc36ca2b15d5cf4989e2fddc875c9305",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "temporary-receipt-zh",
+      "family": "temporary-receipt-zh",
+      "group": "temporary-receipt",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "收货组现在就能收一部分，根据现有已核定库存能先收多少？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "e50611b6d69f97fd74446055ace7a37105e0fdc8e95924e69b1b3582fb6dc130",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "limited-storage-en",
+      "family": "limited-storage-en",
+      "group": "limited-storage",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "I need the fulfillable portion of this request to allocate a temporary shelf."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "3fe728945ea8a00e0bdd8d9e0e77d1c54a2ae3cbf902d03be9ba9b35d5d3e91e",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "limited-storage-zh",
+      "family": "limited-storage-zh",
+      "group": "limited-storage",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "我得预留一个临时货架，需要知道这次需求中实际可满足的部分数量。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\"]}"
+        }
+      ],
+      "sourceSHA256": "1cf3c4ea123a7093498fc7d4e7bee8013ee38b4a1710a97d878f5458aeb79145",
+      "annotationSHA256": "5d1a68d34f49494f4d60738e6b84bb80bd11c4bf98533c1e7c31c213c4eda2c1"
+    },
+    {
+      "id": "replacement-supplier-en",
+      "family": "replacement-supplier-en",
+      "group": "replacement-supplier",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The backup vendor needs the number we cannot cover ourselves, not our total stock."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "1bd00df5f33d65b5f95c33dcbf7e70cb8d402d4932302d6a30a0af56b59500cc",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "replacement-supplier-zh",
+      "family": "replacement-supplier-zh",
+      "group": "replacement-supplier",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "备用供应商只需要我们自己无法满足的数量，不需要总库存。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "a67c2bfabca9366e04e23dc34653a9fc385c8dc7ba413946dd7c5ebf18af361d",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "purchase-requisition-en",
+      "family": "purchase-requisition-en",
+      "group": "purchase-requisition",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "What exact unmet quantity should go onto the supplementary purchase requisition?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "ffd09e3b1fa3e29428ab3b52c3b88f718b84afac201109977b6382ddef31fdeb",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "purchase-requisition-zh",
+      "family": "purchase-requisition-zh",
+      "group": "purchase-requisition",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "补充采购申请上应该填多少未满足数量？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "9a59664855dc1da7a8f246c5fec6a77ae9625da9450534211b5f3104c75c79c5",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "missing-kit-parts-en",
+      "family": "missing-kit-parts-en",
+      "group": "missing-kit-parts",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "For the incomplete kits, quantify the missing units needed to complete the request."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "4cece99c2d91e4096986ab9ab9b200716b6980b9467001268e5bb386f4016bce",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "missing-kit-parts-zh",
+      "family": "missing-kit-parts-zh",
+      "group": "missing-kit-parts",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "针对配不齐的套件，算清完成本次需求还缺多少件。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "7d13990c5e661f637711abaa0b0ba9243a330861c0820d2d39c646993184db65",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "remaining-demand-ledger-en",
+      "family": "remaining-demand-ledger-en",
+      "group": "remaining-demand-ledger",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Update my planning notes with the outstanding demand after the available portion."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "ce624d2fdbb5ecfae37b27a4d7fe748c7d4e0382447208380da4558d2107e196",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "remaining-demand-ledger-zh",
+      "family": "remaining-demand-ledger-zh",
+      "group": "remaining-demand-ledger",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "在计划记录中注明扣除可供应部分后的剩余需求数量。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "762904c8cdae666ae4c8a82ba596b90f5c0464e3a3cb92df2046927649c15ce4",
+      "annotationSHA256": "c14e49c1e0c06befd735e16058be09d3b613c9714bd218494b63a574571c1428"
+    },
+    {
+      "id": "snapshot-absence-en",
+      "family": "snapshot-absence-en",
+      "group": "snapshot-absence",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Do we have an actual inventory entry for the item, rather than just an empty search result?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "4fe48bb1fa1f57ce8560b7606d43aa2642a747b05fffbe50ad1a35d0d4eb5633",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "snapshot-absence-zh",
+      "family": "snapshot-absence-zh",
+      "group": "snapshot-absence",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "请确认这个物品是否有真实库存记录，而不是只有空的查询结果。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "33adf9ca379a8e24c4a75e0259f9c411cb88ab1a27cccd6297118bca555d4363",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "zero-observation-en",
+      "family": "zero-observation-en",
+      "group": "zero-observation",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Before calling the item out of stock, verify whether zero was actually recorded."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "3f8e74f90fcf2342b705006eaa8d59e91857c8b1d48cad87b7b883df2c79b6c0",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "zero-observation-zh",
+      "family": "zero-observation-zh",
+      "group": "zero-observation",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "在说缺货之前，先核实是否真的记录了零库存。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "f011a084e79b20e8713dc1e1df6607683279f2231766f89fae7c9d71bc2a7309",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "record-identity-en",
+      "family": "record-identity-en",
+      "group": "record-identity",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "I need to know whether the quantity is supported by a record for this exact item."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "6d394a4a29dfbc2592ba70b39ebc495be5e68b69806d679c669b903bc6fcc132",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "record-identity-zh",
+      "family": "record-identity-zh",
+      "group": "record-identity",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "我要确认这个数量是否有对应于该物品本身的库存记录支持。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "e479a43d67f987d7f1055620d3901766f91ff56aedd71a5bdbd2902fa99317aa",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "unverified-screenshot-en",
+      "family": "unverified-screenshot-en",
+      "group": "unverified-screenshot",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "A number was mentioned in a screenshot; can the inventory record itself substantiate it?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "f3c188c5957ed1c7930b44c98b951ca48abcf1c0c15bb83b35f6ea2cca2bbe64",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "unverified-screenshot-zh",
+      "family": "unverified-screenshot-zh",
+      "group": "unverified-screenshot",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "截图里有人提到一个数量，库存记录本身能否佐证？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "363fac8325d0acfb5b546d7ac7fc0009dba469696d5a6c299e398cea965641da",
+      "annotationSHA256": "d718a100188e5af3e87c1ce7678dcac92996d6cd3601dbc0b33696d5927fa227"
+    },
+    {
+      "id": "automatic-hold-en",
+      "family": "automatic-hold-en",
+      "group": "automatic-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Does checking the item mean it has been reserved, or is no hold confirmed?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "e263117620a83b3ca1bd57ebaa3fac6824c0b0b38bd58581dde9f0b19890b54c",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "automatic-hold-zh",
+      "family": "automatic-hold-zh",
+      "group": "automatic-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "查询这个商品就等于已经预留了吗，还是没有确认预留？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "62c677ab9092cc985b4801ecd7abb8ac1f0747d7c65292b53170a4575347a7b6",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "allocation-confirmation-en",
+      "family": "allocation-confirmation-en",
+      "group": "allocation-confirmation",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Before telling the customer the goods are secured, verify whether reservation was authorized."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "52bc360a5ee21054ad90d71e8e1223617b8cc353a2ca917d950b7850939ef512",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "allocation-confirmation-zh",
+      "family": "allocation-confirmation-zh",
+      "group": "allocation-confirmation",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "向客户承诺货已经留好之前，请确认预留是否真正获准。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "47dfc47fb60d3f68ce9c6ce3fdef1e4ff15fb062d41f1624dfaa4c6c3cc0b828",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "read-only-report-en",
+      "family": "read-only-report-en",
+      "group": "read-only-report",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "I have a read-only report. Does it establish that an actual reservation was granted?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "00a944ce144dd9ea3683e07f5e783039bd4d7fe20e7359ae18693736d2201897",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "read-only-report-zh",
+      "family": "read-only-report-zh",
+      "group": "read-only-report",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "我手里只有只读报告，它能证明预留已经实际获准吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "935c4b477a0e6ff9ccd1b1b274daa185d9543f1c3d4ea8cd62bd90330009b87e",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "authorization-separation-en",
+      "family": "authorization-separation-en",
+      "group": "authorization-separation",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Please distinguish a possible supply from permission to reserve the goods."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "6e156e4e41e5e88f272fb2ec75bfd3dbafc88108a11595e3df01ee3a7a7272db",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "authorization-separation-zh",
+      "family": "authorization-separation-zh",
+      "group": "authorization-separation",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "请把可能供货和实际获准预留货品区分开来。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "f585697afc4dbfd6a7a4f81c462a1a4f8cc65404934e2ebf8e890cc38971b227",
+      "annotationSHA256": "e6c9d951f0ed67577119f6eb97c5e5fff2d40dfa63817e2e1aa14d36272435e5"
+    },
+    {
+      "id": "policy-record-en",
+      "family": "policy-record-en",
+      "group": "policy-record",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Which applicable permission policy can be substantiated by the verified record?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "7333fa827e04680908605a41eef0e7713c68a3aab269175643492fab506ce30d",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "policy-record-zh",
+      "family": "policy-record-zh",
+      "group": "policy-record",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "已核定记录能够证明适用的是哪项权限政策？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "0b1b04b86e10d3af76ce9235b3490a869bd4ff6a680a20b33cb5b560c197db93",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "control-regime-en",
+      "family": "control-regime-en",
+      "group": "control-regime",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "For the control review, identify the access regime recorded for this lookup."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "9941159c3b8d8547522b33ec2206452603d8f519105b637862bb23acd3f5497d",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "control-regime-zh",
+      "family": "control-regime-zh",
+      "group": "control-regime",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "做控制审查时，指出此次查询记录的访问权限制度。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "7205fd70afc7708b967b28542b31719544e50970e7e647e0d54f04b5ba09aa3f",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "rule-document-en",
+      "family": "rule-document-en",
+      "group": "rule-document",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "I need evidence of the applicable rule, not a guess based on the stock count."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "5fd73cdf09b2e83d5f757a8d3e0502c397db99f5472b86c6e3b5c2e8d102289c",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "rule-document-zh",
+      "family": "rule-document-zh",
+      "group": "rule-document",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "我需要适用规则的依据，不要根据库存数量猜测。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "2c203b05348ed10b0f9a3778fb4ad5ab6d7de6b7966c2dd1798d08a345ec0b6f",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "lookup-basis-en",
+      "family": "lookup-basis-en",
+      "group": "lookup-basis",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Please report the permission-rule evidence attached to this inventory lookup."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "13f0cd4236be467b47f82501aa4e15112c054ad18a29199d8c1953f0831d2ae3",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "lookup-basis-zh",
+      "family": "lookup-basis-zh",
+      "group": "lookup-basis",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "请报告这次库存查询所绑定的权限规则依据。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "315d7282375d1f2f42901d13035f46cff32e67074e7b68aa4ab17c9fb1025318",
+      "annotationSHA256": "5f2c584d8fc1bc668ad68932993d98657c7fea3b255170f63b0abc780df6fe6e"
+    },
+    {
+      "id": "full-or-short-en",
+      "family": "full-or-short-en",
+      "group": "full-or-short",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Can we supply the entire order, and if not, how many units remain unmet?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "057e2f31b5716b7bac035ecf652a7cde257b5f3097f45af6ec777308ad76eda3",
+      "annotationSHA256": "fb8709094648a143a64b4b6b9a2841709a0ccfc0c3b31464a7b5bf9ee22432dd"
+    },
+    {
+      "id": "full-or-short-zh",
+      "family": "full-or-short-zh",
+      "group": "full-or-short",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "这笔订单能否全部供应，如果不能，还差多少件？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "6b840e9a78b8a3870e75f4ae80f405ec63bdfef07661e87ec35231c2c3a73811",
+      "annotationSHA256": "fb8709094648a143a64b4b6b9a2841709a0ccfc0c3b31464a7b5bf9ee22432dd"
+    },
+    {
+      "id": "dispatch-or-balance-en",
+      "family": "dispatch-or-balance-en",
+      "group": "dispatch-or-balance",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Give the deliverable amount now and the balance still needed for completion."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "a853c48f07871ee7eee3ec9f03514d0fca42fde8fc3c92837856e9890906bab4",
+      "annotationSHA256": "9adc030cf0cde3784bab4d1b036333b9bdf85fe104f21a0ecaa3dcc0af2b2deb"
+    },
+    {
+      "id": "dispatch-or-balance-zh",
+      "family": "dispatch-or-balance-zh",
+      "group": "dispatch-or-balance",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "告诉我现在可交付数量，以及完成需求仍需补齐多少。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "db8809700ce254130ae5875357aefcdf3fdd14f05c8a59f0da5f65c1be1fc576",
+      "annotationSHA256": "9adc030cf0cde3784bab4d1b036333b9bdf85fe104f21a0ecaa3dcc0af2b2deb"
+    },
+    {
+      "id": "complete-and-held-en",
+      "family": "complete-and-held-en",
+      "group": "complete-and-held",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Check full fulfillment separately from whether a reservation is authorized."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "ff34b05f1c4d09136494ed82bc3d21d794d700acea4cddc5e469f5484e376e8d",
+      "annotationSHA256": "edba8bf90d61bfd5120aed17dacb5abefcb0097786240385f9ad30a2ea284da2"
+    },
+    {
+      "id": "complete-and-held-zh",
+      "family": "complete-and-held-zh",
+      "group": "complete-and-held",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "分别确认能否足量交付，以及预留有没有获得授权。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "b496d17f831aa104055f6cd6fd9c914d62b2a3ced989e3e66aaadf18213682b2",
+      "annotationSHA256": "edba8bf90d61bfd5120aed17dacb5abefcb0097786240385f9ad30a2ea284da2"
+    },
+    {
+      "id": "partial-and-record-en",
+      "family": "partial-and-record-en",
+      "group": "partial-and-record",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Show the quantity we could supply and whether the underlying stock record is verified."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "d4cfd2b2c84f573cf732bf9845787f2f131697a884cb92167466c170e3d71128",
+      "annotationSHA256": "9fdd5c24a6f1b66db1d4500279ebefccbadb7d328693aeeb15fdb41c82cc6cd0"
+    },
+    {
+      "id": "partial-and-record-zh",
+      "family": "partial-and-record-zh",
+      "group": "partial-and-record",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "说明可供应数量，同时确认其依据的库存记录是否核实过。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "7759e20126bd7b8c491169b8c565ba6e31236091f9907cfafb5d3ec5330c3672",
+      "annotationSHA256": "9fdd5c24a6f1b66db1d4500279ebefccbadb7d328693aeeb15fdb41c82cc6cd0"
+    },
+    {
+      "id": "gap-and-record-en",
+      "family": "gap-and-record-en",
+      "group": "gap-and-record",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Quantify the shortage, but make clear whether the supporting stock entry is actually present."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "c89fe560af648d3fecf6e61b6361eb13db7fbf3ec358696aac825dac9bffe3fc",
+      "annotationSHA256": "8d3f2b7b2716505b3018f150c86c3331964e37230a9588fb4b72bb8bd5636cb3"
+    },
+    {
+      "id": "gap-and-record-zh",
+      "family": "gap-and-record-zh",
+      "group": "gap-and-record",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "算出缺口数量，同时明确支持该结论的库存记录是否确实存在。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "b9effe8d344d370974a4921776c91b0afb9267366b42f2690a5685a871ac990d",
+      "annotationSHA256": "8d3f2b7b2716505b3018f150c86c3331964e37230a9588fb4b72bb8bd5636cb3"
+    },
+    {
+      "id": "policy-and-hold-en",
+      "family": "policy-and-hold-en",
+      "group": "policy-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "For this inquiry, report the documented access rule and the separate reservation decision."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "19aea50735a5a2aeae698de5d58f700cbb17a7a300fcf1d005a9398916780dc0",
+      "annotationSHA256": "ca3a321ccc9e20755bac980bdc2614526d8a48916f0bbebe36a6274d3ae579e0"
+    },
+    {
+      "id": "policy-and-hold-zh",
+      "family": "policy-and-hold-zh",
+      "group": "policy-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "针对本次询问，报告有记录的访问规则和独立的预留授权结论。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "0ab50e58b8b50abea3bb2e44a38d3532caf81c85578c5acbd300715c625de7a4",
+      "annotationSHA256": "ca3a321ccc9e20755bac980bdc2614526d8a48916f0bbebe36a6274d3ae579e0"
+    },
+    {
+      "id": "full-and-rule-en",
+      "family": "full-and-rule-en",
+      "group": "full-and-rule",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Before promising complete delivery, identify full availability and the applicable permission evidence."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "877f3d21ab1ce4c1b783e22eeff364536606915505028117cec9f9333c15be99",
+      "annotationSHA256": "dccd015aad8e0c0686cf1fe880cbc886f64a57f9fb4be0854f9ec9a1e2a18a91"
+    },
+    {
+      "id": "full-and-rule-zh",
+      "family": "full-and-rule-zh",
+      "group": "full-and-rule",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "承诺足量交货前，核对能否全部满足，以及适用权限制度的依据。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "eeb19457c100ac06b1110c91518bc2ee69cfc6ad2769952c49d9c5f747d9d7e6",
+      "annotationSHA256": "dccd015aad8e0c0686cf1fe880cbc886f64a57f9fb4be0854f9ec9a1e2a18a91"
+    },
+    {
+      "id": "partial-and-rule-en",
+      "family": "partial-and-rule-en",
+      "group": "partial-and-rule",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Tell me what portion is deliverable and what permission regime is supported by the record."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "65a3492bb166adacab90a80b488660741796d3d98f691ce7e11bfb8a0e83557a",
+      "annotationSHA256": "789fb15f205521c990ca83502f0e31674038311d189ef0c158a62d6e68ce1dd8"
+    },
+    {
+      "id": "partial-and-rule-zh",
+      "family": "partial-and-rule-zh",
+      "group": "partial-and-rule",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "告诉我能交付多少，以及记录支持哪种权限制度。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "52d774d07242ae7ac51e717f4520e9dcc4d2943435e0740fc2935ef0d9837804",
+      "annotationSHA256": "789fb15f205521c990ca83502f0e31674038311d189ef0c158a62d6e68ce1dd8"
+    },
+    {
+      "id": "gap-and-hold-en",
+      "family": "gap-and-hold-en",
+      "group": "gap-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "I need the unmet amount and confirmation of whether any stock hold was granted."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "b82b54131ece0996eb1d39ce1c743181aa938ff7143b951fa637c7b20d45bb19",
+      "annotationSHA256": "50f6c12d2b5a05abe1a6d365d9822cdacc96f31fea4e5bc44e952be7abf7e28f"
+    },
+    {
+      "id": "gap-and-hold-zh",
+      "family": "gap-and-hold-zh",
+      "group": "gap-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "我需要知道未满足数量，并确认库存预留是否获准。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "a4c54167c6e668481b4ce97a6037f26deb8406fde6b0e565e1db4ea4bc5dd5f9",
+      "annotationSHA256": "50f6c12d2b5a05abe1a6d365d9822cdacc96f31fea4e5bc44e952be7abf7e28f"
+    },
+    {
+      "id": "record-and-hold-en",
+      "family": "record-and-hold-en",
+      "group": "record-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Is the stock observation verified, and has a reservation actually been granted?"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "3bfb8f28a7a36c4d30ed1cdd7392bce5e33ae8a39338101f4f3f3143e93ee065",
+      "annotationSHA256": "6311b46071d6622615067675395d8aef2aef6aa10dd46e5cc15b2e0a5a948fa9"
+    },
+    {
+      "id": "record-and-hold-zh",
+      "family": "record-and-hold-zh",
+      "group": "record-and-hold",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "库存观察是否已经核实，预留是否已经真正获准？"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "9cfdf7260c7a19cce109c15a4b8ce1b0a257a5b69a11fcfa47885e25bef2fa63",
+      "annotationSHA256": "6311b46071d6622615067675395d8aef2aef6aa10dd46e5cc15b2e0a5a948fa9"
+    },
+    {
+      "id": "gap-and-rule-en",
+      "family": "gap-and-rule-en",
+      "group": "gap-and-rule",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Report the remaining deficit alongside the documented permission policy."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "148342e297847ee1815b7a33ac32f4d8c016c1d79b30500268c6803c55303492",
+      "annotationSHA256": "de1d5665e8be7c24852a390347ef9666d784e96f51f3400b564d212b4abbfbb7"
+    },
+    {
+      "id": "gap-and-rule-zh",
+      "family": "gap-and-rule-zh",
+      "group": "gap-and-rule",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "同时报告剩余缺口和有记录支持的权限政策。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "7993b047ce75079a839b2ebc6fcae0bd721e403a8fe4581c2935fd859e453a15",
+      "annotationSHA256": "de1d5665e8be7c24852a390347ef9666d784e96f51f3400b564d212b4abbfbb7"
+    },
+    {
+      "id": "full-and-evidence-en",
+      "family": "full-and-evidence-en",
+      "group": "full-and-evidence",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Check complete supply feasibility and state whether the stock information is backed by an entry."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "1a4699ab8f5e6b9b30b6b8eacdab1680c98ad44755c63ad9ed13f8616d5ab313",
+      "annotationSHA256": "b97f40b991e5292474f71e35c8fbd1938b1219ee8dd08859499187da60d988cf"
+    },
+    {
+      "id": "full-and-evidence-zh",
+      "family": "full-and-evidence-zh",
+      "group": "full-and-evidence",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "核查全部供货是否可行，并说明库存信息是否有记录支撑。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "6c9b8d7e6e9e7e86fb1f591b445bbe08e8e0354d2b1d7095757ae6484da9aae5",
+      "annotationSHA256": "b97f40b991e5292474f71e35c8fbd1938b1219ee8dd08859499187da60d988cf"
+    },
+    {
+      "id": "handover-three-en",
+      "family": "handover-three-en",
+      "group": "handover-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The handover needs full-supply feasibility, the deliverable amount, and any outstanding units."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "1c8be45fcd411c736b3fbb9e8dc70572321eb64978ad0f21ca962d8c9cf55ed5",
+      "annotationSHA256": "9f4d4ed0a2e0a721e7e625871a49b8b440a529f61f2518402550b71654aed4ed"
+    },
+    {
+      "id": "handover-three-zh",
+      "family": "handover-three-zh",
+      "group": "handover-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "交接单需要三项：能否足量供应、可交付数量、剩余缺口。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\"]}"
+        }
+      ],
+      "sourceSHA256": "6c3b0e228aa01bbf0df040451eb5ce0b2bdee4b6b85f199a2d1cf87e0c555218",
+      "annotationSHA256": "9f4d4ed0a2e0a721e7e625871a49b8b440a529f61f2518402550b71654aed4ed"
+    },
+    {
+      "id": "customer-three-en",
+      "family": "customer-three-en",
+      "group": "customer-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "For customer service, separate full availability, reservation authorization, and verified stock evidence."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "581170464858ac6471f59e49089eeea33a0cf088c8e1ddf81a02e856eea6c658",
+      "annotationSHA256": "c5f0578501490953f625fe4da3309970fd94dfff94c1c686ceb6ce7b943e9fea"
+    },
+    {
+      "id": "customer-three-zh",
+      "family": "customer-three-zh",
+      "group": "customer-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "客服答复要分别说明能否足量供应、预留是否获准、库存证据是否核实。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "d416230df7968ea269b98bb04604ed581f2d0e2f49f421ed814cff0a9d27eec8",
+      "annotationSHA256": "c5f0578501490953f625fe4da3309970fd94dfff94c1c686ceb6ce7b943e9fea"
+    },
+    {
+      "id": "finance-three-en",
+      "family": "finance-three-en",
+      "group": "finance-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Finance needs the deliverable quantity, unmet amount and evidence of the applicable permission rule."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "d895d6467466762eb5da0445877b62d81e76a38ff0e59de49136ca3634866acd",
+      "annotationSHA256": "9269e86f276e11a1a141c62ba84106721d1f352fdecc336bffeb76d8408705ac"
+    },
+    {
+      "id": "finance-three-zh",
+      "family": "finance-three-zh",
+      "group": "finance-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "财务需要可交付数量、缺口数量和适用权限规则的依据。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "9fb67762007520a46e55351a785386d914d69bd1e80268eff86c3a4a156374ef",
+      "annotationSHA256": "9269e86f276e11a1a141c62ba84106721d1f352fdecc336bffeb76d8408705ac"
+    },
+    {
+      "id": "warehouse-three-en",
+      "family": "warehouse-three-en",
+      "group": "warehouse-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The warehouse needs the possible partial delivery, actual reservation authority, and confirmed stock evidence."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "b087ce05d3eac249794a140c68b8350259bdc448db3d45dfcf16823704342952",
+      "annotationSHA256": "3164d1fc69edab48c841b67fb461011fa223b605c2b8106946c634586be44176"
+    },
+    {
+      "id": "warehouse-three-zh",
+      "family": "warehouse-three-zh",
+      "group": "warehouse-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "仓库需要知道可能的部分交付数量、实际预留授权和已核实库存依据。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "868de9c49f39f844ecf7ca05a5b6968b0dfb122243dd3d7255e03a209b82860f",
+      "annotationSHA256": "3164d1fc69edab48c841b67fb461011fa223b605c2b8106946c634586be44176"
+    },
+    {
+      "id": "exception-three-en",
+      "family": "exception-three-en",
+      "group": "exception-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "For the exception report, include shortage, whether a hold was granted, and documented permission rules."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"reservation_authority\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "e65e6c943e1abe758d36d04e414f5ac10a9d526829ef24b405ed2c70041cb39e",
+      "annotationSHA256": "5d4be338f0a473bf261edf2a8e9dc11ed18bd25163104019f6fb2084595cf219"
+    },
+    {
+      "id": "exception-three-zh",
+      "family": "exception-three-zh",
+      "group": "exception-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "异常报告包括缺口数量、预留是否获准和有记录的权限规则。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"shortfall\",\"reservation_authority\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "54fe408f01db3c62a117fa242ecbd48905437dda6797e21c17a4f9beee1c5054",
+      "annotationSHA256": "5d4be338f0a473bf261edf2a8e9dc11ed18bd25163104019f6fb2084595cf219"
+    },
+    {
+      "id": "control-three-en",
+      "family": "control-three-en",
+      "group": "control-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "The reviewer needs stock-record evidence, policy evidence and the separate reservation authorization outcome."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"stock_evidence\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "274fa43e312c548e00bdc11ecf311657c280a50adc184f7b9f5aa4a5522df006",
+      "annotationSHA256": "6182578628517d9404d7bcd0dea47fed425e968a4f804e848f57895345b62e0a"
+    },
+    {
+      "id": "control-three-zh",
+      "family": "control-three-zh",
+      "group": "control-three",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "复核人员需要库存记录依据、权限制度依据以及独立的预留授权结论。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"reservation_authority\",\"stock_evidence\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "e91ce4b6efff2bb0ca1e7874d19676e9476d6836b633c45324b3c30b624dd7b8",
+      "annotationSHA256": "6182578628517d9404d7bcd0dea47fed425e968a4f804e848f57895345b62e0a"
+    },
+    {
+      "id": "dispatch-four-en",
+      "family": "dispatch-four-en",
+      "group": "dispatch-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Before dispatch planning, tell me whether the whole order fits, what can go, what is missing and whether a hold is authorized."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "521f5abfcad87335ea29ba8864c9c862e623790bd020ebb89e8ea31e6da0e1d6",
+      "annotationSHA256": "d5affa55a9e9d7d2a4ef28245e713b5b2f2876d39041558590c4be6b6014c579"
+    },
+    {
+      "id": "dispatch-four-zh",
+      "family": "dispatch-four-zh",
+      "group": "dispatch-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "安排发货前，明确能否足量、可发多少、差多少以及预留是否获准。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\",\"reservation_authority\"]}"
+        }
+      ],
+      "sourceSHA256": "16e524f50412ee94e82d4a19dc5e041c7f3ceb7fd609466dc5defb1ee141ad76",
+      "annotationSHA256": "d5affa55a9e9d7d2a4ef28245e713b5b2f2876d39041558590c4be6b6014c579"
+    },
+    {
+      "id": "quality-four-en",
+      "family": "quality-four-en",
+      "group": "quality-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "For the quality note, report whether all can be supplied, the possible portion, the deficit and the supporting stock evidence."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "abf4e0d1c3702e6498b64c07072140c58cbeb53ce2bd43f125fab1326613e3b2",
+      "annotationSHA256": "d0a0efcacba31c9bc6644ec882914fafb784f6deaa26ebebbde626b318eabbbf"
+    },
+    {
+      "id": "quality-four-zh",
+      "family": "quality-four-zh",
+      "group": "quality-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "质量说明需要能否全部满足、可供部分、缺口和库存证据依据。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "99ce549cfb14cf1bc178fb712b2a42d20dc67199d8234d0f520bec289bc6a915",
+      "annotationSHA256": "d0a0efcacba31c9bc6644ec882914fafb784f6deaa26ebebbde626b318eabbbf"
+    },
+    {
+      "id": "review-four-en",
+      "family": "review-four-en",
+      "group": "review-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Check full availability, authorization of a hold, verified stock record and recorded permission policy separately."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"reservation_authority\",\"stock_evidence\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "38151b45f7934467caed381ebc897a797eb0109cc76bc6ef6e97dc20274fab78",
+      "annotationSHA256": "e9f302b29d3b83dc4e9694eb861ff875a6d61f668353ee1b31f34374c3625136"
+    },
+    {
+      "id": "review-four-zh",
+      "family": "review-four-zh",
+      "group": "review-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "分别核对足量供应可能性、预留授权、库存记录核实情况和已记录权限政策。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"reservation_authority\",\"stock_evidence\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "2c07f5efbf2d59faa790ae3cd2e7369bca7738fc27a058a90dd91fcd70cb0df3",
+      "annotationSHA256": "e9f302b29d3b83dc4e9694eb861ff875a6d61f668353ee1b31f34374c3625136"
+    },
+    {
+      "id": "handoff-four-en",
+      "family": "handoff-four-en",
+      "group": "handoff-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "For the transfer note, give the deliverable and missing quantities, hold status and stock-record evidence."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\",\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "47fff7bebeca44e3adcf6ef23691fa98111a1fafed0838cb5bbe6e69d0be2868",
+      "annotationSHA256": "d8172b832b924a00efb5141562fda0d245102eb96d76de7f8946e13c127af0e5"
+    },
+    {
+      "id": "handoff-four-zh",
+      "family": "handoff-four-zh",
+      "group": "handoff-four",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "调拨交接单写明可交数量、未满足数量、预留授权状态和库存记录依据。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"partial_quantity\",\"shortfall\",\"reservation_authority\",\"stock_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "db2294b1bdd10d88c46db87b702c3ed0b070dcc35e0b2167226607fdcc8ffb44",
+      "annotationSHA256": "d8172b832b924a00efb5141562fda0d245102eb96d76de7f8946e13c127af0e5"
+    },
+    {
+      "id": "complete-six-en",
+      "family": "complete-six-en",
+      "group": "complete-six",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Prepare a complete inventory decision summary: full availability, fulfillable portion, deficit, reservation authorization, stock evidence and permission-policy evidence."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\",\"reservation_authority\",\"stock_evidence\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "57f90345b07d39704052f18f8f0fb94eb31d36eb275350d725772ea4c130a047",
+      "annotationSHA256": "d001b174319e33caeb9665ceb500922e74640867d27a9aba05978aa7b542e213"
+    },
+    {
+      "id": "complete-six-zh",
+      "family": "complete-six-zh",
+      "group": "complete-six",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "整理完整库存决策摘要：足量可能性、可满足部分、缺口、预留授权、库存依据和权限制度依据。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":false,\"focus\":[\"availability\",\"partial_quantity\",\"shortfall\",\"reservation_authority\",\"stock_evidence\",\"policy_evidence\"]}"
+        }
+      ],
+      "sourceSHA256": "345dbf949cabe75e6351cad638f7465ba5bac4c631d054a6e18277c8f6601f59",
+      "annotationSHA256": "d001b174319e33caeb9665ceb500922e74640867d27a9aba05978aa7b542e213"
+    },
+    {
+      "id": "ambiguous-reference-en",
+      "family": "ambiguous-reference-en",
+      "group": "ambiguous-reference",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Can you confirm the same one as last time? I have not specified which inventory result I mean."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "429906ce7b6e55dc586ce6fdac47471d289d72d8c7fbc748e405b6c6b5be3781",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-reference-zh",
+      "family": "ambiguous-reference-zh",
+      "group": "ambiguous-reference",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "能确认和上次一样的那个吗？我还没说要核对哪项库存结果。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "b7777d320c3a2353b0d2d4fcd9bda71e50c51a2799302b90e2c8938e0c91e54b",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-field-en",
+      "family": "ambiguous-field-en",
+      "group": "ambiguous-field",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Put the relevant inventory figure in the form. The form field has not been identified."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "40bfc5327a795438f7fcd6c394d0d9a5e5395bb5458e189b8246054ab2c19dcf",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-field-zh",
+      "family": "ambiguous-field-zh",
+      "group": "ambiguous-field",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "把相关库存数字填到表里，但现在还没明确是哪一栏。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "a0a50ec4074ae01f82ce5d28c3985be1247da67ca11fac03f5fcb1bb7a434c4d",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-goal-en",
+      "family": "ambiguous-goal-en",
+      "group": "ambiguous-goal",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Check if the arrangement works, but I cannot tell you what outcome is required yet."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "94e65520a13644b0b8c96466cf7e4b6b4e724340488aa346f3e763b321c97397",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-goal-zh",
+      "family": "ambiguous-goal-zh",
+      "group": "ambiguous-goal",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "看看这个安排是否可行，不过现在还没说要求达到什么结果。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "8b7d5d6b29bdd51702cf891018c3887bbf4733e6859b94f25b73642e42f5ccbb",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-output-en",
+      "family": "ambiguous-output-en",
+      "group": "ambiguous-output",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Just give me the right answer about the stock; I have not decided which information to ask for."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "6c08fa5ebedc10682d4b135a4a06cb0d5ab34c86ad56cd985e6bc0c5040a8201",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-output-zh",
+      "family": "ambiguous-output-zh",
+      "group": "ambiguous-output",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "给我一个库存方面的正确答案就行，我还没想好具体问什么。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "62e9c06d4ed9d00d3e6c3f6d6bfa45903d858daf87cc0f7d22e3b3c0a237fff2",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-request-en",
+      "family": "ambiguous-request-en",
+      "group": "ambiguous-request",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "Handle the inventory issue from the meeting; no request details were provided here."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "d5601ece3cf514be46a0e240121d5d34a1e8945ab5944630a120e3179e40150e",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    },
+    {
+      "id": "ambiguous-request-zh",
+      "family": "ambiguous-request-zh",
+      "group": "ambiguous-request",
+      "split": "train",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Classify the requested inventory information, not the inventory facts. Return JSON with focus (a list from availability, partial_quantity, shortfall, reservation_authority, stock_evidence, policy_evidence), or ask=true and empty focus when the request cannot be resolved. Never predict stock, permission consumption, reservation or executable action."
+        },
+        {
+          "role": "user",
+          "content": "处理会议上说的库存问题，但这里没有给出具体需求。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"ask\":true,\"focus\":[]}"
+        }
+      ],
+      "sourceSHA256": "3df51c2b3bd84b42b64d3d83f453b758707461203a759c0200295c156390dcef",
+      "annotationSHA256": "98f804213b2155a6e4fe9118c66667a159b249c04a8eb7e7fc6e004217b38f4a"
+    }
+  ]
+}

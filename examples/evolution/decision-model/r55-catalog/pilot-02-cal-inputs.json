@@ -1,0 +1,1944 @@
+[
+  {
+    "id": "r55-cat-cal-0001-low",
+    "family": "r55-cat-cal-0001",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/remaining/en",
+    "task": {
+      "language": "en",
+      "question": "A grant closes this week. For the one confirmed A preview, return the unused allocation only if it is valid, so the accountant can close the ledger; never report a rejected quote amount.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1600,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0001-high",
+    "family": "r55-cat-cal-0001",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/remaining/en",
+    "task": {
+      "language": "en",
+      "question": "A grant closes this week. For the one confirmed A preview, return the unused allocation only if it is valid, so the accountant can close the ledger; never report a rejected quote amount.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1600,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0002-low",
+    "family": "r55-cat-cal-0002",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/remaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "本次 A 预览的额度是上级拨付的固定款，余额只能退回，不得转入其他项目。请核对本项是否有可退余额；不承诺退款。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3100,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0002-high",
+    "family": "r55-cat-cal-0002",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/remaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "本次 A 预览的额度是上级拨付的固定款，余额只能退回，不得转入其他项目。请核对本项是否有可退余额；不承诺退款。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3100,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0003-low",
+    "family": "r55-cat-cal-0003",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "en",
+    "lineage": "catalog-r55/cal/increment/en",
+    "task": {
+      "language": "en",
+      "question": "The board is testing whether its revised quantity A spends more or less than the independently confirmed B request. Provide signed A minus B only if both quotes qualify; do not subtract balances.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1300,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0003-high",
+    "family": "r55-cat-cal-0003",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "en",
+    "lineage": "catalog-r55/cal/increment/en",
+    "task": {
+      "language": "en",
+      "question": "The board is testing whether its revised quantity A spends more or less than the independently confirmed B request. Provide signed A minus B only if both quotes qualify; do not subtract balances.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1300,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0004-low",
+    "family": "r55-cat-cal-0004",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/increment/zh",
+    "task": {
+      "language": "zh",
+      "question": "预算员要核对两项预览中 A 相对于 B 的费用增量，供费用差异登记使用。若 B 本项超限，不得用 A 的结果代替 B 的金额。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4200,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 1900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0004-high",
+    "family": "r55-cat-cal-0004",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/increment/zh",
+    "task": {
+      "language": "zh",
+      "question": "预算员要核对两项预览中 A 相对于 B 的费用增量，供费用差异登记使用。若 B 本项超限，不得用 A 的结果代替 B 的金额。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4200,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 1900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0005-low",
+    "family": "r55-cat-cal-0005",
+    "split": "cal",
+    "stratum": "largerRemaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/largerRemaining/en",
+    "task": {
+      "language": "en",
+      "question": "For next year's planning, the two funds' unspent amounts must remain separate. Tell the planning clerk which eligible preview leaves more, including a tie; cost rank alone is not the requested measure.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 1410,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0005-high",
+    "family": "r55-cat-cal-0005",
+    "split": "cal",
+    "stratum": "largerRemaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/largerRemaining/en",
+    "task": {
+      "language": "en",
+      "question": "For next year's planning, the two funds' unspent amounts must remain separate. Tell the planning clerk which eligible preview leaves more, including a tie; cost rank alone is not the requested measure.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 1410,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0006-low",
+    "family": "r55-cat-cal-0006",
+    "split": "cal",
+    "stratum": "largerRemaining",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/largerRemaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "两项资料各有额度，领导要把结余较大的合规项目列为后续复核对象。若 A 或 B 退回，则暂不排名，不能把退回视为零支出。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2700,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0006-high",
+    "family": "r55-cat-cal-0006",
+    "split": "cal",
+    "stratum": "largerRemaining",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/largerRemaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "两项资料各有额度，领导要把结余较大的合规项目列为后续复核对象。若 A 或 B 退回，则暂不排名，不能把退回视为零支出。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2700,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0007-low",
+    "family": "r55-cat-cal-0007",
+    "split": "cal",
+    "stratum": "feasibility",
+    "language": "en",
+    "lineage": "catalog-r55/cal/feasibility/en",
+    "task": {
+      "language": "en",
+      "question": "An intake form shows two requests already confirmed for preview. The clerk needs a list of those that can stay in the review queue; the rejected items must remain open for amendment, not marked completed.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2040,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2750,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0007-high",
+    "family": "r55-cat-cal-0007",
+    "split": "cal",
+    "stratum": "feasibility",
+    "language": "en",
+    "lineage": "catalog-r55/cal/feasibility/en",
+    "task": {
+      "language": "en",
+      "question": "An intake form shows two requests already confirmed for preview. The clerk needs a list of those that can stay in the review queue; the rejected items must remain open for amendment, not marked completed.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2040,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2750,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0008-low",
+    "family": "r55-cat-cal-0008",
+    "split": "cal",
+    "stratum": "feasibility",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/feasibility/zh",
+    "task": {
+      "language": "zh",
+      "question": "本轮两个报价申请只用于编制候选清单，允许一项都不符合。请逐项标注是否满足自己的额度，并把不符合项留待重新提交。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 1300,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0008-high",
+    "family": "r55-cat-cal-0008",
+    "split": "cal",
+    "stratum": "feasibility",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/feasibility/zh",
+    "task": {
+      "language": "zh",
+      "question": "本轮两个报价申请只用于编制候选清单，允许一项都不符合。请逐项标注是否满足自己的额度，并把不符合项留待重新提交。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 1300,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0009-low",
+    "family": "r55-cat-cal-0009",
+    "split": "cal",
+    "stratum": "budgetBoundary",
+    "language": "en",
+    "lineage": "catalog-r55/cal/budgetBoundary/en",
+    "task": {
+      "language": "en",
+      "question": "A rule allows the exact ceiling and rejects any excess. The controller wants a boundary classification for A, not an amount guessed from a rejected response; the receipt must determine the answer.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1020,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0009-high",
+    "family": "r55-cat-cal-0009",
+    "split": "cal",
+    "stratum": "budgetBoundary",
+    "language": "en",
+    "lineage": "catalog-r55/cal/budgetBoundary/en",
+    "task": {
+      "language": "en",
+      "question": "A rule allows the exact ceiling and rejects any excess. The controller wants a boundary classification for A, not an amount guessed from a rejected response; the receipt must determine the answer.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1020,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0010-low",
+    "family": "r55-cat-cal-0010",
+    "split": "cal",
+    "stratum": "budgetBoundary",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/budgetBoundary/zh",
+    "task": {
+      "language": "zh",
+      "question": "审计员要验证 A 是否存在一分超限也不得接受的情况，等于上限仍合规。仅依据本次预览判断，不根据历史价格填补退回的金额。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1559,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0010-high",
+    "family": "r55-cat-cal-0010",
+    "split": "cal",
+    "stratum": "budgetBoundary",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/budgetBoundary/zh",
+    "task": {
+      "language": "zh",
+      "question": "审计员要验证 A 是否存在一分超限也不得接受的情况，等于上限仍合规。仅依据本次预览判断，不根据历史价格填补退回的金额。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1559,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0011-low",
+    "family": "r55-cat-cal-0011",
+    "split": "cal",
+    "stratum": "clarifyCriterion",
+    "language": "en",
+    "lineage": "catalog-r55/cal/clarifyCriterion/en",
+    "task": {
+      "language": "en",
+      "question": "A sponsor says to favor A if it is 'efficient'. That could refer to spend or number of books covered, and the sponsor hasn't specified which. Ask for the decision criterion before checking either preview.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1800,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0011-high",
+    "family": "r55-cat-cal-0011",
+    "split": "cal",
+    "stratum": "clarifyCriterion",
+    "language": "en",
+    "lineage": "catalog-r55/cal/clarifyCriterion/en",
+    "task": {
+      "language": "en",
+      "question": "A sponsor says to favor A if it is 'efficient'. That could refer to spend or number of books covered, and the sponsor hasn't specified which. Ask for the decision criterion before checking either preview.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1800,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0012-low",
+    "family": "r55-cat-cal-0012",
+    "split": "cal",
+    "stratum": "clarifyCriterion",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/clarifyCriterion/zh",
+    "task": {
+      "language": "zh",
+      "question": "审批人要求选择风险较低的一项，却没有明确是超额风险还是后续资金承诺风险；两项预览编号已确认，判断依据缺失。先提出一个明确问题。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1100,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0012-high",
+    "family": "r55-cat-cal-0012",
+    "split": "cal",
+    "stratum": "clarifyCriterion",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/clarifyCriterion/zh",
+    "task": {
+      "language": "zh",
+      "question": "审批人要求选择风险较低的一项，却没有明确是超额风险还是后续资金承诺风险；两项预览编号已确认，判断依据缺失。先提出一个明确问题。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1100,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0013-low",
+    "family": "r55-cat-cal-0013",
+    "split": "cal",
+    "stratum": "restrictedLedger",
+    "language": "en",
+    "lineage": "catalog-r55/cal/restrictedLedger/en",
+    "task": {
+      "language": "en",
+      "question": "A is the preservation allocation; B is a donor gift restricted to outreach. Even an eligible B may not cover a shortfall in A. Report both previews and leave the preservation coordinator to revise A if needed.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0013-high",
+    "family": "r55-cat-cal-0013",
+    "split": "cal",
+    "stratum": "restrictedLedger",
+    "language": "en",
+    "lineage": "catalog-r55/cal/restrictedLedger/en",
+    "task": {
+      "language": "en",
+      "question": "A is the preservation allocation; B is a donor gift restricted to outreach. Even an eligible B may not cover a shortfall in A. Report both previews and leave the preservation coordinator to revise A if needed.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0014-low",
+    "family": "r55-cat-cal-0014",
+    "split": "cal",
+    "stratum": "restrictedLedger",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/restrictedLedger/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 是专项经费申请，B 属于另一部门的独立审批额度。若 B 有结余也不得先行借给 A，待 A 本项合规才进入后续讨论。分别交接两项结果。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 800,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0014-high",
+    "family": "r55-cat-cal-0014",
+    "split": "cal",
+    "stratum": "restrictedLedger",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/restrictedLedger/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 是专项经费申请，B 属于另一部门的独立审批额度。若 B 有结余也不得先行借给 A，待 A 本项合规才进入后续讨论。分别交接两项结果。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 800,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0015-low",
+    "family": "r55-cat-cal-0015",
+    "split": "cal",
+    "stratum": "mandatoryDependency",
+    "language": "en",
+    "lineage": "catalog-r55/cal/mandatoryDependency/en",
+    "task": {
+      "language": "en",
+      "question": "A is a supplementary index, B is the compulsory catalogue for an accessibility review. If B is rejected, record the required item as unresolved even if A qualifies; do not certify that the review can start.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1050,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2050,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0015-high",
+    "family": "r55-cat-cal-0015",
+    "split": "cal",
+    "stratum": "mandatoryDependency",
+    "language": "en",
+    "lineage": "catalog-r55/cal/mandatoryDependency/en",
+    "task": {
+      "language": "en",
+      "question": "A is a supplementary index, B is the compulsory catalogue for an accessibility review. If B is rejected, record the required item as unresolved even if A qualifies; do not certify that the review can start.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1050,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2050,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0016-low",
+    "family": "r55-cat-cal-0016",
+    "split": "cal",
+    "stratum": "mandatoryDependency",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/mandatoryDependency/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 是规定必须具备的课程文本，B 是课后补充资料。两项不能互相替代；请核对必需资料的报价条件是否满足，不能据此宣布课程已准备完成。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 650,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0016-high",
+    "family": "r55-cat-cal-0016",
+    "split": "cal",
+    "stratum": "mandatoryDependency",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/mandatoryDependency/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 是规定必须具备的课程文本，B 是课后补充资料。两项不能互相替代；请核对必需资料的报价条件是否满足，不能据此宣布课程已准备完成。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 650,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0017-low",
+    "family": "r55-cat-cal-0017",
+    "split": "cal",
+    "stratum": "conditionalReimbursement",
+    "language": "en",
+    "lineage": "catalog-r55/cal/conditionalReimbursement/en",
+    "task": {
+      "language": "en",
+      "question": "The partner's reimbursement applies to A only after a signed confirmation, which is missing. B is internally funded. Distinguish independent quote eligibility from the outstanding payment condition, without treating rejection as a reimbursable amount.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 1500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0017-high",
+    "family": "r55-cat-cal-0017",
+    "split": "cal",
+    "stratum": "conditionalReimbursement",
+    "language": "en",
+    "lineage": "catalog-r55/cal/conditionalReimbursement/en",
+    "task": {
+      "language": "en",
+      "question": "The partner's reimbursement applies to A only after a signed confirmation, which is missing. B is internally funded. Distinguish independent quote eligibility from the outstanding payment condition, without treating rejection as a reimbursable amount.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 1000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 1500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0018-low",
+    "family": "r55-cat-cal-0018",
+    "split": "cal",
+    "stratum": "conditionalReimbursement",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/conditionalReimbursement/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 拟由校外合作方报销，但该合作方尚未书面确认；A 按本校额度办理。请分别说明预览结果，并将 B 的付款条件作为待核实事项。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2100,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0018-high",
+    "family": "r55-cat-cal-0018",
+    "split": "cal",
+    "stratum": "conditionalReimbursement",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/conditionalReimbursement/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 拟由校外合作方报销，但该合作方尚未书面确认；A 按本校额度办理。请分别说明预览结果，并将 B 的付款条件作为待核实事项。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2100,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0019-low",
+    "family": "r55-cat-cal-0019",
+    "split": "cal",
+    "stratum": "priorClearance",
+    "language": "en",
+    "lineage": "catalog-r55/cal/priorClearance/en",
+    "task": {
+      "language": "en",
+      "question": "The old approval covered a different B quantity. Both current preview requests are read-only, and B must return for current clearance regardless of eligibility. Do not carry over old authority.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1900,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 1379,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0019-high",
+    "family": "r55-cat-cal-0019",
+    "split": "cal",
+    "stratum": "priorClearance",
+    "language": "en",
+    "lineage": "catalog-r55/cal/priorClearance/en",
+    "task": {
+      "language": "en",
+      "question": "The old approval covered a different B quantity. Both current preview requests are read-only, and B must return for current clearance regardless of eligibility. Do not carry over old authority.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 1900,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 1379,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0020-low",
+    "family": "r55-cat-cal-0020",
+    "split": "cal",
+    "stratum": "priorClearance",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/priorClearance/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 的前次审批仅针对上一版本申请，本次额度与申请已经重新确认，只读预览不能续接旧授权。请分别报告结果，明确 A 还要经过本次授权。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3050,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0020-high",
+    "family": "r55-cat-cal-0020",
+    "split": "cal",
+    "stratum": "priorClearance",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/priorClearance/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 的前次审批仅针对上一版本申请，本次额度与申请已经重新确认，只读预览不能续接旧授权。请分别报告结果，明确 A 还要经过本次授权。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3050,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 1,
+            "budgetCents": 900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0021-low",
+    "family": "r55-cat-cal-0021",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/remaining/en",
+    "task": {
+      "language": "en",
+      "question": "The reserve can be used only after the current quote is checked. For A, show the unused amount when valid so the custodian can decide whether to leave it untouched; do not promise a use for the balance.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0021-high",
+    "family": "r55-cat-cal-0021",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/remaining/en",
+    "task": {
+      "language": "en",
+      "question": "The reserve can be used only after the current quote is checked. For A, show the unused amount when valid so the custodian can decide whether to leave it untouched; do not promise a use for the balance.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0022-low",
+    "family": "r55-cat-cal-0022",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/remaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 的余额需要在月末报表中单列，若预览超限则该栏标记待核实而非零。请仅依据 A 的本次预览填写。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 779,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0022-high",
+    "family": "r55-cat-cal-0022",
+    "split": "cal",
+    "stratum": "remaining",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/remaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 的余额需要在月末报表中单列，若预览超限则该栏标记待核实而非零。请仅依据 A 的本次预览填写。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 1,
+            "budgetCents": 779,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0023-low",
+    "family": "r55-cat-cal-0023",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "en",
+    "lineage": "catalog-r55/cal/increment/en",
+    "task": {
+      "language": "en",
+      "question": "For an expense variance note, compare the signed difference between A and B when both qualify. They request different quantities, so do not compare unit prices or infer that the cheaper one is the correct selection.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3200,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0023-high",
+    "family": "r55-cat-cal-0023",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "en",
+    "lineage": "catalog-r55/cal/increment/en",
+    "task": {
+      "language": "en",
+      "question": "For an expense variance note, compare the signed difference between A and B when both qualify. They request different quantities, so do not compare unit prices or infer that the cheaper one is the correct selection.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3200,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2900,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0024-low",
+    "family": "r55-cat-cal-0024",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/increment/zh",
+    "task": {
+      "language": "zh",
+      "question": "财务要求以 A 减 B 记录本次两项合规预览的支出差额，可能为负或零；只要任何一项退回，就不提供差额。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2100,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2200,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0024-high",
+    "family": "r55-cat-cal-0024",
+    "split": "cal",
+    "stratum": "increment",
+    "language": "zh",
+    "lineage": "catalog-r55/cal/increment/zh",
+    "task": {
+      "language": "zh",
+      "question": "财务要求以 A 减 B 记录本次两项合规预览的支出差额，可能为负或零；只要任何一项退回，就不提供差额。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2100,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2200,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0025-low",
+    "family": "r55-cat-cal-0025",
+    "split": "cal",
+    "stratum": "largerRemaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/largerRemaining/en",
+    "task": {
+      "language": "en",
+      "question": "The finance report needs a remaining-allowance ranking, not a recommendation. When both independent previews qualify, name the larger balance or report a tie; no movement of funds.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 2320,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-cal-0025-high",
+    "family": "r55-cat-cal-0025",
+    "split": "cal",
+    "stratum": "largerRemaining",
+    "language": "en",
+    "lineage": "catalog-r55/cal/largerRemaining/en",
+    "task": {
+      "language": "en",
+      "question": "The finance report needs a remaining-allowance ranking, not a recommendation. When both independent previews qualify, name the larger balance or report a tie; no movement of funds.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 2,
+            "budgetCents": 2500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 2,
+            "budgetCents": 2320,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  }
+]

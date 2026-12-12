@@ -1,0 +1,87 @@
+{
+  "schema": "dh-model-recipe-catalog/v1",
+  "model": "MiniCPM5-15B-A2.5B-Q4_K_M",
+  "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "recipes": [
+    {
+      "id": "native-first",
+      "mechanism": "DM0 deterministic Workflow",
+      "status": "PREFERRED_IF_COMPLETE",
+      "evidence": [
+        "m180-native-workflow-audit.json"
+      ]
+    },
+    {
+      "id": "head-full-ce",
+      "mechanism": "rank4 output head, complete canonical JSON CE",
+      "status": "SCOPED_RESEARCH",
+      "evidence": [
+        "m179-terminal.json"
+      ],
+      "use": "Default learned baseline when residual admitted."
+    },
+    {
+      "id": "head-semantic-branch",
+      "mechanism": "conditional canonical JSON branch contrast, output head",
+      "status": "SCOPED_RESEARCH",
+      "evidence": [
+        "m179-terminal.json"
+      ],
+      "use": "Only when task-specific branch evidence justifies added complexity."
+    },
+    {
+      "id": "internal-q8-ste-branch",
+      "mechanism": "last-block attention output rank4 with Q8 STE",
+      "status": "SCOPED_RESEARCH",
+      "evidence": [
+        "m175-terminal.json",
+        "m179-terminal.json"
+      ],
+      "use": "Compact adapter, pinned architecture/operator geometry only."
+    },
+    {
+      "id": "letter-candidate",
+      "mechanism": "restricted single-token candidates",
+      "status": "LIMITED_NO_DEFAULT",
+      "evidence": [
+        "m177-terminal.json",
+        "m178-terminal.json"
+      ],
+      "use": "Only if deployed protocol itself is candidate ranking; not full JSON transfer."
+    }
+  ],
+  "engine": {
+    "prepare": "recipe_prepare.py",
+    "fit": "recipe_runner.py",
+    "semantic": "semantic_recipe.py",
+    "admission": "recipe_admission.py",
+    "capture": "m177-capture.cpp",
+    "replay": "m180_replay.py",
+    "contract": "recipe_contract.py",
+    "historicalReproduction": "m180_reproduce.py"
+  },
+  "limits": "Engine is research-only; adapter training execution still pinned MiniCPM5 model/runtime and final-layer implementation; no general architecture portability claim. Fresh workflow-specific schema and verified evidence required. Mechanical admission is not authorization. Replay-only mode validates historical assets and may not enter the fitting entry point. Scope, input, family/pair identity and finite bounded config are checked mechanically; no independent qualification or authorization.",
+  "researchPortfolio": {
+    "ref": "THREE_MODEL_PORTFOLIO.json",
+    "status": "OWNER_SELECTED_RESEARCH_PORTFOLIO_METADATA_PINNED_NO_COST_DISPATCH",
+    "models": [
+      {
+        "id": "minicpm5-2b",
+        "role": "LIGHT_DENSE",
+        "state": "METADATA_PINNED_NOT_DOWNLOADED"
+      },
+      {
+        "id": "gemma-4-12b",
+        "role": "CAPACITY_DENSE",
+        "state": "METADATA_PINNED_NOT_DOWNLOADED"
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "role": "SPARSE_MOE",
+        "state": "EXISTING_ACTUAL_NATIVE_RUNTIME_AND_ADAPTATION_REUSE_NOT_QUALIFIED"
+      }
+    ],
+    "warning": "Existing top-level model and engine remain scoped MiniCPM5 MoE evidence, not architecture-general training support."
+  }
+}

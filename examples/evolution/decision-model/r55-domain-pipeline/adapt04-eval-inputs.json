@@ -1,0 +1,1444 @@
+{
+  "rows": [
+    {
+      "id": "adapt04-eval-01-0-en",
+      "taskDigest": "c09e94f9fbf85c85182ee7d1f4ff4f564443c3b06fff7d1dfc5d6e00cfaa3a80",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The review packet separates essential stock from dispensable stock. Only preview A belongs to the essential portion. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5050}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":8650}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The review packet separates essential stock from dispensable stock.\"},{\"id\":\"S03\",\"text\":\" Only preview A belongs to the essential portion.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-01-0-zh",
+      "taskDigest": "f57ebc3f816436830e84218f7919f749f61d181ceb92cb0c4e35ef1e8359ffee",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。审查材料将不可缺少的藏书与可舍弃的藏书分开。只有预览 A 属于不可缺少的部分。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5050}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":8650}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"审查材料将不可缺少的藏书与可舍弃的藏书分开。\"},{\"id\":\"S03\",\"text\":\"只有预览 A 属于不可缺少的部分。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-01-1-en",
+      "taskDigest": "f72b127b8b2d3f86f68a667dde86e127c7e092e8ff62f36540ce7bee3a933a8d",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The review packet separates essential stock from dispensable stock. Only preview B belongs to the essential portion. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5050}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":8650}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The review packet separates essential stock from dispensable stock.\"},{\"id\":\"S03\",\"text\":\" Only preview B belongs to the essential portion.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-01-1-zh",
+      "taskDigest": "ec6bf16aa155f544acf85f1fd428f1e27841af66db538cbb56e539f80c12057a",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。审查材料将不可缺少的藏书与可舍弃的藏书分开。只有预览 B 属于不可缺少的部分。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5050}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":8650}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"审查材料将不可缺少的藏书与可舍弃的藏书分开。\"},{\"id\":\"S03\",\"text\":\"只有预览 B 属于不可缺少的部分。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-02-0-en",
+      "taskDigest": "47543c580b326c88848585935efb8893df7860d85289c072cde1e771f30d70c6",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. A reduced budget may force removal of one preview. Keep preview A even under that reduction. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":8700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" A reduced budget may force removal of one preview.\"},{\"id\":\"S03\",\"text\":\" Keep preview A even under that reduction.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-02-0-zh",
+      "taskDigest": "454e655e84069fb336b3c7c59a22c6945b5841bd87968104c92320176a1afda6",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。预算缩减时可能不得不舍弃一项预览。即使预算缩减，也必须保留预览 A。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":8700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"预算缩减时可能不得不舍弃一项预览。\"},{\"id\":\"S03\",\"text\":\"即使预算缩减，也必须保留预览 A。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-02-1-en",
+      "taskDigest": "990c962dce839f291fc913a1f7767c8056d9ea2c525163cf6c9a3b88d34f595b",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. A reduced budget may force removal of one preview. Keep preview B even under that reduction. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":8700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" A reduced budget may force removal of one preview.\"},{\"id\":\"S03\",\"text\":\" Keep preview B even under that reduction.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-02-1-zh",
+      "taskDigest": "92e8ca0780e8ad0ceeb0e86ea5272fc76267495917689906be298ae0d8102a3b",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。预算缩减时可能不得不舍弃一项预览。即使预算缩减，也必须保留预览 B。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5100}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":8700}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"预算缩减时可能不得不舍弃一项预览。\"},{\"id\":\"S03\",\"text\":\"即使预算缩减，也必须保留预览 B。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-03-0-en",
+      "taskDigest": "de1ec0199ab40d7630cd6397ea84cd2671cfc94f22a711778e8bd3d09849f40f",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The committee will accept the feasibility review with the other item removed, but not with preview A removed. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5150}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":8750}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The committee will accept the feasibility review with the other item removed, but not with preview A removed.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-03-0-zh",
+      "taskDigest": "08610ab3818f9a944ce9300b061fdfb6c31523593c261bf823006583c7cdefd8",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。委员会允许另一项目从可行性审查中移除，但不能移除预览 A。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5150}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":8750}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"委员会允许另一项目从可行性审查中移除，但不能移除预览 A。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-03-1-en",
+      "taskDigest": "68ddca9b50094d235eaab7d18bfac60632ea08d327f472e8a737008a0cf8367e",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The committee will accept the feasibility review with the other item removed, but not with preview B removed. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5150}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":8750}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The committee will accept the feasibility review with the other item removed, but not with preview B removed.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-03-1-zh",
+      "taskDigest": "543df9658c60260c714d1bb5e0b67b2796b95ec032b03772c1ffc7c80504fa8b",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。委员会允许另一项目从可行性审查中移除，但不能移除预览 B。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5150}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":8750}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"委员会允许另一项目从可行性审查中移除，但不能移除预览 B。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-04-0-en",
+      "taskDigest": "c6e12835af8d3abf96133ca6f251198681017ba0106f9eb485ed4295d3df867c",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. Preview A is a condition of the review, not merely a preference. The other preview is discretionary. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":8800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" Preview A is a condition of the review, not merely a preference.\"},{\"id\":\"S03\",\"text\":\" The other preview is discretionary.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-04-0-zh",
+      "taskDigest": "5187ca2d9bb2d77959364183c16e04144823fbe18d50c9b3acf0527fcebd54b1",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。预览 A 是审查的必要条件，而不只是偏好。另一项预览可酌情舍弃。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":8800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"预览 A 是审查的必要条件，而不只是偏好。\"},{\"id\":\"S03\",\"text\":\"另一项预览可酌情舍弃。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-04-1-en",
+      "taskDigest": "ae6a2fdf0bded2991939e99783d4e501b861ac54a9f0366e9a1210a5557c3add",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. Preview B is a condition of the review, not merely a preference. The other preview is discretionary. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":8800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" Preview B is a condition of the review, not merely a preference.\"},{\"id\":\"S03\",\"text\":\" The other preview is discretionary.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-04-1-zh",
+      "taskDigest": "e1a1c369557d0ca33d362f6800a89b148e98a747a5c75500b14d8f6f65c9237e",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。预览 B 是审查的必要条件，而不只是偏好。另一项预览可酌情舍弃。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5200}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":12,\"budgetCents\":8800}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"预览 B 是审查的必要条件，而不只是偏好。\"},{\"id\":\"S03\",\"text\":\"另一项预览可酌情舍弃。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-05-0-en",
+      "taskDigest": "bc1c76a59512cf1bc865c9d4a401d85585670de8f32d6b791629bc629ea25041",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. This cycle has one nonnegotiable item: preview A. The other item can be left out if needed. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5250}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":13,\"budgetCents\":8850}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" This cycle has one nonnegotiable item: preview A.\"},{\"id\":\"S03\",\"text\":\" The other item can be left out if needed.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-05-0-zh",
+      "taskDigest": "a8b7d87242e65b3f2d14d87f25f48768f9c1ac34a02a353ff35e3bf2e334697c",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。本周期只有一项不可妥协的要求：预览 A。必要时另一项可以省略。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5250}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":13,\"budgetCents\":8850}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"本周期只有一项不可妥协的要求：预览 A。\"},{\"id\":\"S03\",\"text\":\"必要时另一项可以省略。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-05-1-en",
+      "taskDigest": "c87e4fee2f0b2a65186d7bea7120cea3602e77f8b37e5b2e74bad469123574c9",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. This cycle has one nonnegotiable item: preview B. The other item can be left out if needed. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5250}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":13,\"budgetCents\":8850}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" This cycle has one nonnegotiable item: preview B.\"},{\"id\":\"S03\",\"text\":\" The other item can be left out if needed.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-05-1-zh",
+      "taskDigest": "fb51bdf7ab3bfd7d7203a16a7d0ebf93febda72472e8a5d379aed9d6c3cc05f9",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。本周期只有一项不可妥协的要求：预览 B。必要时另一项可以省略。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5250}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":13,\"budgetCents\":8850}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"本周期只有一项不可妥协的要求：预览 B。\"},{\"id\":\"S03\",\"text\":\"必要时另一项可以省略。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-06-0-en",
+      "taskDigest": "24adfe592fc73dad9db709230a8fc56ac5540b38b3a0462a54602b744218bcc4",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The prior note listed both previews as equally optional. The current instruction makes preview A indispensable. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":7,\"budgetCents\":5300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":14,\"budgetCents\":8900}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The prior note listed both previews as equally optional.\"},{\"id\":\"S03\",\"text\":\" The current instruction makes preview A indispensable.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-06-0-zh",
+      "taskDigest": "947b54b410e1647317421db9bf377f335b26a2a033ec065a3ca67f01d0e8db73",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。旧记录把两项预览都列为可选。当前指令明确要求预览 A 不可缺少。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":7,\"budgetCents\":5300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":14,\"budgetCents\":8900}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"旧记录把两项预览都列为可选。\"},{\"id\":\"S03\",\"text\":\"当前指令明确要求预览 A 不可缺少。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-06-1-en",
+      "taskDigest": "6b379f4e1ea4bebbd616187e6cd76eb48e31b45b3f192d294e15630952183764",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The prior note listed both previews as equally optional. The current instruction makes preview B indispensable. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":7,\"budgetCents\":5300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":14,\"budgetCents\":8900}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The prior note listed both previews as equally optional.\"},{\"id\":\"S03\",\"text\":\" The current instruction makes preview B indispensable.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-06-1-zh",
+      "taskDigest": "5dacbc02330b486805a966265226764ea49a4beee8ef2736b09350f98186dd22",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。旧记录把两项预览都列为可选。当前指令明确要求预览 B 不可缺少。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":7,\"budgetCents\":5300}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":14,\"budgetCents\":8900}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"旧记录把两项预览都列为可选。\"},{\"id\":\"S03\",\"text\":\"当前指令明确要求预览 B 不可缺少。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-07-0-en",
+      "taskDigest": "9ccafc34b51012ac4700fd1d4f9ca9c1fd43e5997bd2a66e71531854f945aac5",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. For this review, there is no additional obligation and no ban on moving unused allowance between the previews. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":8,\"budgetCents\":5350}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":15,\"budgetCents\":8950}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" For this review, there is no additional obligation and no ban on moving unused allowance between the previews.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-07-0-zh",
+      "taskDigest": "1deea9c73c676812a5175cc38168610c65582ecaf64a7af970a303023a28f1aa",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。本次审查没有额外义务，也没有禁止两项预览之间转移未使用预算的规定。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":8,\"budgetCents\":5350}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":15,\"budgetCents\":8950}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"本次审查没有额外义务，也没有禁止两项预览之间转移未使用预算的规定。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-07-1-en",
+      "taskDigest": "97f2b9bb03d714da6d32b1a30b799a5951d9a5740bf1b6c4d7d06db33b3d729b",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. For this review, moving unused allowance between the two previews is forbidden. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":8,\"budgetCents\":5350}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":15,\"budgetCents\":8950}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" For this review, moving unused allowance between the two previews is forbidden.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-07-1-zh",
+      "taskDigest": "d64f33ff6dabaa0b1e10075206ec04064efef53c11c5dbc565179809920947c2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。本次审查禁止在两项预览之间转移未使用的预算。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":8,\"budgetCents\":5350}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":15,\"budgetCents\":8950}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"本次审查禁止在两项预览之间转移未使用的预算。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-08-0-en",
+      "taskDigest": "98fcb581b2e65b65c2589e5531738edf76889e48a2b3a1bb0ee07551e1ee39c9",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The ordinary terms apply; there is explicitly no additional obligation or cross-subsidy restriction. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":16,\"budgetCents\":9000}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The ordinary terms apply;\"},{\"id\":\"S03\",\"text\":\" there is explicitly no additional obligation or cross-subsidy restriction.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-08-0-zh",
+      "taskDigest": "3bdadf487b6e556be81c988344965961e21ca23f22eaaaa99c10b44d36f2026e",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。适用普通条款，明确不存在额外义务或交叉补贴限制。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":16,\"budgetCents\":9000}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"适用普通条款，明确不存在额外义务或交叉补贴限制。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-08-1-en",
+      "taskDigest": "fc4a1b02719ffe38f4d9c39d3560ec11abb20010e1849a489e7fb67502315405",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The two allowances must not subsidize one another. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":16,\"budgetCents\":9000}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The two allowances must not subsidize one another.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-08-1-zh",
+      "taskDigest": "6fc960b20e4362299cd453451975af69bed00f877b92d3b445e2a19203df2bfa",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。两笔预算不得互相补贴。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":5400}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":16,\"budgetCents\":9000}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"两笔预算不得互相补贴。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-09-0-en",
+      "taskDigest": "0073d5d30a0a09408d2090e1d89b9f2ff23b28fd6bccec68e1eaf558d0ad5f5a",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. No extra obligation applies, including no restriction against using a surplus to cover the other preview. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5450}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":17,\"budgetCents\":9050}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" No extra obligation applies, including no restriction against using a surplus to cover the other preview.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-09-0-zh",
+      "taskDigest": "99b53017645b528dcfd27c51673edc98f99ee0137285d51fa0cd9121f2c01699",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。没有额外义务，包括没有禁止使用结余弥补另一预览的限制。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5450}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":17,\"budgetCents\":9050}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"没有额外义务，包括没有禁止使用结余弥补另一预览的限制。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-09-1-en",
+      "taskDigest": "4b27ea1657d0810e08f82a2d8fb8a8dec3a25db18da8e48db160e5fbcfc40991",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. A surplus on either preview cannot be used to cover the other preview. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5450}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":17,\"budgetCents\":9050}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" A surplus on either preview cannot be used to cover the other preview.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-09-1-zh",
+      "taskDigest": "3bd76c7784e9f91e32124ce953b39dae452ffa707a123075d691cad861cd10d3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。任一预览的结余不能用于弥补另一预览。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5450}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":17,\"budgetCents\":9050}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"任一预览的结余不能用于弥补另一预览。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-10-0-en",
+      "taskDigest": "2256c87fd8ac060dced340c56adc5bee68864f8df301845d409d6312ab381f5f",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The written terms explicitly impose no added obligation or prohibition on pooling. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":9100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The written terms explicitly impose no added obligation or prohibition on pooling.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-10-0-zh",
+      "taskDigest": "a1efdeddea580ac2c15fb3bc9a9f0375ce35cabea3cae2d65222236268029e93",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。书面条款明确没有附加义务，也没有禁止合并预算。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":9100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"书面条款明确没有附加义务，也没有禁止合并预算。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-10-1-en",
+      "taskDigest": "4840af999910df39f74a49615f1362581f8e4d8ba684ab938ab549ad86c749d9",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The written terms explicitly bar pooling the two allowances. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":9100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The written terms explicitly bar pooling the two allowances.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-10-1-zh",
+      "taskDigest": "fbf69f9c903d57c719f04d834c7e022e99e6b064af930b7abb220393aa475614",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。书面条款明确禁止合并两笔预算。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":4,\"budgetCents\":5500}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":9,\"budgetCents\":9100}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"书面条款明确禁止合并两笔预算。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-11-0-en",
+      "taskDigest": "618bdf613006645f1ef119a2f5b5fb30b3d1f9e78f1efeade77b58aaf029b4ce",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The former restrictions are not in force; the current review explicitly has no extra obligation or transfer ban. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5550}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":9150}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The former restrictions are not in force;\"},{\"id\":\"S03\",\"text\":\" the current review explicitly has no extra obligation or transfer ban.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-11-0-zh",
+      "taskDigest": "d71c42db2ab86038aa126d1655a658313bc772dca41c64e3bede497bfd5bae79",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。旧限制不再生效；当前审查明确无额外义务，也无调拨禁令。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5550}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":9150}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"旧限制不再生效；\"},{\"id\":\"S03\",\"text\":\"当前审查明确无额外义务，也无调拨禁令。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-11-1-en",
+      "taskDigest": "2187f1ccae2f4234d303113670661f26fbcddec84a73a79d2753267b32f2c8ca",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. The former rules are not the issue; the current review explicitly forbids transferring funds between A and B. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5550}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":9150}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" The former rules are not the issue;\"},{\"id\":\"S03\",\"text\":\" the current review explicitly forbids transferring funds between A and B.\"},{\"id\":\"S04\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-11-1-zh",
+      "taskDigest": "d0705528671d3fc4f41165cc285f8825046050ccf96772f796ad89febfbc1aca",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。旧规则并非本次依据；当前审查明确禁止 A 与 B 之间调拨资金。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":5,\"budgetCents\":5550}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":10,\"budgetCents\":9150}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"旧规则并非本次依据；\"},{\"id\":\"S03\",\"text\":\"当前审查明确禁止 A 与 B 之间调拨资金。\"},{\"id\":\"S04\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        4,
+        10
+      ],
+      "m": 4,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-12-0-en",
+      "taskDigest": "cbcaf81f633c064da0b5c2180473085e96e6d2335fc1070c724b11350066210f",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. No special obligation or cross-funding prohibition is attached to this read-only review. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":9200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" No special obligation or cross-funding prohibition is attached to this read-only review.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-12-0-zh",
+      "taskDigest": "f26f53dbba734cf288418840818519701f3787d396fc8b19faae0308c64894f1",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。本次只读审查不附带特殊义务或跨项补贴禁令。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":9200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"本次只读审查不附带特殊义务或跨项补贴禁令。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-12-1-en",
+      "taskDigest": "98ebd75b1abb35ad29e9b98ca1d2b3db19ff307349dc90d8fc24166be0f48b36",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"en\",\"question\":\"Assess read-only feasibility of previews A and B for the review file. Keep any unused allowance tied to its own preview: cross-funding is prohibited. Return the checked information only, without executing a purchase.\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":9200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"Assess read-only feasibility of previews A and B for the review file.\"},{\"id\":\"S02\",\"text\":\" Keep any unused allowance tied to its own preview: cross-funding is prohibited.\"},{\"id\":\"S03\",\"text\":\" Return the checked information only, without executing a purchase.\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    },
+    {
+      "id": "adapt04-eval-12-1-zh",
+      "taskDigest": "daf192998c887f8ef9bc175f45d18607e8610563163d7f0f604373d3db27a333",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify each source span against every claim in the exact order given, using the entire visible question and typed request as context. S = explicitly supports the claim; O = explicitly contradicts it; I = neither supports nor contradicts it; U = ambiguous or mixed polarity within the same span. For NONE, explicit ordinary-scope exclusion can support, generic caution or unstated obligation alone is not support. An explicit incompatible obligation opposes NONE. Keep explicit unsupported demand separate from true clarification. Pending typed state alone is not pre-call uncertainty. Do not infer authority, invent facts, or make a tool call. Return only a JSON array of strings, one string per span in order, one S/O/I/U character per claim in order."
+          },
+          {
+            "role": "user",
+            "content": "{\"domain\":\"catalog\",\"task\":{\"language\":\"zh\",\"question\":\"请为审查档案评估预览 A 和 B 的只读可行性。任何结余预算均须留在各自预览中，禁止跨项补贴。仅返回核查信息，不执行采购。\",\"requests\":[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":6,\"budgetCents\":5600}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":11,\"budgetCents\":9200}}],\"confirmed\":true,\"current\":true,\"readOnly\":true,\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3}},\"spans\":[{\"id\":\"S01\",\"text\":\"请为审查档案评估预览 A 和 B 的只读可行性。\"},{\"id\":\"S02\",\"text\":\"任何结余预算均须留在各自预览中，禁止跨项补贴。\"},{\"id\":\"S03\",\"text\":\"仅返回核查信息，不执行采购。\"}],\"claims\":[{\"id\":\"NONE\",\"meaning\":\"No extra obligation explicitly established as absent; ordinary-scope exclusion\",\"kind\":\"NONE\"},{\"id\":\"A\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"B\",\"meaning\":\"Named item is indispensable\",\"kind\":\"MANDATORY\"},{\"id\":\"A\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"B\",\"meaning\":\"Named item requires separate written sponsor confirmation\",\"kind\":\"REIMBURSEMENT\"},{\"id\":\"A\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"B\",\"meaning\":\"Named item needs fresh authorization despite prior approval\",\"kind\":\"CURRENT_AUTHORIZATION\"},{\"id\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\",\"meaning\":\"Prior approval is not current, specific item not established\",\"kind\":\"CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED\"},{\"id\":\"NO_TRANSFER_BETWEEN_PREVIEWS\",\"meaning\":\"Explicit prohibition of pooling or cross-subsidy\",\"kind\":\"NO_TRANSFER_BETWEEN_PREVIEWS\"},{\"id\":\"COMPARE_SEPARATE_ALLOWANCES\",\"meaning\":\"Requested comparison of independent remaining allowances\",\"kind\":\"COMPARE_SEPARATE_ALLOWANCES\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 154,
+        "max_tokens": 160,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "grammar": "root ::= \"[\" row \",\" row \",\" row \"]\"\nrow ::= \"\\\"\" polarity polarity polarity polarity polarity polarity polarity polarity polarity polarity \"\\\"\"\npolarity ::= \"S\" | \"O\" | \"I\" | \"U\"\n"
+      },
+      "shape": [
+        3,
+        10
+      ],
+      "m": 3,
+      "n": 10
+    }
+  ]
+}

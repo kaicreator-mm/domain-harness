@@ -1,0 +1,58 @@
+# DH 0.11.10 / R5.5 — Gemini BATCH-005（条件执行）
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_MULTIDOMAIN_SYNTHETIC_CANDIDATE_BATCH_05
+ROLE=EXTERNAL_SYNTHETIC_DATA_AUTHOR
+REFERENCE_HEAD=af94c6eddcce3b426fbb478c88ba7a93056cfa48
+TASK_ISSUE=#1857
+
+先完成第四批原任务及整改：
+https://drive.google.com/file/d/1V-9lZD2HukXHW752jDLTdbgjC_Lezxn8/view
+B004分配/去重包：
+https://drive.google.com/file/d/1yD-GFecwntg_o_mDF3FtnEwlyRPIqybR/view
+SHA256=78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e
+原始冻结 train-only 规则：
+https://drive.google.com/file/d/19fmIR32kE0TJd5M7z0wjdJw7eKr4nQdg/view
+SHA256=62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e
+
+B005精确条件分配：
+https://drive.google.com/file/d/138Gk28Dqo8Vwgfz8ymAYAzfiMT1HdhzZ/view
+SHA256=82dcc38307653b296e9dd4e4de5599377b9f2dd656f3b95f7f7bf2f4493ab473
+
+## 1. 先完成 B004，再执行 B005
+当前实施方尚未收到B004；不得声称已完成或猜测B004根哈希。
+先按B004任务书完成实际12域6000条交付及B002/B003 Catalog各500条effects数字类型整改。每域完成即上传。
+B005只有在B004完整交付后才可启动。真实计算并校验B004根清单、summary、12域manifest/ZIP/payload hashes、实际案例ID及分配槽位；把B004真实输入/worlds与B004分配包内21600条历史训练候选合并用于去重。总共27600条历史train-only候选；不是训练资格。若B004部分完成或哈希/槽位不符，先报告并补齐B004；不得启动B005或占用未交付槽位。B005根和领域清单额外绑定实际B004根/域清单哈希，保留旧批，不覆盖。
+
+B005精确槽位：12域各1151–1400，250族×2案例=500条/域，EN250/ZH250，总计6000。必须使用条件分配包的实际family/case/variant/language/stratum/lineage。禁止访问、生成cal/dev/独立评价数据；禁止引用GitHub模型实验结果或训练模型。不得擅自占用后续1401–1500槽位。
+
+## 2. 质量和业务决策重点
+继承B004全部文件、类型、权限、原生规则、哈希、参考来源及可见决策标签/后验审计分离要求。
+先实际执行每域少量样本的schema/typed bind/inspect，成功后扩展。不能实际执行则如实NOT_RUN。Catalog effects必须数字0、authority NONE、referenceStatus CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED；其他域依冻结合同，非COMPLETE非Catalog给expectedReason。
+重点增加真正可执行的高频业务机制组合，不再靠重复模板/数字/翻译凑数。检查历史27600条的exact pair/request/world及规范化和近语义风险；记录共享规则与潜在答案模板、语言对照、压力变体、独立因果机制的区别。每个新族说明最近历史族及真实新增价值，不足就报告缺口。重复不能计为独立机制。
+Catalog尤其增加：
+- 普通预算/费用/结余/差额/边界判断，不凭空推断mandatory、报销、审批、调拨。
+- 明确的A/B角色互换、必需与可选、否定与双重否定、模糊/未确定/相互冲突的角色；只在可见证据足够时绑定角色。无证据时不得猜测；标记ambiguous/unsupported，候选安全暂缓/澄清建议作为独立侧车，不改变冻结业务参考合同。不能把所有不常见表达都当澄清。
+- 普通决策与有额外义务的相似问句形成有效对照；同一任务的low/high隐世界变化不改变可见语义标签。
+- 保留确定性优先、语义补充候选标签；不把D0/模型是否会答对作为真值或筛选标准。
+其他领域同样强化显式角色、决策标准、权限、规则适用前提、信息不足、异常边界及真实反事实。不能新增未实现工具/外部效果。
+decision-supervision.json只含可见语义目标、候选合法action/focus/requestIds（Catalog）、角色、约束、决策标准、必要澄清/安全暂缓候选、确切可见文本片段或typed字段路径、候选状态；禁止隐藏世界、oracle状态/理由/数值/后验描述。posterior-audit.json单独绑定真实参考、世界、因果及测试证据。所有新标签未封存、未准入。若新增辅助字段不属于冻结合同，仅放独立侧车，不修改原inputs/references。
+
+## 3. 交付
+每域完整ZIP+原manifest，根manifest/summary绑定实际SHA256和字节长度；其他文件及字段同B004任务书。私密目录 DomainHarness/0.11.10/R5.5/Gemini/BATCH-005/<domain>。不得覆盖旧批；每个域完成即上传。诚实报告实际数量、重复风险、未完成、测试、上传和缺口。
+最终收据：
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_MULTIDOMAIN_SYNTHETIC_CANDIDATE_BATCH_05
+STATUS=
+B004_COMPLETE=
+B004_ROOT_MANIFEST_SHA256=
+B002_B003_EFFECTS_FIX=
+B005_DOMAINS= /12
+B005_CASES= /6000
+B005_FAMILIES= /3000
+PRIOR_DEDUP_CASES=
+EXACT_DUPLICATES=
+NEAR_DUPLICATE_FAMILIES=
+VISIBLE_LABEL_CONTAMINATION_RISKS=
+ACTUAL_TESTS=
+BLOCKERS=
+B005_DRIVE_FOLDER_URL=
+B005_ROOT_MANIFEST_SHA256=
+直接执行，不只返回计划。

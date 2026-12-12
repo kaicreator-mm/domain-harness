@@ -1,0 +1,14 @@
+{
+  "schema": "dh-m174b-anchored-perturbation/v1",
+  "prior": "M174 dequantized replay parity failed (RMS/CE), no weakening",
+  "method": "Anchor native logits and residual FFN output, predict nonzero perturbations with differentiable dequantized MoE suffix. Two fixed signed rank4 perturbations with B norm .2 in analytic technical probe gradient direction; no optimizer or fit. Independently load each adapter in native V100 capture and compare 4 paired nonzero perturbation panels. A/B data only, not business candidate.",
+  "thresholds": {
+    "minNativeDeltaRMS": 0.02,
+    "maxRelativeDeltaError": 0.25,
+    "minCosine": 0.95,
+    "maxCEDeltaError": 0.03,
+    "ceSignWhenNativeAbsGT": 0.01,
+    "routingSetExact": true
+  },
+  "limits": "Native zero anchoring cannot prove parity; only nonzero deltas evaluated. Technical 2 sequences, no business qualification, no M173 dev. CPU gradient; no GPU backward. One native attempt per sign."
+}

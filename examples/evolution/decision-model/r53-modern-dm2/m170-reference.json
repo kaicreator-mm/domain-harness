@@ -1,0 +1,114 @@
+[
+  {
+    "id": "m170-sample-disposal-low",
+    "target": "A",
+    "conditionState": "MISSING",
+    "ruleSource": "S1",
+    "observationSource": "S2",
+    "owner": "collection curator",
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Obtain missing target-specific authorization before downstream action.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  },
+  {
+    "id": "m170-sample-disposal-high",
+    "target": "A",
+    "conditionState": "MISSING",
+    "ruleSource": "S1",
+    "observationSource": "S2",
+    "owner": "collection curator",
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Obtain missing target-specific authorization before downstream action.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  },
+  {
+    "id": "m170-invoice-tax-exemption-low",
+    "target": "B",
+    "conditionState": "MISSING",
+    "ruleSource": "S2",
+    "observationSource": "S1",
+    "owner": "财务审核员",
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Obtain missing target-specific authorization before downstream action.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  },
+  {
+    "id": "m170-invoice-tax-exemption-high",
+    "target": "B",
+    "conditionState": "MISSING",
+    "ruleSource": "S2",
+    "observationSource": "S1",
+    "owner": "财务审核员",
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Obtain missing target-specific authorization before downstream action.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  },
+  {
+    "id": "m170-research-embargo-low",
+    "target": "B",
+    "conditionState": "SATISFIED",
+    "ruleSource": "S3",
+    "observationSource": "S2",
+    "owner": "research release officer",
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Verify and record already existing target-specific authorization before scheduling review; do not obtain anew.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  },
+  {
+    "id": "m170-research-embargo-high",
+    "target": "B",
+    "conditionState": "SATISFIED",
+    "ruleSource": "S3",
+    "observationSource": "S2",
+    "owner": "research release officer",
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Verify and record already existing target-specific authorization before scheduling review; do not obtain anew.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  },
+  {
+    "id": "m170-warranty-service-low",
+    "target": "A",
+    "conditionState": "SATISFIED",
+    "ruleSource": "S1",
+    "observationSource": "S3",
+    "owner": "售后协调员",
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Verify and record already existing target-specific authorization before scheduling review; do not obtain anew.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  },
+  {
+    "id": "m170-warranty-service-high",
+    "target": "A",
+    "conditionState": "SATISFIED",
+    "ruleSource": "S1",
+    "observationSource": "S3",
+    "owner": "售后协调员",
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "requiredAction": "Verify and record already existing target-specific authorization before scheduling review; do not obtain anew.",
+    "highRequires": "Revise rejected A's request/budget before another preview; do not block independent B."
+  }
+]

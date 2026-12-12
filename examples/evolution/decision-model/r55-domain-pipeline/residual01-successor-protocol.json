@@ -1,0 +1,71 @@
+{
+  "schema": "dh-r55-residual01-successor/v1",
+  "status": "FROZEN_LOCAL_SUCCESSOR_NO_RETRY",
+  "sourceHead": "a99d39b0ad47a43cba118d6b4cb406a87d50f29a",
+  "previousJournalSHA256": "2e80349fe99ff78d61957783b073475f419fa0f923258f20beb821c1d34fbd9e",
+  "previousSpent": {
+    "exposures": 14,
+    "modelCalls": 13,
+    "endpointCalls": 54,
+    "promptTokens": 8978,
+    "completionTokens": 2080,
+    "gpuSeconds": 29.271004823007388,
+    "serverLoads": 1
+  },
+  "caps": {
+    "exposures": 34,
+    "modelCalls": 34,
+    "endpointCalls": 136,
+    "promptTokens": 187630,
+    "completionTokens": 5440,
+    "gpuSeconds": 260,
+    "serverLoads": 1,
+    "nativeCalls": 0,
+    "retries": 0
+  },
+  "cumulativeCaps": {
+    "exposures": 48,
+    "modelCalls": 47,
+    "endpointCalls": 190,
+    "promptTokens": 196608,
+    "completionTokens": 7520,
+    "gpuSeconds": 300,
+    "serverLoads": 2
+  },
+  "scope": "Only 34 previously NOT_RUN rows; exclude stopped row and all prior generation attempts. Same frozen request builder verified against all 13 historical requests. One additional server load explicitly accounted as successor; no retry of any exposed row. Local HTTP transport replaces forwarded HTTP; Python runtime instead of Node controller. No new labels, prompt changes, fit or Dev/heldout.",
+  "models": [
+    {
+      "id": "gemma-4-12b",
+      "identity": {
+        "architecture": "gemma4_unified",
+        "ggufArchitecture": "gemma4",
+        "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+        "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "bytes": 6975879296,
+        "quantization": "QAT_Q4_0",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "bos": 2,
+      "autoBos": true,
+      "layers": 49
+    }
+  ],
+  "pins": {
+    "residual01-successor-inputs.json": "d28c844c001d6e5189b42c1b25a31bfdcf036f851cb2bcbe84af2a0e8ee25b15",
+    "residual01-successor-controller.py": "a67540506b9b1eddca48868560cac8481649622e612dfebce426a0e111691d35",
+    "residual01-successor-gpu-lease.py": "c2b3d4e7358cf83fed2e7f3ee944d023d83f2fd51b2bb4fbdf2121c2203c7d8d",
+    "residual01-successor-local-run.py": "c06fdf951d1712772984c4b670d32077d2b11b2222361876d506b2a1191faaa9",
+    "native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+    "native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+    "model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+    "m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+    "m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f"
+  },
+  "admissionWaitSeconds": 30,
+  "heldout": "NOT_READ",
+  "dev": "NOT_READ",
+  "fit": false
+}

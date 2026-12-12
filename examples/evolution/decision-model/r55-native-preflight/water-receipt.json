@@ -1,0 +1,156 @@
+{
+  "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION",
+  "actualWorkflowExecutions": 7,
+  "modelCalls": 0,
+  "sourceRowsUnchanged": true,
+  "rows": [
+    {
+      "id": "soft",
+      "input": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      },
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "sample": "A",
+          "category": "soft",
+          "rule": {
+            "category": "soft",
+            "min": 0,
+            "max": 60,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "similar": [
+            "B"
+          ],
+          "downstream": [
+            "C"
+          ]
+        }
+      }
+    },
+    {
+      "id": "moderate",
+      "input": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      },
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "sample": "B",
+          "category": "moderately hard",
+          "rule": {
+            "category": "moderately hard",
+            "min": 61,
+            "max": 120,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "similar": [
+            "A"
+          ],
+          "downstream": []
+        }
+      }
+    },
+    {
+      "id": "very-hard",
+      "input": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      },
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "sample": "C",
+          "category": "very hard",
+          "rule": {
+            "category": "very hard",
+            "min": 181,
+            "max": null,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "similar": [
+            "B"
+          ],
+          "downstream": []
+        }
+      }
+    },
+    {
+      "id": "missing",
+      "input": {
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      },
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "WATER_INPUT_REQUIRED",
+          "message": "Water classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "bad-day",
+      "input": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 0
+      },
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "WATER_DAY_INVALID",
+          "message": "Water classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "stale-day",
+      "input": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 3
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "WATER_SAMPLE_UNRESOLVED",
+          "message": "Water classification unavailable"
+        }
+      }
+    },
+    {
+      "id": "bad-revision",
+      "input": {
+        "sample": "A",
+        "revision": "old",
+        "day": 4
+      },
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "WATER_SAMPLE_UNRESOLVED",
+          "message": "Water classification unavailable"
+        }
+      }
+    }
+  ]
+}

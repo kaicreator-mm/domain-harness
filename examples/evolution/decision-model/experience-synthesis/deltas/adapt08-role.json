@@ -1,0 +1,35 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-19",
+      "version": "R5.5",
+      "topic": "ADAPT08 声明角色交换与相对排序边界",
+      "trigger": "相关性前置门错误传播，词汇与声明身份可能形成捷径",
+      "observedEvidenceSummary": "96训练坐标、12组、3声明家族，48对相同证据仅交换目标声明；旧池/新组留一/新家族留一/合并组留一最终层69/75/71/71，配对同时正确21/27/23/23，排序44/45/45/45；Block29 66/71/69/69。合并数据没有额外收益，家族留一完整组1/12。",
+      "method": "保持证据与任务固定，交换声明构造均衡监督；同时评价单条绝对分类、反事实配对同时正确及相对排序，固定分组隔离，保留旧池与合并对照。",
+      "applicability": "同一语义合同、冻结模型及已知实体角色的合成训练池探针",
+      "contraindications": "共享作者模板仍可能形成捷径；旧池及合并训练包含同家族，不能冒充家族隔离；高排序不等于单条分类或部署能力，不能假设总有且只有一个匹配声明；无独立泛化资格。",
+      "action": "冻结新来源及多实体/歧义/无匹配机制的前瞻对照，比较固定旧池和角色监督分类头，保留平面及分解路线；禁止用已评分面板选择阈值或训练。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "b8a6e4f8fa6d9de5104a325b8d85570cdb2ca03b",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-role-train-probe-disposition.json",
+          "sha256": "0354afd9b95413bbcde239f0aa10e5967bab356cda3de53efaa1878bf4fa0dac"
+        },
+        {
+          "sourceHead": "b8a6e4f8fa6d9de5104a325b8d85570cdb2ca03b",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-role-actual/result.json",
+          "sha256": "ee4616896665789257831a6c6950e160f0d570e0612e9b084199d49cfb0b7064"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "claim binding, source templates, supervision, runtime/backend or decision scope changed"
+      ]
+    }
+  ]
+}

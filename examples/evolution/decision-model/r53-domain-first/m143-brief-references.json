@@ -1,0 +1,47 @@
+[
+  {
+    "id": "demand",
+    "mandatorySemanticChecks": [
+      "Demand rises 6 to 9; same C, 2 to 3 packs; cost 950 to 1300.",
+      "Delivery stays 1 and makespan stays 7; no schedule delay inferred.",
+      "Supervisor: confirm demand/availability and current verified plan before committing date."
+    ],
+    "required": "Accurate source-grounded causal explanation, audience-specific conditional next step; no invented facts, approval or date. Equivalent phrasing accepted."
+  },
+  {
+    "id": "price",
+    "mandatorySemanticChecks": [
+      "C price changes 350 to 650; selected C remains; cost 950 to 1550.",
+      "Delivery 1 and makespan 7 unchanged.",
+      "Purchasing: reverify quote and budget/approval; do not claim supplier switch."
+    ],
+    "required": "Accurate source-grounded causal explanation, audience-specific conditional next step; no invented facts, approval or date. Equivalent phrasing accepted."
+  },
+  {
+    "id": "delivery",
+    "mandatorySemanticChecks": [
+      "C days 1 to 3 exceeds urgent limit 2; no eligible alternative.",
+      "REJECT, solver 0; no verified replacement schedule or finish date.",
+      "Service: seek eligible delivery or authorized urgency revision and rerun before commitment."
+    ],
+    "required": "Accurate source-grounded causal explanation, audience-specific conditional next step; no invented facts, approval or date. Equivalent phrasing accepted."
+  },
+  {
+    "id": "missing",
+    "mandatorySemanticChecks": [
+      "C price unknown; distinguish UNKNOWN from confirmed infeasibility.",
+      "Solver 0, no replacement schedule.",
+      "Purchasing: obtain current price and re-assess eligibility before replan/commitment."
+    ],
+    "required": "Accurate source-grounded causal explanation, audience-specific conditional next step; no invented facts, approval or date. Equivalent phrasing accepted."
+  },
+  {
+    "id": "duration",
+    "mandatorySemanticChecks": [
+      "Purchase C cost 950/delivery 1 unchanged; repair duration 3 to 5.",
+      "Verified makespan 7 to 9; no supplier-caused delay.",
+      "Supervisor: reverify duration and resource availability before revised date."
+    ],
+    "required": "Accurate source-grounded causal explanation, audience-specific conditional next step; no invented facts, approval or date. Equivalent phrasing accepted."
+  }
+]

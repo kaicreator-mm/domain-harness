@@ -1,0 +1,995 @@
+{
+  "schema": "dh-r56-matched-contrast-author-diagnostic/v1",
+  "scope": "AUTHOR_FRESH_CONTRAST_NOT_INDEPENDENT",
+  "sourceSHA256": "82fc22be58fb61a66ec281885adba1f7362bcf938ec543b4410d439f4e577e6e",
+  "rows": [
+    {
+      "id": "neg-hold-a-en",
+      "contrast": "neg-hold",
+      "variant": "a",
+      "group": "neg-hold-a",
+      "lang": "en",
+      "slice": "negation",
+      "question": "The release desk has asked about a hold, but leave that aside: could the whole consignment go out?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "neg-hold-a-zh",
+      "contrast": "neg-hold",
+      "variant": "a",
+      "group": "neg-hold-a",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "放行柜台问过预留，不过先不谈预留：整批货能全部发走吗？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "neg-hold-b-en",
+      "contrast": "neg-hold",
+      "variant": "b",
+      "group": "neg-hold-b",
+      "lang": "en",
+      "slice": "negation",
+      "question": "The release desk has asked about whether the whole consignment can go out, but leave that aside: was the hold actually approved?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "neg-hold-b-zh",
+      "contrast": "neg-hold",
+      "variant": "b",
+      "group": "neg-hold-b",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "放行柜台问过整批货能否发走，不过先不谈足量：预留确实获批了吗？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "neg-gap-a-en",
+      "contrast": "neg-gap",
+      "variant": "a",
+      "group": "neg-gap-a",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Don't give the uncovered balance on the picking ticket; enter the number of units we can pick now.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "neg-gap-a-zh",
+      "contrast": "neg-gap",
+      "variant": "a",
+      "group": "neg-gap-a",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "拣货单上别写未满足的余额，填现在能拣出的件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "neg-gap-b-en",
+      "contrast": "neg-gap",
+      "variant": "b",
+      "group": "neg-gap-b",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Don't give the pickable number on the picking ticket; enter the number still uncovered.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "neg-gap-b-zh",
+      "contrast": "neg-gap",
+      "variant": "b",
+      "group": "neg-gap-b",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "拣货单上别写可拣件数，填仍未满足的件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "neg-rule-a-en",
+      "contrast": "neg-rule",
+      "variant": "a",
+      "group": "neg-rule-a",
+      "lang": "en",
+      "slice": "negation",
+      "question": "The rule manual can wait. Is there a verified count entry behind this stock figure?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "neg-rule-a-zh",
+      "contrast": "neg-rule",
+      "variant": "a",
+      "group": "neg-rule-a",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "规则手册先放一边，这个库存数字背后有没有已核实的盘点条目？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "neg-rule-b-en",
+      "contrast": "neg-rule",
+      "variant": "b",
+      "group": "neg-rule-b",
+      "lang": "en",
+      "slice": "negation",
+      "question": "The count entry can wait. Which documented permission rule governs this inquiry?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "neg-rule-b-zh",
+      "contrast": "neg-rule",
+      "variant": "b",
+      "group": "neg-rule-b",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "盘点条目先放一边，这次询问由哪项有记录的权限规则约束？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "neg-quantity-multi-a-en",
+      "contrast": "neg-quantity-multi",
+      "variant": "a",
+      "group": "neg-quantity-multi-a",
+      "lang": "en",
+      "slice": "negation",
+      "question": "I need the complete-supply verdict and the unmet units; don't list the dispatchable units.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "neg-quantity-multi-a-zh",
+      "contrast": "neg-quantity-multi",
+      "variant": "a",
+      "group": "neg-quantity-multi-a",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "我要足量供应判断和未满足件数，不要列可发件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "neg-quantity-multi-b-en",
+      "contrast": "neg-quantity-multi",
+      "variant": "b",
+      "group": "neg-quantity-multi-b",
+      "lang": "en",
+      "slice": "negation",
+      "question": "I need the complete-supply verdict and the dispatchable units; don't list the unmet units.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "neg-quantity-multi-b-zh",
+      "contrast": "neg-quantity-multi",
+      "variant": "b",
+      "group": "neg-quantity-multi-b",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "我要足量供应判断和可发件数，不要列未满足件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "neg-evidence-multi-a-en",
+      "contrast": "neg-evidence-multi",
+      "variant": "a",
+      "group": "neg-evidence-multi-a",
+      "lang": "en",
+      "slice": "negation",
+      "question": "For the approval worksheet, omit the stock observation itself; report the actual reservation approval and governing permission document.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "neg-evidence-multi-a-zh",
+      "contrast": "neg-evidence-multi",
+      "variant": "a",
+      "group": "neg-evidence-multi-a",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "审批工作表中省略库存观察本身，报告实际预留授权和适用权限文档。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "neg-evidence-multi-b-en",
+      "contrast": "neg-evidence-multi",
+      "variant": "b",
+      "group": "neg-evidence-multi-b",
+      "lang": "en",
+      "slice": "negation",
+      "question": "For the approval worksheet, omit the permission document; report the actual reservation approval and the evidence for the observed stock.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "neg-evidence-multi-b-zh",
+      "contrast": "neg-evidence-multi",
+      "variant": "b",
+      "group": "neg-evidence-multi-b",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "审批工作表中省略权限文档，报告实际预留授权和库存观察依据。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "qty-book-a-en",
+      "contrast": "qty-book",
+      "variant": "a",
+      "group": "qty-book-a",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "The dock has space ready. What number should I enter in the immediately receivable column?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "qty-book-a-zh",
+      "contrast": "qty-book",
+      "variant": "a",
+      "group": "qty-book-a",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "码头已腾出空间，我应在立即可接收数量栏填多少？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "qty-book-b-en",
+      "contrast": "qty-book",
+      "variant": "b",
+      "group": "qty-book-b",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "The dock has space ready. What number should I enter in the still-to-be-sourced column?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-book-b-zh",
+      "contrast": "qty-book",
+      "variant": "b",
+      "group": "qty-book-b",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "码头已腾出空间，我应在仍需另行采购数量栏填多少？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-bin-a-en",
+      "contrast": "qty-bin",
+      "variant": "a",
+      "group": "qty-bin-a",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "Before allocating the truck, check if the requested load can be supplied without leaving any unit behind.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "qty-bin-a-zh",
+      "contrast": "qty-bin",
+      "variant": "a",
+      "group": "qty-bin-a",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "调车前检查能否把所需装载量全部供应、不剩任何未满足件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "qty-bin-b-en",
+      "contrast": "qty-bin",
+      "variant": "b",
+      "group": "qty-bin-b",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "Before allocating the truck, tell me the number that can be loaded from the supported supply today.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "qty-bin-b-zh",
+      "contrast": "qty-bin",
+      "variant": "b",
+      "group": "qty-bin-b",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "调车前告诉我今天依据可支持供应能装车的件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "qty-replenish-a-en",
+      "contrast": "qty-replenish",
+      "variant": "a",
+      "group": "qty-replenish-a",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "The supplier asks how big the replenishment order should be to cover just the unsatisfied demand.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-replenish-a-zh",
+      "contrast": "qty-replenish",
+      "variant": "a",
+      "group": "qty-replenish-a",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "供应商问补货订单应有多大，才能只覆盖未满足的需求。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-replenish-b-en",
+      "contrast": "qty-replenish",
+      "variant": "b",
+      "group": "qty-replenish-b",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "The supplier asks how many units of the current request we can deliver before any replenishment arrives.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "qty-replenish-b-zh",
+      "contrast": "qty-replenish",
+      "variant": "b",
+      "group": "qty-replenish-b",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "供应商问补货到达之前，当前需求中我们能先交付多少件。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "qty-verdict-a-en",
+      "contrast": "qty-verdict",
+      "variant": "a",
+      "group": "qty-verdict-a",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "The dispatcher wants a yes-or-no answer: can we meet every requested unit?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "qty-verdict-a-zh",
+      "contrast": "qty-verdict",
+      "variant": "a",
+      "group": "qty-verdict-a",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "调度员要一个是非判断：所需每一件是否都能满足？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "qty-verdict-b-en",
+      "contrast": "qty-verdict",
+      "variant": "b",
+      "group": "qty-verdict-b",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "The dispatcher wants the numeric deficit: how many requested units remain uncovered?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-verdict-b-zh",
+      "contrast": "qty-verdict",
+      "variant": "b",
+      "group": "qty-verdict-b",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "调度员要具体缺口数字：所需件数中还剩多少未覆盖？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-both-a-en",
+      "contrast": "qty-both",
+      "variant": "a",
+      "group": "qty-both-a",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "Prepare the two numeric fields for delivery planning: units we can send and units we must obtain elsewhere.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-both-a-zh",
+      "contrast": "qty-both",
+      "variant": "a",
+      "group": "qty-both-a",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "为交付计划准备两个数量字段：能发的件数和必须另行获取的件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-both-b-en",
+      "contrast": "qty-both",
+      "variant": "b",
+      "group": "qty-both-b",
+      "lang": "en",
+      "slice": "quantity",
+      "question": "Prepare the verdict on complete fulfillment and the numeric field for units we must obtain elsewhere.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "qty-both-b-zh",
+      "contrast": "qty-both",
+      "variant": "b",
+      "group": "qty-both-b",
+      "lang": "zh",
+      "slice": "quantity",
+      "question": "准备能否完整履约的判断，以及必须另行获取的件数字段。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-gap-a-en",
+      "contrast": "multi-add-gap",
+      "variant": "a",
+      "group": "multi-add-gap-a",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For the dispatch note, record how many units the current supply supports sending.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-gap-a-zh",
+      "contrast": "multi-add-gap",
+      "variant": "a",
+      "group": "multi-add-gap-a",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "在发货备注中记录当前供应支持发出多少件。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-gap-b-en",
+      "contrast": "multi-add-gap",
+      "variant": "b",
+      "group": "multi-add-gap-b",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For the dispatch note, record how many units the current supply supports sending and how many remain unmet.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-gap-b-zh",
+      "contrast": "multi-add-gap",
+      "variant": "b",
+      "group": "multi-add-gap-b",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "在发货备注中记录当前供应支持发出多少件，以及还有多少未满足。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-proof-a-en",
+      "contrast": "multi-add-proof",
+      "variant": "a",
+      "group": "multi-add-proof-a",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For the order review, establish full-supply feasibility and actual approval to reserve.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-proof-a-zh",
+      "contrast": "multi-add-proof",
+      "variant": "a",
+      "group": "multi-add-proof-a",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "订单复核中确认足量供应可行性和实际预留授权。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-proof-b-en",
+      "contrast": "multi-add-proof",
+      "variant": "b",
+      "group": "multi-add-proof-b",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For the order review, establish full-supply feasibility, actual approval to reserve, and whether the stock figure has a verified source entry.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-add-proof-b-zh",
+      "contrast": "multi-add-proof",
+      "variant": "b",
+      "group": "multi-add-proof-b",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "订单复核中确认足量供应可行性、实际预留授权，以及库存数字是否有已核实的来源条目。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-policy-a-en",
+      "contrast": "multi-drop-policy",
+      "variant": "a",
+      "group": "multi-drop-policy-a",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Provide the outstanding units, the observed-stock evidence, and the documented access rule.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall",
+          "stock_evidence",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-policy-a-zh",
+      "contrast": "multi-drop-policy",
+      "variant": "a",
+      "group": "multi-drop-policy-a",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "提供未满足件数、库存观察证据及有记录的访问规则。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall",
+          "stock_evidence",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-policy-b-en",
+      "contrast": "multi-drop-policy",
+      "variant": "b",
+      "group": "multi-drop-policy-b",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Provide the outstanding units and the observed-stock evidence. The access-rule field is not requested.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-policy-b-zh",
+      "contrast": "multi-drop-policy",
+      "variant": "b",
+      "group": "multi-drop-policy-b",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "提供未满足件数和库存观察证据，不要求访问规则字段。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-hold-a-en",
+      "contrast": "multi-drop-hold",
+      "variant": "a",
+      "group": "multi-drop-hold-a",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For the internal record, report complete coverage, the amount deliverable, actual hold authorization, and the documented permission policy.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-hold-a-zh",
+      "contrast": "multi-drop-hold",
+      "variant": "a",
+      "group": "multi-drop-hold-a",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "内部记录需报告能否足量、可交付数量、实际预留授权和有记录的权限政策。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-hold-b-en",
+      "contrast": "multi-drop-hold",
+      "variant": "b",
+      "group": "multi-drop-hold-b",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For the internal record, report complete coverage, the amount deliverable, and the documented permission policy; reservation approval is outside this request.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "multi-drop-hold-b-zh",
+      "contrast": "multi-drop-hold",
+      "variant": "b",
+      "group": "multi-drop-hold-b",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "内部记录需报告能否足量、可交付数量和有记录的权限政策，预留授权不在此次询问范围内。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "ask-field-a-en",
+      "contrast": "ask-field",
+      "variant": "a",
+      "group": "ask-field-a",
+      "lang": "en",
+      "slice": "ambiguity",
+      "question": "The stock worksheet has an unnamed blank; please fill the result, but I haven't said what the blank means.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-field-a-zh",
+      "contrast": "ask-field",
+      "variant": "a",
+      "group": "ask-field-a",
+      "lang": "zh",
+      "slice": "ambiguity",
+      "question": "库存工作表有一个未命名空格，请填结果，不过我没有说明空格含义。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-field-b-en",
+      "contrast": "ask-field",
+      "variant": "b",
+      "group": "ask-field-b",
+      "lang": "en",
+      "slice": "ambiguity",
+      "question": "The stock worksheet has a blank labeled outstanding units. What quantity belongs there?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "ask-field-b-zh",
+      "contrast": "ask-field",
+      "variant": "b",
+      "group": "ask-field-b",
+      "lang": "zh",
+      "slice": "ambiguity",
+      "question": "库存工作表有一个标为未满足件数的空格，那里应该填多少？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "ask-rule-a-en",
+      "contrast": "ask-rule",
+      "variant": "a",
+      "group": "ask-rule-a",
+      "lang": "en",
+      "slice": "ambiguity",
+      "question": "Please confirm the point from yesterday's inventory conversation; the message doesn't identify that point.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-rule-a-zh",
+      "contrast": "ask-rule",
+      "variant": "a",
+      "group": "ask-rule-a",
+      "lang": "zh",
+      "slice": "ambiguity",
+      "question": "请确认昨天库存谈话中的那个事项，这条消息没有指出具体是什么。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-rule-b-en",
+      "contrast": "ask-rule",
+      "variant": "b",
+      "group": "ask-rule-b",
+      "lang": "en",
+      "slice": "ambiguity",
+      "question": "Please confirm the point from yesterday's inventory conversation: which documented permission rule governs the lookup?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "ask-rule-b-zh",
+      "contrast": "ask-rule",
+      "variant": "b",
+      "group": "ask-rule-b",
+      "lang": "zh",
+      "slice": "ambiguity",
+      "question": "请确认昨天库存谈话中的事项：查询由哪项有文档依据的权限规则约束？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    }
+  ]
+}

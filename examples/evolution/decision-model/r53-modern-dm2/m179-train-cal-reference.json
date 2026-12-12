@@ -1,0 +1,146 @@
+[
+  {
+    "id": "m179-publisher-revision-release-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m179-publisher-revision-release-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-publisher-revision-release-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m179-publisher-revision-release-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-publisher-revision-release-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m179-publisher-revision-release-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-license-archive-verification-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m179-license-archive-verification-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-license-archive-verification-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m179-license-archive-verification-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-license-archive-verification-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m179-license-archive-verification-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-print-reproduction-clearance-missing-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m179-print-reproduction-clearance-missing-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-print-reproduction-clearance-satisfied-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m179-print-reproduction-clearance-satisfied-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m179-print-reproduction-clearance-uncertain-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m179-print-reproduction-clearance-uncertain-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  }
+]

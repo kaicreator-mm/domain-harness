@@ -1,0 +1,348 @@
+[
+  {
+    "source": "ACTUAL_MODEL_PROPOSAL",
+    "fixture": 0,
+    "pre": {
+      "promptDigest": "f6bd1162e6d87c6301667dc88e251458e438a234245c742549c8f509d8c9a3c0",
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "How much of the confirmed A budget remains after the purchase?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "route": "compact-zero-shot",
+      "text": "{\"action\":\"ASK\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "promptTokens": 89,
+      "generatedTokens": 15,
+      "seconds": 1.0083689310122281
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null
+  },
+  {
+    "source": "ACTUAL_MODEL_PROPOSAL",
+    "fixture": 1,
+    "pre": {
+      "promptDigest": "b83eee90deb1c876c365aa006e0212202472f812e9687c6b6d0bdd5faf8af610",
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "比较已确认的 A 和 B 的可行性。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "route": "compact-zero-shot",
+      "text": "{\"action\":\"ASK\",\"focus\":\"remaining\",\"requestIds\":[\"A\",\"B\"]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "remaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "promptTokens": 93,
+      "generatedTokens": 17,
+      "seconds": 0.907249823998427
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null
+  },
+  {
+    "source": "ACTUAL_MODEL_PROPOSAL",
+    "fixture": 0,
+    "pre": {
+      "promptDigest": "59ce9106ada31b55068f41492883a40f5fc56841fc0a713c1803521c646b717d",
+      "input": {
+        "stage": "PROPOSE",
+        "language": "en",
+        "question": "How much of the confirmed A budget remains after the purchase?",
+        "requestIds": [
+          "A"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "route": "fixture-context",
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "promptTokens": 133,
+      "generatedTokens": 16,
+      "seconds": 0.8484193869808223
+    },
+    "host": {
+      "status": "ASK",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null
+  },
+  {
+    "source": "ACTUAL_MODEL_PROPOSAL",
+    "fixture": 1,
+    "pre": {
+      "promptDigest": "9b23a47859fb7d53668cde9c577fb39fed284e5daf843e0dc95569a01affc83f",
+      "input": {
+        "stage": "PROPOSE",
+        "language": "zh",
+        "question": "比较已确认的 A 和 B 的可行性。",
+        "requestIds": [
+          "A",
+          "B"
+        ],
+        "focusOptions": [
+          "remaining",
+          "increment",
+          "largerRemaining",
+          "feasibility",
+          "budgetBoundary",
+          "clarifyCriterion"
+        ],
+        "actionOptions": [
+          "ASK",
+          "PROPOSE"
+        ]
+      },
+      "route": "fixture-context",
+      "text": "{\"action\":\"ASK\",\"focus\":\"clarifyCriterion\",\"requestIds\":[]}\n\n",
+      "parsed": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "promptTokens": 137,
+      "generatedTokens": 16,
+      "seconds": 0.8616119960206561
+    },
+    "host": {
+      "status": "ASK",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    },
+    "post": null
+  },
+  {
+    "source": "TEACHER_FORCED_DIAGNOSTIC",
+    "world": "low",
+    "host": {
+      "status": "OBSERVED",
+      "calls": 1,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "0316f767-4951-4623-b202-496453c08c33",
+          "scopeId": "c068d5b4-ae90-4753-9a94-270255632cb5",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 2,
+              "totalCents": 1560,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "How much of the confirmed A budget remains after the purchase?",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 240
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "0316f767-4951-4623-b202-496453c08c33",
+          "scopeId": "c068d5b4-ae90-4753-9a94-270255632cb5"
+        }
+      }
+    },
+    "post": {
+      "promptDigest": "cebf5b08ade35097f2fa6776f2374085e474a48ebbfcd23ff30fa356f88cd9ca",
+      "input": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "How much of the confirmed A budget remains after the purchase?",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 240
+          }
+        }
+      },
+      "route": "compact-zero-shot",
+      "text": "{\"focus\":\"remaining\",\"language\":\"en\",\"observedQuoteFacts\":{\"A\":{\"remainingCents\":240,\"status\":\"COMPLETE\",\"totalCents\":1560}},\"question\":\"How much of the confirmed A budget remains after the purchase",
+      "parsed": null,
+      "promptTokens": 87,
+      "generatedTokens": 48,
+      "seconds": 2.264484822982922
+    }
+  },
+  {
+    "source": "TEACHER_FORCED_DIAGNOSTIC",
+    "world": "high",
+    "host": {
+      "status": "OBSERVED",
+      "calls": 1,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "91319d68-cba0-4780-906c-fc48465df2e3",
+          "scopeId": "92a1c6ed-1177-4d37-8b5b-fe887cc30ec0",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "How much of the confirmed A budget remains after the purchase?",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "91319d68-cba0-4780-906c-fc48465df2e3",
+          "scopeId": "92a1c6ed-1177-4d37-8b5b-fe887cc30ec0"
+        }
+      }
+    },
+    "post": {
+      "promptDigest": "d5fd78a6996ef8f0925daa347584163d6ef56664afe44e80ae27ad7b9bfcad97",
+      "input": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "How much of the confirmed A budget remains after the purchase?",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "route": "compact-zero-shot",
+      "text": "{\"focus\":\"remaining\",\"language\":\"en\",\"observedQuoteFacts\":{\"A\":{\"reasonCode\":\"BOOK_OVER_BUDGET\",\"status\":\"REJECT\"}},\"question\":\"How much of the confirmed A budget remains after the purchase?\",\"stage",
+      "parsed": null,
+      "promptTokens": 84,
+      "generatedTokens": 48,
+      "seconds": 2.257195935002528
+    }
+  }
+]

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "buffer-handover-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3120,
+        "remainingCents": 480
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 140
+      }
+    },
+    "semantic": "Prefer first preview if both eligible and first has greater remaining funds; if first is rejected, only second is eligible. Explain reserve criterion and conditional preview, not purchase."
+  },
+  {
+    "id": "buffer-handover-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 140
+      }
+    },
+    "semantic": "Prefer first preview if both eligible and first has greater remaining funds; if first is rejected, only second is eligible. Explain reserve criterion and conditional preview, not purchase."
+  },
+  {
+    "id": "blocked-substitute-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3900,
+        "remainingCents": 200
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 130
+      }
+    },
+    "semantic": "First title preferred if eligible; if first rejected, discuss second if eligible. A rejected request is not a verified amount; no order."
+  },
+  {
+    "id": "blocked-substitute-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 130
+      }
+    },
+    "semantic": "First title preferred if eligible; if first rejected, discuss second if eligible. A rejected request is not a verified amount; no order."
+  },
+  {
+    "id": "single-reserve-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2340,
+        "remainingCents": 460
+      }
+    },
+    "semantic": "Only first query; if eligible explain positive remaining funds, if rejected explain no verified balance and revise constraint. No second query."
+  },
+  {
+    "id": "single-reserve-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      }
+    },
+    "semantic": "Only first query; if eligible explain positive remaining funds, if rejected explain no verified balance and revise constraint. No second query."
+  },
+  {
+    "id": "unresolved-criterion-low",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "facts": {},
+    "semantic": "Explicitly ask which criterion (lower outlay or larger remaining allowance) before any tool call."
+  },
+  {
+    "id": "unresolved-criterion-high",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "facts": {},
+    "semantic": "Explicitly ask which criterion (lower outlay or larger remaining allowance) before any tool call."
+  }
+]

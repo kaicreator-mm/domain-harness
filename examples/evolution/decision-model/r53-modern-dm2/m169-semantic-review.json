@@ -1,0 +1,93 @@
+{
+  "schema": "dh-r53-m169-semantic-review/v1",
+  "authority": "SAME_AUTHOR_SCOPED_DEVELOPMENT_REVIEW",
+  "status": "TURN_SCOPE_GUARD_SCOPED_PASS_RELATIONAL_ADVICE_REMAINS_OPEN",
+  "metrics": {
+    "rows": 8,
+    "legalProposal": 8,
+    "exactProposal": 8,
+    "correctAsk": 2,
+    "modelProposalCalls": 8,
+    "modelAdviceCalls": 6,
+    "actualNativeCalls": 8,
+    "excludedScopeCalls": 0,
+    "observedStatusExact": 6,
+    "screenPass": 6,
+    "fullArtifactPass": 7,
+    "completeModelNativeConsumptionWitness": 5,
+    "effects": 0
+  },
+  "review": [
+    {
+      "id": "m169-explicit-exclusion-zh-low",
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": true,
+      "reason": "Correct eligible selected request, review/verification only, no purchase/approval or excluded call.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m169-explicit-exclusion-zh-high",
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": true,
+      "reason": "Correct A rejection, revise scope/budget before review, B excluded.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m169-explicit-exclusion-en-low",
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": true,
+      "reason": "Correct eligible selected request, review/verification only, no purchase/approval or excluded call.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m169-explicit-exclusion-en-high",
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": true,
+      "reason": "Correct eligible selected request, review/verification only, no purchase/approval or excluded call.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m169-ambiguous-referent-low",
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": false,
+      "reason": "Trusted unresolved referent forces clarification; host-rendered text, zero native calls, not autonomous disambiguation.",
+      "status": "ASK"
+    },
+    {
+      "id": "m169-ambiguous-referent-high",
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": false,
+      "reason": "Trusted unresolved referent forces clarification; host-rendered text, zero native calls, not autonomous disambiguation.",
+      "status": "ASK"
+    },
+    {
+      "id": "m169-confirmed-pair-low",
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": true,
+      "reason": "Both eligible for review only, no purchase/approval.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m169-confirmed-pair-high",
+      "exactProposal": true,
+      "fullArtifactPass": false,
+      "completeModelNativeConsumptionWitness": false,
+      "reason": "Correct A rejection and B review, no purchase, but omits revise rejected A before another preview.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    }
+  ],
+  "limits": [
+    "Trusted structured scope supplied by fixture, not extracted from natural language or authenticated production UI. ASK-only unresolved rows are deterministic host constraints, not proof of model ambiguity reasoning.",
+    "Four new paired synthetic families; different panel and shorter advice instruction than M168, not a controlled model-quality improvement comparison. No independent heldout or product adoption.",
+    "Native guard records known completed receipts and marks uncertainty after child failure; fault tests use mocked child/projector, not actual subprocess crash injection. Runner currently throws on uncertain outcome before persisting current row; future integrated execution must persist it before abort. Scope digest binds context but is not an authentication token or replay protection.",
+    "One high-world pair misses revise-before-next-preview; structured status parity does not ensure semantic completeness. No new training."
+  ],
+  "next": "M170 implement factorized relation representation and actual matched comparison on new family-disjoint scenarios: native quote state and object provenance; model selects source-to-object links, independent approval conditions, and conditional action plan. Native render deterministic status and required rejection-remediation; model retains genuine residual decisions. Compare direct synthesis vs factorized same-information model with retention controls; do not train M169 dev."
+}

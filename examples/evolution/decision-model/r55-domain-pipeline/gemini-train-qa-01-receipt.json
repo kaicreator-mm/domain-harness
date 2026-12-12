@@ -1,0 +1,29 @@
+{
+  "schema": "dh-r55-gemini-train-qa-01-receipt/v1",
+  "status": "EXACT_TRAIN_ONLY_QA_ASSIGNMENT_UPLOADED",
+  "sourceHead": "7c34851322d895d459d69b3e86228bdb4c54bf64",
+  "assignment": {
+    "id": "10K6ZxRcPx60saGbyrMo-TTPx7c64EVQ0",
+    "url": "https://drive.google.com/file/d/10K6ZxRcPx60saGbyrMo-TTPx7c64EVQ0/view",
+    "sha256": "b5b3246df98ff320e09412bb5bf1b9ef2b40e61f9db1d2389f7558a66116421e",
+    "bytes": 42635
+  },
+  "prompt": {
+    "id": "1kDawjVf1MRgxe-vmUEYL4c93wdqjxN12",
+    "url": "https://drive.google.com/file/d/1kDawjVf1MRgxe-vmUEYL4c93wdqjxN12/view",
+    "sha256": "e4a43919f7fa0500c314248997f57c44b80b32e5c439de6d891562c789619600",
+    "bytes": 5810
+  },
+  "assignmentJob": "job_01M9C8KF8G003YW7CEWJXAM033",
+  "promptJob": "job_01M9C8NSK400YQ7ZYE4X958SGS",
+  "priorityCases": 1560,
+  "priorityFamilies": 780,
+  "duplicateGroups": 620,
+  "redundantTypedPairFamilies": 743,
+  "domainMatrix": 12,
+  "newBusinessCases": 0,
+  "generated": 0,
+  "admitted": 0,
+  "heldout": "EXCLUDED",
+  "calDev": "EXCLUDED"
+}

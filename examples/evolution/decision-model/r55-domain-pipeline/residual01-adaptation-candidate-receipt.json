@@ -1,0 +1,34 @@
+{
+  "schema": "dh-r55-adaptation-candidate-compile/v1",
+  "status": "SOURCE_BOUND_REQUESTS_COMPILED_PARTIAL_AUTHOR_LABELS_NOT_FIT_ELIGIBLE",
+  "sourceReceiptSHA256": "99752b10bf729a51e5cee08dbf33addc51a27d721b947efd96d74ada5dd7c72f",
+  "groups": 16,
+  "expressions": 64,
+  "claims": 640,
+  "positions": 1920,
+  "mappedAuthorPositions": 384,
+  "unannotatedPositions": 1536,
+  "requestParityHistorical": 48,
+  "files": {
+    "visible-review-panel.json": {
+      "sha256": "43919fa7da2e90cf9ded8dbf303e1336ff19000f74fffb5cea5301508ac27077",
+      "bytes": 282291
+    },
+    "candidate-label-map.json": {
+      "sha256": "ea00323ab4dfa432c2f26a16b4e2011a255593c89ece02b6ccc240b361b9bfc1",
+      "bytes": 94212
+    },
+    "compiled-inputs.json": {
+      "sha256": "8f1fef0da686a5099cefa810553052886141c2d06f84058627607ce63477a102",
+      "bytes": 231920
+    },
+    "lineage-register.json": {
+      "sha256": "368c8fee5a578f71427ff9a1499389758cdb3f9e07f8edd2d943c5bf5d71f014",
+      "bytes": 38601
+    }
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "formalSlotsAdded": 0,
+  "limits": "Only exact equivalent author claim definitions mapped. Role recipe NONE_OBLIGATION is narrower than target NONE and deliberately not mapped. No fill of absent labels. Same-mechanism research candidate, not independent eval. Fresh source-only review and disjoint-group evaluation required."
+}

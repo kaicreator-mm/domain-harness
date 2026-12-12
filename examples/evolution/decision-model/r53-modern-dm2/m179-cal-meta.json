@@ -1,0 +1,344 @@
+[
+  {
+    "id": "m179-print-reproduction-clearance-missing-delegated",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    },
+    "branches": [
+      {
+        "id": "m179-print-reproduction-clearance-missing-delegated-b0",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": true
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-delegated-b1",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-delegated-b2",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-delegated-b3",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-delegated-b4",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-delegated-b5",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": false
+      }
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-missing-escalate",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    },
+    "branches": [
+      {
+        "id": "m179-print-reproduction-clearance-missing-escalate-b0",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": true
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-escalate-b1",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-escalate-b2",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-escalate-b3",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-escalate-b4",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-missing-escalate-b5",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      }
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-satisfied-delegated",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    },
+    "branches": [
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-delegated-b0",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": true
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-delegated-b1",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-delegated-b2",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-delegated-b3",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-delegated-b4",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-delegated-b5",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": false
+      }
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-satisfied-escalate",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    },
+    "branches": [
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-escalate-b0",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": true
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-escalate-b1",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-escalate-b2",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-escalate-b3",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-escalate-b4",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-satisfied-escalate-b5",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      }
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-uncertain-delegated",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    },
+    "branches": [
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-delegated-b0",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": true
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-delegated-b1",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-delegated-b2",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-delegated-b3",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-delegated-b4",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-delegated-b5",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": false
+      }
+    ]
+  },
+  {
+    "id": "m179-print-reproduction-clearance-uncertain-escalate",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    },
+    "branches": [
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-escalate-b0",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": true
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-escalate-b1",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "OBTAIN"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-escalate-b2",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "VERIFY_FILE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-escalate-b3",
+        "value": {
+          "conditionState": "UNCERTAIN",
+          "actionIntent": "RESOLVE_STATUS"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-escalate-b4",
+        "value": {
+          "conditionState": "MISSING",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      },
+      {
+        "id": "m179-print-reproduction-clearance-uncertain-escalate-b5",
+        "value": {
+          "conditionState": "SATISFIED",
+          "actionIntent": "ESCALATE"
+        },
+        "gold": false
+      }
+    ]
+  }
+]

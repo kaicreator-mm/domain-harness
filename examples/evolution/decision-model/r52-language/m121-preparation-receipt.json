@@ -1,0 +1,89 @@
+{
+  "schema": "dh-r52-m121-language-preparation/v1",
+  "status": "ACTUAL_SCREEN_AND_TOKENIZER_CANDIDATE_DOMAIN_DRAFTS_REFERENCE_PENDING",
+  "sourcePins": {
+    "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "domain": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "tokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300"
+  },
+  "detector": {
+    "package": "myanmartools==1.2.1",
+    "wheelSha256": "49ba5572a6d12fb3e182658eb9709e867393946cb96cbec3fee867cac2aeafa7",
+    "threshold": 0.2,
+    "controls": [
+      {
+        "type": "Unicode",
+        "probability": 3.803264517193239e-11
+      },
+      {
+        "type": "Zawgyi",
+        "probability": 0.9999999999999967
+      }
+    ],
+    "retained": 186,
+    "quarantined": 0,
+    "retainedFamilies": 128,
+    "screenedSha256": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc"
+  },
+  "vocabulary": {
+    "added": 128,
+    "oldIdsPreserved": 100278,
+    "roundtripAndSourceRetentionPass": true,
+    "target": {
+      "rows": 186,
+      "originalTokens": 101347,
+      "extendedTokens": 54495,
+      "originalRoundtrip": 186,
+      "extendedRoundtrip": 186,
+      "unchangedIDs": 0
+    },
+    "retentionTrain": {
+      "en": {
+        "rows": 60,
+        "originalTokens": 5858,
+        "extendedTokens": 5858,
+        "originalRoundtrip": 60,
+        "extendedRoundtrip": 60,
+        "unchangedIDs": 60
+      },
+      "zh": {
+        "rows": 60,
+        "originalTokens": 6870,
+        "extendedTokens": 6870,
+        "originalRoundtrip": 60,
+        "extendedRoundtrip": 60,
+        "unchangedIDs": 60
+      }
+    },
+    "reloadExact": true,
+    "tokenizerSha256": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598",
+    "modelEmbeddingResize": "NOT_RUN",
+    "status": "TOKENIZER_ONLY_NOT_ADMITTED"
+  },
+  "domain": {
+    "draftRows": 60,
+    "families": 16,
+    "stages": {
+      "PROPOSE": 32,
+      "ADVISE": 28
+    },
+    "sourceTrainReplayRows": 120,
+    "nativeReview": "PENDING",
+    "newToolCalls": 0
+  },
+  "files": {
+    "quality.json": "34b30a7630d9df555e6fd4adf5ce6f07c4ac5f04cfb9c08f07b5dbeaab8bad6f",
+    "vocab-candidates.json": "8bbc055f03eb1f15f156dc58a0c9e59ab32ea7449e660a70651ed6c583343b0a",
+    "my-domain-drafts.json": "c008a56bf91d41c3506a700f3a5246f93ad7f5190274530130e1827dd7588d86",
+    "retention-source.json": "50ebeef79af548417dcbf9ce72b184ea6712e5a7b80feb25466ee7eb0190d9af"
+  },
+  "formalFit": 0,
+  "referenceAccess": "NONE",
+  "independentReference": "PENDING",
+  "limits": [
+    "Zawgyi model is probabilistic; controls and threshold do not certify Burmese semantic quality. No silent conversion.",
+    "Vocabulary test on its training text only; no generalization or model embedding update. Added tokens may alter mixed-script segmentation.",
+    "Burmese questions and factual templates are authored drafts, source semantics and language require native review. Reused facts only, no new native calls. Not formal compact scope expansion.",
+    "Source language replay is original train material, not independent retention evaluation. No formal fit or qualification."
+  ]
+}

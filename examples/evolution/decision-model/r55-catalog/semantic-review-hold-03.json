@@ -1,0 +1,540 @@
+{
+  "schema": "dh-r55-catalog-semantic-adjudication/v1",
+  "parentHead": "abdcef27978fd0d8c3c7e333424a524a140e437d",
+  "claimComment": 7525347939,
+  "status": "CONSERVATIVE_CANDIDATE_REVIEW_HOLD_NOT_SEALED",
+  "decisions": [
+    {
+      "families": [
+        "r55-cat-train-0008",
+        "r55-cat-dev-0016"
+      ],
+      "disposition": "RETAIN_CONTRAST_CANDIDATE",
+      "reason": "Identical requests but different objective: separate eligibility versus A mandatory, B optional and no substitution; contrast is meaningful, independence still not established."
+    },
+    {
+      "families": [
+        "r55-cat-cal-0009",
+        "r55-cat-dev-0030"
+      ],
+      "disposition": "QUARANTINE_CAL_CANDIDATE_BEFORE_SEAL",
+      "reason": "Same parameters, same hard-cap/equality rule and boundary classification; translation/wording not a new causal family.",
+      "quarantined": [
+        "r55-cat-cal-0009-low",
+        "r55-cat-cal-0009-high"
+      ],
+      "replacement": "PENDING_PRE_SCORE_SEMANTIC_REVIEW"
+    },
+    {
+      "families": [
+        "r55-cat-train-0001"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0001-low",
+        "r55-cat-train-0001-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0021"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0002"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0002-low",
+        "r55-cat-train-0002-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0021"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0001"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0001-low",
+        "r55-cat-cal-0001-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0021"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0005"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0005-low",
+        "r55-cat-train-0005-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0005",
+        "r55-cat-dev-0026"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0007"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0007-low",
+        "r55-cat-train-0007-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0028"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0010"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0010-low",
+        "r55-cat-train-0010-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0010",
+        "r55-cat-dev-0030"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0011"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0011-low",
+        "r55-cat-train-0011-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0011",
+        "r55-cat-dev-0031"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0012"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0012-low",
+        "r55-cat-train-0012-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0012"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0013"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0013-low",
+        "r55-cat-train-0013-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0014"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0014-low",
+        "r55-cat-train-0014-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0013"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0013-low",
+        "r55-cat-cal-0013-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0014"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0014-low",
+        "r55-cat-cal-0014-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0015"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0015-low",
+        "r55-cat-train-0015-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0016"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0017"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-train-0017-low",
+        "r55-cat-train-0017-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0017"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0018"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0018-low",
+        "r55-cat-cal-0018-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0017"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0002"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0002-low",
+        "r55-cat-cal-0002-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0001"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0021"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0021-low",
+        "r55-cat-cal-0021-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0001"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0008"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0008-low",
+        "r55-cat-cal-0008-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0007"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0010"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0010-low",
+        "r55-cat-cal-0010-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0029"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-cal-0015"
+      ],
+      "disposition": "TEMPORARY_CANDIDATE_REVIEW_HOLD_NOT_LEAKAGE_VERDICT",
+      "reason": "Cross-split same canonical goal/role/abstract outcome; review and richer causal realization required before admission.",
+      "quarantined": [
+        "r55-cat-cal-0015-low",
+        "r55-cat-cal-0015-high"
+      ],
+      "relatedDevFamilies": [
+        "r55-cat-dev-0015"
+      ]
+    },
+    {
+      "families": [
+        "r55-cat-train-0021"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0021-low",
+        "r55-cat-train-0021-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0022"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0022-low",
+        "r55-cat-train-0022-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0023"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0023-low",
+        "r55-cat-train-0023-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0024"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0024-low",
+        "r55-cat-train-0024-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0025"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0025-low",
+        "r55-cat-train-0025-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0026"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0026-low",
+        "r55-cat-train-0026-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0027"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0027-low",
+        "r55-cat-train-0027-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0028"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0028-low",
+        "r55-cat-train-0028-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0029"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0029-low",
+        "r55-cat-train-0029-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0030"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0030-low",
+        "r55-cat-train-0030-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0031"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0031-low",
+        "r55-cat-train-0031-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0032"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0032-low",
+        "r55-cat-train-0032-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0033"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0033-low",
+        "r55-cat-train-0033-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0034"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0034-low",
+        "r55-cat-train-0034-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0035"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0035-low",
+        "r55-cat-train-0035-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0036"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0036-low",
+        "r55-cat-train-0036-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0037"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0037-low",
+        "r55-cat-train-0037-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0038"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0038-low",
+        "r55-cat-train-0038-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0039"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0039-low",
+        "r55-cat-train-0039-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    },
+    {
+      "families": [
+        "r55-cat-train-0040"
+      ],
+      "disposition": "PENDING_CROSS_SPLIT_REVIEW_NEW_TRAIN",
+      "quarantined": [
+        "r55-cat-train-0040-low",
+        "r55-cat-train-0040-high"
+      ],
+      "reason": "New candidate batch requires cross-split semantic adjudication before admission; no leakage finding."
+    }
+  ],
+  "quarantineEnforcement": "Executable candidate-only hold; original data and original adjudication retained. No finding of leakage from topology alone.",
+  "dev64": "FROZEN_SELECTION_UNCHANGED_NOT_SCORED",
+  "remaining": "Individual disposition and richer native mechanisms required before seal; release requires exact adjudication, no automated threshold.",
+  "trainingAuthorized": false
+}

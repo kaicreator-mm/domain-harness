@@ -1,0 +1,89 @@
+{
+  "schema": "dh-r55-adapt10-independent-source-delivery/v1",
+  "status": "SOURCE_PACKS_DELIVERED_CAL_CAPTURE_COMPLETE_INDEPENDENT_REFERENCE_PENDING",
+  "sourceHead": "4db06e0be4303478f2884af662f7aafe52884b81",
+  "protocolSHA256": "a720c154a245f5af1454bc159ba7aea528deff067d0a39cbc84a78be9031b9e9",
+  "sourceRows": 72,
+  "coordinates": 432,
+  "groups": 24,
+  "sourcePacks": {
+    "cal": {
+      "sourceSHA256": "09c0eae504ab16725ff9047e900da3dc7b75caf03df21ec2b3f8bdb790ae883c",
+      "zipSHA256": "cfdd9ad5025717c56aaf17cb07f76689c02d5345ffa9c006a9239c4af4590cae",
+      "fileId": "1MVDIbZwUaNVvKwdJInW9txYJzoRzuWiv",
+      "returnFolderId": "1ay7i41x_CK-ExBLXHdnoEHSSeEInvwgb",
+      "readbackVerified": true,
+      "rows": 36,
+      "coordinates": 216,
+      "groups": 12
+    },
+    "prospective": {
+      "sourceSHA256": "282abe8f8a60ed0d6a750135c9abc40e7fd31a92a6176dd80f497f36e1738788",
+      "zipSHA256": "73d665a355d82c80114c710551ed310bc049d1250173510ebf6fcac021d001d6",
+      "fileId": "1vJ7_QwBCAB5jqqJZ-5q2no8frH3lUUrL",
+      "returnFolderId": "1kT09g9chzo9MknvbhjuJlOME_-G07U1g",
+      "readbackVerified": true,
+      "rows": 36,
+      "coordinates": 216,
+      "groups": 12
+    }
+  },
+  "jobs": {
+    "sourceGeneration": "job_01M9HZNX87006B9YT8AZ03YRVS",
+    "blockedAdmission": "job_01M9HZQGYB00MTRR1YMXFKRXEE",
+    "sourceUploadMetadataFailure": "job_01M9HZS9MQ00HQ0HVRD3NES5Y1",
+    "actualCalCapture": "job_01M9HZW4P4009TGR6NS7N1TX6D"
+  },
+  "calCaptureCalls": 216,
+  "capture": {
+    "status": "CAL_CAPTURE_PASS",
+    "arm": "base",
+    "error": null,
+    "captureCalls": 216,
+    "gpuSeconds": 19.023296943982132,
+    "peakMiB": 2929,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "resident": true,
+    "successorAssets": {
+      "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "historicalLinkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "successorAuditSHA256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+      "witnessReceiptSHA256": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da",
+      "successorProtocolSHA256": "a720c154a245f5af1454bc159ba7aea528deff067d0a39cbc84a78be9031b9e9"
+    },
+    "files": {
+      "native.log": "1d99a57b8fcd372878e9ac099135ec3ec43810b9cf56236b06a0ffd8fe64e3b1",
+      "features.bin": "b4f949586130839785cfd4eed4cb6dc2fe095ed1e723239d3001d33258354c81",
+      "start.json": "ba58506c2b04bbd4c9097f8ef54a84955cfd7298c68a50700ffac366f1e7572b",
+      "gpu.csv": "379cd3c271f0f9baad6252c0d40b3c7978254f9d9937006f6e663a8691e4b042",
+      "scores.tsv": "7fd54cf594785c3910ac747ec89aca57878480ff632d42c53a2a16f61b862fc7"
+    }
+  },
+  "prospectiveCaptureCalls": 0,
+  "independentReferenceRows": 0,
+  "calibrationCompleted": false,
+  "fitUpdates": 0,
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt10-cal-01",
+    "readbackVerified": true,
+    "files": {
+      "native.log": "1d99a57b8fcd372878e9ac099135ec3ec43810b9cf56236b06a0ffd8fe64e3b1",
+      "features.bin": "b4f949586130839785cfd4eed4cb6dc2fe095ed1e723239d3001d33258354c81"
+    }
+  },
+  "limits": "Author-created source controls, same known claim families, disjoint groups, enumerated exact/masked question/span and typed-request lineage exclusion. Source ZIPs contain no labels, weights or predictions. Separate review remains pending. Initial GPU admission stopped before inference; later unchanged entry consumed single216 capture budget. Folder stat omitted directory IDs, recovered from parent listing. No new calibration, training, prospective capture or product qualification.",
+  "next": "Independent reviewer annotates Cal source-only first, with exact source digest and reference manifest. Validate receipt, then Cal evaluation and freeze policy before prospective capture/import; do not use prospective labels to select thresholds.",
+  "qualification": "NOT_QUALIFIED"
+}

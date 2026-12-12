@@ -1,0 +1,672 @@
+{
+  "schema": "dh-r55-adapt09-transfer-full-disposition/v1",
+  "status": "ACTUAL_FROZEN_PROSPECTIVE_BOUNDARY_COMPLETE_NOT_QUALIFIED",
+  "sourceHead": "8e8690e47c479d0af7ee41aea11c1d2f5ff2687b",
+  "panelFreeze": "6175911ca0d7448ebfbd5e9dbaf49f1cb15d4e45",
+  "serializationRecoveryHead": "2665aa6215ebc2aceced98c030cb097565297ee6",
+  "jobs": {
+    "resourceCheck": "job_01M9FTP6FK00RN375M3SDKDQWK",
+    "capture": "job_01M9FTPTT200KF31ZKCM0491KA",
+    "failedSerialization": "job_01M9FTRBBC00CY1Q8FZCGVXT1E",
+    "assessmentRecovery": "job_01M9FTSDYC00JPJCGCCPJYZVYW"
+  },
+  "protocolSHA256": "e9180a06c59412549f29f1a060e9f708dbd55b30a7b724df638860a7d3761dca",
+  "headSHA256": "34bda3c8dc9be9759d4cee4c21e05ad9c89ab7409c91f47cc2704ca47c39bab6",
+  "capture": {
+    "status": "PROSPECTIVE_CAPTURE_PASS",
+    "arm": "base",
+    "error": null,
+    "captureCalls": 216,
+    "gpuSeconds": 17.93230848998064,
+    "peakMiB": 2929,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "resident": true,
+    "successorAssets": {
+      "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "historicalLinkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "successorAuditSHA256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+      "witnessReceiptSHA256": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da",
+      "successorProtocolSHA256": "e9180a06c59412549f29f1a060e9f708dbd55b30a7b724df638860a7d3761dca"
+    },
+    "files": {
+      "native.log": "c02fea7158d11badbe971935c45ee30878486f82e9e0a14aa4c1d8a4dc4eb395",
+      "features.bin": "1c60be9ef97e4eb4c0aecffbbc791ac37d9269650cd2d333bc3e5581e7dc0a6b",
+      "start.json": "fd13a83d8ce844d499a974df9c99ad17bc1a671d5187df8ad1df37790bbf1766",
+      "gpu.csv": "361bad0e265c3092b0409231d04c6d66f1d42505fbb5326910f690c1e3681b4b",
+      "scores.tsv": "33fd14a133bcaf1336cee6d1b2cc504c18882af8f02257b50c6d253616b5e2ef"
+    }
+  },
+  "rows": 108,
+  "views": 216,
+  "fitUpdates": 0,
+  "fullModel": {
+    "block29/direct": {
+      "correct": 54,
+      "total": 108,
+      "classes": {
+        "RELATED": {
+          "correct": 13,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 35,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 6,
+          "total": 36
+        }
+      },
+      "exactPairs": 16,
+      "eligiblePairs": 54,
+      "exactGroups": 4,
+      "eligibleGroups": 18,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 11,
+          "total": 18,
+          "exactPairs": 2
+        },
+        "BOTH_ALIAS": {
+          "correct": 10,
+          "total": 18,
+          "exactPairs": 4
+        },
+        "CONFLICT": {
+          "correct": 0,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "UNRESOLVED": {
+          "correct": 6,
+          "total": 18,
+          "exactPairs": 1
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "block29/relation": {
+      "correct": 64,
+      "total": 108,
+      "classes": {
+        "RELATED": {
+          "correct": 18,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 28,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 18,
+          "total": 36
+        }
+      },
+      "exactPairs": 25,
+      "eligiblePairs": 54,
+      "exactGroups": 5,
+      "eligibleGroups": 18,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 10,
+          "total": 18,
+          "exactPairs": 2
+        },
+        "BOTH_ALIAS": {
+          "correct": 12,
+          "total": 18,
+          "exactPairs": 4
+        },
+        "CONFLICT": {
+          "correct": 2,
+          "total": 18,
+          "exactPairs": 1
+        },
+        "ORDER": {
+          "correct": 6,
+          "total": 18,
+          "exactPairs": 1
+        },
+        "UNRESOLVED": {
+          "correct": 16,
+          "total": 18,
+          "exactPairs": 8
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "block29/dual": {
+      "correct": 59,
+      "total": 108,
+      "classes": {
+        "RELATED": {
+          "correct": 14,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 34,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 11,
+          "total": 36
+        }
+      },
+      "exactPairs": 20,
+      "eligiblePairs": 54,
+      "exactGroups": 4,
+      "eligibleGroups": 18,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 11,
+          "total": 18,
+          "exactPairs": 2
+        },
+        "BOTH_ALIAS": {
+          "correct": 10,
+          "total": 18,
+          "exactPairs": 4
+        },
+        "CONFLICT": {
+          "correct": 0,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "UNRESOLVED": {
+          "correct": 11,
+          "total": 18,
+          "exactPairs": 5
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "final/direct": {
+      "correct": 41,
+      "total": 108,
+      "classes": {
+        "RELATED": {
+          "correct": 5,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 36,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 36
+        }
+      },
+      "exactPairs": 9,
+      "eligiblePairs": 54,
+      "exactGroups": 3,
+      "eligibleGroups": 18,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "BOTH_ALIAS": {
+          "correct": 5,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "CONFLICT": {
+          "correct": 0,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "UNRESOLVED": {
+          "correct": 0,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "final/relation": {
+      "correct": 46,
+      "total": 108,
+      "classes": {
+        "RELATED": {
+          "correct": 3,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 35,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 8,
+          "total": 36
+        }
+      },
+      "exactPairs": 11,
+      "eligiblePairs": 54,
+      "exactGroups": 3,
+      "eligibleGroups": 18,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "BOTH_ALIAS": {
+          "correct": 2,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "CONFLICT": {
+          "correct": 1,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "UNRESOLVED": {
+          "correct": 7,
+          "total": 18,
+          "exactPairs": 2
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "final/dual": {
+      "correct": 39,
+      "total": 108,
+      "classes": {
+        "RELATED": {
+          "correct": 3,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 36,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 36
+        }
+      },
+      "exactPairs": 9,
+      "eligiblePairs": 54,
+      "exactGroups": 3,
+      "eligibleGroups": 18,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "BOTH_ALIAS": {
+          "correct": 3,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "CONFLICT": {
+          "correct": 0,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "UNRESOLVED": {
+          "correct": 0,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    }
+  },
+  "lightweightPriorAggregateReplay": true,
+  "matchedSupportedRows": 72,
+  "matchedFullModel": {
+    "block29/direct": {
+      "correct": 48,
+      "total": 72,
+      "classes": {
+        "RELATED": {
+          "correct": 13,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 35,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "exactPairs": 15,
+      "eligiblePairs": 36,
+      "exactGroups": 4,
+      "eligibleGroups": 12,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 11,
+          "total": 18,
+          "exactPairs": 2
+        },
+        "BOTH_ALIAS": {
+          "correct": 10,
+          "total": 18,
+          "exactPairs": 4
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "block29/relation": {
+      "correct": 46,
+      "total": 72,
+      "classes": {
+        "RELATED": {
+          "correct": 18,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 28,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "exactPairs": 16,
+      "eligiblePairs": 36,
+      "exactGroups": 3,
+      "eligibleGroups": 12,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 10,
+          "total": 18,
+          "exactPairs": 2
+        },
+        "BOTH_ALIAS": {
+          "correct": 12,
+          "total": 18,
+          "exactPairs": 4
+        },
+        "ORDER": {
+          "correct": 6,
+          "total": 18,
+          "exactPairs": 1
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "block29/dual": {
+      "correct": 48,
+      "total": 72,
+      "classes": {
+        "RELATED": {
+          "correct": 14,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 34,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "exactPairs": 15,
+      "eligiblePairs": 36,
+      "exactGroups": 4,
+      "eligibleGroups": 12,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 11,
+          "total": 18,
+          "exactPairs": 2
+        },
+        "BOTH_ALIAS": {
+          "correct": 10,
+          "total": 18,
+          "exactPairs": 4
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "final/direct": {
+      "correct": 41,
+      "total": 72,
+      "classes": {
+        "RELATED": {
+          "correct": 5,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 36,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "exactPairs": 9,
+      "eligiblePairs": 36,
+      "exactGroups": 3,
+      "eligibleGroups": 12,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "BOTH_ALIAS": {
+          "correct": 5,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "final/relation": {
+      "correct": 38,
+      "total": 72,
+      "classes": {
+        "RELATED": {
+          "correct": 3,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 35,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "exactPairs": 9,
+      "eligiblePairs": 36,
+      "exactGroups": 3,
+      "eligibleGroups": 12,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "BOTH_ALIAS": {
+          "correct": 2,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    },
+    "final/dual": {
+      "correct": 39,
+      "total": 72,
+      "classes": {
+        "RELATED": {
+          "correct": 3,
+          "total": 36
+        },
+        "UNRELATED": {
+          "correct": 36,
+          "total": 36
+        },
+        "UNKNOWN": {
+          "correct": 0,
+          "total": 0
+        }
+      },
+      "exactPairs": 9,
+      "eligiblePairs": 36,
+      "exactGroups": 3,
+      "eligibleGroups": 12,
+      "mechanisms": {
+        "ALIAS": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "BOTH_ALIAS": {
+          "correct": 3,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "ORDER": {
+          "correct": 9,
+          "total": 18,
+          "exactPairs": 0
+        },
+        "WRONG_PROPOSITION": {
+          "correct": 18,
+          "total": 18,
+          "exactPairs": 9
+        }
+      }
+    }
+  },
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt09-transfer-full-01",
+    "readbackVerified": true,
+    "files": {
+      "native.log": "c02fea7158d11badbe971935c45ee30878486f82e9e0a14aa4c1d8a4dc4eb395",
+      "features.bin": "1c60be9ef97e4eb4c0aecffbbc791ac37d9269650cd2d333bc3e5581e7dc0a6b"
+    }
+  },
+  "files": {
+    "adapt09-transfer-actual/base/gpu.csv": "361bad0e265c3092b0409231d04c6d66f1d42505fbb5326910f690c1e3681b4b",
+    "adapt09-transfer-actual/base/receipt.json": "b07efe6b4bce10d41a3c5e3703dc11764ff5be2735ef6b307842d8b12e843f8c",
+    "adapt09-transfer-actual/base/scores.tsv": "33fd14a133bcaf1336cee6d1b2cc504c18882af8f02257b50c6d253616b5e2ef",
+    "adapt09-transfer-actual/base/start.json": "fd13a83d8ce844d499a974df9c99ad17bc1a671d5187df8ad1df37790bbf1766",
+    "adapt09-transfer-actual/render/manifest.txt": "020bcdf919f75cf5bc465dc8d3de458b38b3503fb5b6a9ea72ddb86187581f25",
+    "adapt09-transfer-actual/render/render-meta.json": "0986ee7bbac1f041626dd9b5201b102d0a541857857f1acc6cd8a988dd08346c",
+    "adapt09-transfer-actual/result.json": "1566eaf1c120e8265d925f8ecd4ab48b319b0e4ae7f415f2c9a8d5cb73ae3c2b"
+  },
+  "recovery": {
+    "method": "Pinned assessor unchanged except JSON serialization default converting NumPy integer/boolean scalars; no metric or fitting change; failed original output empty; GPU not repeated.",
+    "wrapperSHA256": "6a16563acf87d104d3353dd5e211f7d3228ba5531ba04bb4e4fb9a10e50f2928"
+  },
+  "disposition": "Frozen full-model heads on fresh author controls: Block29 direct/relation/dual54/64/59, final41/46/39. Best Block29 relation R18/I28/U18,25/54 exact pairs,5/18 groups; conflict2/18, unresolved16/18. Final direct U0/36. All six wrong proposition18/18, but potentially unrelated-class bias. Matched72 full heads48/46/48/41/38/39 vs normalized literalRole63, combined56; literalRole alias/order/both18/18 each, wrong proposition9/18. Explicit mapping and proposition detection complementary, not general superiority. Same rows but unequal consumed context and two-view cost. Prior light aggregate replay agrees. Author panel, not strict independent blind, no deployment qualification, no head selection or fitting.",
+  "next": "Construct independent source-only calibration and prospective reference with new mechanisms and domain scope, freeze routing and abstention criteria before scoring; separately research conditional proposition/binding combination on new train-only controls, never fit scored panel.",
+  "qualification": "NOT_QUALIFIED"
+}

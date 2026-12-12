@@ -1,0 +1,21 @@
+{
+  "schema": "dh-m174-technical-replay/v1",
+  "sourceHead": "eae4cbdc37e59da4034c89ec0ca18e552d452d0f",
+  "status": "FROZEN_TECHNICAL_FEASIBILITY_ONLY",
+  "method": "Use pinned quantized native V100 forward to capture final-block gated attention output, residual FFN input, MoE routing and actual logits. Replay suffix beginning at output-projection delta in CPU torch float32 with dequantized GGUF weights, dynamic sigmoid top16 router, shared expert, final RMS and full vocabulary. Two neutral technical sequences, two target positions each. No prior dev read, no business data or fit. Verify routing set, CE, full-logit parity and analytic vs centered finite difference on largest gradient coordinate. If parity fails preserve negative; no deployable adapter or training claim.",
+  "thresholds": {
+    "logitMax": 0.2,
+    "logitRMS": 0.03,
+    "ceAbs": 0.02,
+    "routingSetExact": true,
+    "gradientAbs": 0.002,
+    "gradientRelative": 0.05
+  },
+  "budgets": {
+    "captureAttempts": 1,
+    "captureGPUSeconds": 180,
+    "replayCPUSeconds": 300,
+    "downloadBytes": 0
+  },
+  "limits": "CPU autograd, not V100 backward; actual quantized native kernels may differ from dequantized float32, do not waive parity. No qualification."
+}

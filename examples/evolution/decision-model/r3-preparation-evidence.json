@@ -1,0 +1,41 @@
+{
+  "schema": "dh-r3-preparation-evidence/v1",
+  "status": "PREPARED_NOT_TRAINED",
+  "independentSealReceipt": "#1847/7435156231",
+  "independentSealTree": "a9211179d5ae8febbedcf43f9e44bf07978a7ebe",
+  "sealHead": "29317557f2dd8f39c4f2cad421c2d29f2cd5dbbd",
+  "profileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+  "planSha256": "e69eea62a21d25f85989881bce7f80120b113136a0ea75d2c9f77f191362c2c5",
+  "preparationSha256": "b892c570a3740d6ddf6b7e7a7e7135cb8c8edb46fafdf9bea61864b22996ca44",
+  "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+  "preparation": {
+    "schema": "dh-successor-training-preparation/v1",
+    "status": "PREPARED_NOT_TRAINED",
+    "profileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+    "baselineRows": 80,
+    "newRows": 114,
+    "acceptedAddedRows": 34,
+    "acceptedAddedFamilies": 13,
+    "baselineEpochs": 8,
+    "epochs": 6,
+    "baselineUpdates": 160,
+    "plannedUpdates": 174,
+    "updateDelta": 14,
+    "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+    "projectionRevision": "1",
+    "independentSealAuthority": "CONTROLLER_MUST_VERIFY_ACTUAL_RECEIPT",
+    "quality": "NOT_QUALIFIED"
+  },
+  "exactRequestEquivalenceR2": true,
+  "panels": {
+    "calibration-conditioned": "71cdf01c25a329a5e28c5f9c47e851690cf7a1eb2b9a626f2a86aec02a4c9824",
+    "calibration-unconditioned": "8f9a326c14ee81512f428fc3dcfbf19ed75e4ebc90bf2f4e6f835db8d5d83c30",
+    "validation-conditioned": "4dc6005734d618723c68433c78018e5cf225eec6eab681cf0cd370fa068a5948",
+    "validation-unconditioned": "0f90550d914e3d481df4c0db693b186a3b982ee5dedbcf464b87e3fa22081eac"
+  },
+  "jobs": [
+    "job_01M92PDGKP008MCVZJ6EC4DV65",
+    "job_01M92PF41A00YD3BHDKCSFA6BZ"
+  ],
+  "quality": "NOT_QUALIFIED"
+}

@@ -1,0 +1,57 @@
+RETENTION_REFERENCE_FORMAT ['id', 'answer']
+{
+  "base": {
+    "condition": 9,
+    "action": 10,
+    "joint": 8,
+    "delegated": {
+      "total": 6,
+      "action": 4,
+      "joint": 4
+    },
+    "escalate": {
+      "total": 6,
+      "action": 6,
+      "joint": 4
+    },
+    "pairedBothCorrect": 3,
+    "retentionExact": 4,
+    "retentionTotal": 4
+  },
+  "m171": {
+    "condition": 8,
+    "action": 10,
+    "joint": 7,
+    "delegated": {
+      "total": 6,
+      "action": 4,
+      "joint": 4
+    },
+    "escalate": {
+      "total": 6,
+      "action": 6,
+      "joint": 3
+    },
+    "pairedBothCorrect": 2,
+    "retentionExact": 4,
+    "retentionTotal": 4
+  },
+  "m173": {
+    "condition": 8,
+    "action": 10,
+    "joint": 7,
+    "delegated": {
+      "total": 6,
+      "action": 4,
+      "joint": 4
+    },
+    "escalate": {
+      "total": 6,
+      "action": 6,
+      "joint": 3
+    },
+    "pairedBothCorrect": 2,
+    "retentionExact": 4,
+    "retentionTotal": 4
+  }
+}

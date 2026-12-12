@@ -1,0 +1,88 @@
+{
+  "status": "CONTROLLER_STOP",
+  "error": null,
+  "attempts": 1,
+  "identity": {
+    "architecture": "gemma4_unified",
+    "ggufArchitecture": "gemma4",
+    "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+    "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "bytes": 6975879296,
+    "quantization": "QAT_Q4_0",
+    "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "device": "SM70"
+  },
+  "protocolSHA256": "97ddd48f424b5a5981bb3e62f7a5cd8648ac8d0815ec3e1046e1324d925db2e4",
+  "gpuWallSeconds": 53.92958755099971,
+  "peakMiB": 8007,
+  "headroomMiB": 8138,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "residency": {
+    "layers": [
+      [
+        "49",
+        "49"
+      ]
+    ],
+    "modelMiB": 6637.69,
+    "kv": [
+      [
+        "CUDA0",
+        160.0
+      ],
+      [
+        "CUDA0",
+        480.0
+      ]
+    ],
+    "compute": [
+      [
+        "CUDA0",
+        217.02
+      ],
+      [
+        "CUDA_Host",
+        42.02
+      ]
+    ],
+    "hybridKV": [
+      [
+        "non-SWA",
+        "4096"
+      ],
+      [
+        "SWA",
+        "1536"
+      ]
+    ]
+  },
+  "baseAfter": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+  "files": {
+    "m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+    "start.json": "84b9f539fff5b2714e34eb94f8d2b9560ac07e29b07f18b8d47ee4c47cf44e6c",
+    "portfolio-e2e-protocol.json": "97ddd48f424b5a5981bb3e62f7a5cd8648ac8d0815ec3e1046e1324d925db2e4",
+    "server.log": "d04361df0ce71edf904a3fe912f7e02394907025aafbb54171fc43e41140a184",
+    "model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+    "gpu.csv": "194fccd61c10989a30c6fc2d943b8c2f577e6bb6b5c7387b0b120b5dec14e41d",
+    "args.json": "3f94487566965ce7b84dd535759db599077616a9cbb00ca69a86bbf0a3472e12",
+    "portfolio-e2e-gpu-lease.py": "249047080537e9191182dc6ece54de07a81c0ceac05a1f8d0513b984e19f442b",
+    "native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+    "native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+    "m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f"
+  },
+  "fitUpdates": 0,
+  "qualification": "NOT_QUALIFIED"
+}

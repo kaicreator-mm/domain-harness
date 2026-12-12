@@ -1,0 +1,36 @@
+{
+  "status": "FACTOR_TRAIN_CAPTURE_PASS",
+  "arm": "base",
+  "error": null,
+  "captureCalls": 216,
+  "gpuSeconds": 18.63145472400356,
+  "peakMiB": 2929,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "resident": true,
+  "successorAssets": {
+    "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "historicalLinkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "successorAuditSHA256": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+    "witnessReceiptSHA256": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da",
+    "successorProtocolSHA256": "06e27c6055144a0739583fbc55b1936e7f26ffb41517929a3f8d3e6f74cf289c"
+  },
+  "files": {
+    "native.log": "a3d036cf34c1419f7dcd7493305e205b784e785d284396e68327eb2223823f0d",
+    "features.bin": "9172023a2f2c43f63e0bc2cb54677569a106f8eeccffa3e9fde3ca9385bbf6f7",
+    "start.json": "7071c6611e7d72a3744d481f6e09c42308df6c11b067d907b8da7a832b64d6af",
+    "gpu.csv": "348ce9898c7913ff5bf59d4546dd6cc43a980154a5f3b5d69135449d92daab26",
+    "scores.tsv": "94f87535e736dc1c9f028960c7d7db661d74139617be6121f1ad203279336c87"
+  }
+}

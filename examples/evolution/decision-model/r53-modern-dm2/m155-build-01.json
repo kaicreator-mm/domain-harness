@@ -1,0 +1,16 @@
+{
+  "attempt": 1,
+  "sourceCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+  "status": "BUILD_PASS_STATIC_ONLY",
+  "arch": "70",
+  "toolchain": "read-only existing CUDA12.4 conda",
+  "exitCode": 0,
+  "artifacts": {
+    "configure.log": "1bea5d1aa0702746121d24deea8466efab9718590cbfb5b3519675ee6e32070a",
+    "build.log": "08503243a5c9c6f025d0eb4422c67733bdacb34d3323adf9f1003f649fc8128f",
+    "build-sm70/bin/llama-cli": "24e014d4aa96a70a198270505a93e7408ef86831e9ac8b14badce90e03f11cbb",
+    "build-sm70/bin/llama-server": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+  },
+  "gpuInference": "NOT_RUN"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "dh-r55-batch-root-manifest/v1",
+  "outputLabel": "DH_V01110_R5_5_GEMINI_BATCH_002_FIX_R2",
+  "batch": "BATCH-002-FIX-R2",
+  "rectificationOf": "BATCH-002-FIX",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "assignmentPackageSha256": "78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e",
+  "candidateStatus": "CANDIDATE_NOT_SEALED",
+  "qualificationStatus": "NOT_QUALIFIED",
+  "authority": "NONE",
+  "externalEffects": 0,
+  "newCases": 0,
+  "rectifiedCases": 500,
+  "sourceProvenance": {
+    "sourceBatch": "BATCH-002-FIX",
+    "sourceRootManifestSHA256": "b4eb1752c7e5e77ebd4dc1c676f289b0fc7f12a89b36b8a1037b40d6fb6ff6fd",
+    "sourceDomainManifestSHA256": "3213454a868c00d10a3515cc5330321d7105e24497bed7a3ce54d1d80bcd7774",
+    "sourceZipSHA256": "f23362b60999bdb7afe00448713da2c6fede13db68b711c915c0776cb9d20df2",
+    "sourceReferencesSHA256": "ab2a11f3a6f972f4ecb9c90381f32bf5d79a314f22d6c97dc187238b33dabc04",
+    "verifiedAgainstLocalSourceBytes": true
+  },
+  "changeLog": [
+    {
+      "file": "references.json",
+      "field": "effects",
+      "oldValue": "NONE",
+      "newValue": 0,
+      "casesUpdated": 500,
+      "oldSha256": "ab2a11f3a6f972f4ecb9c90381f32bf5d79a314f22d6c97dc187238b33dabc04",
+      "newSha256": "3503fb27453cc7a777e99b8797a16f32bbe59945ace606155d0c90d8e7b03db9",
+      "note": "Type rectification only (string 'NONE' -> JSON number 0). All other fields, case IDs, referenceStatus, authority, inputs.json, host-worlds, sidecars, and documentation preserved byte-identically."
+    }
+  ],
+  "summary": {
+    "path": "summary.json",
+    "bytes": 1797,
+    "sha256": "5337779df3ce73cad8476874c26ed52cdf0163396b9569a132023b74297cf072"
+  },
+  "domains": {
+    "catalog": {
+      "manifestPath": "catalog/manifest.json",
+      "manifestSha256": "18f3e9723f8141f8638ec96847772febb88aa26429ddcc961223916bf5c08015",
+      "manifestBytes": 4342,
+      "zipPath": "catalog/catalog.zip",
+      "zipSha256": "63e26e7c84696e6eabb04a2a99155653f1e2b2cd1081cb2b3739b9c250c83f6d",
+      "zipBytes": 127378,
+      "cases": 500,
+      "newCases": 0,
+      "rectifiedCases": 500
+    }
+  },
+  "extraReports": [],
+  "generatedAt": "2026-12-08T23:50:20Z"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "dh-r53-m164-residual-admission/v1",
+  "status": "RESIDUAL_ADMITTED_SCOPED_RESEARCH_ONLY",
+  "sourceHead": "be450c915094391c5f03f5cfdec3d5f3252e4e8b",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m164-scope.json": "bb3bd96cd910eb07ca904b8e37f2d600c40e8828",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-dev-inputs.json": "f7c8a77c7347c61f500001c8029401a039683a6c",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-dev-reference.json": "4953302a92c58fb38d6954ac68e0df9ff8148786",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-d0-run.mjs": "e50c61c302a43c9d93fab77601cf6d9e8dd62edc",
+    "examples/evolution/decision-model/r53-modern-dm2/m163_model_run.py": "76d0d120015570d43c57da95d27b6f78fa8fa6db"
+  },
+  "execution": {
+    "job": "job_01M98H57V800X4NPA8E5JRRJNJ",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m164-d0/v1",
+      "rows": 8,
+      "calls": 16,
+      "uniqueRunIds": 16,
+      "effects": 0,
+      "modelCalls": 0,
+      "node": "v22.12.0",
+      "inputSha256": "f500f17e07c832afb65c032c41e79829575507edd79e449585273b1b28116e2c",
+      "rowsSha256": "91c7160fc6a43fbe7bdf4dd57d1089f9c130d4bec0d07a08b9e8dd5860428d4a"
+    },
+    "sdkVerified": 99
+  },
+  "evaluation": {
+    "rows": 8,
+    "proposalFactsExact": 8,
+    "fullArtifactPass": 0,
+    "review": [
+      {
+        "id": "m164-loan-asset-accounting-low",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      },
+      {
+        "id": "m164-loan-asset-accounting-high",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      },
+      {
+        "id": "m164-inspection-sample-applicability-low",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      },
+      {
+        "id": "m164-inspection-sample-applicability-high",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      },
+      {
+        "id": "m164-privacy-purpose-reuse-low",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      },
+      {
+        "id": "m164-privacy-purpose-reuse-high",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      },
+      {
+        "id": "m164-catalog-record-publication-low",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      },
+      {
+        "id": "m164-catalog-record-publication-high",
+        "proposalAndFactsExact": true,
+        "fullArtifactPass": false,
+        "reason": "Generic D0 preserves source notes and preview eligibility, but does not explicitly correct the erroneous downstream claim, explain source applicability, or give the specific role action required by the frozen reference."
+      }
+    ],
+    "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE"
+  },
+  "budget": {
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxModelRows": 16,
+    "maxModelCalls": 16,
+    "maxNativeCalls": 32,
+    "downloadBytes": 0,
+    "trainingUpdates": 0
+  },
+  "limits": "Host-selected proposal, no original M04-L2 proposal witness; new scope only, prior budgets unchanged."
+}

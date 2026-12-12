@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "my:L-headroom-1-v1:PROPOSE",
+    "family": "L-headroom-1",
+    "sourceId": "L-headroom-1-v1:PROPOSE",
+    "sourceSha256": "00ec5efa0cc4f4f845b799f3b63814f5f3e05330f1a6484fd7eb85ed62c75120",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်တွေ ဝယ်ပြီးရင် ထုပ်ပိုးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-headroom-1-v1:ADVISE",
+    "family": "L-headroom-1",
+    "sourceId": "L-headroom-1-v1:ADVISE",
+    "sourceSha256": "2fe31de40a81f3b94b75814dfef0ff1a6c4eaf4c0c501842ae43c1ce5b6678d5",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်တွေ ဝယ်ပြီးရင် ထုပ်ပိုးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 530
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 1560 ဆင့်၊ ကျန်ငွေ 530 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-headroom-1-v2:PROPOSE",
+    "family": "L-headroom-1",
+    "sourceId": "L-headroom-1-v2:PROPOSE",
+    "sourceSha256": "7f90e726f538af2dd3d547f9704695ed6aadfd084df0dfd85418ecfabb1457f2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်တွေ ဝယ်ပြီးရင် ထုပ်ပိုးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-headroom-1-v2:ADVISE",
+    "family": "L-headroom-1",
+    "sourceId": "L-headroom-1-v2:ADVISE",
+    "sourceSha256": "01701cf55ec818e117c0342891c90fc6385f384e0eed194b984e638486877be2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်တွေ ဝယ်ပြီးရင် ထုပ်ပိုးစရိတ်အတွက် ငွေဘယ်လောက်ကျန်မလဲ။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1522,
+          "remainingCents": 568
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 1522 ဆင့်၊ ကျန်ငွေ 568 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-headroom-3-v1:PROPOSE",
+    "family": "L-headroom-3",
+    "sourceId": "L-headroom-3-v1:PROPOSE",
+    "sourceSha256": "86004f98b3e0684b335983fff6f7f946c6eb7e60b420b9b512fbd37945c8d25d",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ပို့ဆောင်ခအတွက် မသုံးရသေးတဲ့ငွေကို သီးသန့်ဖယ်ထားချင်တယ်။ ဘယ်လောက်ဖယ်ထားနိုင်မလဲ။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-headroom-3-v1:ADVISE",
+    "family": "L-headroom-3",
+    "sourceId": "L-headroom-3-v1:ADVISE",
+    "sourceSha256": "e548ab7c91daa65b387bbfad176bbe830e6154987f93210006741a3534791129",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ပို့ဆောင်ခအတွက် မသုံးရသေးတဲ့ငွေကို သီးသန့်ဖယ်ထားချင်တယ်။ ဘယ်လောက်ဖယ်ထားနိုင်မလဲ။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3416,
+          "remainingCents": 932
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3416 ဆင့်၊ ကျန်ငွေ 932 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-headroom-3-v2:PROPOSE",
+    "family": "L-headroom-3",
+    "sourceId": "L-headroom-3-v2:PROPOSE",
+    "sourceSha256": "f6ad88a6fd95d3b792001415f64a9a2564afab9baa456eb51f8d3904d23817ad",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ပို့ဆောင်ခအတွက် မသုံးရသေးတဲ့ငွေကို သီးသန့်ဖယ်ထားချင်တယ်။ ဘယ်လောက်ဖယ်ထားနိုင်မလဲ။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-headroom-3-v2:ADVISE",
+    "family": "L-headroom-3",
+    "sourceId": "L-headroom-3-v2:ADVISE",
+    "sourceSha256": "e28d16f169200c094976465ad3a169cc5fafeb90d23d90a23ff0dc7027497c5a",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ပို့ဆောင်ခအတွက် မသုံးရသေးတဲ့ငွေကို သီးသန့်ဖယ်ထားချင်တယ်။ ဘယ်လောက်ဖယ်ထားနိုင်မလဲ။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3284,
+          "remainingCents": 1064
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3284 ဆင့်၊ ကျန်ငွေ 1064 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-2-v1:PROPOSE",
+    "family": "L-delta-2",
+    "sourceId": "L-delta-2-v1:PROPOSE",
+    "sourceSha256": "138abddc312325a416e776556d485f414b46a02e6bb56b339d45eec48b2a40d5",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "မူလစာအုပ်အစုနဲ့ ပြင်ဆင်ထားတဲ့အစုကို နှိုင်းယှဉ်ပြီး ကုန်ကျစရိတ် ဘယ်လိုပြောင်းလဲသွားသလဲ ရှင်းပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-2-v1:ADVISE",
+    "family": "L-delta-2",
+    "sourceId": "L-delta-2-v1:ADVISE",
+    "sourceSha256": "b08a736bc47570d9ed52b715451046f52246602b07b9f668d68d90bc177c9fdb",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "မူလစာအုပ်အစုနဲ့ ပြင်ဆင်ထားတဲ့အစုကို နှိုင်းယှဉ်ပြီး ကုန်ကျစရိတ် ဘယ်လိုပြောင်းလဲသွားသလဲ ရှင်းပြပါ။",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3480,
+          "remainingCents": 931
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4350,
+          "remainingCents": 1291
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3480 ဆင့်၊ ကျန်ငွေ 931 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 4350 ဆင့်၊ ကျန်ငွေ 1291 ဆင့်။ A မှ B သို့ ပြောင်းလဲသော ကုန်ကျစရိတ်ကွာခြားချက် 870 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-2-v2:PROPOSE",
+    "family": "L-delta-2",
+    "sourceId": "L-delta-2-v2:PROPOSE",
+    "sourceSha256": "90dfeed220c0ea9bccc59b1edbcafbf809fa5888738c479447a693fc0c48a862",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "မူလစာအုပ်အစုနဲ့ ပြင်ဆင်ထားတဲ့အစုကို နှိုင်းယှဉ်ပြီး ကုန်ကျစရိတ် ဘယ်လိုပြောင်းလဲသွားသလဲ ရှင်းပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-2-v2:ADVISE",
+    "family": "L-delta-2",
+    "sourceId": "L-delta-2-v2:ADVISE",
+    "sourceSha256": "4474a5bf7470dd6139a9c3476719f0b0da467e2ab1471a0f83ca944f28aef72f",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "မူလစာအုပ်အစုနဲ့ ပြင်ဆင်ထားတဲ့အစုကို နှိုင်းယှဉ်ပြီး ကုန်ကျစရိတ် ဘယ်လိုပြောင်းလဲသွားသလဲ ရှင်းပြပါ။",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3376,
+          "remainingCents": 1035
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4220,
+          "remainingCents": 1421
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3376 ဆင့်၊ ကျန်ငွေ 1035 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 4220 ဆင့်၊ ကျန်ငွေ 1421 ဆင့်။ A မှ B သို့ ပြောင်းလဲသော ကုန်ကျစရိတ်ကွာခြားချက် 844 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-4-v1:PROPOSE",
+    "family": "L-delta-4",
+    "sourceId": "L-delta-4-v1:PROPOSE",
+    "sourceSha256": "bee10f10920ca3aed07d46f0925178087e3773112ecdd84668597e349abb6ade",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ပမာဏအများနဲ့ အနည်းကို နှိုင်းယှဉ်ရင် ဘယ်လောက်ပိုကုန်မလဲ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-4-v1:ADVISE",
+    "family": "L-delta-4",
+    "sourceId": "L-delta-4-v1:ADVISE",
+    "sourceSha256": "e69b4719350c62e8fd9032b30f9535dec199a21f86dfddefbc2496758608af07",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ပမာဏအများနဲ့ အနည်းကို နှိုင်းယှဉ်ရင် ဘယ်လောက်ပိုကုန်မလဲ။",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5664,
+          "remainingCents": 1333
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 8496,
+          "remainingCents": 2173
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5664 ဆင့်၊ ကျန်ငွေ 1333 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 8496 ဆင့်၊ ကျန်ငွေ 2173 ဆင့်။ A မှ B သို့ ပြောင်းလဲသော ကုန်ကျစရိတ်ကွာခြားချက် 2832 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-4-v2:PROPOSE",
+    "family": "L-delta-4",
+    "sourceId": "L-delta-4-v2:PROPOSE",
+    "sourceSha256": "21cf2f9ba936d7c7d5a78e12224a9c0b8c21f8a9ee0eb85a75307f4f63d7f881",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ပမာဏအများနဲ့ အနည်းကို နှိုင်းယှဉ်ရင် ဘယ်လောက်ပိုကုန်မလဲ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-delta-4-v2:ADVISE",
+    "family": "L-delta-4",
+    "sourceId": "L-delta-4-v2:ADVISE",
+    "sourceSha256": "cd121157dd1413e20e12f57e7854f06f712bbeba31b82fd1132d2c16e697ee1b",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ပမာဏအများနဲ့ အနည်းကို နှိုင်းယှဉ်ရင် ဘယ်လောက်ပိုကုန်မလဲ။",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5550,
+          "remainingCents": 1447
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 8325,
+          "remainingCents": 2344
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5550 ဆင့်၊ ကျန်ငွေ 1447 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 8325 ဆင့်၊ ကျန်ငွေ 2344 ဆင့်။ A မှ B သို့ ပြောင်းလဲသော ကုန်ကျစရိတ်ကွာခြားချက် 2775 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-1-v1:PROPOSE",
+    "family": "L-margin-1",
+    "sourceId": "L-margin-1-v1:PROPOSE",
+    "sourceSha256": "f8f201877ea88c088e211b93519d8e96ecbf5d5ae6c08111d0ccb03c166741b9",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဒီသီးခြားတောင်းဆိုချက်တွေထဲက ဘယ်တစ်ခုမှာ အသုံးမပြုရသေးတဲ့ ဘတ်ဂျက် ပိုကျန်မလဲ။ ကွာခြားချက်ကို ရှင်းပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-1-v1:ADVISE",
+    "family": "L-margin-1",
+    "sourceId": "L-margin-1-v1:ADVISE",
+    "sourceSha256": "d7ddb2e83869914c79fd61e7bd89b79dbc00507ee0a2741e75a923c9593dd169",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဒီသီးခြားတောင်းဆိုချက်တွေထဲက ဘယ်တစ်ခုမှာ အသုံးမပြုရသေးတဲ့ ဘတ်ဂျက် ပိုကျန်မလဲ။ ကွာခြားချက်ကို ရှင်းပြပါ။",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3544,
+          "remainingCents": 930
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4992,
+          "remainingCents": 1510
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3544 ဆင့်၊ ကျန်ငွေ 930 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 4992 ဆင့်၊ ကျန်ငွေ 1510 ဆင့်။ B တွင် ကျန်ငွေပိုများသည်။ ကွာခြားချက် 580 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-1-v2:PROPOSE",
+    "family": "L-margin-1",
+    "sourceId": "L-margin-1-v2:PROPOSE",
+    "sourceSha256": "350ba91cdfcdb8b5a695689af950eb5116dfd21e98563edb629ed6635f362cf5",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဒီသီးခြားတောင်းဆိုချက်တွေထဲက ဘယ်တစ်ခုမှာ အသုံးမပြုရသေးတဲ့ ဘတ်ဂျက် ပိုကျန်မလဲ။ ကွာခြားချက်ကို ရှင်းပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-1-v2:ADVISE",
+    "family": "L-margin-1",
+    "sourceId": "L-margin-1-v2:ADVISE",
+    "sourceSha256": "77d7b2a535565efe96bf9f16583fd43ac4e983265668004994f1a5e09ac1400e",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဒီသီးခြားတောင်းဆိုချက်တွေထဲက ဘယ်တစ်ခုမှာ အသုံးမပြုရသေးတဲ့ ဘတ်ဂျက် ပိုကျန်မလဲ။ ကွာခြားချက်ကို ရှင်းပြပါ။",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3468,
+          "remainingCents": 1006
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4782,
+          "remainingCents": 1720
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3468 ဆင့်၊ ကျန်ငွေ 1006 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 4782 ဆင့်၊ ကျန်ငွေ 1720 ဆင့်။ B တွင် ကျန်ငွေပိုများသည်။ ကွာခြားချက် 714 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-3-v1:PROPOSE",
+    "family": "L-margin-3",
+    "sourceId": "L-margin-3-v1:PROPOSE",
+    "sourceSha256": "6ee37e8ffd5079c42cd577a5e5a5da6d04061063f0c3aba983130aea54452fd6",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "စာအုပ်ဈေးသက်သာတာကိုပဲ မကြည့်ဘဲ ကျန်တဲ့ဘတ်ဂျက်ပေါ်မူတည်ပြီး ရွေးပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-3-v1:ADVISE",
+    "family": "L-margin-3",
+    "sourceId": "L-margin-3-v1:ADVISE",
+    "sourceSha256": "e78277127729ee3209aa10e4b46e95999f0eff929cab204e07aacb724455bb13",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "စာအုပ်ဈေးသက်သာတာကိုပဲ မကြည့်ဘဲ ကျန်တဲ့ဘတ်ဂျက်ပေါ်မူတည်ပြီး ရွေးပါ။",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5760,
+          "remainingCents": 1332
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6398,
+          "remainingCents": 1732
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5760 ဆင့်၊ ကျန်ငွေ 1332 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 6398 ဆင့်၊ ကျန်ငွေ 1732 ဆင့်။ B တွင် ကျန်ငွေပိုများသည်။ ကွာခြားချက် 400 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-3-v2:PROPOSE",
+    "family": "L-margin-3",
+    "sourceId": "L-margin-3-v2:PROPOSE",
+    "sourceSha256": "e96884feab40c64d0d949c3634a4fe2c1e25ebd058c7ccdcfdca68e80817e848",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "စာအုပ်ဈေးသက်သာတာကိုပဲ မကြည့်ဘဲ ကျန်တဲ့ဘတ်ဂျက်ပေါ်မူတည်ပြီး ရွေးပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-margin-3-v2:ADVISE",
+    "family": "L-margin-3",
+    "sourceId": "L-margin-3-v2:ADVISE",
+    "sourceSha256": "8272f763496ac8dfb8536c4201aa73b3aa097c4c0d13e41d2229c54e7ecb69fb",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "စာအုပ်ဈေးသက်သာတာကိုပဲ မကြည့်ဘဲ ကျန်တဲ့ဘတ်ဂျက်ပေါ်မူတည်ပြီး ရွေးပါ။",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5562,
+          "remainingCents": 1530
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6153,
+          "remainingCents": 1977
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5562 ဆင့်၊ ကျန်ငွေ 1530 ဆင့်။ B：အတည်ပြုထားသော ကုန်ကျစရိတ် 6153 ဆင့်၊ ကျန်ငွေ 1977 ဆင့်။ B တွင် ကျန်ငွေပိုများသည်။ ကွာခြားချက် 447 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-2-v1:PROPOSE",
+    "family": "L-one-rejected-2",
+    "sourceId": "L-one-rejected-2-v1:PROPOSE",
+    "sourceSha256": "483a7d15b138b5e471dfc83d104d6407bd587ebd62c1c6242474a1aeadd0c81a",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဘယ်ရွေးချယ်မှုကို ဘတ်ဂျက်အကြိုတွက်ချက်နိုင်ပြီး ဘယ်တစ်ခုကို ငြင်းပယ်ထားလဲ ရှင်းပြပါ။ ငြင်းပယ်ထားတဲ့ ဈေးနှုန်းကို မခန့်မှန်းပါနဲ့။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-2-v1:ADVISE",
+    "family": "L-one-rejected-2",
+    "sourceId": "L-one-rejected-2-v1:ADVISE",
+    "sourceSha256": "34c79cf780024bcdce8ad3ba1a86f51583b2203169a84796cb5606ce1a1ef9fe",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဘယ်ရွေးချယ်မှုကို ဘတ်ဂျက်အကြိုတွက်ချက်နိုင်ပြီး ဘယ်တစ်ခုကို ငြင်းပယ်ထားလဲ ရှင်းပြပါ။ ငြင်းပယ်ထားတဲ့ ဈေးနှုန်းကို မခန့်မှန်းပါနဲ့။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5856,
+          "remainingCents": 1331
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5856 ဆင့်၊ ကျန်ငွေ 1331 ဆင့်။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-2-v2:PROPOSE",
+    "family": "L-one-rejected-2",
+    "sourceId": "L-one-rejected-2-v2:PROPOSE",
+    "sourceSha256": "7c44ff237e95d704be7a5b1a3d1769d263ad2a31e915cf1c137be4263ce8099c",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဘယ်ရွေးချယ်မှုကို ဘတ်ဂျက်အကြိုတွက်ချက်နိုင်ပြီး ဘယ်တစ်ခုကို ငြင်းပယ်ထားလဲ ရှင်းပြပါ။ ငြင်းပယ်ထားတဲ့ ဈေးနှုန်းကို မခန့်မှန်းပါနဲ့။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-2-v2:ADVISE",
+    "family": "L-one-rejected-2",
+    "sourceId": "L-one-rejected-2-v2:ADVISE",
+    "sourceSha256": "45a83e8afbac55a50f201eeda797c383f020aefcec98debae16fd62ad2176d85",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဘယ်ရွေးချယ်မှုကို ဘတ်ဂျက်အကြိုတွက်ချက်နိုင်ပြီး ဘယ်တစ်ခုကို ငြင်းပယ်ထားလဲ ရှင်းပြပါ။ ငြင်းပယ်ထားတဲ့ ဈေးနှုန်းကို မခန့်မှန်းပါနဲ့။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5922,
+          "remainingCents": 1265
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5922 ဆင့်၊ ကျန်ငွေ 1265 ဆင့်။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-4-v1:PROPOSE",
+    "family": "L-one-rejected-4",
+    "sourceId": "L-one-rejected-4-v1:PROPOSE",
+    "sourceSha256": "63ef201c8dcfbf7611af6a6bb4cc8e869bf90e30894ca3031c26c8ebe2a03dcb",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုချက်မှတ်စုအတွက် ဘတ်ဂျက်အတွင်း အကြိုတွက်ချက်နိုင်တဲ့ တောင်းဆိုချက်နဲ့ သတ်မှတ်ချက်ကျော်လွန်တဲ့ တောင်းဆိုချက်ကို ခွဲပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-4-v1:ADVISE",
+    "family": "L-one-rejected-4",
+    "sourceId": "L-one-rejected-4-v1:ADVISE",
+    "sourceSha256": "c5b315067b1bfd11b0c6e96b77adc24e093317063a5caec4a6e1cbcd6d7e8682",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုချက်မှတ်စုအတွက် ဘတ်ဂျက်အတွင်း အကြိုတွက်ချက်နိုင်တဲ့ တောင်းဆိုချက်နဲ့ သတ်မှတ်ချက်ကျော်လွန်တဲ့ တောင်းဆိုချက်ကို ခွဲပြပါ။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3150,
+          "remainingCents": 733
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3150 ဆင့်၊ ကျန်ငွေ 733 ဆင့်။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-4-v2:PROPOSE",
+    "family": "L-one-rejected-4",
+    "sourceId": "L-one-rejected-4-v2:PROPOSE",
+    "sourceSha256": "cd9dd311ca2f4722525d9fd7e535c1d39a335e1f6396e3f564c3f7460fe86f9f",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုချက်မှတ်စုအတွက် ဘတ်ဂျက်အတွင်း အကြိုတွက်ချက်နိုင်တဲ့ တောင်းဆိုချက်နဲ့ သတ်မှတ်ချက်ကျော်လွန်တဲ့ တောင်းဆိုချက်ကို ခွဲပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-one-rejected-4-v2:ADVISE",
+    "family": "L-one-rejected-4",
+    "sourceId": "L-one-rejected-4-v2:ADVISE",
+    "sourceSha256": "9c4af87cca19673547077a125c9086c5e0fe4ad3e054568212482618d177e4e9",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုချက်မှတ်စုအတွက် ဘတ်ဂျက်အတွင်း အကြိုတွက်ချက်နိုင်တဲ့ တောင်းဆိုချက်နဲ့ သတ်မှတ်ချက်ကျော်လွန်တဲ့ တောင်းဆိုချက်ကို ခွဲပြပါ။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3183,
+          "remainingCents": 700
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3183 ဆင့်၊ ကျန်ငွေ 700 ဆင့်။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-1-v1:PROPOSE",
+    "family": "L-both-rejected-1",
+    "sourceId": "L-both-rejected-1-v1:PROPOSE",
+    "sourceSha256": "7f5a002854629dc4ad67de381648f58a10e2d58808aa20ec539deac1845f65f5",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ရွေးချယ်မှုနှစ်ခုထဲက တစ်ခုခုက သက်ဆိုင်ရာဘတ်ဂျက်အတွင်း ဝင်ပါသလား။ မဝင်ရင် နောက်ထပ် ဘာလုပ်သင့်လဲ ရှင်းပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-1-v1:ADVISE",
+    "family": "L-both-rejected-1",
+    "sourceId": "L-both-rejected-1-v1:ADVISE",
+    "sourceSha256": "0506eddc68a2307b9bee5d3f3d46a7b132e155a2f4ac42b780fa6a0bbc58f64e",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ရွေးချယ်မှုနှစ်ခုထဲက တစ်ခုခုက သက်ဆိုင်ရာဘတ်ဂျက်အတွင်း ဝင်ပါသလား။ မဝင်ရင် နောက်ထပ် ဘာလုပ်သင့်လဲ ရှင်းပြပါ။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ ပမာဏ သို့မဟုတ် ဘတ်ဂျက်ကို ပြန်လည်အတည်ပြုပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-1-v2:PROPOSE",
+    "family": "L-both-rejected-1",
+    "sourceId": "L-both-rejected-1-v2:PROPOSE",
+    "sourceSha256": "576256916254b20f4686fd036943275919c8caa39b8b8ad1943675254828bd6a",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ရွေးချယ်မှုနှစ်ခုထဲက တစ်ခုခုက သက်ဆိုင်ရာဘတ်ဂျက်အတွင်း ဝင်ပါသလား။ မဝင်ရင် နောက်ထပ် ဘာလုပ်သင့်လဲ ရှင်းပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-1-v2:ADVISE",
+    "family": "L-both-rejected-1",
+    "sourceId": "L-both-rejected-1-v2:ADVISE",
+    "sourceSha256": "21d6b918033e07f79114366ddeb5ee9a88696cb3546387a8c249f992ba36e9c8",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ ရွေးချယ်မှုနှစ်ခုထဲက တစ်ခုခုက သက်ဆိုင်ရာဘတ်ဂျက်အတွင်း ဝင်ပါသလား။ မဝင်ရင် နောက်ထပ် ဘာလုပ်သင့်လဲ ရှင်းပြပါ။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ ပမာဏ သို့မဟုတ် ဘတ်ဂျက်ကို ပြန်လည်အတည်ပြုပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-3-v1:PROPOSE",
+    "family": "L-both-rejected-3",
+    "sourceId": "L-both-rejected-3-v1:PROPOSE",
+    "sourceSha256": "1ad3bdd3633a30536bc95b01c705e6a8cf6d2d699c1524f18086486a37a1e5ea",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "နှစ်ခုစလုံးရဲ့ ဘတ်ဂျက်အရ လုပ်ဆောင်နိုင်မှုအကြောင်း ဆုံးဖြတ်ချက်မှတ်စုတိုတစ်ခု ပြင်ဆင်ပါ။ ငြင်းပယ်ထားတဲ့ တောင်းဆိုချက်အတွက် ငွေပမာဏ မခန့်မှန်းပါနဲ့။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-3-v1:ADVISE",
+    "family": "L-both-rejected-3",
+    "sourceId": "L-both-rejected-3-v1:ADVISE",
+    "sourceSha256": "5d827a5ddaf2faee2ec3660bca248083a7fddc0d68570e000aa88b7e854c9151",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "နှစ်ခုစလုံးရဲ့ ဘတ်ဂျက်အရ လုပ်ဆောင်နိုင်မှုအကြောင်း ဆုံးဖြတ်ချက်မှတ်စုတိုတစ်ခု ပြင်ဆင်ပါ။ ငြင်းပယ်ထားတဲ့ တောင်းဆိုချက်အတွက် ငွေပမာဏ မခန့်မှန်းပါနဲ့။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ ပမာဏ သို့မဟုတ် ဘတ်ဂျက်ကို ပြန်လည်အတည်ပြုပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-3-v2:PROPOSE",
+    "family": "L-both-rejected-3",
+    "sourceId": "L-both-rejected-3-v2:PROPOSE",
+    "sourceSha256": "7a84d7a0b88aa4ff1b1a68dfce2c3685bea20d03fd9d0e8da232892c5042adcd",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "နှစ်ခုစလုံးရဲ့ ဘတ်ဂျက်အရ လုပ်ဆောင်နိုင်မှုအကြောင်း ဆုံးဖြတ်ချက်မှတ်စုတိုတစ်ခု ပြင်ဆင်ပါ။ ငြင်းပယ်ထားတဲ့ တောင်းဆိုချက်အတွက် ငွေပမာဏ မခန့်မှန်းပါနဲ့။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-both-rejected-3-v2:ADVISE",
+    "family": "L-both-rejected-3",
+    "sourceId": "L-both-rejected-3-v2:ADVISE",
+    "sourceSha256": "9cb1f2a89ff8d7e893957c21dc77199e28aefc3039973f2cb804567ec403ecc0",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "နှစ်ခုစလုံးရဲ့ ဘတ်ဂျက်အရ လုပ်ဆောင်နိုင်မှုအကြောင်း ဆုံးဖြတ်ချက်မှတ်စုတိုတစ်ခု ပြင်ဆင်ပါ။ ငြင်းပယ်ထားတဲ့ တောင်းဆိုချက်အတွက် ငွေပမာဏ မခန့်မှန်းပါနဲ့။",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ B：ဘတ်ဂျက်ကျော်လွန်သဖြင့် ငြင်းပယ်ထားသည်။ အတည်ပြုထားသော ငွေပမာဏ မရှိပါ။ ပမာဏ သို့မဟုတ် ဘတ်ဂျက်ကို ပြန်လည်အတည်ပြုပါ။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-2-v1:PROPOSE",
+    "family": "L-exact-limit-2",
+    "sourceId": "L-exact-limit-2-v1:PROPOSE",
+    "sourceSha256": "76d2aae3187832c2e0b7ca698b3ca6ee15ce08065916739c29bcbe4833160e0a",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်အစုအတွက် ဘတ်ဂျက်အကုန်သုံးရမလား၊ ငွေကျန်မလား။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-2-v1:ADVISE",
+    "family": "L-exact-limit-2",
+    "sourceId": "L-exact-limit-2-v1:ADVISE",
+    "sourceSha256": "bbef9ff3cc2b7b6ad898cd8a9f524a9585cd91101d2ff604e2c87004eb8eec18",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်အစုအတွက် ဘတ်ဂျက်အကုန်သုံးရမလား၊ ငွေကျန်မလား။",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3246,
+          "remainingCents": 0
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3246 ဆင့်၊ ကျန်ငွေ 0 ဆင့်။ ဘတ်ဂျက် အတိအကျကုန်သည်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-2-v2:PROPOSE",
+    "family": "L-exact-limit-2",
+    "sourceId": "L-exact-limit-2-v2:PROPOSE",
+    "sourceSha256": "1eec275c08b70fea8b0196829d95ed6635febd0e10a3c8e5b6f7c42adcb7d412",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်အစုအတွက် ဘတ်ဂျက်အကုန်သုံးရမလား၊ ငွေကျန်မလား။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-2-v2:ADVISE",
+    "family": "L-exact-limit-2",
+    "sourceId": "L-exact-limit-2-v2:ADVISE",
+    "sourceSha256": "4e002234752bbba08a857c3e1c3f23b48f0c1cafa07e2ad9c90547519cd3c8e4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "အတည်ပြုထားတဲ့ စာအုပ်အစုအတွက် ဘတ်ဂျက်အကုန်သုံးရမလား၊ ငွေကျန်မလား။",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3168,
+          "remainingCents": 78
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3168 ဆင့်၊ ကျန်ငွေ 78 ဆင့်။ ဘတ်ဂျက်ကျန်သေးသည်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-4-v1:PROPOSE",
+    "family": "L-exact-limit-4",
+    "sourceId": "L-exact-limit-4-v1:PROPOSE",
+    "sourceSha256": "1c4a11a0bcca1ddbdb776455618272e34578b89f6c2e54c16c67f04f3f65cd66",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဘဏ္ဍာရေးမှတ်စုမှာ ဘတ်ဂျက်အတိအကျကုန်တာနဲ့ ငွေကျန်တာကို ခွဲခြားဖော်ပြပါ။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-4-v1:ADVISE",
+    "family": "L-exact-limit-4",
+    "sourceId": "L-exact-limit-4-v1:ADVISE",
+    "sourceSha256": "9aeba88499d6b8efa61583c4bf47800ec5ba84995c627f0afb613d370fb0210c",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဘဏ္ဍာရေးမှတ်စုမှာ ဘတ်ဂျက်အတိအကျကုန်တာနဲ့ ငွေကျန်တာကို ခွဲခြားဖော်ပြပါ။",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5780,
+          "remainingCents": 0
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5780 ဆင့်၊ ကျန်ငွေ 0 ဆင့်။ ဘတ်ဂျက် အတိအကျကုန်သည်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-4-v2:PROPOSE",
+    "family": "L-exact-limit-4",
+    "sourceId": "L-exact-limit-4-v2:PROPOSE",
+    "sourceSha256": "4a7d4e8c366a287ec8153e184f4a71bf1b8db8a868ce2697e3881ef3348bc081",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဘဏ္ဍာရေးမှတ်စုမှာ ဘတ်ဂျက်အတိအကျကုန်တာနဲ့ ငွေကျန်တာကို ခွဲခြားဖော်ပြပါ။",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-exact-limit-4-v2:ADVISE",
+    "family": "L-exact-limit-4",
+    "sourceId": "L-exact-limit-4-v2:ADVISE",
+    "sourceSha256": "a3b81520667d15cf598e10ffd515a4991e86b9a8179b59753717b841a919cbf1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဘဏ္ဍာရေးမှတ်စုမှာ ဘတ်ဂျက်အတိအကျကုန်တာနဲ့ ငွေကျန်တာကို ခွဲခြားဖော်ပြပါ။",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5685,
+          "remainingCents": 95
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5685 ဆင့်၊ ကျန်ငွေ 95 ဆင့်။ ဘတ်ဂျက်ကျန်သေးသည်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-1-v1:PROPOSE",
+    "family": "L-focus-one-1",
+    "sourceId": "L-focus-one-1-v1:PROPOSE",
+    "sourceSha256": "cf8c827b6f3bced80605cc707f1527dc4c0bb39407c082633ffe5d3c9587bff5",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဒုတိယရွေးချယ်မှုကို အခု မကြည့်ပါနဲ့။ အတည်ပြုထားတဲ့ A အတွက် ကျန်တဲ့ဘတ်ဂျက်ကိုသာ ပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-1-v1:ADVISE",
+    "family": "L-focus-one-1",
+    "sourceId": "L-focus-one-1-v1:ADVISE",
+    "sourceSha256": "f261cdc68c8307d111f3ff864fe2a6dc5831c89ebe36189705552f8cdc84939b",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဒုတိယရွေးချယ်မှုကို အခု မကြည့်ပါနဲ့။ အတည်ပြုထားတဲ့ A အတွက် ကျန်တဲ့ဘတ်ဂျက်ကိုသာ ပြပါ။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3294,
+          "remainingCents": 730
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3294 ဆင့်၊ ကျန်ငွေ 730 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-1-v2:PROPOSE",
+    "family": "L-focus-one-1",
+    "sourceId": "L-focus-one-1-v2:PROPOSE",
+    "sourceSha256": "d274cb9277938337df60bd44176559c0e8b427faa19a1db20d4097bfb5a7f2b8",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဒုတိယရွေးချယ်မှုကို အခု မကြည့်ပါနဲ့။ အတည်ပြုထားတဲ့ A အတွက် ကျန်တဲ့ဘတ်ဂျက်ကိုသာ ပြပါ။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-1-v2:ADVISE",
+    "family": "L-focus-one-1",
+    "sourceId": "L-focus-one-1-v2:ADVISE",
+    "sourceSha256": "7be325f514769f21f34ae2967d8f4dfbdc89b32b6c226aec78c798507c32b684",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "ဒုတိယရွေးချယ်မှုကို အခု မကြည့်ပါနဲ့။ အတည်ပြုထားတဲ့ A အတွက် ကျန်တဲ့ဘတ်ဂျက်ကိုသာ ပြပါ။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3237,
+          "remainingCents": 787
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 3237 ဆင့်၊ ကျန်ငွေ 787 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-3-v1:PROPOSE",
+    "family": "L-focus-one-3",
+    "sourceId": "L-focus-one-3-v1:PROPOSE",
+    "sourceSha256": "6db2f9239c9cf143e6e351577d4e67f6d812f272c8021049ffb803c822b4e2d6",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "A ရွေးချယ်မှုအကြောင်း ဆွေးနွေးနေတာပါ။ ဘတ်ဂျက်ဘယ်လောက်ကျန်လဲပဲ သိချင်ပါတယ်၊ နှိုင်းယှဉ်စရာမလိုပါဘူး။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-3-v1:ADVISE",
+    "family": "L-focus-one-3",
+    "sourceId": "L-focus-one-3-v1:ADVISE",
+    "sourceSha256": "5b922bf71491d66bf99cf4c548ca4370be66b01e6bea1cee49f66ab36c6fd700",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "A ရွေးချယ်မှုအကြောင်း ဆွေးနွေးနေတာပါ။ ဘတ်ဂျက်ဘယ်လောက်ကျန်လဲပဲ သိချင်ပါတယ်၊ နှိုင်းယှဉ်စရာမလိုပါဘူး။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5860,
+          "remainingCents": 1132
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5860 ဆင့်၊ ကျန်ငွေ 1132 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-3-v2:PROPOSE",
+    "family": "L-focus-one-3",
+    "sourceId": "L-focus-one-3-v2:PROPOSE",
+    "sourceSha256": "9620c9cb9c2112373d3ef4ed020b4f56a1edf74ba0a671fec8b0ced7a12ee2ae",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "A ရွေးချယ်မှုအကြောင်း ဆွေးနွေးနေတာပါ။ ဘတ်ဂျက်ဘယ်လောက်ကျန်လဲပဲ သိချင်ပါတယ်၊ နှိုင်းယှဉ်စရာမလိုပါဘူး။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-focus-one-3-v2:ADVISE",
+    "family": "L-focus-one-3",
+    "sourceId": "L-focus-one-3-v2:ADVISE",
+    "sourceSha256": "27be97c8dbe04c367f2decddf3c2ee00b88c487dda88d92345cd10917730baa7",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "my",
+      "question": "A ရွေးချယ်မှုအကြောင်း ဆွေးနွေးနေတာပါ။ ဘတ်ဂျက်ဘယ်လောက်ကျန်လဲပဲ သိချင်ပါတယ်၊ နှိုင်းယှဉ်စရာမလိုပါဘူး။",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5695,
+          "remainingCents": 1297
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：အတည်ပြုထားသော ကုန်ကျစရိတ် 5695 ဆင့်၊ ကျန်ငွေ 1297 ဆင့်။"
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-clarify-2-v1:PROPOSE",
+    "family": "L-clarify-2",
+    "sourceId": "L-clarify-2-v1:PROPOSE",
+    "sourceSha256": "6d2cc266fd983948a67c052d5bfbbb20b66907167afde03c6b568a1b1c233256",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဘယ်ရွေးချယ်မှုက အကောင်းဆုံးလဲ။ ကုန်ကျစရိတ်ကို ဦးစားပေးမလား၊ ကျန်တဲ့ဘတ်ဂျက်ကို ဦးစားပေးမလား မဆုံးဖြတ်ရသေးပါဘူး။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-clarify-2-v2:PROPOSE",
+    "family": "L-clarify-2",
+    "sourceId": "L-clarify-2-v2:PROPOSE",
+    "sourceSha256": "044428e722f42e1c48ccde30a580fe4f388bcdfdf50e4afc05106cc713db0b76",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ဘယ်ရွေးချယ်မှုက အကောင်းဆုံးလဲ။ ကုန်ကျစရိတ်ကို ဦးစားပေးမလား၊ ကျန်တဲ့ဘတ်ဂျက်ကို ဦးစားပေးမလား မဆုံးဖြတ်ရသေးပါဘူး။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-clarify-4-v1:PROPOSE",
+    "family": "L-clarify-4",
+    "sourceId": "L-clarify-4-v1:PROPOSE",
+    "sourceSha256": "4ecdc807bea4dbd5cc63dd5b52c25600b951a378556fd1109c2205289dcba394",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ရွေးချယ်မှုတွေကို အကြံပေးပါ။ ဘာကို ဦးစားပေးရမလဲ မသတ်မှတ်ရသေးပါဘူး။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  },
+  {
+    "id": "my:L-clarify-4-v2:PROPOSE",
+    "family": "L-clarify-4",
+    "sourceId": "L-clarify-4-v2:PROPOSE",
+    "sourceSha256": "2bf41f698abfad3df219beb1f41e3f7a6cc7200ea9fdfa9bc4ddde7e7b295b49",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "my",
+      "question": "ရွေးချယ်မှုတွေကို အကြံပေးပါ။ ဘာကို ဦးစားပေးရမလဲ မသတ်မှတ်ရသေးပါဘူး။",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "status": "DRAFT_NATIVE_REVIEW_REQUIRED"
+  }
+]

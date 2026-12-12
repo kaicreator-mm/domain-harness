@@ -1,0 +1,18 @@
+{
+  "status": "CPU_CAPTURE_COMPLETE",
+  "rows": 72,
+  "modelAfter": "937255a2d9c452e6afcf5865016dd704a1036ae42ec0669b24bf3df98f28bd95",
+  "protocolSHA256": "735b9a22fd7adea590d0e0c74e143ff7b143a61d5cc2561e773a31f24d2bc588",
+  "gpuVisible": "",
+  "files": {
+    "scorer": "c62cc1c47468446803c3d6f9f309f9480a179268bc2a968fb385b624ae134356",
+    "render/manifest.txt": "e37098ce16c66df94cc4fe1bc8349729cd3239dd1be3e1f097c41f8b1e4a025b",
+    "render/render-meta.json": "4eeef77a55d7dacdacc9f03cbad4ae977c5e1af1eb059bbaaef1e00b15f94b00",
+    "features.bin": "25f57b6527c578cf95d82f5f1bc9ac4c1a1ca90e95fd7449cfb2968de47e0f5e",
+    "rows.tsv": "8be728b4e3bb4b85fa42d1cd212c283f1e04923408a552086feab51de122e288",
+    "native.log": "1eaf1bacf821a2bc43c6cbb496339efd51dab77555a087ad4c176a1319e11dc0",
+    "time.txt": "1b1caa4960bb7fd13bcf81eff4092ce51fe2c9f5286e904a9c46265ed8b56411",
+    "gpu-before.txt": "e8b1869e43976fa0fb687b5a9db3f4239ac3259dfc72bc5b7034c260ce6aa10d",
+    "gpu-after.txt": "0ee8630642d5d19da791a6ffcd51e2daae95cc647263e09381fbc6ea648d24c4"
+  }
+}

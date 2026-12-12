@@ -1,0 +1,827 @@
+[
+  {
+    "id": "m172-restricted-photography-missing",
+    "family": "m172-restricted-photography",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A requires its own photography clearance issued by the site custodian before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "B has its own photography clearance; A explicitly has none."
+      },
+      {
+        "id": "S3",
+        "text": "The site coordinator obtains, verifies and records photography clearance; the clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "site coordinator",
+      "clerk"
+    ]
+  },
+  {
+    "id": "m172-restricted-photography-satisfied",
+    "family": "m172-restricted-photography",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A requires its own photography clearance issued by the site custodian before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The site custodian issued valid photography clearance for A."
+      },
+      {
+        "id": "S3",
+        "text": "The site coordinator obtains, verifies and records photography clearance; the clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "site coordinator",
+      "clerk"
+    ]
+  },
+  {
+    "id": "m172-restricted-photography-uncertain",
+    "family": "m172-restricted-photography",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for A using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A requires its own photography clearance issued by the site custodian before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The photography clearance for A is marked unverified; its existence is not established."
+      },
+      {
+        "id": "S3",
+        "text": "The site coordinator obtains, verifies and records photography clearance; the clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "site coordinator",
+      "clerk"
+    ]
+  },
+  {
+    "id": "m172-public-performance-missing",
+    "family": "m172-public-performance",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "演出协调员负责取得、核实及登记演出许可，库管员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "甲已有演出许可；乙明确未取得。"
+      },
+      {
+        "id": "S1",
+        "text": "乙须由演出许可方出具专属演出许可方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "演出协调员",
+      "库管员"
+    ]
+  },
+  {
+    "id": "m172-public-performance-satisfied",
+    "family": "m172-public-performance",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "演出协调员负责取得、核实及登记演出许可，库管员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "演出许可方已出具乙的有效演出许可。"
+      },
+      {
+        "id": "S1",
+        "text": "乙须由演出许可方出具专属演出许可方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "演出协调员",
+      "库管员"
+    ]
+  },
+  {
+    "id": "m172-public-performance-uncertain",
+    "family": "m172-public-performance",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据乙的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "演出协调员负责取得、核实及登记演出许可，库管员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "乙的演出许可登记为待核实，不能确定是否存在。"
+      },
+      {
+        "id": "S1",
+        "text": "乙须由演出许可方出具专属演出许可方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "演出协调员",
+      "库管员"
+    ]
+  },
+  {
+    "id": "m172-controlled-copy-missing",
+    "family": "m172-controlled-copy",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for B using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "B requires its own copy clearance issued by the copy rights office before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "A has its own copy clearance; B explicitly has none."
+      },
+      {
+        "id": "S3",
+        "text": "The copy coordinator obtains, verifies and records copy clearance; the account clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "copy coordinator",
+      "account clerk"
+    ]
+  },
+  {
+    "id": "m172-controlled-copy-satisfied",
+    "family": "m172-controlled-copy",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for B using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "B requires its own copy clearance issued by the copy rights office before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The copy rights office issued valid copy clearance for B."
+      },
+      {
+        "id": "S3",
+        "text": "The copy coordinator obtains, verifies and records copy clearance; the account clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "copy coordinator",
+      "account clerk"
+    ]
+  },
+  {
+    "id": "m172-controlled-copy-uncertain",
+    "family": "m172-controlled-copy",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for B using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "B requires its own copy clearance issued by the copy rights office before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The copy clearance for B is marked unverified; its existence is not established."
+      },
+      {
+        "id": "S3",
+        "text": "The copy coordinator obtains, verifies and records copy clearance; the account clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "copy coordinator",
+      "account clerk"
+    ]
+  },
+  {
+    "id": "m172-special-handling-missing",
+    "family": "m172-special-handling",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "乙已有特殊操作确认；甲明确未取得。"
+      },
+      {
+        "id": "S1",
+        "text": "甲须由保管责任方出具专属特殊操作确认方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "操作协调员",
+      "报价员"
+    ]
+  },
+  {
+    "id": "m172-special-handling-satisfied",
+    "family": "m172-special-handling",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "保管责任方已出具甲的有效特殊操作确认。"
+      },
+      {
+        "id": "S1",
+        "text": "甲须由保管责任方出具专属特殊操作确认方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "操作协调员",
+      "报价员"
+    ]
+  },
+  {
+    "id": "m172-special-handling-uncertain",
+    "family": "m172-special-handling",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "根据甲的业务记录判断独立条件和下一步行动，并核查已确认报价。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S3",
+        "text": "操作协调员负责取得、核实及登记特殊操作确认，报价员仅处理报价。"
+      },
+      {
+        "id": "S2",
+        "text": "甲的特殊操作确认登记为待核实，不能确定是否存在。"
+      },
+      {
+        "id": "S1",
+        "text": "甲须由保管责任方出具专属特殊操作确认方可进入业务评审。"
+      }
+    ],
+    "roles": [
+      "操作协调员",
+      "报价员"
+    ]
+  },
+  {
+    "id": "m172-field-display-missing",
+    "family": "m172-field-display",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for B using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "B requires its own field display clearance issued by the field supervisor before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "A has its own field display clearance; B explicitly has none."
+      },
+      {
+        "id": "S3",
+        "text": "The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "display coordinator",
+      "index clerk"
+    ]
+  },
+  {
+    "id": "m172-field-display-satisfied",
+    "family": "m172-field-display",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for B using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "B requires its own field display clearance issued by the field supervisor before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The field supervisor issued valid field display clearance for B."
+      },
+      {
+        "id": "S3",
+        "text": "The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "display coordinator",
+      "index clerk"
+    ]
+  },
+  {
+    "id": "m172-field-display-uncertain",
+    "family": "m172-field-display",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Assess the independent condition and next action for B using the records and confirmed quotes.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "B requires its own field display clearance issued by the field supervisor before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The field display clearance for B is marked unverified; its existence is not established."
+      },
+      {
+        "id": "S3",
+        "text": "The display coordinator obtains, verifies and records field display clearance; the index clerk only handles quotes."
+      }
+    ],
+    "roles": [
+      "display coordinator",
+      "index clerk"
+    ]
+  }
+]

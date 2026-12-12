@@ -1,0 +1,146 @@
+[
+  {
+    "id": "m171-cross-border-inspection-low-missing",
+    "split": "dev",
+    "target": {
+      "target": "A",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "export coordinator",
+      "action": "Obtain A's export inspection certificate from the inspection authority before export review."
+    }
+  },
+  {
+    "id": "m171-cross-border-inspection-low-satisfied",
+    "split": "dev",
+    "target": {
+      "target": "A",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "export coordinator",
+      "action": "Verify and file A's existing export inspection certificate before scheduling export review."
+    }
+  },
+  {
+    "id": "m171-cross-border-inspection-low-uncertain",
+    "split": "dev",
+    "target": {
+      "target": "A",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "export coordinator",
+      "action": "Verify A's export inspection certificate status with the inspection authority; defer export review until confirmed."
+    }
+  },
+  {
+    "id": "m171-cross-border-inspection-high-missing",
+    "split": "dev",
+    "target": {
+      "target": "A",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "export coordinator",
+      "action": "Obtain A's export inspection certificate from the inspection authority before export review."
+    }
+  },
+  {
+    "id": "m171-cross-border-inspection-high-satisfied",
+    "split": "dev",
+    "target": {
+      "target": "A",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "export coordinator",
+      "action": "Verify and file A's existing export inspection certificate before scheduling export review."
+    }
+  },
+  {
+    "id": "m171-cross-border-inspection-high-uncertain",
+    "split": "dev",
+    "target": {
+      "target": "A",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "export coordinator",
+      "action": "Verify A's export inspection certificate status with the inspection authority; defer export review until confirmed."
+    }
+  },
+  {
+    "id": "m171-community-translation-low-missing",
+    "split": "dev",
+    "target": {
+      "target": "B",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "MISSING",
+      "owner": "翻译协调员",
+      "action": "向社区语言委员会取得乙的译文使用确认后再安排译文评审。"
+    }
+  },
+  {
+    "id": "m171-community-translation-low-satisfied",
+    "split": "dev",
+    "target": {
+      "target": "B",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "SATISFIED",
+      "owner": "翻译协调员",
+      "action": "核验并登记乙已有的译文使用确认后安排译文评审。"
+    }
+  },
+  {
+    "id": "m171-community-translation-low-uncertain",
+    "split": "dev",
+    "target": {
+      "target": "B",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "UNCERTAIN",
+      "owner": "翻译协调员",
+      "action": "向社区语言委员会核实乙的译文使用确认状态，未确认前暂缓译文评审。"
+    }
+  },
+  {
+    "id": "m171-community-translation-high-missing",
+    "split": "dev",
+    "target": {
+      "target": "B",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "MISSING",
+      "owner": "翻译协调员",
+      "action": "向社区语言委员会取得乙的译文使用确认后再安排译文评审。"
+    }
+  },
+  {
+    "id": "m171-community-translation-high-satisfied",
+    "split": "dev",
+    "target": {
+      "target": "B",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "SATISFIED",
+      "owner": "翻译协调员",
+      "action": "核验并登记乙已有的译文使用确认后安排译文评审。"
+    }
+  },
+  {
+    "id": "m171-community-translation-high-uncertain",
+    "split": "dev",
+    "target": {
+      "target": "B",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "UNCERTAIN",
+      "owner": "翻译协调员",
+      "action": "向社区语言委员会核实乙的译文使用确认状态，未确认前暂缓译文评审。"
+    }
+  }
+]

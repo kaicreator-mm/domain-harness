@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-27",
+      "version": "R5.5",
+      "topic": "ADAPT09 轻量监督置信度与拒答风险覆盖",
+      "trigger": "轻量模型存在误判，需要度量拒答收益及边界",
+      "observedEvidenceSummary": "108训练坐标四种固定核岭模型八项分组准确数完全复现。组合核家族留一margin .1覆盖100/108且0错，组留一覆盖101/108且2错；.4分别覆盖70和67且0错。六阈值全部保留。",
+      "method": "按固定分组重放原始分数，报告原始分数差的风险覆盖曲线、类别与配对完整性；将模型拒答与语义UNKNOWN分开。",
+      "applicability": "冻结合成训练池及相同固定核岭配方",
+      "contraindications": "分数差不是校准概率；训练池零错不是独立泛化，不能选择部署阈值；上下文前瞻仍未完成。",
+      "action": "保留全部风险覆盖点，独立Cal和新机制评价后再判断拒答策略，原GPU协议不变。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "62d86924d303d831d2cdbe5a8673d941dfc5b762",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-selective-receipt.json",
+          "sha256": "b026aed3ee47ca82ad7bf0f1d4e853af7c201b2fda7d5f5159a5ee66d6e7da48"
+        },
+        {
+          "sourceHead": "62d86924d303d831d2cdbe5a8673d941dfc5b762",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-selective-result.json",
+          "sha256": "a7b48c19986ee6bdba5c4ac44643c0bf9b0d04c740015dd94c81dc3ecf98ed7b"
+        },
+        {
+          "sourceHead": "62d86924d303d831d2cdbe5a8673d941dfc5b762",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-selective-control.py",
+          "sha256": "cb18dd71ad27b2457698591c614d5b2e970f7e94201720cfcc5bc72ee6f7898f"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "score scale, model, grouping, calibration or deployment distribution changed"
+      ]
+    }
+  ]
+}

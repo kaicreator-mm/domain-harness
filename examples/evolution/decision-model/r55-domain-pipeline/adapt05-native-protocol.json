@@ -1,0 +1,48 @@
+{
+  "schema": "dh-r55-adapt05-native-train/v1",
+  "status": "FROZEN_TRAIN_ONLY_CAPTURE",
+  "sourceHead": "4ff5bd8cf0939ac01bd0e001dcbd2b4fbc5acacd",
+  "pins": {
+    "adapt05-native-capture.cpp": "2d6c96ed8802808e32e30cc9050cbc5432d6674e1d765aed71be2fb674a97074",
+    "adapt05-native-render.py": "3b00d6904c1d87d9d952304c7d2398900a869ae8ae9fe7fa7ecaf675462269fc",
+    "adapt05-native-run.py": "00ea77eee22d108da9a94c23dd7217b602e4d6e20b2979f4c839bc4d3ce8793e",
+    "adapt05-native-train.json": "48a59f93c29103d8cb037e7a76c064d6573e05d0e805d432cbadd847221f0627"
+  },
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "labelIds": {
+    "S": 72,
+    "O": 68,
+    "I": 62,
+    "U": 74
+  },
+  "rows": 240,
+  "groups": 2,
+  "expressions": 8,
+  "counts": {
+    "I": 216,
+    "S": 8,
+    "O": 16
+  },
+  "context": 1024,
+  "captureTargets": 240,
+  "captureLoads": 1,
+  "gpuSecondsCap": 300,
+  "fitProposal": {
+    "rank": 4,
+    "layer": "output.weight",
+    "seed": 165,
+    "updatesPerArm": 12,
+    "learningRates": {
+      "A": 0.01,
+      "B": 0.15
+    },
+    "arms": [
+      "unweighted",
+      "weighted"
+    ],
+    "objective": "four-label conditional CE; weights from full sealed train candidate, normalized by sum of selected weights; no risk matrix; no EOG target loss",
+    "technicalOnly": true
+  },
+  "evaluationLabelsRead": false,
+  "qualification": "NOT_QUALIFIED"
+}

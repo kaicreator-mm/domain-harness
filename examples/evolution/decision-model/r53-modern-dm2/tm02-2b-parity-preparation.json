@@ -1,0 +1,219 @@
+{
+  "schema": "dh-r53-tm02-2b-parity-preparation/v1",
+  "status": "ACTUAL_STATIC_CROSSWALK_PASS_COST_DISPATCH_PENDING_MC02",
+  "sourceHead": "5697b824a8c39d6687a6a2805e594cd19258d6fb",
+  "ownerDirection": "按 R5.3 继续推进，先对补全 MiniCPM5-2B 之前 MiniCPM5-15B 做的流程",
+  "model": {
+    "id": "minicpm5-2b",
+    "priority": "P0",
+    "role": "LIGHT_DENSE",
+    "architecture": "llama",
+    "params": 2516756480,
+    "final": {
+      "repo": "openbmb/MiniCPM5-2B",
+      "rev": "42433e90dad95123ab87729fd7011e7110629556",
+      "license": "apache-2.0",
+      "arch": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "params": 2516756480,
+      "files": [],
+      "metadataSha256": "f6fc295b5d425aa880d75a9a3a1e7623efeb29ae872e1e2c901c936e3766efaf"
+    },
+    "base": {
+      "repo": "openbmb/MiniCPM5-2B-Base",
+      "rev": "e09861095569642c3cf632d80e3200ee1d30b547",
+      "license": "apache-2.0",
+      "arch": [
+        "LlamaForCausalLM"
+      ],
+      "model_type": "llama",
+      "params": 2516756480,
+      "files": [],
+      "metadataSha256": "dadeffeadb9ba2eccd0083ab8e4efedf9dc214a38f47da64a958f2f7489bd6df"
+    },
+    "gguf": {
+      "repo": "openbmb/MiniCPM5-2B-GGUF",
+      "rev": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+      "name": "MiniCPM5-2B-Q4_K_M.gguf",
+      "bytes": 1561318368,
+      "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+    },
+    "state": "METADATA_PINNED_NOT_DOWNLOADED",
+    "train": "FP16 LoRA first; multi-layer or full parameter only if actual optimizer/activation memory and marginal utility justify; no BF16-native assumption",
+    "adapter": "llama-specific template, tokenizer, tensor layout and native parity"
+  },
+  "architecture": {
+    "configBlob": "a4d1a4ff6b3a3246c378acab03f8a2e432a61ce8",
+    "hidden": 2048,
+    "vocab": 130560,
+    "blocks": 42,
+    "lastBlockIndex": 41,
+    "attentionHeads": 16,
+    "kvHeads": 2,
+    "headDim": 128,
+    "untiedOutput": true,
+    "rank4HeadParameters": 530432,
+    "kvPayloadBytes4096FP16": 176160768,
+    "limits": "Static config arithmetic, not GGUF tensor inventory or measured GPU allocation. Actual output embedding/attention tensor names, dtypes, native template and adapter ABI must be checked after exact acquisition."
+  },
+  "sources": {
+    "examples/evolution/decision-model/r53-modern-dm2/THREE_MODEL_PORTFOLIO.json": "c3ce1943e9cf1cdbc996b85e4ea0226e35e5c5a4",
+    "examples/evolution/decision-model/r53-modern-dm2/tm01-architecture-evidence.json": "a4d1a4ff6b3a3246c378acab03f8a2e432a61ce8",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-terminal.json": "ecf64de6d1a7fc47644caca2e83ca996954dfb42",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-terminal.json": "a021e94683db4b30272b37b06c2f2cd14058de6f",
+    "examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json": "5f4f14921839921949a75bd8067394510fddc213",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-terminal.json": "20942e4aa29aced7fc8763069e230852fac200b2",
+    "examples/evolution/decision-model/r53-modern-dm2/m169-terminal.json": "e23b59331902d5c996a3a50be75d93df8e69e1a5",
+    "examples/evolution/decision-model/r53-modern-dm2/m171-terminal.json": "78f77490c0d45537d12456407ad9b8c2b6212cdd",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json": "4ba3c772950c8e9ca620dcaa076295b51bf456f7",
+    "examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json": "836547628c6217bc83de147f11ba1f695990d506",
+    "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d",
+    "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e",
+    "examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp": "cafb0b7dd87bec12a0bbcdf1875d190e1b95fcec",
+    "examples/evolution/decision-model/r53-modern-dm2/m165_head_fit.py": "3fa7e70de13376a55c8bac3243eea76d123b2405"
+  },
+  "checks": [
+    {
+      "name": "exact 2B final revision",
+      "pass": true
+    },
+    {
+      "name": "llama dense",
+      "pass": true
+    },
+    {
+      "name": "42 layers",
+      "pass": true
+    },
+    {
+      "name": "independent output",
+      "pass": true
+    },
+    {
+      "name": "hidden dimension",
+      "pass": true
+    },
+    {
+      "name": "vocab dimension",
+      "pass": true
+    },
+    {
+      "name": "GQA dimensions",
+      "pass": true
+    },
+    {
+      "name": "pinned Q4 hash",
+      "pass": true
+    },
+    {
+      "name": "not acquired",
+      "pass": true
+    },
+    {
+      "name": "historical D0 insufficient scoped",
+      "pass": true
+    },
+    {
+      "name": "old dispatch not transferable",
+      "pass": true
+    },
+    {
+      "name": "old MC01 measured",
+      "pass": true
+    },
+    {
+      "name": "historical head probe shape",
+      "pass": true
+    },
+    {
+      "name": "historical head adapter names",
+      "pass": true
+    },
+    {
+      "name": "historical head technical pass",
+      "pass": true
+    },
+    {
+      "name": "last dense layer not MoE layer",
+      "pass": true
+    },
+    {
+      "name": "FP16 KV estimate",
+      "pass": true
+    },
+    {
+      "name": "portfolio keeps qualification open",
+      "pass": true
+    }
+  ],
+  "crosswalk": [
+    {
+      "phase": "P1 acquisition and native runtime",
+      "historical": "M153–M158",
+      "state": "PENDING_MC02",
+      "required": "Exact official 2B Q4 hash, isolated SM70 runtime identity, all layers/input/output/KV GPU-resident, 4K actual context probe, load/unload/reload, peak and headroom; no CPU/SSD weight offload."
+    },
+    {
+      "phase": "P2 real baseline and tool witness",
+      "historical": "M158/M163–M164/M168–M170",
+      "state": "PENDING",
+      "required": "Native D0 vs Final D1/D2; model-selected legal proposal, ASK, allowed IDs, real read-only Workflow, actual receipt consumption, strict business artifact; use same-input historical panels for diagnostic only if admitted, never call them fresh or independent."
+    },
+    {
+      "phase": "P3 output head trainability",
+      "historical": "M165/M166/M171",
+      "state": "STATIC_SHAPE_MATCH_ONLY",
+      "required": "Capture true frozen hidden/logit tensors, native tokenizer/EOG and assistant masks, rank4 head CE comparator, actual updates, independent zero-scale and fitted reload, exact base hash. Reuse shapes, not adapter bytes or token IDs."
+    },
+    {
+      "phase": "P4 internal adaptation",
+      "historical": "M172–M175",
+      "state": "PENDING",
+      "required": "Discover actual dense tensor map and block 41 candidate instead of block 27; verify Llama attention/MLP/RMSNorm/RoPE/GQA equations, gradient and native logit parity. Compare conventional FP16 LoRA if budget fits; preserve Q4-native route as matched comparator, not claim CPU STE is CUDA backprop."
+    },
+    {
+      "phase": "P5 semantic objectives and business gain",
+      "historical": "M176–M179",
+      "state": "PENDING_CONDITIONAL",
+      "required": "Matched head CE vs conditional multi-token semantic branch/internal LoRA only when baseline gap and causal mechanism justify. Candidate-only objective is diagnostic; no dev training or repeat known negative search. Actual fresh full structured output, tool witness, retention, calibration, cost."
+    },
+    {
+      "phase": "P6 reusable generation and closeout",
+      "historical": "M180",
+      "state": "PENDING",
+      "required": "Backend-neutral contract plus dense-specific tensor/tokenizer/export adapter, replay evidence, actual Q4 reload and end-to-end generation for admitted scopes; record no-fit/negative boundaries; no qualification by technical pass."
+    }
+  ],
+  "method": "E17: Same semantic contract and matched evidence, architecture-specific runtime, optimizer and tensor map. Carry forward negative evidence and simple head CE baseline; do not force identical number of experiments or reuse weights. Separate technical and original product qualification. Compare semantic outcomes, not raw cross-token CE.",
+  "dispatch": {
+    "status": "NOT_AUTHORIZED_BY_THIS_RECEIPT",
+    "reason": "Current TM01 scope has no fresh admitted original M04-L2 residual and no 2B-specific finite dispatch contract; M153 historical 15B scope budget exhausted and non-transferable.",
+    "proposedTechnicalCapsNotActive": {
+      "maxDownloadBytes": 2000000000,
+      "maxDownloadAttempts": 2,
+      "maxDownloadWallSeconds": 3600,
+      "maxRuntimeBuildAttempts": 1,
+      "maxGPUAttempts": 2,
+      "maxGPUWallSeconds": 900,
+      "maxContextTokens": 4096,
+      "maxConcurrency": 1,
+      "minimumVramHeadroomBytes": 1073741824
+    },
+    "next": "Use existing MC02 to explicitly admit a fresh original scope with strong D0 or close native-only; separate historical same-panel diagnostic proposal from qualification. Then bind exact 2B-specific finite dispatch, before actual acquisition/load. Do not schedule Gemma or new MoE tuning before 2B parity boundary."
+  },
+  "actual": {
+    "staticChecks": 18,
+    "passed": 18,
+    "newWeightBytes": 0,
+    "newModelCalls": 0,
+    "newNativeCalls": 0,
+    "newParameterUpdates": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859
+}

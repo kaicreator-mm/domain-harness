@@ -1,0 +1,26 @@
+{
+  "schema": "dh-r55-adapt10-factor-train/v1",
+  "sourceHead": "508d4dbdca6f2b66f97eef57a633e1ceb1504d90",
+  "scope": "NEW_AUTHOR_TRAIN_ONLY_FACTOR_RESEARCH",
+  "capturePins": {
+    "adapt10-factor-visible.json": "cf64a68fc0bfb1f9ba6276251c8ea6da4ece0b56b7ed5b848276ed4707e156ec",
+    "adapt10-factor-render.py": "f3171c25e0c74f1203dbd5f4cf86f296349bef958c544729d2cce8b424c25c17",
+    "adapt10-factor-run.py": "f34a0b24e4f962c49a2aa01823a05afb1f2a7d71c9a14c0dd83c57829702ce28",
+    "adapt09-linkage-audit.json": "e80447a57f26c494a5081d073f7bd4405529fde6e1233503e1cc6190a1c6842e",
+    "scorer": "8400dce2cd11e1932bff691fb508aeda09d021a9db07b6726bf80167e846b8cc",
+    "r54_native_2b.py": "ef11daf8e88c9ae44ce688d86029d1886f380067c81764d75b07e4df81a8f9ce",
+    "adapt09-linkage-witness-receipt.json": "d38b6d03a6ffcdcb49b3035906bea372ae1c7b8cd15e149e6a3170b8bc6731da"
+  },
+  "assessmentPins": {
+    "adapt10-factor-visible.json": "cf64a68fc0bfb1f9ba6276251c8ea6da4ece0b56b7ed5b848276ed4707e156ec",
+    "adapt10-factor-reference.json": "3bfcb38bf3db14aec13884aab97aaca84b5fdb1ad0a5254dcc2d8d693f42787b",
+    "adapt10-factor-assess.py": "898ba32ef64b0a603d89e0a1fb05ffc6f5aafcafe0ca3c456ed9b49d32eef986"
+  },
+  "generatorSHA256": "4ec04e4b0d316e20fe8699d20cc674f664082c2501dc3fc5d19cc54b911da7ec",
+  "coordinates": 216,
+  "views": 216,
+  "retry": 0,
+  "baseFitAuthorized": false,
+  "headRecipe": "fixed centered cosine flat, proposition and conditional binding per layer",
+  "qualification": "NOT_QUALIFIED"
+}

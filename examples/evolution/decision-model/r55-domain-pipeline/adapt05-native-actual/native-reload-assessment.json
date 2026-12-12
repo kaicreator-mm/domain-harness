@@ -1,0 +1,196 @@
+{
+  "schema": "dh-r55-adapt05-native-matched-fit/v1",
+  "scope": "TRAIN_ONLY_TECHNICAL",
+  "base": {
+    "conditionalCE": 1.7102369888880147,
+    "weightedConditionalCE": 1.6162303950730676,
+    "correct": 46,
+    "classes": {
+      "S": {
+        "total": 8,
+        "correct": 6
+      },
+      "O": {
+        "total": 16,
+        "correct": 5
+      },
+      "I": {
+        "total": 216,
+        "correct": 35
+      },
+      "U": {
+        "total": 0,
+        "correct": 0
+      }
+    },
+    "confusion": {
+      "I->S": 83,
+      "I->U": 84,
+      "S->S": 6,
+      "O->O": 5,
+      "I->O": 14,
+      "O->S": 7,
+      "I->I": 35,
+      "S->I": 1,
+      "O->I": 1,
+      "O->U": 3,
+      "S->U": 1
+    }
+  },
+  "baseCaptureReceiptSHA256": "8ffa0ba0b23ba3763c80766193d4201be3cf33c78a414214eb20c8016033a24a",
+  "arms": {
+    "zero": {
+      "captureReceiptSHA256": "367f79af5c8f7eb439de95ca9df8c3d0c9d1dbccfac972b835f3e45bbd1c2b0f",
+      "fitReceiptSHA256": "4896120898ef6155b29234036cb7b129d57eb1f3876ab6e1be75e02bf14b949c",
+      "adapterSHA256": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+      "metrics": {
+        "conditionalCE": 1.7102369888880147,
+        "weightedConditionalCE": 1.6162303950730676,
+        "correct": 46,
+        "classes": {
+          "S": {
+            "total": 8,
+            "correct": 6
+          },
+          "O": {
+            "total": 16,
+            "correct": 5
+          },
+          "I": {
+            "total": 216,
+            "correct": 35
+          },
+          "U": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "confusion": {
+          "I->S": 83,
+          "I->U": 84,
+          "S->S": 6,
+          "O->O": 5,
+          "I->O": 14,
+          "O->S": 7,
+          "I->I": 35,
+          "S->I": 1,
+          "O->I": 1,
+          "O->U": 3,
+          "S->U": 1
+        }
+      },
+      "fullVocabularyCE": 1.7136693267546255,
+      "hiddenExact": true,
+      "zeroExact": true,
+      "deltaMaxAbs": 0.0,
+      "predictedDeltaMaxAbs": 0.0,
+      "deltaErrorRMS": 0.0,
+      "deltaErrorMaxAbs": 0.0,
+      "deltaCosine": null,
+      "nonLabelDeltaMaxAbs": 0.0,
+      "gpuSeconds": 19.673196802992607,
+      "peakMiB": 2933,
+      "finalMiB": 0
+    },
+    "unweighted": {
+      "captureReceiptSHA256": "85ede0f5d7ac2fab2db66086d1021f35c50dba36211478b12d5e46b36d1e6286",
+      "fitReceiptSHA256": "4896120898ef6155b29234036cb7b129d57eb1f3876ab6e1be75e02bf14b949c",
+      "adapterSHA256": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+      "metrics": {
+        "conditionalCE": 0.4229680582821896,
+        "weightedConditionalCE": 2.2514411870594095,
+        "correct": 216,
+        "classes": {
+          "S": {
+            "total": 8,
+            "correct": 2
+          },
+          "O": {
+            "total": 16,
+            "correct": 0
+          },
+          "I": {
+            "total": 216,
+            "correct": 214
+          },
+          "U": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "confusion": {
+          "I->I": 214,
+          "S->I": 6,
+          "O->I": 16,
+          "I->O": 2,
+          "S->S": 2
+        }
+      },
+      "fullVocabularyCE": 0.4232931225816819,
+      "hiddenExact": true,
+      "zeroExact": null,
+      "deltaMaxAbs": 4.531511306762695,
+      "predictedDeltaMaxAbs": 4.531510353088379,
+      "deltaErrorRMS": 7.271005788228652e-07,
+      "deltaErrorMaxAbs": 2.86102294921875e-06,
+      "deltaCosine": 0.99999999999996,
+      "nonLabelDeltaMaxAbs": 0.0,
+      "gpuSeconds": 19.87299860100029,
+      "peakMiB": 3443,
+      "finalMiB": 0
+    },
+    "weighted": {
+      "captureReceiptSHA256": "41a63681eb9f8160893d7a52ddfe79e395e383455de64c3580055bda043bad14",
+      "fitReceiptSHA256": "76fee11a01885800bd69f391ca28dbc8e003e47a459abb13c3aee700f6c1ab61",
+      "adapterSHA256": "30d0e130b7ee27bec1673878e47a11764c8cf7f54e0ef0b32cbc3a982bf2ce3c",
+      "metrics": {
+        "conditionalCE": 1.2446203388521302,
+        "weightedConditionalCE": 1.0707192066638573,
+        "correct": 94,
+        "classes": {
+          "S": {
+            "total": 8,
+            "correct": 6
+          },
+          "O": {
+            "total": 16,
+            "correct": 8
+          },
+          "I": {
+            "total": 216,
+            "correct": 80
+          },
+          "U": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "confusion": {
+          "I->S": 65,
+          "I->O": 71,
+          "S->S": 6,
+          "I->I": 80,
+          "O->O": 8,
+          "O->S": 8,
+          "S->O": 2
+        }
+      },
+      "fullVocabularyCE": 1.2470417701054861,
+      "hiddenExact": true,
+      "zeroExact": null,
+      "deltaMaxAbs": 3.212125778198242,
+      "predictedDeltaMaxAbs": 3.212125778198242,
+      "deltaErrorRMS": 6.234007811005857e-07,
+      "deltaErrorMaxAbs": 1.7285346984863281e-06,
+      "deltaCosine": 0.9999999999999364,
+      "nonLabelDeltaMaxAbs": 0.0,
+      "gpuSeconds": 19.772229123991565,
+      "peakMiB": 3443,
+      "finalMiB": 0
+    }
+  },
+  "evaluationLabelsRead": false,
+  "qualification": "NOT_QUALIFIED",
+  "status": "TECH_PASS_SCOPED_TRAIN_ONLY",
+  "limits": "Identical 240 training coordinates, same seed/rank/updates, four-label conditional objective. No inference on independent evaluation, no uncertainty examples, no business qualification. Only output-head A and four rows of B updated; no risk-cost matrix."
+}

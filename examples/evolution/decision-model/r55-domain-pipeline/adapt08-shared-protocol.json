@@ -1,0 +1,25 @@
+{
+  "schema": "dh-r55-adapt08-shared-train-probe/v1",
+  "scope": "TRAIN_ONLY_SHARED_FACTOR_CONTROL",
+  "sourceHead": "ea4797fc26e375da12aa36b3f2fe69d9dcfc94a8",
+  "pins": {
+    "adapt08-shared-train.py": "792191cadd6fff8a03a233ce3a1fa089ca244af63aae84fe1b7ccb6184951ed0",
+    "adapt08-shared-native.cpp": "6fcff25e85ca924b6ece7e2d6a9ecb6a068084c8cda30e7cb6b44881d5d4ebec",
+    "adapt08-shared-render.py": "0bef6456327977955b11c77253cf48df4c32e151812de2ca0df9f03389022a1e",
+    "adapt08-shared-run.py": "3d3d7cfc7840ad0e1a2ea711adcc92fbe7b316a98e66166e72662fe6d3d85351",
+    "adapt08-shared-visible.json": "a66b8d4d3e8b2c3fda763f80a23cb419c335609beafa7f541ea34fca2b6b2476",
+    "adapt08-shared-probe.py": "c0123540b0f1eec95c97bb84fcd25369816d1d4528478b4485f8187795eb19b0"
+  },
+  "referenceSHA256": "05b2ffcded643f7b5f272aba4026d6f9b736faf8b4c9be70c9e9a2cb042d27fb",
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "arms": [
+    "base"
+  ],
+  "rows": 192,
+  "groups": 8,
+  "fitAuthorized": false,
+  "probeScope": "CPU centroid training folds only; no model/head promotion or internal weight fit. Same native feature per row, Block29/final, flat vs conditional factor centroids, leave group/claim family out, report all.",
+  "retry": 0,
+  "referenceStagedOnGPU": false,
+  "qualification": "NOT_QUALIFIED"
+}

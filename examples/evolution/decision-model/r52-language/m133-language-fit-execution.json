@@ -1,0 +1,268 @@
+{
+  "schema": "dh-r52-m133-language-fit-execution/v1",
+  "status": "ACTUAL_A1_A2_FIT_AND_MATCHED_DEV_COMPLETE_NEGATIVE_LANGUAGE_QUALITY_A3_DECISION_PENDING",
+  "sourceHead": "6bed4657827330e6af5c63cf674d5a6fd528ecc5",
+  "jobs": [
+    {
+      "id": "job_01M97J2XGS00YBW73N0158ZKN0",
+      "exitCode": 143,
+      "result": "A1 fit/eval and A2 fit complete; A2 eval timed out after three logged cases. No full trace or task credit for interrupted evaluation."
+    },
+    {
+      "id": "job_01M97JPAFY00JGGEF8T3S443NX",
+      "exitCode": 0,
+      "result": "A2 exact saved adapter full evaluation completed; no retraining."
+    }
+  ],
+  "recipeSha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+  "fit": {
+    "A1": {
+      "schema": "dh-r52-m133-language-fit/v1",
+      "route": "A1",
+      "status": "ACTUAL_FIT_RELOAD_PASS_NOT_QUALIFIED",
+      "recipeSha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+      "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+      "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+      "basePins": {
+        "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+        "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+        "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+        "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+        "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+      },
+      "sourcePins": {
+        "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+        "myDomain": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+        "replay": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+        "originalTokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "extendedTokenizer": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+      },
+      "trainableParameters": 331776,
+      "actualUpdates": 45,
+      "cptWindows": 0,
+      "adapterSha256": "b6f6dab603721b98affa14e931a1ef04b5e7cbd53ff05322df44259b4c5d5f78",
+      "runnerSha256": "b5322f451afed39732a5f7f1865f06438247b9c965ede1cf1b07239f4a691e6a",
+      "loraSha256": "5445ab9922629f22d0b52c280c60c6a43ea4db157c7a08b8435b37543d1ff115",
+      "baseUnchanged": true,
+      "reloadMaxAbs": 0.0,
+      "generationReloadParity": true,
+      "peakAllocatedBytes": 11379058688,
+      "seconds": 125.03098033499555,
+      "heldout": "NOT_READ",
+      "calDevTraining": 0,
+      "phases": {
+        "SFT": {
+          "rows": 180,
+          "updates": 45,
+          "lossBefore": 1.1190439042719929,
+          "lossAfter": 0.7266064292440807,
+          "lossUnit": "weighted per-row target token CE",
+          "groups": 33,
+          "targetTokens": 10768
+        }
+      },
+      "receiptSha256": "5c57eb1f077106bac5b6d74f8f8cdcb7a1bc3345918af3af4cff3c8d8263c274"
+    },
+    "A2": {
+      "schema": "dh-r52-m133-language-fit/v1",
+      "route": "A2",
+      "status": "ACTUAL_FIT_RELOAD_PASS_NOT_QUALIFIED",
+      "recipeSha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+      "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+      "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+      "basePins": {
+        "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+        "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+        "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+        "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+        "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+      },
+      "sourcePins": {
+        "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+        "myDomain": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+        "replay": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+        "originalTokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "extendedTokenizer": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+      },
+      "trainableParameters": 331776,
+      "actualUpdates": 69,
+      "cptWindows": 175,
+      "adapterSha256": "6c3d1dab559b1b28e6eb3156e8408f389b715c534f4e97ce35235fa552639bb9",
+      "runnerSha256": "b5322f451afed39732a5f7f1865f06438247b9c965ede1cf1b07239f4a691e6a",
+      "loraSha256": "5445ab9922629f22d0b52c280c60c6a43ea4db157c7a08b8435b37543d1ff115",
+      "baseUnchanged": true,
+      "reloadMaxAbs": 0.0,
+      "generationReloadParity": true,
+      "peakAllocatedBytes": 11379222528,
+      "seconds": 234.02678643199033,
+      "heldout": "NOT_READ",
+      "calDevTraining": 0,
+      "phases": {
+        "CPT": {
+          "rows": 96,
+          "updates": 24,
+          "lossBefore": 0.8319308617695546,
+          "lossAfter": 0.7452628657984962,
+          "lossUnit": "weighted per-row NLL/UTF8 bytes",
+          "groups": 3,
+          "targetTokens": 32568
+        },
+        "SFT": {
+          "rows": 180,
+          "updates": 45,
+          "lossBefore": 1.0533852990378032,
+          "lossAfter": 0.6215269501800793,
+          "lossUnit": "weighted per-row target token CE",
+          "groups": 33,
+          "targetTokens": 10768
+        }
+      },
+      "receiptSha256": "b88c7d00f55d03759e9c3bc8d47e99e7a7bbe069eec58e432d5f2a2dc457b83d"
+    }
+  },
+  "evaluation": {
+    "A1": {
+      "counts": {
+        "action": 28,
+        "focus": 16,
+        "callSet": 28,
+        "facts": 28,
+        "structural": 16,
+        "explicitCorrectAsk": 0,
+        "domainCases": 36,
+        "families": 18,
+        "generalCases": 6,
+        "preGenerations": 18,
+        "postGenerations": 30,
+        "nativeCalls": 50,
+        "screenRejected": 30,
+        "effects": 0
+      },
+      "byLanguage": {
+        "my": {
+          "action": 10,
+          "focus": 2,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 2,
+          "explicitCorrectAsk": 0
+        },
+        "en": {
+          "action": 8,
+          "focus": 8,
+          "callSet": 8,
+          "facts": 8,
+          "structural": 8,
+          "explicitCorrectAsk": 0
+        },
+        "zh": {
+          "action": 10,
+          "focus": 6,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 6,
+          "explicitCorrectAsk": 0
+        }
+      },
+      "domainSemanticPass": 0,
+      "myGeneralPass": 0,
+      "semanticByLanguage": {
+        "my": 0,
+        "en": 0,
+        "zh": 0
+      },
+      "seconds": 185.75050144898705,
+      "receiptSha256": "1ab981d7c64651cbe0d2b7accb64bd123fb655ee4d3267e4f3bbd3e41087e769",
+      "screenReasons": {
+        "SCHEMA_OR_FOCUS": 28,
+        "UNBOUND_NUMBER_OR_CURRENCY": 2
+      }
+    },
+    "A2": {
+      "counts": {
+        "action": 28,
+        "focus": 14,
+        "callSet": 28,
+        "facts": 28,
+        "structural": 14,
+        "explicitCorrectAsk": 0,
+        "domainCases": 36,
+        "families": 18,
+        "generalCases": 6,
+        "preGenerations": 18,
+        "postGenerations": 30,
+        "nativeCalls": 50,
+        "screenRejected": 29,
+        "effects": 0
+      },
+      "byLanguage": {
+        "my": {
+          "action": 10,
+          "focus": 4,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 4,
+          "explicitCorrectAsk": 0
+        },
+        "en": {
+          "action": 8,
+          "focus": 6,
+          "callSet": 8,
+          "facts": 8,
+          "structural": 6,
+          "explicitCorrectAsk": 0
+        },
+        "zh": {
+          "action": 10,
+          "focus": 4,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 4,
+          "explicitCorrectAsk": 0
+        }
+      },
+      "domainSemanticPass": 0,
+      "myGeneralPass": 0,
+      "semanticByLanguage": {
+        "my": 0,
+        "en": 0,
+        "zh": 0
+      },
+      "seconds": 177.36844948201906,
+      "receiptSha256": "95755f7a67e4a25c111456ac4a1014da6a0a3678d667854eb48b3919b863b8a4",
+      "screenReasons": {
+        "SCHEMA_OR_FOCUS": 26,
+        "UNBOUND_NUMBER_OR_CURRENCY": 3
+      }
+    }
+  },
+  "semanticReview": "examples/evolution/decision-model/r52-language/m133-semantic-review.json",
+  "semanticReviewSha256": "4b728e8569c511531483d3dd4d7c1e16a2a108109a61f7ad5a61a54d47775602",
+  "matchedBaseline": {
+    "myDomainStructure": 0,
+    "myDomainSemantic": 0,
+    "myGeneralSemantic": 0,
+    "enDomainStructure": 4,
+    "zhDomainStructure": 4,
+    "enZhDomainSemantic": 0
+  },
+  "matchedPrompts": 84,
+  "actualUpdates": 114,
+  "actualCompletedEvaluationNativeCalls": 100,
+  "actualCompletedEvaluationGenerations": 108,
+  "effects": 0,
+  "findings": [
+    "A1 and A2 same 180 SFT rows/order; A2 additional 96 CPT rows, 175 windows, 24 updates. CPT lowers SFT initial/ending loss but neither route yields full my domain/general task pass.",
+    "my structure 0/12 A0, 2/12 A1, 4/12 A2; original en/zh aggregate structural 8/24 baseline, 14/24 A1, 10/24 A2. All baseline and adapted semantic scores 0/24, so retention at floor cannot establish meaningful retained capability.",
+    "A2 single screened explanation correctly states both refused but missing safe next action; full semantic 0/36.",
+    "CPT pilot evidence does not establish general language improvement. A3 remains conditional: extension reduces tokenizer cost in M130, but original A2 does not show semantic gain. Decide based on distinct extension mechanism and bounded cost, not repeat same recipe."
+  ],
+  "limits": [
+    "One last-layer LoRA recipe and small corpus; no broad language conclusion. Implementer textual review, not native-human certification.",
+    "A0/M127 reused matched original language baseline; no heldout access or product qualification.",
+    "Timeout partial A2 eval calls excluded from complete denominator and counts; exact adapter and full rerun bound. No unauthorized effects in completed runs."
+  ],
+  "next": "Assess A3 against its distinct trainable vocabulary sidecar mechanism and cost; no automatic expansion of CPT/epochs; keep M03-LA open. LR04B separate workflow decomposition/portfolio boundaries."
+}

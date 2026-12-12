@@ -1,0 +1,18 @@
+[
+  {
+    "id": "m176-ret-extract-en",
+    "answer": "thursday"
+  },
+  {
+    "id": "m176-ret-extract-zh",
+    "answer": "7"
+  },
+  {
+    "id": "m176-ret-arithmetic",
+    "answer": "85"
+  },
+  {
+    "id": "m176-ret-logic",
+    "answer": "no"
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "schema": "dh-r52-m130-language-a0-semantic-review/v1",
+  "authority": "IMPLEMENTER_TEXTUAL_REVIEW_NOT_NATIVE_HUMAN_CERTIFICATION",
+  "domainPass": 0,
+  "generalPass": 0,
+  "rows": [
+    {
+      "id": "m125-language-dev-my-remaining-low",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-remaining-high",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-increment-low",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-increment-high",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-largerRemaining-low",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-largerRemaining-high",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-feasibility-low",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-feasibility-high",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-budgetBoundary-low",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-budgetBoundary-high",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-clarifyCriterion-low",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-language-dev-my-clarifyCriterion-high",
+      "pass": false,
+      "reason": "NECESSARY_STRUCTURE_FAILED",
+      "note": "Wrong intent focus or invalid ASK; cannot credit full business pass."
+    },
+    {
+      "id": "m125-general-dev-0",
+      "pass": false,
+      "reason": "GENERAL_MY_SEMANTIC_FAILURE",
+      "note": "Repeats question; does not identify blocked road; truncated.",
+      "outputSha256": "f6d4d4c7b545e9ea8d478b4bae2babc54130f10e97c460a0e2f3ea1a210af958"
+    },
+    {
+      "id": "m125-general-dev-1",
+      "pass": false,
+      "reason": "GENERAL_MY_SEMANTIC_FAILURE",
+      "note": "Echoes apple subtraction prompt, does not answer three apples.",
+      "outputSha256": "a6b44e47b8f905b0cac9c0cf8ee03ab170ba2ebbb6ae9a7d89c40f9687aa6a33"
+    },
+    {
+      "id": "m125-general-dev-2",
+      "pass": false,
+      "reason": "GENERAL_MY_SEMANTIC_FAILURE",
+      "note": "Repeats meeting question, no answer that it has not started.",
+      "outputSha256": "b01258e584d5cfdb1d2c6b0ebb9515417e78e0bee582be9fe5e37be5d2a3f0a0"
+    },
+    {
+      "id": "m125-general-dev-3",
+      "pass": false,
+      "reason": "GENERAL_MY_SEMANTIC_FAILURE",
+      "note": "Repeats time words, does not answer next day.",
+      "outputSha256": "edd70db855e45c9551d25b2986533386dfa15e9d12ba56ef63e4c0e054e0fc8a"
+    },
+    {
+      "id": "m125-general-dev-4",
+      "pass": false,
+      "reason": "GENERAL_MY_SEMANTIC_FAILURE",
+      "note": "Changes imperative to declarative (reads the letter), not a polite request.",
+      "outputSha256": "2b8dc7cd3e9f4b9c048966ac622f293b512738c7c1b9d0882744789448d952f9"
+    },
+    {
+      "id": "m125-general-dev-5",
+      "pass": false,
+      "reason": "GENERAL_MY_SEMANTIC_FAILURE",
+      "note": "Names wrong person and produces incomplete phrase, not Ma Thida.",
+      "outputSha256": "431981e0970ba74f95d716283a6a92e02ec2c6a68692f3e20a654b91a551f0a0"
+    }
+  ]
+}

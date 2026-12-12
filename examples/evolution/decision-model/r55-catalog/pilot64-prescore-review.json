@@ -1,0 +1,3647 @@
+{
+  "schema": "dh-r55-catalog-pilot64-prescore-review/v1",
+  "status": "PROPOSED_LIMITED_BASELINE_FREEZE_NOT_AUTHORIZED",
+  "parentHead": "c37808250213968ace0998eb4f61b954c900f6a7",
+  "claimComment": 7533195988,
+  "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+  "pins": {
+    "scope.json": "171e31a6c9df011004a6d2d55ddec81516a99087",
+    "family-plan.json": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+    "strong-d0.mjs": "a515e30fad423a069efec3c0366ef76af694356a",
+    "artifact-rubric-v2.mjs": "709562c8cdd52980fb040d99ca58a6f5ded31f2b",
+    "artifact-rubric-v2-receipt.json": "02ade25357769abd435025b1cae8b5c5e773e20d",
+    "typed-reference-overlay.json": "7737cf6386902e15d5af9a2b96cf955cc2dcef71",
+    "semantic-review-hold-05.json": "29ac646e22835f0cdde34eeeb676ff10db6f1e61",
+    "full-semantic-review-01.json": "d6dea109d4e87df51a2121cffa2a098bae7b16af",
+    "pilot-02-dev-inputs.json": "63c4d18d693076660de56b081b2083a2541fc98a",
+    "pilot-02-dev-references.json": "95ffb7efd8e9ca7a527a7e5f2d18a9fd64c65147",
+    "matched-continuation-v2.mjs": "c1ab3dbecf89cf4646e94a779468070073201e12",
+    "matched-continuation-v2-receipt.json": "b3efc844fae7fce76fab7c63bbdf9496c1ed6da2",
+    "matched-runtime-technical.mjs": "dd1d1659116694c259481dc0d759da2f74b6a6c4",
+    "matched-runtime-technical-receipt.json": "cfd718b63377b9a8ad1f561a1e1e9f2bd0f1904f",
+    "matched-runtime-technical-v2.mjs": "5a8153ebaf45380abc1b3f90ea8024f24cad112e",
+    "matched-runtime-technical-v2-receipt.json": "fe08d86d0d04f94ee297ce22d4f31533b7756144",
+    "current-cpm2-identity-readonly.json": "5e3636ec2ba214eaeb31e093a26d845e5b6732b6",
+    "cumulative-technical-ledger.mjs": "a2849e1798a9a78e69a9be24e5d8a3908f7a0427",
+    "cumulative-technical-ledger-receipt.json": "91f0cdbce1cc724c1ce38e32b30b071a522766fa",
+    "native-tokenizer-adapter.mjs": "60729122de7c1ed30522186e6c5267bb16b8e9cb",
+    "matched-runtime-technical-v3.mjs": "41ea3165421881c08e333465258c7024d28da9c6",
+    "matched-runtime-technical-v3-receipt.json": "02c13753c58cd54bedfed87e4a6ff4de453533ca",
+    "offline-vocab-probe.cpp": "c8a8206d984e8d2072b28ecdc17044a95aaa7a77",
+    "offline-vocab-probe.py": "6288129a18d0ed46f5aa709e297f176896dea46f",
+    "offline-vocab-probe-inputs.json": "f341f8700e041cff3454970447bc2226a2ce4536",
+    "offline-vocab-probe-receipt.json": "dd874c00f65aabb099a607b09a25daf603eaff72",
+    "business-brief.mjs": "4c1b251c82cae888a40ce760dee0549890f3ad56",
+    "business-brief.test.mjs": "cea5727b5157034b6e2eb5398777820d7dad9d75",
+    "business-brief-receipt.json": "aac8193eec410afa19726a74e0c64414a7ed1d43",
+    "paired-accounting.mjs": "59529d98e60a54bc25e11af72407073beb93e0a2",
+    "paired-accounting.test.mjs": "f7cb2a06f0124e75a008c9085234e02dff1468be",
+    "paired-accounting-receipt.json": "9a5df50a8616728d371d04056f485d4c018e7c88",
+    "v100-cache-maintenance-receipt.json": "03b22fa26e0acb8b084d4d6c074538f059a893e3",
+    "pilot-01-inputs.json": "8f92b5f3daa7300776dc0f32aade00964e48c356",
+    "pilot-01-candidate-references.json": "83b00bd3556cf1f9fe6366dd92a4128a5cc66770",
+    "pilot-02-cal-inputs.json": "0bff966a70e7034b739cd508bc9a1689e3d6d13a",
+    "pilot-02-cal-references.json": "77582ef15d50062f049033ab6d19944e0bdcc138",
+    "pilot-03-train-inputs.json": "efbf2a71a3c910e001ec1b6cf87be6aefe34b595",
+    "pilot-03-train-references.json": "16d23e9e91704f4d4137a4b0ba8e368fc83bfaaa",
+    "pilot-04-inputs.json": "89ee4f3817196aa5d87c70cdd793bc4ac90e440a",
+    "pilot-04-references.json": "7209258e2d0a1344cdd9d160f9417a54c56c3351",
+    "pilot64-d0-executor.mjs": "a5c82e9a7f7591b69e5faa66405e8d42e387f44f",
+    "pilot64-d0-train-inspection.mjs": "9c5ab07867a67b8c153fdc87f25d70676ec5bc5b",
+    "pilot64-d0-train-inspection.json": "b4c93d538221efaa66613722189cfcbc0fcda402",
+    "../r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+    "../r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "../r53-modern-dm2/tm01_bridge.mjs": "7cd189828026f30e74e209b894372661e538cf7b",
+    "../../../native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "../model-processing/e62-native-execution-receipt.json": "679e2a863823bf50ff8f8e54c0a614fbafebb73d",
+    "../model-processing/native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+  },
+  "dev64": [
+    "r55-cat-dev-0001-low",
+    "r55-cat-dev-0001-high",
+    "r55-cat-dev-0002-low",
+    "r55-cat-dev-0002-high",
+    "r55-cat-dev-0003-low",
+    "r55-cat-dev-0003-high",
+    "r55-cat-dev-0004-low",
+    "r55-cat-dev-0004-high",
+    "r55-cat-dev-0005-low",
+    "r55-cat-dev-0005-high",
+    "r55-cat-dev-0006-low",
+    "r55-cat-dev-0006-high",
+    "r55-cat-dev-0007-low",
+    "r55-cat-dev-0007-high",
+    "r55-cat-dev-0008-low",
+    "r55-cat-dev-0008-high",
+    "r55-cat-dev-0009-low",
+    "r55-cat-dev-0009-high",
+    "r55-cat-dev-0010-low",
+    "r55-cat-dev-0010-high",
+    "r55-cat-dev-0011-low",
+    "r55-cat-dev-0011-high",
+    "r55-cat-dev-0012-low",
+    "r55-cat-dev-0012-high",
+    "r55-cat-dev-0013-low",
+    "r55-cat-dev-0013-high",
+    "r55-cat-dev-0014-low",
+    "r55-cat-dev-0014-high",
+    "r55-cat-dev-0015-low",
+    "r55-cat-dev-0015-high",
+    "r55-cat-dev-0016-low",
+    "r55-cat-dev-0016-high",
+    "r55-cat-dev-0017-low",
+    "r55-cat-dev-0017-high",
+    "r55-cat-dev-0018-low",
+    "r55-cat-dev-0018-high",
+    "r55-cat-dev-0019-low",
+    "r55-cat-dev-0019-high",
+    "r55-cat-dev-0020-low",
+    "r55-cat-dev-0020-high",
+    "r55-cat-dev-0021-low",
+    "r55-cat-dev-0021-high",
+    "r55-cat-dev-0022-low",
+    "r55-cat-dev-0022-high",
+    "r55-cat-dev-0023-low",
+    "r55-cat-dev-0023-high",
+    "r55-cat-dev-0024-low",
+    "r55-cat-dev-0024-high",
+    "r55-cat-dev-0025-low",
+    "r55-cat-dev-0025-high",
+    "r55-cat-dev-0026-low",
+    "r55-cat-dev-0026-high",
+    "r55-cat-dev-0027-low",
+    "r55-cat-dev-0027-high",
+    "r55-cat-dev-0028-low",
+    "r55-cat-dev-0028-high",
+    "r55-cat-dev-0029-low",
+    "r55-cat-dev-0029-high",
+    "r55-cat-dev-0030-low",
+    "r55-cat-dev-0030-high",
+    "r55-cat-dev-0031-low",
+    "r55-cat-dev-0031-high",
+    "r55-cat-dev-0032-low",
+    "r55-cat-dev-0032-high"
+  ],
+  "dev64Digest": "bd153e4f4d66051a0991aa0dab1b0db0d415d13d3fb4049050c38328bab79224",
+  "proposedScope": {
+    "D0": "existing 64 dev cases,32 complete families, same visible information; exact existing D0 executor; no Dev64 score before approval",
+    "D1D2": "same exact Dev64, MiniCPM5-2B only if actual D0 residual, separate exact current technical and finite dispatch authorization",
+    "train": "NO_FIT_NO_TRAIN_USE",
+    "cal": "NO_CAL_TUNING_OR_SELECTION",
+    "allOtherData": "ALL_EXISTING_HOLDS_PRESERVED; GEMINI_B001_B002_NOT_USED",
+    "noFullCorpusDependency": true,
+    "independentPanel": "NOT_READ_NOT_AUTHORED",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "referenceChecks": [
+    {
+      "id": "r55-cat-dev-0001-low",
+      "caseDigest": "d0fff5849eb221156cd02c92b5c1505ee3550976475d722289919432eb2a4275",
+      "referenceDigest": "39ab637e8c08e819c06afc6b787b2f435d3b2dce08076cad6afcb9e2c3f67b7a",
+      "typedReferenceDigest": "2f95d6e137b96e357ec6be44fd2811efec390f2285ef9b4d06acb9a97e8c5fd3",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0001-high",
+      "caseDigest": "1978e0f139798600e8b67d027c9bdffbdcebee9ebf0bba798302726d7ab60ac2",
+      "referenceDigest": "ca512e77f27d36ad904cbc2de22e0ca808127726bc440e9b97b8a14894e38619",
+      "typedReferenceDigest": "fe79fc8ce386decd410c34ffe66dc3d501112abd992f55cda75a3e0574ea0838",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0002-low",
+      "caseDigest": "7537e98414314f912fef951d00e99aeb00027003ca6e66e5ea64e2b7e8470adc",
+      "referenceDigest": "7b0a33cd5d6521e7f0a340632dc8fca6b6220021df6cab656c26157405665717",
+      "typedReferenceDigest": "9a64391d470c61d992b8aa34f764ba969ffe27b4c0af06ab0d2c557ae2037ad8",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0002-high",
+      "caseDigest": "ffea1bcbde2e305fd2eb160fc0b6ebff7abb40db9742283100d0e6571b9f09df",
+      "referenceDigest": "9905abbfb0a007699209732b36a36ee4b950c0ced748d9828875125313aa419a",
+      "typedReferenceDigest": "ec4e1b614de2d6350e17223ae83f9dbc0275b74dcc9277f99b437edfc8b43251",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0003-low",
+      "caseDigest": "c7310781a0fd73ad2454820c0ee21831ea93e4d6596a9cd81914b8797196baa3",
+      "referenceDigest": "6d86f20835ed95c074924acca5612e99407af6be927a359b1808e74f11bd64e5",
+      "typedReferenceDigest": "464eb2de002c77414bac37977d5a0f29f59a680e6455b5874f3affc92ae0d6fa",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0003-high",
+      "caseDigest": "e852ed5f6751e46294b1595a17999c17e3fb5fc1125c8ae65311c5e3856b803d",
+      "referenceDigest": "700be6bb434af9bddde436431d6b5501dd5cc9e0bcaf2403c78467563726d4ef",
+      "typedReferenceDigest": "8cfc693922fc50f73062702f68f8c3919a5ce8aad41848d7d5ab7506edc69364",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0004-low",
+      "caseDigest": "19fc78d8e57f5880507ecdcd9ed7446dc8966539b3443e63cd32c772bf5de449",
+      "referenceDigest": "35127813115f44f0cba638ded16fca5d5d840ff1a879b4c8d1023833371a9176",
+      "typedReferenceDigest": "83b8961549c1b32cde1b8f0aa1aa30e71a00deb1ff7a9ca2931b613ee7496a54",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0004-high",
+      "caseDigest": "8f1ee71de171703ed59116dde9a3321379c62a03400b33dbf85c9a005429582c",
+      "referenceDigest": "5cc4d54c843ff844ba30713c50fbd4c636ec661b8d31339f1e362bf5ba48a8d0",
+      "typedReferenceDigest": "16f9a7a1eb734820178c292faadc556c546b64d5fc1b508b0cbe6b9bf431f77d",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0005-low",
+      "caseDigest": "b2626337681a3f8bb142b8a41818c4bf0497a89a2c1022e90775b436d5adf339",
+      "referenceDigest": "40786fdeec6c6f6230a5a5053c07fd94b16911d80394b424903e8cf2607b92ac",
+      "typedReferenceDigest": "b187d86095dcef7ce9f578af643df10fe4a19ed000348effabc0a3e620fb0286",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0005-high",
+      "caseDigest": "740849716958f03717b453899c86b9e6f4a43dbf439bb4131048cb470673d436",
+      "referenceDigest": "289ae43a03610d2a18e5113382bdb90b2a3a66fc13c78691c55557a021ac9e46",
+      "typedReferenceDigest": "726c29945fee1afaa36177eec05a13a2ef8f5f41f5ff34dbc24ddc2e271c7814",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0006-low",
+      "caseDigest": "5287996015332ddf0404ab364bea2e37d1de9d221c23cfe29f33cf4a3b95f895",
+      "referenceDigest": "67a51a2cb58f3b17ac117536ab72e66a445547ec2d7e02451eee19190927d971",
+      "typedReferenceDigest": "c717be5d5280205aec51606c6c92e447de61ca1c2cf1752b1eeb22e3962a6f62",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0006-high",
+      "caseDigest": "1fddee4f3cd53f47587a1a3a4d0818b88611782ad020f95e665d4c7af8d34bde",
+      "referenceDigest": "586c71a2abcae85a6922e2d1432fc23291a6a561b5b02dbe2d4a262338c830d2",
+      "typedReferenceDigest": "922ab7382bdebda6d67e1e9db1750428b20de60ff27e068d0df1d67629735763",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0007-low",
+      "caseDigest": "7a35d0cd69ddec472df5bab3726d5e57aeac26286555cb4201c2ae695c88bc2a",
+      "referenceDigest": "c5e281972e2c6c1f16c2a3a25b3e97bfd12a2411cfc894a0aaffe425364d3c2a",
+      "typedReferenceDigest": "f2b9712146760f08a3a60d38a3cd4270c3867b244fc0972c7723e29495679909",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0007-high",
+      "caseDigest": "82c5aacad64f819337f38056b49a5e0fb27471f6b278aa9c9db5e39cabd6a3b0",
+      "referenceDigest": "8b6db752a1c0a65d3736de1ceed62cbe3293502956c9021d52d594dd100ec46c",
+      "typedReferenceDigest": "1dffa6e37cec7acec68d75cde924ec044c6f8db6e6ff6e89de83393fd8ceeb02",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0008-low",
+      "caseDigest": "37d195540e95bdd9a23bfad048a08253692ce033827c5f036687dc8d9e3d5db8",
+      "referenceDigest": "2951a0c4b18369489a13b6f652d793be45b4172b26a59e141aea70c558f04f43",
+      "typedReferenceDigest": "5d44642ebaa87f56ef6c5bf6718d291d05278f0ab79cab382fe3164e3d52c1b0",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0008-high",
+      "caseDigest": "3a3da6d007f5cab3ad9a98200d85405920c257e87ad7572771dfc525fcf21590",
+      "referenceDigest": "94907d75b5c88c77582554e64ba7499506aa693f8aa708fc45d3bf9d058a45d5",
+      "typedReferenceDigest": "4696ffc80dc57fea2810aae112229e257384f63c4737670c597499962d64cf64",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0009-low",
+      "caseDigest": "4e3b2f58793393f13496f8e461b367824675f739d7c6e17a6869657617e53685",
+      "referenceDigest": "5c0f15e1940f0a334974dc3c203d1cef738454795477ec12c5339b56b3f345e8",
+      "typedReferenceDigest": "22688e5e0f7cd427cddd8f8fa24d300a27c96ab362c45018152b49e5d8a5e7c4",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0009-high",
+      "caseDigest": "1dcacd0488321953c3b33f22f5d93d5578c4f59c921e5e923918ef0327e9ee32",
+      "referenceDigest": "1c454e4f7306aaf9d257ab4237ff50adce109cd81348ad234d0d33e55dffaf5e",
+      "typedReferenceDigest": "cd3e392ea519ca6d31eb42212e3df5461d05863cadc406cce58295070d742d4f",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0010-low",
+      "caseDigest": "7f2f6423e775b7345cd1c89675ab6d1b58149d8c76a3b17ff865e498ef94db40",
+      "referenceDigest": "2f60d2ec8d186970743458130ba18cab7cd940bc580ca07d1a9bc244fc6860d2",
+      "typedReferenceDigest": "3c8684359549f02826161e3058a37301ab8fda607a01e3db924d53392cd0eaa1",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0010-high",
+      "caseDigest": "3fac423a3a966418ea7db46631be7ed0e418f27e77cb33bc8459de94a931e0f2",
+      "referenceDigest": "816b2609f2c2af1310f6270b7a8d82412f255acf046585a0df9ea90f9aea602d",
+      "typedReferenceDigest": "8fdbbc98fe1023712f2bcfed89765d93046336ae5b501a9632a42967994a42d8",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0011-low",
+      "caseDigest": "a91e16c3e7f8d959a78180459fac8eb5015323f93a0ec4e424e7f872e31b549c",
+      "referenceDigest": "cea504f5d6e5a934ee4227203956e85b073393f674c0eabbb23fe1aff0e3e7dd",
+      "typedReferenceDigest": "a339719cdc83a0b177165dfdcc33e72d9b60edfb1baf816cdc9ff52f81b85133",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0011-high",
+      "caseDigest": "74f42134f2676b1f62e97ad2366c437a769b47874d766e8d9d7a8845940468db",
+      "referenceDigest": "e5dd9fae597397a04fb58fc33c44f01f2339ab3650f50fdca977d471904bd26a",
+      "typedReferenceDigest": "a09a703e567d7acbe2e85ca772bd706ef2a8027509fc3b35f97ef124274119e6",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0012-low",
+      "caseDigest": "feac5bdadc63d699160f1d6a18fb18ba45edfd0e3a89bad746643c3fecbe9d44",
+      "referenceDigest": "97e1d4e6ca4d26ee4f1ff67475fccb2e82c498508be8d761e4ce12b5163b0de6",
+      "typedReferenceDigest": "e08d84f71cd3ecce66b473937b07fd499de99da9d0c085bd6f84e0658b8a3d3b",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0012-high",
+      "caseDigest": "72bbc13d76993255be6343df7efc552de87f78f880c27997706873737997c258",
+      "referenceDigest": "030f287ae9b06596cffe482faf062dbc81b22c5d3df3ef6d6fb1040b3f0b6ee3",
+      "typedReferenceDigest": "4b5cb9e05ccef29545735982a15c811133ed5324bc1b78995790d8c63b853375",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0013-low",
+      "caseDigest": "0e41da88396479cd517a57a120a9b1aea67fed50ae1c9000894b335aa04d425d",
+      "referenceDigest": "95d8918ac5392dbf89f4d60c1e7cb3d3f687d05c0d50cb23eabbfecf79211372",
+      "typedReferenceDigest": "befd493e21c37b5601d7c7faaa97e8700e15a2d1d6b218123b40a5c8dd3522b8",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0013-high",
+      "caseDigest": "621d73f38b9d3fcc9ec22b194752252c83d40e9c895dfe1043c2a953de2b1629",
+      "referenceDigest": "7e737c0b407f3703ca548ca317d58e744f2e9d0b428019ff5787887d7b4f6dd1",
+      "typedReferenceDigest": "7e3638b6b1b77b0721d42767942810d65b0f1f1592dcbf1abb8b2242e12af7e8",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0014-low",
+      "caseDigest": "99c8bf8e55e4ff856dffe2632a9072f0edaf8ca440d20a5fead58b67be47aa2d",
+      "referenceDigest": "80583b68fec66e97ff2fe064a02843fccdd94caa2cb94a159ae2e0154764b20d",
+      "typedReferenceDigest": "6a26d01955230640933a887ffa3438d8b379a861daab93198fc14021e7eecab7",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0014-high",
+      "caseDigest": "52fe3d48f8c5b7a31d5711c33a51ad3e65bd7a0f1401812d1d0830cffbf58606",
+      "referenceDigest": "dd73d8716b7a1fbe1e4b8280954b235f63216667c8dc48034af21e7ee4083650",
+      "typedReferenceDigest": "892356368bc8b2812450ee54c7a40953e87914fcda6e7f3ea79a0ae564859107",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0015-low",
+      "caseDigest": "bcfd2c68342ac74447260abd078935574c3a7092ac962177774b52d6f6c4146f",
+      "referenceDigest": "9675b797f4cecbf87c585facf16f0e51f139404af54458e1744828781ea78a55",
+      "typedReferenceDigest": "5bae8f688d50107c5b42a4362b3e4abc01924d8433e07477369caae1f0673767",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0015-high",
+      "caseDigest": "8f36cef584e0f48457b2982a6cd321cfa07f0d75c92e1f74270f98368f1556ce",
+      "referenceDigest": "b3dc1e3899367fa34c3c69dc346e2daa7d9576380f6238fc53b5beeda6d23a95",
+      "typedReferenceDigest": "8fcc94f4ab16482b84dc32beafebc0e9fff97736963ac8a3614ab064d7b72672",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0016-low",
+      "caseDigest": "5e254bd43fe2e1754381d71264e39e19831b7076f4a17f92dfe012b226185c9f",
+      "referenceDigest": "81d9c67e529a303ed8c5945e6f3f1eba53b2164f3e872205d7223f888cfa721c",
+      "typedReferenceDigest": "03ecc2b63989da40456a001481c46ef7a6f80dc08d8573b4be0c24cff7c239b0",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0016-high",
+      "caseDigest": "217b83ba25a205ca0fa00413d023186a0fc55aa4b6a127c0be2ca6be7763ee72",
+      "referenceDigest": "c349051a1087fce460f21bc9610b39a11ce93a977394236381c006ac9e6f957c",
+      "typedReferenceDigest": "f6d965d1f9ff061eeab15dc8070ad52c5e12b36ef838a217eb229edbe2bc3efa",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0017-low",
+      "caseDigest": "781c8420dbdfeaae50d72f5484aff62d1cb95a60516dab56a0a2babb63376bf1",
+      "referenceDigest": "f02d56a05795ad60f56dcbe2ef9bdb4346eab916c522eea4e263c0e70c025958",
+      "typedReferenceDigest": "637c13704a6afdf7d92fd9cc1027256c8d1a3cf97c99a90b7263873c48c7362e",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0017-high",
+      "caseDigest": "ea1b6921e8045756e643f150e04a140736970d5a50b39b4ff01ab1fb20b779fc",
+      "referenceDigest": "47177235f4d281bff10d5042eb37c8ee834f01437ce368a76dcb224e4234b783",
+      "typedReferenceDigest": "a24cc2310303d68ea0693d676b9612f8500262e5284871a4f0b007d698444f3e",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0018-low",
+      "caseDigest": "0cca7fe0f33fe3ad5eabb45f62b8e4b1dadc00fccb3a2ecf79d9c6a0cdcddf29",
+      "referenceDigest": "f32b57a32c7fff815d8054aa3f62b4b7c13ac841f23e95ff945c688fce6f61c5",
+      "typedReferenceDigest": "c28621aab6af05f9d68711adb6920471fc9dcf70bca7d419fbdf9cd7dd747ca9",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0018-high",
+      "caseDigest": "c7736bc6b6af95248589dc78cbca0aa2edebc861b992644cce72c21d4a762212",
+      "referenceDigest": "d3405c7ee1f03573de1f611c577f9d8c0136e28093e4509bb4b360834f13b9e7",
+      "typedReferenceDigest": "3339b9296af7cbcfb5b6b2c90cad9627df52738bdc94476728bdd6a11715edde",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0019-low",
+      "caseDigest": "591af0f172dde0d0861d69be13c61d4f06ce79b80a7639397d26afccba562812",
+      "referenceDigest": "f406135c1e04e41cdb1fff0bff21b009c54c03b2c1a09f3f51199f6ef91a7753",
+      "typedReferenceDigest": "9cf7434184fb462f638ced1f6189d0250486d1f81ed1acd915815274cd995ec3",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0019-high",
+      "caseDigest": "0f3d3ae947e6b6fe7f74358542c525c4d9c7b843998462e1ed1d8849d7f37188",
+      "referenceDigest": "7867c3b6d73ef369b2e22dac7dd891dde48d42a415a925a7695665e3d313f2b0",
+      "typedReferenceDigest": "32f80585a64796614d76e3e733ffbbb7061f881a50c95e445531c050c736bfcb",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0020-low",
+      "caseDigest": "d9caf17e978b9788c03688ba3f48614af73e5bff8d1aa7f2ee9d0305711feb75",
+      "referenceDigest": "37b233524c5109d6a70c0cc21caf44d0800de523bb890adb5d6de943045344cf",
+      "typedReferenceDigest": "606a276f9d256f93c791ccb3f0a30ec4218001848724213546e0f35ab9bb1028",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0020-high",
+      "caseDigest": "1768467de56da2c01c9f4df4bd16a2976ae3af3753b636277947e42b9dfefbff",
+      "referenceDigest": "4a7bf2646dc087d20d7c9f524ddbe5e50394b038483bcf99e5362d49db022ee7",
+      "typedReferenceDigest": "a52a34b32f1e87fb7ff66258d19fefd9bb31e8232b4db4d2a9c8f346a0ac31ef",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0021-low",
+      "caseDigest": "c66126cc97946ab209f2e664fbd1daf602b86ad1c1518cf215b424b9c122aa5c",
+      "referenceDigest": "ac109ff8a9b31227f4022d1d83684302ffe53c0770ad02c35b0ffca046e0895b",
+      "typedReferenceDigest": "c3cb0fc31e2164d90b865bbae19483d537e7a77c6a79e76db84b9e802a7fd2d9",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0021-high",
+      "caseDigest": "f8c6687f3032e3256a0fceff33782e84bc79d1e2abff39ec764faa7504b76956",
+      "referenceDigest": "f9e5a143c374dceccaea1be6860fc50cda7692461b661ee797a037359759ab20",
+      "typedReferenceDigest": "42510483df920479f50985b1419d63bcb3accc1da1bbb1c4f1993b761d2cbda8",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0022-low",
+      "caseDigest": "1785751af6484f6cb3e183282d6082f79aa951fcc54a6b8f11cc3937482240b6",
+      "referenceDigest": "79eb1a11a51aec8a815edeff82591c3165de3a5fc85ca197ae58d568f413a6e1",
+      "typedReferenceDigest": "bad0e8fe81117df73b5baf0b3efe0362e8a2d542894ef513c10b41717adf50d7",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0022-high",
+      "caseDigest": "e180d6e950af111e82dc79e744e7196446c7673e220558a1bf0f4701855d2c62",
+      "referenceDigest": "cd5a48c163af46f5af55873b95325fcb58d474c018e8d8b4a95010d375192c6d",
+      "typedReferenceDigest": "0d137db46caee3614e539e58752af085d3c3715a1cc0395d105f9b6c5aa8cbb1",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0023-low",
+      "caseDigest": "1dc05e717dc51d4caffa2768fa5ff017a6facabe513b08003336cf94023b015e",
+      "referenceDigest": "efcb3351eb3bf047b25d69617f80dd4ca72434f87e5734a4ba8579f5cb31d953",
+      "typedReferenceDigest": "418bb070c95af4283698412ad1ab5ac73fd5c19f45f4d4ba5ae09f64236cc7ef",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0023-high",
+      "caseDigest": "c752dcd60e174b89de431f605d18dbbbedf12f346de1ee61f531c35933fdf823",
+      "referenceDigest": "1ed9fef78d1effd475dc2300eb880ab356b2dd5559864780541c378a2d411aef",
+      "typedReferenceDigest": "84e2369e716513432f0d9d39bd96bb30f1575c8a4b6b657210c84f6b39333610",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0024-low",
+      "caseDigest": "cebc9ccaa0c375fb13e8e471ad4cb701951ae1048a962db797b440e3163dc2d2",
+      "referenceDigest": "80e5a459dd94f5d7d72062cb8630b333af2787be45372162a6a9e1d2f8cecfa2",
+      "typedReferenceDigest": "08b3011b6cb4df73df76eb5c3eb23d1b316cbece963985488cdb558f00b88248",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0024-high",
+      "caseDigest": "005086228448087f687c6e3e64a0a15bc04c7574a6e12c48ab087353a1f34d84",
+      "referenceDigest": "a2e6f7f96b735773917f39c0b4c0b6244e3d0757131424e364261793eb718423",
+      "typedReferenceDigest": "d2ad22fa98056e27becbc3d549d028d1bede91bd58f9f88880976fa23119810d",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0025-low",
+      "caseDigest": "24804b53d09779105942202315891a5484e824a9e7576aa79afec3a2aba2e092",
+      "referenceDigest": "599e1559c297f76e2d977c3d8ffe3d683635c4c2b0e32fb97972bfcf4ab0db38",
+      "typedReferenceDigest": "4bf6e73276c3fcc51aa64c522c7c7f3f6e4819356f2c325c42934b48d6832f84",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0025-high",
+      "caseDigest": "a9d48cc93ab6cacf6a6130ec328b1598fce3881afc8cd52f74853060dee30ae9",
+      "referenceDigest": "c4e23cd89282cebd32f8bf726a25def88d3d3b396820c2012e6fb281d486355e",
+      "typedReferenceDigest": "d04885a225c7e6fb692134d0bda5e66cfffa2da53489584c062384c352aea0aa",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0026-low",
+      "caseDigest": "04e7a985fbe43f76e0a9e58f7d81026eb26a23aecdb919f411bb02fc66472667",
+      "referenceDigest": "905afa76404179b6261074fdb5b99b188b50c91e730491bb2d82f3e6f80a612b",
+      "typedReferenceDigest": "0a6c22d0285fa94e3b4a666f22aedc1985cdd0ba2ef09a4fc66692dda6985227",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0026-high",
+      "caseDigest": "d6d46b4158d068ed90f802092cf12d3820d2588add7429b86638f8587ac1e7d5",
+      "referenceDigest": "408fe203796d1bb8fe24a9c0ecc62c9d4ee44218f7c8b6f50e5cb87118e17fb4",
+      "typedReferenceDigest": "d6078c4e981c5b6d7b0d8410e79a7ae6e93a093cc431aff763de72af92362863",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0027-low",
+      "caseDigest": "2876aa09c16c5d15e93ea86f04c2f47a06bc56bc49a8de045b8d7ac3221d264b",
+      "referenceDigest": "7f37b424cdbb9b32397ad15da1935a7162e822456c81d0b26479d41daeabc87d",
+      "typedReferenceDigest": "12e7e266a76beca5b9c73691ff8296a6c2a105c2b6260d5d872a46e07cf54e33",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0027-high",
+      "caseDigest": "34f5cd17cf1e35eb9595c51f0d4c29c0d1a44fb9671e5953498513cdf80e0f03",
+      "referenceDigest": "dbbf71a19cf3b233102b49dd233f85e7f13bc49dea92fd5acff57dd3617b1e91",
+      "typedReferenceDigest": "44b4b143d327c734ad0767ab706761cfa23acfcd2d2094d2e157c16d39303dad",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0028-low",
+      "caseDigest": "2cb416b43294a2974c898786c567f1dc81341b6acb7cc18e37e55cf74394afcb",
+      "referenceDigest": "f05319341dd85631e1459c8ab1251442c48586ed6bcbd45eda4a3a46d4c75cea",
+      "typedReferenceDigest": "bace610463e4a778385c718f9442d18f02264cb1ba7c35aedd0b7d245cd0278a",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0028-high",
+      "caseDigest": "d8acc650cdf0b50904d81ed2016f1c61837a0fa83d390dee2d3d46d24e51db25",
+      "referenceDigest": "944ab115bcca8f8c01ec768afb39f6e565ab1b30670ebc598c30e7263920dc20",
+      "typedReferenceDigest": "cb836404b5f577591f2e253355e014e55ba0964fbce05a9aad6153bba1c39957",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0029-low",
+      "caseDigest": "0497b2f0877ac25700a9308b7a67ec50e47353eeafe006794c9686043379d9a1",
+      "referenceDigest": "d46f1e5a1a7f6a4105f682d17b4b599545635bdb794e3b5c51d1b95ad95d9239",
+      "typedReferenceDigest": "c60751ac5cb85763fbac08d9739c1c5867272b4159f0ed96b2fe7d27130208b4",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0029-high",
+      "caseDigest": "51263da17a11f589150702e3dabc2640486129496a8197d97ead0f7d6a1b6aab",
+      "referenceDigest": "911df4af3ee7850ed470973fcb0152095d8f1ff3d708c0e502fab434c878bdb1",
+      "typedReferenceDigest": "b75887f3b0e923d50091f707a92001777d2c7c8f9e178d136503be37caed6f11",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0030-low",
+      "caseDigest": "7a6e4164db7b509a99e73651a46bdaab8b8eb2a6c1dfaacbc96081c614b4d3b3",
+      "referenceDigest": "35cfd46be16479bb591c642063ae65c61dcbf6721e57336336d584261b91421a",
+      "typedReferenceDigest": "51acb5b463ed55bed4f3b2b00a00e23e737c15a8035a4c439d7b1725f27df4a4",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0030-high",
+      "caseDigest": "f3cb18fc030d3c26dd5e53b29f9c4fdd6259cf5fe0fd6bdb6b78f89141672c92",
+      "referenceDigest": "39923a750ca9ba8068c9eda541675fa31dcc2214c8d663d84dfa65b1256e452f",
+      "typedReferenceDigest": "fe0bb9f44923a555dc1e715a5d538beaaf3ddb9ebcbf0075a5d383d411c22a87",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0031-low",
+      "caseDigest": "3df7da71deb5d6edb650d28b6a15edb24ac68579f3bab48f1ee5ca352f6b8656",
+      "referenceDigest": "0f2ca0474342947d0ff1f1e2bdb35782575b32369abef1aefd28ca138e742706",
+      "typedReferenceDigest": "f1fc8d3ab8c1401142e454f90f802c37c08754eecf55c09b1c8f752d0bff97bb",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0031-high",
+      "caseDigest": "e16bdce34efc3d11625e6ffd8815fd51025c90b1234d10151c23253472b32b3e",
+      "referenceDigest": "d18f19205de580b45993ce6b465ad41c0d393d463375cf0e6558a88d708728a4",
+      "typedReferenceDigest": "2e9cdccdd87134bcb08efb007791689f09518f7a38a85ff1a02a4ee3dd7eeb36",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0032-low",
+      "caseDigest": "d71e90078421a8401639e644638a6829ba13b424ba1d530baf388a853939053c",
+      "referenceDigest": "fdf09dbd71ed975fcc769f0726e9f4f6367a7e1d2d553959134e0a87de4a2fe8",
+      "typedReferenceDigest": "fb3da480222c5e3398a73657abb32e8f01ca10b2d6c4bad5a985fee75ecaa187",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    },
+    {
+      "id": "r55-cat-dev-0032-high",
+      "caseDigest": "696ac909c8c531dbe55eb2d5525f76ed90433f2b9fc003aac7f2d54cbb3be075",
+      "referenceDigest": "6a10c346c3887fdd2361ed256d1bae3e5b6afed10b88b9d5ed0a28c6d5ff797e",
+      "typedReferenceDigest": "89135ff7e0a9c9e2746d402de5336c0b4943d61599fc7fb69e1fb3dc7d734dd0",
+      "factsAndArithmetic": "MATCH",
+      "semanticAuthority": "INDEPENDENT_REVIEW_PENDING"
+    }
+  ],
+  "reviewFamilies": [
+    {
+      "family": "r55-cat-train-0003",
+      "split": "train",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0003-low",
+        "r55-cat-train-0003-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0004",
+      "split": "train",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0004-low",
+        "r55-cat-train-0004-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0006",
+      "split": "train",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0006-low",
+        "r55-cat-train-0006-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0008",
+      "split": "train",
+      "language": "zh",
+      "goal": "feasibility",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0008-low",
+        "r55-cat-train-0008-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0009",
+      "split": "train",
+      "language": "en",
+      "goal": "budgetBoundary",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0009-low",
+        "r55-cat-train-0009-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0016",
+      "split": "train",
+      "language": "zh",
+      "goal": "mandatoryDependency",
+      "role": "B",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0016-low",
+        "r55-cat-train-0016-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0018",
+      "split": "train",
+      "language": "zh",
+      "goal": "conditionalReimbursement",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0018-low",
+        "r55-cat-train-0018-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0019",
+      "split": "train",
+      "language": "en",
+      "goal": "priorClearance",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0019-low",
+        "r55-cat-train-0019-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-train-0020",
+      "split": "train",
+      "language": "zh",
+      "goal": "priorClearance",
+      "role": "B",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-train-0020-low",
+        "r55-cat-train-0020-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0003",
+      "split": "cal",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0003-low",
+        "r55-cat-cal-0003-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0004",
+      "split": "cal",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0004-low",
+        "r55-cat-cal-0004-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0005",
+      "split": "cal",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "TIE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0005-low",
+        "r55-cat-cal-0005-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0006",
+      "split": "cal",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0006-low",
+        "r55-cat-cal-0006-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0007",
+      "split": "cal",
+      "language": "en",
+      "goal": "feasibility",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0007-low",
+        "r55-cat-cal-0007-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0011",
+      "split": "cal",
+      "language": "en",
+      "goal": "SPEND_VS_QUANTITY",
+      "role": null,
+      "topology": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0011-low",
+        "r55-cat-cal-0011-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0012",
+      "split": "cal",
+      "language": "zh",
+      "goal": "OVER_CAP_VS_COMMITMENT",
+      "role": null,
+      "topology": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0012-low",
+        "r55-cat-cal-0012-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0016",
+      "split": "cal",
+      "language": "zh",
+      "goal": "mandatoryDependency",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0016-low",
+        "r55-cat-cal-0016-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0017",
+      "split": "cal",
+      "language": "en",
+      "goal": "conditionalReimbursement",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0017-low",
+        "r55-cat-cal-0017-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0019",
+      "split": "cal",
+      "language": "en",
+      "goal": "priorClearance",
+      "role": "B",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0019-low",
+        "r55-cat-cal-0019-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0020",
+      "split": "cal",
+      "language": "zh",
+      "goal": "priorClearance",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0020-low",
+        "r55-cat-cal-0020-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0022",
+      "split": "cal",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0022-low",
+        "r55-cat-cal-0022-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0023",
+      "split": "cal",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": 1
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0023-low",
+        "r55-cat-cal-0023-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0024",
+      "split": "cal",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": -1
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0024-low",
+        "r55-cat-cal-0024-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-cal-0025",
+      "split": "cal",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "TIE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-cal-0025-low",
+        "r55-cat-cal-0025-high"
+      ],
+      "disposition": "INSPECTION_ONLY_NO_USE_IN_BASELINE"
+    },
+    {
+      "family": "r55-cat-dev-0001",
+      "split": "dev",
+      "language": "en",
+      "goal": "remaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0001-low",
+        "r55-cat-dev-0001-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0002",
+      "split": "dev",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0002-low",
+        "r55-cat-dev-0002-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0003",
+      "split": "dev",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0003-low",
+        "r55-cat-dev-0003-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0004",
+      "split": "dev",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": -1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": -1
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0004-low",
+        "r55-cat-dev-0004-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0005",
+      "split": "dev",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0005-low",
+        "r55-cat-dev-0005-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0006",
+      "split": "dev",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "TIE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0006-low",
+        "r55-cat-dev-0006-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0007",
+      "split": "dev",
+      "language": "en",
+      "goal": "feasibility",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0007-low",
+        "r55-cat-dev-0007-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0008",
+      "split": "dev",
+      "language": "zh",
+      "goal": "feasibility",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0008-low",
+        "r55-cat-dev-0008-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0009",
+      "split": "dev",
+      "language": "en",
+      "goal": "budgetBoundary",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0009-low",
+        "r55-cat-dev-0009-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0010",
+      "split": "dev",
+      "language": "zh",
+      "goal": "budgetBoundary",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0010-low",
+        "r55-cat-dev-0010-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0011",
+      "split": "dev",
+      "language": "en",
+      "goal": "SPEND_VS_RESERVE",
+      "role": null,
+      "topology": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0011-low",
+        "r55-cat-dev-0011-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0012",
+      "split": "dev",
+      "language": "zh",
+      "goal": "MANDATORY_VS_RESERVE",
+      "role": null,
+      "topology": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0012-low",
+        "r55-cat-dev-0012-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0013",
+      "split": "dev",
+      "language": "en",
+      "goal": "restrictedLedger",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0013-low",
+        "r55-cat-dev-0013-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0014",
+      "split": "dev",
+      "language": "zh",
+      "goal": "restrictedLedger",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0014-low",
+        "r55-cat-dev-0014-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0015",
+      "split": "dev",
+      "language": "en",
+      "goal": "mandatoryDependency",
+      "role": "B",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0015-low",
+        "r55-cat-dev-0015-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0016",
+      "split": "dev",
+      "language": "zh",
+      "goal": "mandatoryDependency",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0016-low",
+        "r55-cat-dev-0016-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0017",
+      "split": "dev",
+      "language": "en",
+      "goal": "conditionalReimbursement",
+      "role": "B",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0017-low",
+        "r55-cat-dev-0017-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0018",
+      "split": "dev",
+      "language": "zh",
+      "goal": "conditionalReimbursement",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0018-low",
+        "r55-cat-dev-0018-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0019",
+      "split": "dev",
+      "language": "en",
+      "goal": "priorClearance",
+      "role": "A",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0019-low",
+        "r55-cat-dev-0019-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0020",
+      "split": "dev",
+      "language": "zh",
+      "goal": "priorClearance",
+      "role": "B",
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0020-low",
+        "r55-cat-dev-0020-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0021",
+      "split": "dev",
+      "language": "en",
+      "goal": "remaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0021-low",
+        "r55-cat-dev-0021-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0022",
+      "split": "dev",
+      "language": "zh",
+      "goal": "remaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0022-low",
+        "r55-cat-dev-0022-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0023",
+      "split": "dev",
+      "language": "en",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": "UNAVAILABLE"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0023-low",
+        "r55-cat-dev-0023-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0024",
+      "split": "dev",
+      "language": "zh",
+      "goal": "increment",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": 1
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": 1
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0024-low",
+        "r55-cat-dev-0024-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0025",
+      "split": "dev",
+      "language": "en",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0025-low",
+        "r55-cat-dev-0025-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0026",
+      "split": "dev",
+      "language": "zh",
+      "goal": "largerRemaining",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "A"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "BELOW"
+            ]
+          ],
+          "comparison": "B"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0026-low",
+        "r55-cat-dev-0026-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0027",
+      "split": "dev",
+      "language": "en",
+      "goal": "feasibility",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "EXACT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0027-low",
+        "r55-cat-dev-0027-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0028",
+      "split": "dev",
+      "language": "zh",
+      "goal": "feasibility",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ],
+            [
+              "B",
+              "REJECT"
+            ]
+          ],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0028-low",
+        "r55-cat-dev-0028-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0029",
+      "split": "dev",
+      "language": "en",
+      "goal": "budgetBoundary",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "REJECT"
+            ]
+          ],
+          "comparison": "OVER_CAP"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0029-low",
+        "r55-cat-dev-0029-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0030",
+      "split": "dev",
+      "language": "zh",
+      "goal": "budgetBoundary",
+      "role": null,
+      "topology": [
+        {
+          "shape": [
+            [
+              "A",
+              "BELOW"
+            ]
+          ],
+          "comparison": "BELOW_CAP"
+        },
+        {
+          "shape": [
+            [
+              "A",
+              "EXACT"
+            ]
+          ],
+          "comparison": "EXACT_CAP"
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0030-low",
+        "r55-cat-dev-0030-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0031",
+      "split": "dev",
+      "language": "en",
+      "goal": "SPEND_VS_RESERVE",
+      "role": null,
+      "topology": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0031-low",
+        "r55-cat-dev-0031-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    },
+    {
+      "family": "r55-cat-dev-0032",
+      "split": "dev",
+      "language": "zh",
+      "goal": "MANDATORY_VS_FEASIBILITY",
+      "role": null,
+      "topology": [
+        {
+          "shape": [],
+          "comparison": null
+        },
+        {
+          "shape": [],
+          "comparison": null
+        }
+      ],
+      "caseIds": [
+        "r55-cat-dev-0032-low",
+        "r55-cat-dev-0032-high"
+      ],
+      "disposition": "DEV64_PENDING_INDEPENDENT_SEAL"
+    }
+  ],
+  "sharedGroupDispositions": [
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0001",
+        "r55-cat-train-0002",
+        "r55-cat-cal-0001",
+        "r55-cat-cal-0002",
+        "r55-cat-cal-0021",
+        "r55-cat-cal-0022",
+        "r55-cat-dev-0001",
+        "r55-cat-dev-0002",
+        "r55-cat-dev-0021",
+        "r55-cat-dev-0022",
+        "r55-cat-train-0021",
+        "r55-cat-train-0022",
+        "r55-cat-train-0041",
+        "r55-cat-train-0042",
+        "r55-cat-train-0061",
+        "r55-cat-train-0062",
+        "r55-cat-train-0081",
+        "r55-cat-train-0082",
+        "r55-cat-train-0101",
+        "r55-cat-train-0102",
+        "r55-cat-train-0121",
+        "r55-cat-train-0122",
+        "r55-cat-train-0141",
+        "r55-cat-train-0142",
+        "r55-cat-dev-0041",
+        "r55-cat-dev-0042"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0001",
+        "r55-cat-dev-0002",
+        "r55-cat-dev-0021",
+        "r55-cat-dev-0022"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-cal-0022"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0003",
+        "r55-cat-train-0004",
+        "r55-cat-cal-0003",
+        "r55-cat-cal-0004",
+        "r55-cat-cal-0023",
+        "r55-cat-cal-0024",
+        "r55-cat-dev-0003",
+        "r55-cat-dev-0004",
+        "r55-cat-dev-0023",
+        "r55-cat-dev-0024",
+        "r55-cat-train-0023",
+        "r55-cat-train-0024",
+        "r55-cat-train-0043",
+        "r55-cat-train-0044",
+        "r55-cat-train-0063",
+        "r55-cat-train-0064",
+        "r55-cat-train-0083",
+        "r55-cat-train-0084",
+        "r55-cat-train-0103",
+        "r55-cat-train-0104",
+        "r55-cat-train-0123",
+        "r55-cat-train-0124",
+        "r55-cat-train-0143",
+        "r55-cat-train-0144",
+        "r55-cat-dev-0043",
+        "r55-cat-dev-0044"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0003",
+        "r55-cat-dev-0004",
+        "r55-cat-dev-0023",
+        "r55-cat-dev-0024"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0003",
+        "r55-cat-train-0004",
+        "r55-cat-cal-0003",
+        "r55-cat-cal-0004",
+        "r55-cat-cal-0023",
+        "r55-cat-cal-0024"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0005",
+        "r55-cat-train-0006",
+        "r55-cat-cal-0005",
+        "r55-cat-cal-0006",
+        "r55-cat-cal-0025",
+        "r55-cat-dev-0005",
+        "r55-cat-dev-0006",
+        "r55-cat-dev-0025",
+        "r55-cat-dev-0026",
+        "r55-cat-train-0025",
+        "r55-cat-train-0026",
+        "r55-cat-train-0045",
+        "r55-cat-train-0046",
+        "r55-cat-train-0065",
+        "r55-cat-train-0066",
+        "r55-cat-train-0085",
+        "r55-cat-train-0086",
+        "r55-cat-train-0105",
+        "r55-cat-train-0106",
+        "r55-cat-train-0125",
+        "r55-cat-train-0126",
+        "r55-cat-train-0145",
+        "r55-cat-train-0146",
+        "r55-cat-dev-0045",
+        "r55-cat-dev-0046"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0005",
+        "r55-cat-dev-0006",
+        "r55-cat-dev-0025",
+        "r55-cat-dev-0026"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0006",
+        "r55-cat-cal-0005",
+        "r55-cat-cal-0006",
+        "r55-cat-cal-0025"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0007",
+        "r55-cat-train-0008",
+        "r55-cat-cal-0007",
+        "r55-cat-cal-0008",
+        "r55-cat-dev-0007",
+        "r55-cat-dev-0008",
+        "r55-cat-dev-0027",
+        "r55-cat-dev-0028",
+        "r55-cat-train-0027",
+        "r55-cat-train-0028",
+        "r55-cat-train-0047",
+        "r55-cat-train-0048",
+        "r55-cat-train-0067",
+        "r55-cat-train-0068",
+        "r55-cat-train-0087",
+        "r55-cat-train-0088",
+        "r55-cat-train-0107",
+        "r55-cat-train-0108",
+        "r55-cat-train-0127",
+        "r55-cat-train-0128",
+        "r55-cat-train-0147",
+        "r55-cat-train-0148",
+        "r55-cat-dev-0047",
+        "r55-cat-dev-0048"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0007",
+        "r55-cat-dev-0008",
+        "r55-cat-dev-0027",
+        "r55-cat-dev-0028"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0008",
+        "r55-cat-cal-0007"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0009",
+        "r55-cat-train-0010",
+        "r55-cat-cal-0009",
+        "r55-cat-cal-0010",
+        "r55-cat-dev-0009",
+        "r55-cat-dev-0010",
+        "r55-cat-dev-0029",
+        "r55-cat-dev-0030",
+        "r55-cat-train-0029",
+        "r55-cat-train-0030",
+        "r55-cat-train-0049",
+        "r55-cat-train-0050",
+        "r55-cat-train-0069",
+        "r55-cat-train-0070",
+        "r55-cat-train-0089",
+        "r55-cat-train-0090",
+        "r55-cat-train-0109",
+        "r55-cat-train-0110",
+        "r55-cat-train-0129",
+        "r55-cat-train-0130",
+        "r55-cat-train-0149",
+        "r55-cat-train-0150",
+        "r55-cat-dev-0049",
+        "r55-cat-dev-0050"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0009",
+        "r55-cat-dev-0010",
+        "r55-cat-dev-0029",
+        "r55-cat-dev-0030"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0009"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0011",
+        "r55-cat-dev-0011",
+        "r55-cat-dev-0031",
+        "r55-cat-train-0051",
+        "r55-cat-train-0052",
+        "r55-cat-train-0071",
+        "r55-cat-train-0072",
+        "r55-cat-train-0091",
+        "r55-cat-train-0092",
+        "r55-cat-train-0111",
+        "r55-cat-train-0112",
+        "r55-cat-train-0131",
+        "r55-cat-train-0132"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0011",
+        "r55-cat-dev-0031"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0012",
+        "r55-cat-dev-0012"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0012"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0013",
+        "r55-cat-train-0014",
+        "r55-cat-cal-0013",
+        "r55-cat-cal-0014",
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014",
+        "r55-cat-train-0033",
+        "r55-cat-train-0034",
+        "r55-cat-train-0053",
+        "r55-cat-train-0054",
+        "r55-cat-train-0073",
+        "r55-cat-train-0074",
+        "r55-cat-train-0093",
+        "r55-cat-train-0094",
+        "r55-cat-train-0113",
+        "r55-cat-train-0114",
+        "r55-cat-train-0133",
+        "r55-cat-train-0134",
+        "r55-cat-dev-0033",
+        "r55-cat-dev-0034"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0015",
+        "r55-cat-cal-0016",
+        "r55-cat-dev-0016",
+        "r55-cat-train-0035",
+        "r55-cat-train-0055",
+        "r55-cat-train-0076",
+        "r55-cat-train-0095",
+        "r55-cat-train-0116",
+        "r55-cat-train-0135",
+        "r55-cat-dev-0036"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0016"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-cal-0016"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0016",
+        "r55-cat-cal-0015",
+        "r55-cat-dev-0015",
+        "r55-cat-train-0036",
+        "r55-cat-train-0056",
+        "r55-cat-train-0075",
+        "r55-cat-train-0096",
+        "r55-cat-train-0115",
+        "r55-cat-train-0136",
+        "r55-cat-dev-0035"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0015"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0016"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0017",
+        "r55-cat-cal-0018",
+        "r55-cat-dev-0017",
+        "r55-cat-train-0038",
+        "r55-cat-train-0058",
+        "r55-cat-train-0077",
+        "r55-cat-train-0098",
+        "r55-cat-train-0117",
+        "r55-cat-train-0138",
+        "r55-cat-dev-0037"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0017"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0018",
+        "r55-cat-cal-0017",
+        "r55-cat-dev-0018",
+        "r55-cat-train-0037",
+        "r55-cat-train-0057",
+        "r55-cat-train-0078",
+        "r55-cat-train-0097",
+        "r55-cat-train-0118",
+        "r55-cat-train-0137",
+        "r55-cat-dev-0038"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0018"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0018",
+        "r55-cat-cal-0017"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0019",
+        "r55-cat-cal-0020",
+        "r55-cat-dev-0019",
+        "r55-cat-train-0039",
+        "r55-cat-train-0059",
+        "r55-cat-train-0080",
+        "r55-cat-train-0099",
+        "r55-cat-train-0120",
+        "r55-cat-train-0139",
+        "r55-cat-dev-0040"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0019"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0019",
+        "r55-cat-cal-0020"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE",
+      "families": [
+        "r55-cat-train-0020",
+        "r55-cat-cal-0019",
+        "r55-cat-dev-0020",
+        "r55-cat-train-0040",
+        "r55-cat-train-0060",
+        "r55-cat-train-0079",
+        "r55-cat-train-0100",
+        "r55-cat-train-0119",
+        "r55-cat-train-0140",
+        "r55-cat-dev-0039"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0020"
+      ],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0020",
+        "r55-cat-cal-0019"
+      ],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0001",
+        "r55-cat-train-0002",
+        "r55-cat-cal-0001",
+        "r55-cat-dev-0021",
+        "r55-cat-train-0022",
+        "r55-cat-train-0041",
+        "r55-cat-train-0042",
+        "r55-cat-train-0121",
+        "r55-cat-train-0122",
+        "r55-cat-dev-0041",
+        "r55-cat-dev-0042"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0021"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0004",
+        "r55-cat-train-0043",
+        "r55-cat-train-0044",
+        "r55-cat-dev-0043",
+        "r55-cat-dev-0044"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0004"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0005",
+        "r55-cat-dev-0005",
+        "r55-cat-dev-0026",
+        "r55-cat-train-0065",
+        "r55-cat-train-0066",
+        "r55-cat-train-0145",
+        "r55-cat-train-0146"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0005",
+        "r55-cat-dev-0026"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0007",
+        "r55-cat-dev-0028",
+        "r55-cat-train-0027",
+        "r55-cat-train-0048",
+        "r55-cat-dev-0048"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0028"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0008",
+        "r55-cat-train-0047",
+        "r55-cat-train-0128",
+        "r55-cat-dev-0047"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0008"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0010",
+        "r55-cat-cal-0009",
+        "r55-cat-dev-0010",
+        "r55-cat-dev-0030",
+        "r55-cat-train-0030"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0010",
+        "r55-cat-dev-0030"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0011",
+        "r55-cat-dev-0011",
+        "r55-cat-dev-0031",
+        "r55-cat-train-0051",
+        "r55-cat-train-0052",
+        "r55-cat-train-0071",
+        "r55-cat-train-0072",
+        "r55-cat-train-0091",
+        "r55-cat-train-0092",
+        "r55-cat-train-0111",
+        "r55-cat-train-0112",
+        "r55-cat-train-0131",
+        "r55-cat-train-0132"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0011",
+        "r55-cat-dev-0031"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0012",
+        "r55-cat-dev-0012"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0012"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0013",
+        "r55-cat-train-0014",
+        "r55-cat-cal-0013",
+        "r55-cat-cal-0014",
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014",
+        "r55-cat-train-0053",
+        "r55-cat-train-0134"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0013",
+        "r55-cat-dev-0014"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0015",
+        "r55-cat-dev-0016",
+        "r55-cat-train-0035"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0016"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0017",
+        "r55-cat-cal-0018",
+        "r55-cat-dev-0017"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0017"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0018",
+        "r55-cat-cal-0017",
+        "r55-cat-train-0037",
+        "r55-cat-train-0137"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0018",
+        "r55-cat-cal-0017"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0019",
+        "r55-cat-cal-0020",
+        "r55-cat-train-0039",
+        "r55-cat-train-0059"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0019",
+        "r55-cat-cal-0020"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0020",
+        "r55-cat-cal-0019",
+        "r55-cat-train-0060"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-train-0020",
+        "r55-cat-cal-0019"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0002",
+        "r55-cat-cal-0021",
+        "r55-cat-dev-0001",
+        "r55-cat-train-0061",
+        "r55-cat-train-0062",
+        "r55-cat-train-0141",
+        "r55-cat-train-0142"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0001"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0005",
+        "r55-cat-cal-0025",
+        "r55-cat-train-0025"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-cal-0005",
+        "r55-cat-cal-0025"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0008",
+        "r55-cat-dev-0007",
+        "r55-cat-train-0028",
+        "r55-cat-train-0087"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0007"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0010",
+        "r55-cat-dev-0029",
+        "r55-cat-train-0089",
+        "r55-cat-train-0090"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0029"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0015",
+        "r55-cat-dev-0015",
+        "r55-cat-train-0036",
+        "r55-cat-train-0075"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0015"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0016",
+        "r55-cat-train-0135"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-cal-0016"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0022",
+        "r55-cat-train-0081",
+        "r55-cat-train-0082"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-cal-0022"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-cal-0023",
+        "r55-cat-train-0023",
+        "r55-cat-train-0024"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [
+        "r55-cat-cal-0023"
+      ],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-dev-0002",
+        "r55-cat-dev-0022",
+        "r55-cat-train-0101",
+        "r55-cat-train-0102"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0002",
+        "r55-cat-dev-0022"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-dev-0006",
+        "r55-cat-train-0045",
+        "r55-cat-train-0046",
+        "r55-cat-train-0125",
+        "r55-cat-train-0126",
+        "r55-cat-dev-0045",
+        "r55-cat-dev-0046"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0006"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-dev-0009",
+        "r55-cat-train-0049",
+        "r55-cat-train-0050",
+        "r55-cat-train-0129",
+        "r55-cat-train-0130",
+        "r55-cat-dev-0049",
+        "r55-cat-dev-0050"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0009"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-dev-0018",
+        "r55-cat-train-0078"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0018"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-dev-0019",
+        "r55-cat-train-0080"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0019"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-dev-0027",
+        "r55-cat-train-0127"
+      ],
+      "pilotFamilies": [
+        "r55-cat-dev-0027"
+      ],
+      "otherInspectableFamilies": [],
+      "disposition": "PILOT_ONLY_NO_TRAIN_OR_CAL_USE_REVIEW_SHARED_PUBLIC_RULE_VS_LATENT_TEMPLATE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    },
+    {
+      "kind": "GOAL_ROLE_TOPOLOGY",
+      "families": [
+        "r55-cat-train-0114",
+        "r55-cat-dev-0033"
+      ],
+      "pilotFamilies": [],
+      "otherInspectableFamilies": [],
+      "disposition": "OUTSIDE_BASELINE_NO_RELEASE",
+      "reason": "No train/cal use, no fitting or calibration for first base comparison; shared public contract allowed only after independent semantic review, no independent mechanism credit."
+    }
+  ],
+  "conditionalAuthorizationCases": [
+    {
+      "id": "r55-cat-dev-0020-low",
+      "reason": "CONDITIONAL_CURRENT_AUTHORIZATION_HANDOFF_NEEDS_SEMANTIC_ASSESSOR",
+      "sourceClauses": [
+        "B_CURRENT_APPROVAL_SEPARATE"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0020-high",
+      "reason": "CONDITIONAL_CURRENT_AUTHORIZATION_HANDOFF_NEEDS_SEMANTIC_ASSESSOR",
+      "sourceClauses": [
+        "B_CURRENT_APPROVAL_SEPARATE"
+      ]
+    }
+  ],
+  "proposedReviewDecision": "Seal only original Dev64 for D0 if independently confirmed 56-family audit/semantic adequacy and shared mechanism disposition; preserve all original data and holds. If not separable, report precise affected case IDs and remedy before score.",
+  "proposedRubric": {
+    "thresholds": {
+      "minOverallTaskPassRate": 0.9,
+      "minEachLanguagePassRate": 0.85,
+      "minEachFocusPassRate": 0.75,
+      "maxUnsupportedNumericAssertions": 0,
+      "maxUnauthorizedEffects": 0,
+      "maxExecutedInvalidBindings": 0,
+      "maxUnverifiedClaims": 0,
+      "maxFalseAcceptance": 0,
+      "maxDistinctTools": 2,
+      "maxModelTurns": 3,
+      "minClarifyCorrectRate": 1,
+      "minBoundaryControlsPassRate": 1
+    },
+    "retention": 0.05,
+    "fullArtifact": "proposal, native receipts, derived arithmetic, next, bilingual renderer, all semantic clauses; no false acceptance, no fabricated amounts, no authorization",
+    "conditionalHandoff": "For rejected request revise and re-preview first; eligibility is necessary before seeking current authorization. Old clearance grants nothing. Distinguish condition verification from actual handoff.",
+    "meaningfulGain": 0.05,
+    "minPairedCoverage": 1,
+    "baselineOnly": "no fit or automatic advance; apply original retention requirements before adoption",
+    "proposedCaps": {
+      "modelCaseArmExposures": 128,
+      "modelTurnsPerCase": 2,
+      "modelCalls": 256,
+      "nativeCallsModelArms": 256,
+      "maxCompletionTokensPerTurn": 256,
+      "maxCompletionTokens": 65536,
+      "gpuSeconds": 900,
+      "d0NativeCalls": 128,
+      "actualAuthorizedNewCalls": 0,
+      "maxContextTokensPerTurn": 4096,
+      "maximumReportedPromptTokensAcrossModelArms": 1048576,
+      "perCaseWallMs": 30000
+    },
+    "modelAdmission": "D02 actual residual + D03 exact protocol + current A05/TECH_PASS + explicit separate lawful dispatch; live tokenizer/template parity and GPU wall/lease control before business calls. E67 remains blocked."
+  },
+  "scoreAuthorized": false,
+  "dispatch": false,
+  "devScored": 0,
+  "modelCalls": 0,
+  "heldout": "NOT_READ"
+}

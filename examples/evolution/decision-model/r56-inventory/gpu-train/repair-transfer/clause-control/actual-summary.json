@@ -1,0 +1,69 @@
+{
+  "scope": "EXPOSED_AUTHOR_DEV_LEXICAL_CONTROL",
+  "trainSHA256": "79f64451db215899b55c889c1fb7e927337937ab23147ed4f255b1359b68e48d",
+  "panelSHA256": "f9e3a80a2af195170baff1459a9432761c4c5b868c4742cf6af77fa83537725c",
+  "results": {
+    "whole": {
+      "updates": 4112,
+      "parameters": 114695,
+      "cpuFitSeconds": 3.7368098674342036,
+      "epochLoss": [
+        2.7674179896025404,
+        1.9494374375435857,
+        1.644713184869084,
+        1.4526424922895862,
+        1.3147021492367628,
+        1.2085485531158187,
+        1.1232022444231982,
+        1.052460080434917
+      ],
+      "modelSHA256": "45472ce36dfa36ec8f49458e725ea94d2799ff8519c8fcd0ef2bc4fc3b1097c5",
+      "exact": 20,
+      "F1": 0.6198830409356725,
+      "multi": {
+        "rows": 32,
+        "exact": 5,
+        "valid": 32
+      },
+      "negation": {
+        "rows": 12,
+        "exact": 3,
+        "valid": 12
+      },
+      "falseAsk": 12,
+      "missingFields": 51,
+      "extraFields": 14
+    },
+    "clause-max": {
+      "updates": 4112,
+      "parameters": 114695,
+      "cpuFitSeconds": 2.1210352508351207,
+      "epochLoss": [
+        2.274910348423835,
+        1.2433754516611717,
+        0.9586236096251453,
+        0.8091622102369589,
+        0.7137462197306818,
+        0.6462501760016719,
+        0.595196651288578,
+        0.5548395277522665
+      ],
+      "modelSHA256": "6fae2005ba36d4cd08780a3ceefa0d41ff5d4d98489f4615fc32d31873c6cc8b",
+      "exact": 13,
+      "F1": 0.4233576642335766,
+      "multi": {
+        "rows": 32,
+        "exact": 0,
+        "valid": 32
+      },
+      "negation": {
+        "rows": 12,
+        "exact": 3,
+        "valid": 12
+      },
+      "falseAsk": 25,
+      "missingFields": 75,
+      "extraFields": 4
+    }
+  }
+}

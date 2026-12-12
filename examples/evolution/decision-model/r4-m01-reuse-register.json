@@ -1,0 +1,235 @@
+{
+  "schema": "dh-r4-m01-reuse-register/v1",
+  "status": "COMPLETE_SCOPED",
+  "sourceHead": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+  "sourceTree": "daaffef20722a1392d1f4a7528bf7370693f1cd9",
+  "priorEvidenceRefs": [
+    "#1847/7441866777",
+    "#1854/7432639615",
+    {
+      "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+      "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+      "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+      "receipt": "#1847/7433727787"
+    },
+    "#1847/7435156231",
+    "#1847/7437216992"
+  ],
+  "inventory": [
+    {
+      "id": "native",
+      "classification": "DIRECT",
+      "priorEvidenceRefs": [
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/qualification/workshop/plan.ts",
+          "gitBlob": "f8b1fc35445bd3227013306db0a7c419aefe9f73"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "packages/ext-solver/src/index.ts",
+          "gitBlob": "a96b13661f1db1b7e0bff1a81bbe0b9314b645e0"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/native-domain-app/combined/book-catalog.ts",
+          "gitBlob": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/native-domain-app/combined/catalog-reasoning.ts",
+          "gitBlob": "170d1b7c95e654ef75fc193f67d6005b3071707c"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/r11-structured-context-business-evidence.json",
+          "gitBlob": "8e955b7fb86b6d16751de410595a64fc2666fd98"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/workshop-decision.ts",
+          "gitBlob": "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39"
+        }
+      ],
+      "applicabilityAndReuseDecision": "Known duration exact solver, explicit confirmed goal, arithmetic and authority stay DM0. R11 actual structured offer bypasses semantic model.",
+      "necessaryDeltaAndReason": "Reuse ordinary Workflow, Element, Function, native masks/currentness and existing SDK/Ext; no new runtime."
+    },
+    {
+      "id": "data",
+      "classification": "ADAPT",
+      "priorEvidenceRefs": [
+        {
+          "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+          "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "receipt": "#1847/7433727787"
+        },
+        "#1847/7435156231",
+        "#1847/7437216992",
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/compile-domain.mjs",
+          "gitBlob": "e2d4111a0149b3cb713294ffa0fa2f2d0c895be5"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/prepare-successor-profile.mjs",
+          "gitBlob": "ed892087a91984debae5ac230b12fbeb2d2efcef"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/domain-profile.catalog-workshop.json",
+          "gitBlob": "4d6572b8b6396371574363c2147b44fd2d54c254"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/DOMAIN_TRAINING_TEMPLATE.md",
+          "gitBlob": "0b954e00f12bafe9ad4590c2c0785ec593676988"
+        }
+      ],
+      "applicabilityAndReuseDecision": "Reuse immutable source/family/split/reference and plan/receipt mechanism, not old text labels for structured or dynamic semantics.",
+      "necessaryDeltaAndReason": "New independent task-specific data and reference; adapter only where task format differs."
+    },
+    {
+      "id": "workshop-ml",
+      "classification": "ADAPT",
+      "priorEvidenceRefs": [
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/qualification/workshop/verify-ml.ts",
+          "gitBlob": "4b020d370a70c8cc5345e42b8886a4446f7f7255"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/qualification/workshop/plan.ts",
+          "gitBlob": "f8b1fc35445bd3227013306db0a7c419aefe9f73"
+        },
+        "#1854/7420357515",
+        "0.11.9 accepted professional ML witness"
+      ],
+      "applicabilityAndReuseDecision": "Actual historical workload->duration->verified schedule on synthetic measured fixture; known-duration native solver already sufficient. No proof of production uncertainty or learned route utility.",
+      "necessaryDeltaAndReason": "Explicit simulator of missing duration evidence choice, compare deterministic and simple predictors before any small model."
+    },
+    {
+      "id": "catalog-tool",
+      "classification": "ADAPT",
+      "priorEvidenceRefs": [
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/native-domain-app/combined/catalog-reasoning.ts",
+          "gitBlob": "170d1b7c95e654ef75fc193f67d6005b3071707c"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/native-domain-app/combined/book-catalog.ts",
+          "gitBlob": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/qualification/evolution/asset-business.ts",
+          "gitBlob": "6dae889c50615357fa7a301dc03a7b0151247ddd"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/qualification/evolution/verify-evolution-archive.ts",
+          "gitBlob": "32f7cdab9fb30069d4819f916f99c13225d298d4"
+        }
+      ],
+      "applicabilityAndReuseDecision": "Actual catalog_preview exact argument/guard/tool-result continuation and historical generated budget asset. Native quote/calculation authoritative, historical external model replay not local DM2 qualification.",
+      "necessaryDeltaAndReason": "New grounded advisory content using actual existing tool, optional confirmed alternative; actual task-specific independent reference."
+    },
+    {
+      "id": "previous-training",
+      "classification": "REFERENCE",
+      "priorEvidenceRefs": [
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/training-experience.json",
+          "gitBlob": "1ea35a2c7cbbfc51fb60d382945b439476cdbcfa"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/FOUNDATION_RESEARCH_METHOD.md",
+          "gitBlob": "31794c1e6e908e0c72cbe65b5d94d1ee2e1d5449"
+        },
+        "#1847/7434621371",
+        "#1847/7435339553",
+        "#1847/7438142250",
+        "#1847/7439634442"
+      ],
+      "applicabilityAndReuseDecision": "Prior actual R01–R15.2 and negative results retained. R3 51/64 conditioned dev; R13 NLI 48/64; R15 frozen 28/19, partial 26/18, none qualified. Reuse matched-budget, train/validation/error, candidate order, finite updates/reload; no blind repeats of text, Loop, static knowledge, last-block sweep.",
+      "necessaryDeltaAndReason": "Task changed: new structured or generative data/projection and appropriate adapter; no inference that old text model qualifies."
+    },
+    {
+      "id": "foundation",
+      "classification": "DIRECT",
+      "priorEvidenceRefs": [
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/model-candidate-matrix.json",
+          "gitBlob": "6b46da51970c4e0b1147d8b0d8c02b5237791dd1"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/FOUNDATION_RESEARCH_METHOD.md",
+          "gitBlob": "31794c1e6e908e0c72cbe65b5d94d1ee2e1d5449"
+        },
+        "#1847/7439634442",
+        "R14 metadata SHA a39b120ac1a680e1fbaa53c42e0262f1c9514bb2253ed5a392b99e6856ce72e8; tokenizer SHA 06589214b31171cf6b5dfcf39aff7706123c33456360267a39a564764ed50e3f"
+      ],
+      "applicabilityAndReuseDecision": "Reuse 13 metadata/5 tokenizer probes and Olmicro 275M actual conversion/export; 275M only control, not few-B generation qualification. Candidate matrix has few-B bases, no need re-download all; diagnostic Burmese strings not corpus.",
+      "necessaryDeltaAndReason": "M03-LP only task-compatible representative feasibility; M02-LA licensed/provenance and retention independent references."
+    },
+    {
+      "id": "qualification",
+      "classification": "ADAPT",
+      "priorEvidenceRefs": [
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/verify-product-qualification.mjs",
+          "gitBlob": "1a7e102c0f9a4afd594335890d7872a78450173b"
+        },
+        {
+          "head": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+          "path": "examples/evolution/decision-model/training-experience-entry.template.json",
+          "gitBlob": "97764910089ea766f8da1106c970ddf1d8b88d07"
+        },
+        "#1854/7432639615"
+      ],
+      "applicabilityAndReuseDecision": "Reuse existing exact candidate qualification, CandidateAssetElement/native authorization/rollback and experience. Existing old scorer does not qualify new tasks.",
+      "necessaryDeltaAndReason": "At M05/Q/M06 bind new task-specific exact scope and C/X artifacts; no generic gate."
+    },
+    {
+      "id": "new-utility-reference",
+      "classification": "GAP",
+      "priorEvidenceRefs": [
+        {
+          "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+          "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+          "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+          "receipt": "#1847/7433727787"
+        },
+        "#1847/7441866777"
+      ],
+      "applicabilityAndReuseDecision": "No independent B task simulator reference or L2 dynamic tool-content corpus and no model qualified.",
+      "necessaryDeltaAndReason": "New M02-B/M02-L2 references and actual baseline/feasibility, not repeat old test."
+    }
+  ],
+  "actualResult": "Exact source and historical ledger retrieved and inspected, first scope reuse/gap decisions recorded; 18 exact source pins and scoped references, no new model experiment.",
+  "experienceAndMethodRefs": [
+    "examples/evolution/decision-model/DOMAIN_TRAINING_TEMPLATE.md",
+    "examples/evolution/decision-model/FOUNDATION_RESEARCH_METHOD.md",
+    "examples/evolution/decision-model/model-construction-profile.template.json",
+    "examples/evolution/decision-model/model-construction-node-receipt.template.json",
+    "examples/evolution/decision-model/r4-m01-task-scopes.json"
+  ],
+  "next": [
+    "M02-B + M03-B0",
+    "M02-L2 + M03-LP",
+    "M02-LA"
+  ],
+  "limitations": [
+    "No real factory duration telemetry; simulator only.",
+    "No original model qualification. No training/inference or GPU use."
+  ]
+}

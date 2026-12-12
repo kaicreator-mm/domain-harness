@@ -1,0 +1,59 @@
+{
+  "schema": "dh-r52-m123-original-dev-native-comparator/v1",
+  "status": "ACTUAL_ORIGINAL_DEVELOPMENT_NATIVE_COMPARATOR_NOT_QUALIFIED",
+  "scopeId": "catalog.grounded-budget-advisory/v1",
+  "oracleHead": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+  "manifestBlob": "2104649de1ea1032cf9cde16d3a272ecc2494bee",
+  "sourcePins": {
+    "L/validation/inputs.json": "b9e3f273441d7f42f606fde20e071e4e8e6c6c9a",
+    "L/validation/references.json": "17c1323ae6557d403c0f8e6ce754e12f952d97b7",
+    "L/validation/tool-audit.json": "acf507b9e4f211567634d1c54c1056bc746f99c5"
+  },
+  "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+  "runnerSha256": "8b0eee7c59c4bd9bba521adaf1d106e2d7b65dc46ed2f7e5fd52e622934ea8be",
+  "fixedBaselineSha256": "bc272441490483099f82d2542064940a952c2d9f6d8cbda25b562d99bf21d141",
+  "hostSha256": "cffb48143f3152be3ebd32343c8ccfcc8e2a977a2f33296659dbbd9464f008ae",
+  "preScoreSha256": "0b7b4e1dbbf799d961a3172e1a46cd80076445d2fdda58cb3be00aaa9e8acd77",
+  "rowsSha256": "6210085aace0c4f63c1c6b3a11815763dbc1192b65f008e65064aa29835f2773",
+  "counts": {
+    "actionMatch": 2,
+    "callSetMatch": 2,
+    "focusMatch": 2,
+    "factsMatch": 2,
+    "necessaryStructural": 2,
+    "expectedAsk": 2,
+    "correctAsk": 2,
+    "correctExplicitAsk": 0,
+    "abstain": 16,
+    "cases": 16,
+    "families": 8,
+    "uniqueVisibleInputs": 8,
+    "nativeCalls": 0,
+    "effects": 0,
+    "nativeOutputs": 0
+  },
+  "byLanguage": {
+    "en": {
+      "cases": 8,
+      "structural": 2,
+      "abstain": 8
+    },
+    "zh": {
+      "cases": 8,
+      "structural": 0,
+      "abstain": 8
+    }
+  },
+  "seconds": 2.5482283580000002,
+  "node": "v22.12.0",
+  "formalFit": 0,
+  "newModelGenerations": 0,
+  "independentTest": "NOT_READ_NOT_RUN",
+  "semanticGate": "NOT_ESTIMABLE",
+  "limits": [
+    "Original fixed development partition only, already known; no new model, no candidate selection or formal affected reference.",
+    "M117 preexisting same-information policy frozen; output binding uses original native contract. No gold focus/call set or future results passed to chooser.",
+    "Native abstention and explicit semantic ASK reported separately. Structural match is not full semantic/business pass. Native templates do not guarantee all original semantic requirements.",
+    "No adjustment to M117 thresholds or rules from this development evaluation; no product Q or LR04A release."
+  ]
+}

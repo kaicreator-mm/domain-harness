@@ -1,0 +1,364 @@
+{
+  "jobId": "job_01M943NCKZ00M2HQZZ6VNGBC2Q",
+  "exitCode": 0,
+  "sourceReadback": [
+    "d272aea24014ca0a6f0061ab6500de770e25e7b6",
+    "d272aea24014ca0a6f0061ab6500de770e25e7b6"
+  ],
+  "report": {
+    "schema": "dh-r5-dm1-target-preparation/v1",
+    "status": "ACTUAL_TARGET_CPU_TECHNICAL_PREPARED_NOT_QUALIFIED",
+    "target": {
+      "node": "v22.12.0",
+      "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+      "platform": "linux",
+      "arch": "x64",
+      "versions": {
+        "node": "22.12.0",
+        "acorn": "8.14.0",
+        "ada": "2.9.2",
+        "amaro": "0.2.0",
+        "ares": "1.34.3",
+        "brotli": "1.1.0",
+        "cjs_module_lexer": "1.4.1",
+        "cldr": "46.0",
+        "icu": "76.1",
+        "llhttp": "9.2.1",
+        "modules": "127",
+        "napi": "9",
+        "nbytes": "0.1.1",
+        "ncrypto": "0.0.1",
+        "nghttp2": "1.64.0",
+        "nghttp3": "0.7.0",
+        "ngtcp2": "1.3.0",
+        "openssl": "3.0.15+quic",
+        "simdjson": "3.10.0",
+        "simdutf": "5.6.1",
+        "sqlite": "3.47.0",
+        "tz": "2024b",
+        "undici": "6.21.0",
+        "unicode": "16.0",
+        "uv": "1.49.1",
+        "uvwasi": "0.0.21",
+        "v8": "12.4.254.21-node.21",
+        "zlib": "1.3.0.1-motley-71660e1"
+      },
+      "packages": [
+        {
+          "name": "@kaicreator/domain-harness",
+          "version": "0.11.9",
+          "manifestSha256": "a1d4ac4be49d12d165e14d51f2bb1177aafe73e526365990aefe78ab2d9d286f",
+          "runtime": {
+            "files": 51,
+            "digest": "51279fbe17f150c87ea0668d7001b43b40ae4527f4088ffa7feede1a40fccf42"
+          }
+        },
+        {
+          "name": "@photostructure/sqlite",
+          "version": "2.5.0",
+          "manifestSha256": "fff94646b1f448172e90b47778280fad57cee9e534c4cb5518f763fc9413cc87",
+          "runtime": {
+            "files": 14,
+            "digest": "4e98319e44c84177290e7d0f2308be3adadc9f1a499d97d731e0f0454311c4dd"
+          }
+        },
+        {
+          "name": "node-addon-api",
+          "version": "8.9.2",
+          "manifestSha256": "f26c85879016dd0cd6c2599d4cc79d579383051a82fc2684837cff2e1b6a0d29",
+          "runtime": {
+            "files": 6,
+            "digest": "a64784cf76f82e98cdc13ca5afcd4cb5fa2e6df9dd2f4e5010e87b2f66a2137a"
+          }
+        },
+        {
+          "name": "node-gyp-build",
+          "version": "4.8.4",
+          "manifestSha256": "9e8def3fbf123e28aa1ca4b6aa557fba4e66eecf6e86d170b61ec1c7ed51305d",
+          "runtime": {
+            "files": 6,
+            "digest": "4bcaf1427dd417efc68c0ba185a35e2306af2e29bfc3dc3d6236c261ec142ab1"
+          }
+        },
+        {
+          "name": "xstate",
+          "version": "5.33.2-dh.1",
+          "manifestSha256": "851769582d1f74346ddb0d08822c5e54d0ad395e13e05cff76b8a890d1bae521",
+          "runtime": {
+            "files": 65,
+            "digest": "4b90882bfb83c88a6b9467bd288e95589c9194480b03e697b4029c0815219e08"
+          }
+        },
+        {
+          "name": "yaml",
+          "version": "2.9.1",
+          "manifestSha256": "1c6441703d8204a23ded0d37ddf57c3b69d821dc392f20852d1f605bb9b8861c",
+          "runtime": {
+            "files": 153,
+            "digest": "adaf30e2ede102059618448cce8d6b8482111d8fb3290e26b6d47bd72550a28a"
+          }
+        }
+      ],
+      "optionalMissing": [],
+      "sdkEntrySha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+      "solverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5"
+    },
+    "original": {
+      "identity": {
+        "scopeId": "workshop.forecast-evidence-policy/v1",
+        "role": "DM1",
+        "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+        "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+        "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "projectionSchemaAdapterDigest": "a255653732d7fe468c3e2b3d50906b681158de62c52424eaaab1a6237a6d33f6",
+        "routeManifestDigest": "1b28cb46a7fa48301856a7d9d705ff1fcc5c7862d1e5733bb064eb726d5600c7",
+        "runtimeRepresentationDigest": "9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a",
+        "routeManifest": {
+          "scopeId": "workshop.forecast-evidence-policy/v1",
+          "role": "DM1",
+          "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+          "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+          "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+          "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+          "route": "linear-28",
+          "mode": "DEV_ONLY_HYPOTHETICAL_SIMULATOR",
+          "workflow": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+          "solver": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+          "guard": "native candidate binding and exact schedule; max2 evidence,1 solver; no effects"
+        },
+        "files": [
+          {
+            "path": "r4-small-dm1/linear.json",
+            "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+            "bytes": 553
+          },
+          {
+            "path": "r4-small-dm1/forecast-workflow.mjs",
+            "sha256": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+            "bytes": 3631
+          },
+          {
+            "path": "r4-small-dm1/structured-forecast-baseline.mjs",
+            "sha256": "9e2e684a00a88385331f185bbef10ec1d459478fdc00e4003ce93c45447150bb",
+            "bytes": 13297
+          },
+          {
+            "path": "r4-small-dm1/structured-feature-runtime.mjs",
+            "sha256": "aa8ab07173f69af107693144ff273ecb927fe0e62ad8462ed5597b736155677e",
+            "bytes": 2371
+          }
+        ]
+      },
+      "fixture": {
+        "wRuns": [
+          {
+            "duration": 2,
+            "makespan": 6,
+            "cost": 1,
+            "trace": [
+              {
+                "choice": "read-duration:a-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 2
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ],
+            "reloadedMakespan": 6,
+            "runIds": [
+              "97587671-0192-49f5-9d11-f30f1dd8634e",
+              "29ba1069-6885-437f-9f88-d4f535c46904"
+            ]
+          },
+          {
+            "duration": 5,
+            "makespan": 9,
+            "cost": 1,
+            "trace": [
+              {
+                "choice": "read-duration:a-repair",
+                "origin": "POLICY",
+                "status": "COMPLETE",
+                "observedDuration": 5
+              },
+              {
+                "choice": "solve-forecast",
+                "origin": "NATIVE",
+                "status": "COMPLETE"
+              }
+            ],
+            "reloadedMakespan": 9,
+            "runIds": [
+              "b626e1b7-1fa0-4872-99b2-6c65ea78e225",
+              "764fbb3c-acc3-485f-9611-6ee65057c92b"
+            ]
+          }
+        ],
+        "rejected": {
+          "status": "REJECT",
+          "reason": "NATIVE_MASK",
+          "evidenceCalls": 0
+        },
+        "reloadAndChangedReturn": true
+      }
+    },
+    "relation": {
+      "identity": {
+        "mode": "DEV_ONLY",
+        "scopeId": "r5.dm1.relation-candidate/v1",
+        "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+        "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+        "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+        "route": "cost-mlp",
+        "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+        "role": "DM1",
+        "routeManifestDigest": "61641d6dd3707dffd3c16fa391852e0b46b98601691e35126df76f64fe359930",
+        "projectionSchemaAdapterDigest": "72c0ab66bfe7978e691a8d3afb28df81c3a4362b7525788a84531c8035cbbdff",
+        "runtimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+        "routeManifest": {
+          "mode": "DEV_ONLY",
+          "scopeId": "r5.dm1.relation-candidate/v1",
+          "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+          "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+          "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+          "route": "cost-mlp",
+          "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+          "role": "DM1",
+          "guard": "ordinary Workflow + native sim legal mask, zero effects, opaque ID only; synthetic scope; no production",
+          "workflow": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955"
+        },
+        "files": [
+          {
+            "path": "r5-dm1-models.mjs",
+            "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+            "bytes": 11697
+          },
+          {
+            "path": "r5-dm1-br04a-train.mjs",
+            "sha256": "f79926976df8de6296e1dc568f672d3637636baa2799c5a29d87fb9d4c8dc817",
+            "bytes": 5107
+          },
+          {
+            "path": "r5-dm1-br04b-train.mjs",
+            "sha256": "eb67dab9770e599f9e8869e002d893181b4cec1c897da7d979d41918b86da36f",
+            "bytes": 5318
+          },
+          {
+            "path": "r5-dm1-br04a-candidates.json",
+            "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+            "bytes": 170320
+          },
+          {
+            "path": "r5-dm1-br04b-candidates.json",
+            "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+            "bytes": 141111
+          },
+          {
+            "path": "r5-br03-simulator.mjs",
+            "sha256": "464d8729fc3b28610610292ce585ffb1e2a4202b91cb224d8e83de4b1ef0f895",
+            "bytes": 10653
+          },
+          {
+            "path": "r5-dm1-br05-portfolio.json",
+            "sha256": "51f63926c962739fc8622329bc755e28214fff5e61fff45fa125dbd0ce3579ad",
+            "bytes": 61043
+          },
+          {
+            "path": "r5-dm1-portfolio-workflow.mjs",
+            "sha256": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955",
+            "bytes": 7365
+          }
+        ],
+        "developmentEvidence": {
+          "receipt": "e63fa50e2d1894b909bb3ee4c8b994762062f954088f5f08f3dedb76008c6b23",
+          "summary": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+          "priorResearchRuntime": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928"
+        },
+        "qualificationPrerequisite": "Actual matching development adapter/route bridge, then independent qualification; no assumed transfer from research runner."
+      },
+      "fixture": {
+        "replays": [
+          {
+            "id": 0,
+            "action": "ASK",
+            "status": "ASK",
+            "runIds": [
+              "defb098f-7deb-4c35-acd4-dfbfccc4b615",
+              "fdf6f69b-7bb3-4d24-b4c1-d5df65d7989d"
+            ]
+          },
+          {
+            "id": 1,
+            "action": "fixture-1-3",
+            "status": "COMPLETE",
+            "runIds": [
+              "7b6bba4c-a2f9-4acb-aa07-9eb7f7dd6cea",
+              "8aef2ebc-91e9-4e35-aff4-f17ce307625f"
+            ]
+          },
+          {
+            "id": 2,
+            "action": "fixture-2-1",
+            "status": "COMPLETE",
+            "runIds": [
+              "32bd74dd-5962-47cf-a765-e873547dd2ef",
+              "3759fbf5-5e8f-4cff-81c6-5b83b4c5952f"
+            ]
+          },
+          {
+            "id": 3,
+            "action": "ASK",
+            "status": "ASK",
+            "runIds": [
+              "890e466c-11e8-4895-8161-5338628d8581",
+              "2d095b9a-32c3-4e3c-a680-02c7b531271d"
+            ]
+          },
+          {
+            "id": 4,
+            "action": "ASK",
+            "status": "ASK",
+            "runIds": [
+              "086e28b0-7066-4c71-b22c-2fc3572c0100",
+              "d212870a-c6e4-4386-aed0-baa6339eec37"
+            ]
+          },
+          {
+            "id": 5,
+            "action": "fixture-5-2",
+            "status": "COMPLETE",
+            "runIds": [
+              "1345f69c-1523-4f82-aceb-1ea8539166b0",
+              "4bc9e90f-b855-4bff-a2ae-f550de8afb7a"
+            ]
+          },
+          {
+            "id": 6,
+            "action": "ASK",
+            "status": "ASK",
+            "runIds": [
+              "97371227-9e62-49cb-bb13-e5c5e8616896",
+              "819cb8ba-94ea-4d5d-958a-33773ad1a89a"
+            ]
+          },
+          {
+            "id": 7,
+            "action": "ASK",
+            "status": "ASK",
+            "runIds": [
+              "3d683e29-7ba5-4d5a-a818-0bc0f1db3136",
+              "05fe2f2e-995e-4792-af1b-95a438ce6c49"
+            ]
+          }
+        ],
+        "reverseParity": 8
+      }
+    },
+    "limits": "Target SDK installed 0.11.9, Node22.12 Linux x64; research synthetic fixtures only, no cal/dev or independent test used, not a product qualification. Full research bundle loaded for relation reference; optimize only if evidence warrants."
+  }
+}

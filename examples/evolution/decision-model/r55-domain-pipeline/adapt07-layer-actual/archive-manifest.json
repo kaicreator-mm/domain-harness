@@ -1,0 +1,46 @@
+{
+  "initial-stop/capture.log": {
+    "bytes": 271112,
+    "sha256": "853ca5455dd17e656e6db45be1d63a0f137abffb07f32771d89cae5745b7f28b"
+  },
+  "initial-stop/receipt.json": {
+    "bytes": 1042,
+    "sha256": "7f1a1de36de5eedc7b521bd6941aa9ba3d069cc058e170aa290d52614bc76020"
+  },
+  "initial-stop/start.json": {
+    "bytes": 1131,
+    "sha256": "fca9ed01d7d2d9c983748abc47e7ccf9e594f38cc6bd62d428a172dc4be303e9"
+  },
+  "probe-result.json": {
+    "bytes": 10483,
+    "sha256": "9ebfe8968bd412d49bef7cfe10ca8bf1867ef73b35c8fc8dee25b43f631f95ff"
+  },
+  "success/capture.log": {
+    "bytes": 280241,
+    "sha256": "433207b928b14307a93ef865239be72e72bdbb23c3b2ad0985a12e22e60cf9b8"
+  },
+  "success/capture.tsv": {
+    "bytes": 3130,
+    "sha256": "b6887bf50ce33ccd4b3da602a3dfb1ebb97eead04e38d564e1b752b9e0217611"
+  },
+  "success/gpu.csv": {
+    "bytes": 395,
+    "sha256": "fac132e72fe8e5b4f361a8da46d07828d6543e161ace580963e1b7d351c242e8"
+  },
+  "success/internal.bin": {
+    "bytes": 5505024,
+    "sha256": "cf5c9f5ed859a10884653c455327320e2c8165c473202bdc8a90999e1007ec91"
+  },
+  "success/receipt.json": {
+    "bytes": 1194,
+    "sha256": "9f69c1ec0770f97bd33fd88e2796aa7949c51ef94c7c7f320cbee90e876d8b0a"
+  },
+  "success/start.json": {
+    "bytes": 1131,
+    "sha256": "8c9a987093f4c35e496e447331493157f1f2633f0096c3bf3a393ec36bba3f50"
+  },
+  "success/tokens.tsv": {
+    "bytes": 1300567,
+    "sha256": "7efe27c85d7096ad38c98fa0a58cb9765832292341d5b245d5249d1c205c9ef4"
+  }
+}

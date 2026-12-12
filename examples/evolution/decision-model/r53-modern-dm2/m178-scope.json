@@ -1,0 +1,7 @@
+{
+  "schema": "dh-m178-rotated-trust/v1",
+  "prior": "8535276d4a38cc60a5c136a81e13e58160ab46b8",
+  "data": "30 fresh named synthetic rows, 12 train/6 cal/12 dev, actual 10 read-only SDK calls. Two distinct cyclic letter mappings AND paraphrase per field per row. 48/24/48 decision positions. Same-author labels, no independent reference. No old dev.",
+  "training": "rank4 head/internal, maximum 3 accepted steps, per step four factors 1,.5,.25,.125 applied to normalized A/B .04/.3; predicted centered candidate logit change RMS<=.75/max<=2 before native; actual same trust region, full parity max .2/rms .03/candidate max .08/route exact, train candidate CE decrease >1e-5 and accuracy, both-authorization-both-encoding pair, semantic stability nondecrease. Stop if no accepted proposal. Cal once only, loss <=base+.02, accuracy/paired/stability nondecrease, parity and exact zero scale. No cal-driven backtracking; reject route if fails. Compare only admitted adapters on fresh dev; structured output and fresh retention separate. No product qualification.",
+  "limitations": "Encoding and prompt wording covary, not isolated causal position effect; two cyclic mappings not all permutations; small same-author panel. CPU STE not GPU backward. No exact equality of optimization power."
+}

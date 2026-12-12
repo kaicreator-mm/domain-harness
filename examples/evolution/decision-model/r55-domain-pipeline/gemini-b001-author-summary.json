@@ -1,0 +1,362 @@
+{
+  "schema": "dh-r55-batch-summary/v1",
+  "outputLabel": "DH_V01110_R5_5_GEMINI_MULTIDOMAIN_SYNTHETIC_CANDIDATE_BATCH_01",
+  "batch": "BATCH-001",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "status": "CANDIDATE_NOT_SEALED",
+  "qualification": "NOT_QUALIFIED",
+  "generatedAt": "2026-12-08T21:33:03.180023+00:00",
+  "totals": {
+    "domainsCompleted": 12,
+    "candidateCases": 6000,
+    "pairedFamilies": 3000,
+    "declaredMechanismClusters": 120,
+    "exactDuplicates": 0,
+    "semanticDuplicateRisks": 123,
+    "allLocalChecksPassed": true
+  },
+  "domains": [
+    {
+      "domain": "catalog",
+      "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 0,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:compact.mjs:validateTask+bind:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "78d29cc5a9bedbf63c4ec97f9343a29e9e7d41d6e7f4923dc2503eb4586a1be7"
+    },
+    {
+      "domain": "repair-quote",
+      "scopeId": "repair-quote.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 0,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "84dfb3c901fb7d6cd11933df5054086ff861e1df921f4cc4ee07da0eb2933434"
+    },
+    {
+      "domain": "air-quality",
+      "scopeId": "air-quality.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 30,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "80da3570262f2a3f694259152b01f69c91f588c53b42b35547892c2c784b7b35"
+    },
+    {
+      "domain": "water-hardness",
+      "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 3,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "133fa04d4b969a34f251a3230f96b19128ed0337032e2100f12682faab664967"
+    },
+    {
+      "domain": "workshop-planning",
+      "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 0,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS",
+        "python:workshop/solver.py-milp-executed:unique_solves=68"
+      ],
+      "manifestSha256": "5b3d72b66302c4550ceb9726bfdc83bd2396b47909b7217c8b96c27e9964ac11"
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 1,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "724705ee06b18e0f7f847ad8df39a5af6c6ade6b8c95a8aa6dfb6a571f7474a1"
+    },
+    {
+      "domain": "commercial-order",
+      "scopeId": "commercial-order.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 44,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "e35aa7179e449f02d2ea01670109c0cfe309f41226292e85000f1813503bdbad"
+    },
+    {
+      "domain": "transport-logistics",
+      "scopeId": "transport-logistics.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 0,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "324c0b6f3e6c4e3ce75e571f9f7dfde1871f33a6d7cd12332436288702168b49"
+    },
+    {
+      "domain": "education-learning",
+      "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 16,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "39cbcc738746c046db762298ac7c381323cb28d697bba74cefe7a885aa09fee9"
+    },
+    {
+      "domain": "customer-support",
+      "scopeId": "customer-support.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 2,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "52140c394dfce9ed6cb775a3f06bc6d5f540a7092d0fdd38fa42ee49a4bb96d1"
+    },
+    {
+      "domain": "energy-monitoring",
+      "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 14,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "8ba10d9659314f1f9809e1d61b395ce733012c48ae9d7cd1f669755d6e343244"
+    },
+    {
+      "domain": "document-compliance",
+      "scopeId": "document-compliance.context-handoff/v1:synthetic-r55",
+      "status": "CANDIDATE_NOT_SEALED",
+      "qualification": "NOT_QUALIFIED",
+      "cases": 500,
+      "pairedFamilies": 250,
+      "declaredMechanismClusters": 10,
+      "languageDistribution": {
+        "cases": {
+          "en": 250,
+          "zh": 250
+        },
+        "families": {
+          "en": 125,
+          "zh": 125
+        }
+      },
+      "exactDuplicates": 0,
+      "semanticNearDuplicateRisks": 13,
+      "allLocalChecksPassed": true,
+      "actualTestsExecuted": [
+        "node:pipeline.mjs:inspect:PASS",
+        "python:independent-rule-oracle:500/500",
+        "python:10-point-quality-audit:PASS"
+      ],
+      "manifestSha256": "ae8a29f031618a50733b2093392e613b4173b5545ddbfba72ab40a6527f7ba37"
+    }
+  ],
+  "notRunChecks": [
+    "NOT_RUN: full @kaicreator/domain-harness TypeScript/SQLite native SDK runtime replay (deferred to Domain Harness implementer)",
+    "NOT_RUN: cross-split (cal/dev/independent) semantic isolation screening (held-out splits excluded from train-only authoring package)"
+  ]
+}

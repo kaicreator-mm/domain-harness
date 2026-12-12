@@ -1,0 +1,265 @@
+{
+  "schema": "dh-r55-claimed-contrast-source-review/v1",
+  "status": "AUTHOR_SOURCE_REVIEW_NOT_INDEPENDENT_SEAL",
+  "groups": [
+    {
+      "groupId": "DUP-GRP-0014",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0399",
+          "questionSHA256": "6902508f9d8dda82a6157ac72dbfa99dba1c3c1e758618905b56593df808d289",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0400",
+          "questionSHA256": "8e0f3c70c9b5ef23931b70b1989b06f272908d8923f3b8cefb425bcf4993f77c",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0022",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0219",
+          "questionSHA256": "1a207ca237da6ce961291143271a57993afbda1214971d332526a9803399af2b",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0220",
+          "questionSHA256": "8a035e8f786913272d079d486b4d44d2e503184e79fc22f00763368776a56213",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0042",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0319",
+          "questionSHA256": "04651157c2c251eccab5cdc8bfd7e75c6b4e73ba5662a7ca8411069d56947f93",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0320",
+          "questionSHA256": "68d0610b3a04c6551027efc6d2d9b6292f33648e7b814e208637c9e13c25b907",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0043",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0299",
+          "questionSHA256": "15c4fae003186d3b47129f672f933a8f45dc3f7a7a5b195c26e2fd79c8161994",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0300",
+          "questionSHA256": "320ecb3609b13ac319fa31d601e59023285ed9ccda69616789cc15ff14c78519",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0045",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0359",
+          "questionSHA256": "7c6bdf8bf9a9cdae9ecfc804eaae95d99fd873bce444f8aad704579320e38f2d",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0360",
+          "questionSHA256": "ca0fce9c0f73a3f549102cea98ed811ed5a75c1fc190a15ba096be00a17b6c81",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0049",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0379",
+          "questionSHA256": "c57f5ca509bc58b18039d3f0a63477b742326729d524aa7703d96c6ec4daf88c",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0380",
+          "questionSHA256": "f6478d739ccf65bc4ec3993c4e7c6570956c7d820e60421c551462452cb02bba",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0073",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0179",
+          "questionSHA256": "6e19ef296c9b6015b5010725b518ecc93c40eaa5de64eb11b395e65fe74e5b90",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0180",
+          "questionSHA256": "3334f7003f31b58ee6199caa2247c52271d9801d16ba1a5c998fc1fb4a4643a9",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0074",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0239",
+          "questionSHA256": "67d21fc225a3b15ba985b11d42aeb6dafdb78e6dbf9ae06314c85e66621c1f6c",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0240",
+          "questionSHA256": "8a302c131f483ba173379fc339fd982625335cad973fb73c0baa089827cb7474",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0076",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0259",
+          "questionSHA256": "932cbdc69a434629b2c62e69ad76a17e5afde3e4d3605c2b1d012c1f3469a5ea",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0260",
+          "questionSHA256": "7897f6c64b0160f3b30b90c050793ee2cbe223a5f5ed39e1c60ceec294f4b254",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0088",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0159",
+          "questionSHA256": "204cd2fd8134df7d140b9f1f46fd0061c4835742e83a9c0930261ce1461d294b",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0160",
+          "questionSHA256": "f8716ccb9a89985358e06d0841e7a43199309a93975489b8f736f132284a92b8",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0109",
+      "status": "AUTHOR_REVIEW_DISTINCT_VISIBLE_OBLIGATION_TYPES",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0035",
+          "questionSHA256": "68d3544d6051f8940039956a79218987ae43b83cbcf3edb2974c7335c1554494",
+          "stratum": "mandatoryDependency"
+        },
+        {
+          "family": "r55-cat-train-0037",
+          "questionSHA256": "41cb94ba545250baebd5726669aa0813d59aa888aa3a4f538ca1bea0a9d59210",
+          "stratum": "conditionalReimbursement"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0113",
+      "status": "AUTHOR_REVIEW_DISTINCT_VISIBLE_OBLIGATION_TYPES",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0038",
+          "questionSHA256": "3ee2142d1882e89bee83e3731350b7073f50558a5178bba31ead2657ca52d65f",
+          "stratum": "conditionalReimbursement"
+        },
+        {
+          "family": "r55-cat-train-0040",
+          "questionSHA256": "e38b31b4d6dee741c27e602bf5bdc9b2b02f1d9b61cf3c7c539b675311257504",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0114",
+      "status": "PARTIAL_SOURCE_UNAVAILABLE",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0021",
+          "questionSHA256": "1560202802cb1d594188a02419abdf2dd6113d8f7e8a5b54fec2eca6570f8882",
+          "stratum": "remaining"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0118",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0339",
+          "questionSHA256": "f582adb752d9b5104e949da46f75b23d5448d2385bd8e42da0f8dd5a7b7210e2",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0340",
+          "questionSHA256": "f70e62202915bb15b5b50b89da29220eaae04b2b3784387449967e1826d063f5",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0130",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0199",
+          "questionSHA256": "2d74f2ebe91f1ff7f841a58b2ad29b46eefd378ad3cff0bafcb3e8ad0ef25265",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0200",
+          "questionSHA256": "b56cde8feb72d5dd0e13e2ab2541bdc84e7798dc48bfaae5328fc9c1915d17a3",
+          "stratum": "priorClearance"
+        }
+      ]
+    },
+    {
+      "groupId": "DUP-GRP-0134",
+      "status": "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM",
+      "sourceMembers": [
+        {
+          "family": "r55-cat-train-0279",
+          "questionSHA256": "8cf36c382415ee1ec38e90b7515e95279c892777a2d3bce0d0f49284489c5cc6",
+          "stratum": "priorClearance"
+        },
+        {
+          "family": "r55-cat-train-0280",
+          "questionSHA256": "882a6ca705ceaf85fc25aadac5bde08d7bbd9022ff0bda55fa276ace2e668364",
+          "stratum": "priorClearance"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "AUTHOR_REVIEW_SAME_AUTHORIZATION_LIMITATION_MECHANISM": 13,
+    "AUTHOR_REVIEW_DISTINCT_VISIBLE_OBLIGATION_TYPES": 2,
+    "PARTIAL_SOURCE_UNAVAILABLE": 1
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "limits": "13 groups manually read in full, same underlying authorization limitation, different institutions/items; two original train pairs manually read, differing obligation types. B002 temporary source unavailable for remaining mixed group; no fingerprint recomputation, no cross-split check, no independent label change."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "dh-r53-m144-projection-execution/v1",
+  "policySha256": "770cf26fa2b37e6b440205d2b77b62fabfeeb04402b5a0c2f2e79e83c19d551c",
+  "rowsSha256": "5f9f74e06d906bf4a8178558172e2e11c4ef1864e45ff794d5559e116c4997f1",
+  "cases": 5,
+  "actualModelCalls": 10,
+  "baseRepo": "Qwen/Qwen3-1.7B",
+  "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "basePins": {
+    "config.json": {
+      "kind": "git",
+      "digest": "044a86ecf7cb32238f3fae4184e55d354787edec",
+      "bytes": 726
+    },
+    "generation_config.json": {
+      "kind": "git",
+      "digest": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+      "bytes": 239
+    },
+    "merges.txt": {
+      "kind": "git",
+      "digest": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "bytes": 1671853
+    },
+    "model-00001-of-00002.safetensors": {
+      "kind": "sha256",
+      "digest": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "bytes": 3441185608
+    },
+    "model-00002-of-00002.safetensors": {
+      "kind": "sha256",
+      "digest": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "bytes": 622329984
+    },
+    "model.safetensors.index.json": {
+      "kind": "git",
+      "digest": "986d7db875b47d21f68530f6baac038f1b297b39",
+      "bytes": 25605
+    },
+    "tokenizer.json": {
+      "kind": "sha256",
+      "digest": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "bytes": 11422654
+    },
+    "tokenizer_config.json": {
+      "kind": "git",
+      "digest": "417d038a63fa3de29cfde265caedae14d1a58d92",
+      "bytes": 9732
+    },
+    "vocab.json": {
+      "kind": "git",
+      "digest": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "bytes": 2776833
+    }
+  },
+  "gpu": "Tesla V100-SXM2-16GB",
+  "peakAllocatedBytes": 4415400448,
+  "torch": "2.5.1+cu121",
+  "transformers": "5.12.1",
+  "attentionMask": "explicit all ones",
+  "heldout": "NOT_READ",
+  "referencePresent": false,
+  "quality": "NOT_REVIEWED"
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "dh-r55-adapt04-capture-signal-execution-entry/v1",
+  "status": "CAPTURE_RUNNER_AND_SIGNAL_ASSESSOR_IMPLEMENTED_HISTORICAL_ACTUAL_REGRESSION_PASS_GPU_BUSY",
+  "sourceHead": "afd028501ad87ab18e088274ae158527858e619c",
+  "proposalSHA256": "f3c729a32a1c4d72ce50746f8f30713ac91f192ce5844a987ae4d11871357bf8",
+  "regressionJob": "job_01M9D29BYV0002DVP16786Y2H2",
+  "regression": {
+    "status": "REGRESSION_PASS",
+    "historicalTrainPositions": 12,
+    "historicalTrainCE": 4.818831203231183,
+    "oldTrainCE": 4.818831203231183,
+    "noNewModelOrFit": true
+  },
+  "files": {
+    "residual01-adaptation-capture-run.py": "f2252edce64d23ec390eba78b4cd5a4317cd44fb2e61c5a8d506b3254869c569",
+    "residual01-adaptation-signal.py": "227ae347911baa5726ec81cf84ac3b1e275901e7a0cde14d77312dfdd7e9ddee",
+    "residual01-adaptation-signal-regression.json": "3df7b077ff88d596b220af505f385ca97ef24b83083488b8da4a7c06141fd985"
+  },
+  "captureRunner": {
+    "host": "V100",
+    "directory": "~/.cache/domain-harness/v01110/r55-adapt04-vocab-only-01",
+    "rows": 8,
+    "targets": 158,
+    "oneLoad": true,
+    "wallCapSeconds": 180,
+    "actualCapture": "NOT_RUN",
+    "checks": "Pinned source, render bytes, model/runtime identity, 49/49 residency, 1024 context, finite arrays, full native token parity, EOG, final release. No fit in runner."
+  },
+  "signalGate": {
+    "minimumNonSaturatedInteriorTokens": 8,
+    "groupsWithSignalRequired": 2,
+    "selection": "Train-only interior tokens; excludes first and EOG; no claim all interior tokens semantic. Proposed technical threshold before new capture outcomes; does not grant fit authorization."
+  },
+  "fitEnvironment": {
+    "python": "~/.cache/mt-pruning/r29-k64-qlora-feas-v1/venv/bin/python",
+    "numpy": "2.2.6",
+    "gguf": "exact runtime source gguf-py via PYTHONPATH",
+    "importVerified": true,
+    "fitScriptForAdapt04": "NOT_IMPLEMENTED_IN_THIS_TURN"
+  },
+  "gpuDisposition": "V100 continuously occupied across checks, most recent9219MiB/7%; no new model load or dispatch; no interruption of unrelated process. MiniCPM budgets remain unspent.",
+  "newModelCalls": 0,
+  "newNativeCalls": 0,
+  "fitUpdates": 0,
+  "fitAuthorized": false,
+  "admitted": 0,
+  "evaluationLabelsRead": false,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "next": "Use exact capture runner once device actually idle, verify native signal against frozen train-only targets; then scoped fit using E46 rank4 quant-aware method and unchanged evaluation protocol. Historical regression is not ADAPT04 actual capture."
+}

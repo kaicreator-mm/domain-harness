@@ -1,0 +1,38 @@
+{
+  "schema": "dh-m180-multi-workflow-reference-preparation/v1",
+  "status": "PREPARED_SCOPE_HYPOTHESES_NOT_ADMITTED_NOT_REFERENCE_SEALED",
+  "prior": "037784775ee6792c86af5acf9cb5a96a7ba5fd45",
+  "sourceFreezeHead": "7ed525161c0ae3b8ccb8af605cc09c84a5897139",
+  "actualNativeAudit": "NOT_COMPLETED",
+  "scopeCandidates": [
+    {
+      "id": "repair-quote",
+      "path": "examples/native-domain-app/intent/repair-quote.ts",
+      "tests": "examples/native-domain-app/intent/verify.ts",
+      "hypothesis": "Native rule lookup, scoped current source, quote ceiling, ASK/WAIT/UNKNOWN/REJECT already determine approval. Proposed residual: synthesize service-desk handoff from unstructured technician notes and verified outcome, distinguish quoted approval from authorization to perform repair. No model for quote decision.",
+      "reference": "Independent author must identify supported facts, unresolved facts, prohibited claims and acceptable handoff; compare a deterministic structured rendering; use only if actual residual utility exists."
+    },
+    {
+      "id": "water-hardness",
+      "path": "examples/native-domain-app/combined/water-hardness.ts",
+      "tests": "examples/native-domain-app/combined/verify.ts",
+      "hypothesis": "Native SQL/Expression/Vector/Graph computes classification, similar and downstream. Proposed residual: evidence-grounded report about conflicting analyst notes and network relationships; distinguish observed class, similarity and directed reachability from causal claims. No health/safety inference, no model for classification.",
+      "reference": "Independent author must identify observed evidence, valid source links, unresolved/conflicting notes and unsupported causal/safety claims. Deterministic rendering as baseline; admit only if useful extra synthesis required."
+    },
+    {
+      "id": "air-quality",
+      "path": "examples/native-domain-app/intent/air-quality.ts",
+      "tests": "examples/native-domain-app/intent/verify.ts",
+      "hypothesis": "Integer AQI category and missing/stale/scope guards deterministic; no further modeling proposed for this task.",
+      "reference": "No new model reference warranted for deterministic task; existing source-derived test assertions as technical comparator only."
+    }
+  ],
+  "procedure": [
+    "Run m180-native-audit.mjs with exact SDK and compatible tsx on authorized available host; publish actual receipts; do not infer success from source or SDK hash.",
+    "Determine deterministic completeness on actual outputs; stop model work for no-residual cases.",
+    "For any genuinely required residual, define structured input and actual output contract and strong native rendering, pin source and read-only receipt. Author disjoint semantic families across train/cal/dev; keep independent test sealed by authorized reference owner under existing gates; no prior dev fitting.",
+    "Independent reference author receives source evidence and task only, not model outputs or predicted labels; return admissible and prohibited claims, fact-source mapping, acceptable semantic outputs, ambiguity/ASK cases and rubric. Check history/near duplicate and family splits before any fit.",
+    "Only if residual and reference qualified under existing policy, compare base, plain head CE, head branch and compact internal branch as appropriate using frozen budget, quality, native parity, retention and resource gates."
+  ],
+  "limits": "No new native outcomes, labels, independent author, or test reference represented as completed. Existing tests are source crosswalk, not new reference seals. No mandatory new review node. No heldout reads or training in this packet."
+}

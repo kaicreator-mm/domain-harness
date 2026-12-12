@@ -1,0 +1,210 @@
+{
+  "schema": "dh-r55-targeted-generator-audit/v1",
+  "status": "RESEARCH_CANDIDATE_GENERATED_NOT_QUALIFIED",
+  "targets": [
+    {
+      "error": "FALSE_SUPPORT",
+      "observed": 152,
+      "source": "IRRELEVANT->SUPPORT",
+      "strategy": "GENERAL_CAUTION_FALSE_POSITIVE"
+    },
+    {
+      "error": "MISSED_OPPOSITION",
+      "observed": 88,
+      "source": "OPPOSE->IRRELEVANT",
+      "strategy": "ROLE_BINDING_CONFUSION"
+    },
+    {
+      "error": "REVERSED_OPPOSITION",
+      "observed": 38,
+      "source": "OPPOSE->SUPPORT",
+      "strategy": "SAME_SPAN_VS_CROSS_SPAN_POLARITY"
+    },
+    {
+      "error": "MISSED_CONFLICT",
+      "observed": 11,
+      "source": "12 conflicts minus 1 retained",
+      "strategy": "SAME_SPAN_VS_CROSS_SPAN_POLARITY"
+    },
+    {
+      "error": "TYPED_TEXT_CONTRAST",
+      "observed": null,
+      "source": "Cross-domain engineering coverage, not causal attribution from polarity scores",
+      "strategy": "TEXT_TYPED_PARAM_CONFLICT"
+    }
+  ],
+  "batches": [
+    {
+      "recipeId": "catalog_explicit_none_vs_caution",
+      "seed": "r55-error-targeted-research-03::medium",
+      "difficulty": "medium",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "catalog_explicit_none_vs_caution",
+      "seed": "r55-error-targeted-research-03::hard",
+      "difficulty": "hard",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "catalog_general_vs_specific_auth_and_scope",
+      "seed": "r55-error-targeted-research-03::medium",
+      "difficulty": "medium",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "catalog_general_vs_specific_auth_and_scope",
+      "seed": "r55-error-targeted-research-03::hard",
+      "difficulty": "hard",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "catalog_role_reversal",
+      "seed": "r55-error-targeted-research-03::medium",
+      "difficulty": "medium",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "catalog_role_reversal",
+      "seed": "r55-error-targeted-research-03::hard",
+      "difficulty": "hard",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "catalog_same_span_ambiguity_vs_cross_span_conflict",
+      "seed": "r55-error-targeted-research-03::medium",
+      "difficulty": "medium",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "catalog_same_span_ambiguity_vs_cross_span_conflict",
+      "seed": "r55-error-targeted-research-03::hard",
+      "difficulty": "hard",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "repair_quote_text_param_conflict_vs_aligned",
+      "seed": "r55-error-targeted-research-03::medium",
+      "difficulty": "medium",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "repair_quote_text_param_conflict_vs_aligned",
+      "seed": "r55-error-targeted-research-03::hard",
+      "difficulty": "hard",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "air_quality_text_param_conflict_vs_aligned",
+      "seed": "r55-error-targeted-research-03::medium",
+      "difficulty": "medium",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "air_quality_text_param_conflict_vs_aligned",
+      "seed": "r55-error-targeted-research-03::hard",
+      "difficulty": "hard",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "education_text_param_conflict_vs_aligned",
+      "seed": "r55-error-targeted-research-03::medium",
+      "difficulty": "medium",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    },
+    {
+      "recipeId": "education_text_param_conflict_vs_aligned",
+      "seed": "r55-error-targeted-research-03::hard",
+      "difficulty": "hard",
+      "groups": 4,
+      "expressions": 16,
+      "exactReplay": true
+    }
+  ],
+  "recipes": [
+    "catalog_explicit_none_vs_caution",
+    "catalog_general_vs_specific_auth_and_scope",
+    "catalog_role_reversal",
+    "catalog_same_span_ambiguity_vs_cross_span_conflict",
+    "repair_quote_text_param_conflict_vs_aligned",
+    "air_quality_text_param_conflict_vs_aligned",
+    "education_text_param_conflict_vs_aligned"
+  ],
+  "groups": 56,
+  "expressions": 224,
+  "uniqueIds": 224,
+  "uniqueNormalizedQuestions": 204,
+  "uniqueTypedRequests": 56,
+  "duplicateRawGroupIds": 28,
+  "crossGroupQuestionClusters": 16,
+  "crossGroupTypedRequestClusters": 0,
+  "collisions": {},
+  "labelCounts": {
+    "IRRELEVANT": 1016,
+    "SUPPORT": 280,
+    "OPPOSE": 288,
+    "UNCERTAIN": 16
+  },
+  "domainCounts": {
+    "catalog": 128,
+    "repair-quote": 32,
+    "air-quality": 32,
+    "education-learning": 32
+  },
+  "holdCounts": {
+    "NONE": 224
+  },
+  "recipeCounts": {
+    "catalog_explicit_none_vs_caution": 32,
+    "catalog_general_vs_specific_auth_and_scope": 32,
+    "catalog_role_reversal": 32,
+    "catalog_same_span_ambiguity_vs_cross_span_conflict": 32,
+    "repair_quote_text_param_conflict_vs_aligned": 32,
+    "air_quality_text_param_conflict_vs_aligned": 32,
+    "education_text_param_conflict_vs_aligned": 32
+  },
+  "files": {
+    "visible-inputs.json": {
+      "sha256": "e8d682d61c9737da5e4c6cf79ac0f209c99142b5f2d2ea909376f8bd3e41826d",
+      "bytes": 434699
+    },
+    "author-annotations.json": {
+      "sha256": "25ce2eec3d5c9c97bf231e28ec9421cfe00e2f5a5497ea55cef623f8629698e4",
+      "bytes": 1146683
+    },
+    "contrast-ledger.json": {
+      "sha256": "d765b756e72717d71606de60cffa9312e8cfe7b18c9d8221e56b1fb7724f9134",
+      "bytes": 159138
+    }
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "formalSlotsAdded": 0,
+  "limits": "Error categories map to existing recipes as hypotheses, not proof of correction. Generated candidate labels remain author labels. Batch-key namespace fixes local raw group identifier collisions, not latent mechanism overlap. Compare against previously read independent source-only panel only, no formal cross-split seal, no Dev/heldout access."
+}

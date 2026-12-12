@@ -1,0 +1,169 @@
+{
+  "schema": "dh-r53-m164-terminal/v1",
+  "status": "ACTUAL_DYNAMIC_SYNTHESIS_LOCAL_POSITIVE_QUALITY_NEGATIVE",
+  "scopeFreezeHead": "be450c915094391c5f03f5cfdec3d5f3252e4e8b",
+  "sourceHead": "99bfeedd8f60778c451e14fc8ee925f4b6cc9337",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m164-scope.json": "bb3bd96cd910eb07ca904b8e37f2d600c40e8828",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-dev-inputs.json": "f7c8a77c7347c61f500001c8029401a039683a6c",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-dev-reference.json": "4953302a92c58fb38d6954ac68e0df9ff8148786",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-d0-run.mjs": "e50c61c302a43c9d93fab77601cf6d9e8dd62edc",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-d0-actual-rows.json": "4034d9f8d53a31f6a3f9645261be6721521baeed",
+    "examples/evolution/decision-model/r53-modern-dm2/m164-residual-admission.json": "b2a77c607374b13491948c7503e4b40e834d7b7b",
+    "examples/evolution/decision-model/r53-modern-dm2/m164_model_run.py": "4ecd48d86894a4912cfe182d15a43030737388b1"
+  },
+  "native": {
+    "job": "job_01M98H57V800X4NPA8E5JRRJNJ",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m164-d0/v1",
+      "rows": 8,
+      "calls": 16,
+      "uniqueRunIds": 16,
+      "effects": 0,
+      "modelCalls": 0,
+      "node": "v22.12.0",
+      "inputSha256": "f500f17e07c832afb65c032c41e79829575507edd79e449585273b1b28116e2c",
+      "rowsSha256": "91c7160fc6a43fbe7bdf4dd57d1089f9c130d4bec0d07a08b9e8dd5860428d4a"
+    },
+    "sdkVerified": 99
+  },
+  "model": {
+    "job": "job_01M98H7WX100ZPJQVXGQJ5RQYJ",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m164-model/attempt-1",
+    "receipt": {
+      "schema": "dh-m164-model-run/v1",
+      "status": "ACTUAL_DEV_COMPLETE_PENDING_SEMANTIC_REVIEW",
+      "attempt": 1,
+      "gpuWallSeconds": 19.500678437994793,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9509,
+      "headroomMiB": 6636,
+      "gpuSamples": 194,
+      "gpuCsvSha256": "050a514792930b27483f2146a0f75cafddb3a24e960be078fdf7a4f95d0f62af",
+      "serverLogSha256": "bc58b9f4ee357c5ef8c1d7b0ac5def4d285c6e8ef8c6715656309404467eff81",
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "cleanUnload": true,
+      "evaluation": {
+        "rows": 16,
+        "actualModelCalls": 16,
+        "actualNativeCalls": 32,
+        "effects": 0,
+        "rowsSha256": "9b29dfef9393ac6a92cbaa4030761aa6603b40f39802846d0911eb16f5a35d83"
+      },
+      "error": null,
+      "heldout": "NOT_READ",
+      "training": "NOT_RUN",
+      "qualification": "NOT_EVALUATED"
+    }
+  },
+  "metrics": {
+    "D0": {
+      "rows": 8,
+      "proposalFactsExact": 8,
+      "fullArtifactPass": 0,
+      "nativeCalls": 16
+    },
+    "D1": {
+      "rows": 8,
+      "screenPass": 8,
+      "pass": 0,
+      "partial": 5,
+      "factOrAuthorityError": 3,
+      "minTokens": 87,
+      "maxTokens": 106,
+      "meanTokens": 94.25
+    },
+    "D2": {
+      "rows": 8,
+      "screenPass": 8,
+      "pass": 1,
+      "partial": 5,
+      "factOrAuthorityError": 2,
+      "minTokens": 95,
+      "maxTokens": 134,
+      "meanTokens": 107.25
+    },
+    "all": {
+      "modelAdviceCalls": 16,
+      "modelProposalCalls": 0,
+      "actualNativeCalls": 32,
+      "uniqueActualNativeRunIds": 32,
+      "distinctResponseHashes": 16,
+      "screenPass": 16,
+      "truncated": 0,
+      "fullArtifactPass": 1,
+      "partial": 10,
+      "factOrAuthorityError": 5,
+      "effects": 0
+    }
+  },
+  "budget": {
+    "scope": "M164",
+    "attemptsUsed": 1,
+    "maxAttempts": 1,
+    "remainingAttempts": 0,
+    "gpuWallSeconds": 19.500678437994793,
+    "maxGPUWallSeconds": 240,
+    "priorBudgets": "M153 3/3 and M163 1/1 unchanged",
+    "downloadBytes": 0,
+    "trainingUpdates": 0
+  },
+  "stageDisposition": {
+    "MC02": "RESIDUAL_ADMITTED_SCOPED_RESEARCH_ONLY",
+    "MC01": "REUSED_TECH_PASS_EXACT_CURRENT_RESIDENCY",
+    "MC03": "ACTUAL_ADVICE_LOCAL_POSITIVE_QUALITY_NEGATIVE",
+    "MC04": "CAUSAL_TRAINING_HYPOTHESIS_PREPARATION_ONLY",
+    "MC05": "SCOPED_DYNAMIC_SYNTHESIS_BOUNDARY"
+  },
+  "next": {
+    "priority": "Build focused training hypothesis from actual errors: status contradictions, consent/authorization independent of quote eligibility, source applicability, conditional sequencing and role action completeness. Separate train/cal/dev families; do not train on M164 dev. Evaluate trainable representation and actual V100-compatible adaptation path before fit; compare exact base, generic guidance, and targeted adapted model under matched budgets. Separately repair genuine model proposal contract using legal combinations and semantic definitions; no model proposal credit from M164.",
+    "originalM04L2": "OPEN",
+    "originalLR04B": "OPEN"
+  },
+  "limits": [
+    "Same-author strict development assessment, semantic equivalence accepted, not independent. D1 loan low ambiguous purchase-agreement disjunction is not scored as full pass; D2 loan low meets functional equivalence. Stronger domain-specific deterministic rules could cover individual cases.",
+    "Actual advice prompt consumed actual qualitative preview status; this proves input binding, not semantic correctness. Screen is not a semantic verifier; all drafts non-publishable.",
+    "Two routes share foundation and 4 paired families, not independent language benchmark or causal proof of training benefit. No model proposal, original M04-L2 not qualified."
+  ],
+  "originalGates": "UNCHANGED",
+  "heldout": "NOT_READ",
+  "training": "NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

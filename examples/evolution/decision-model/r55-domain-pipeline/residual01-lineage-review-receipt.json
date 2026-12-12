@@ -1,0 +1,124 @@
+{
+  "schema": "dh-r55-residual01-lineage-review-receipt/v1",
+  "status": "LOCAL_COMPONENTS_AND_SOURCE_ONLY_REVIEW_PANEL_READY",
+  "sourceHead": "d3b71f486b1ec8c4e07dfdd03d9e722ecf50de1e",
+  "executionJob": "job_01M9CSJGSF00Y35WFK48FF334A",
+  "uploadJob": "job_01M9CSKPGS00NPQM2CK3PV8VGY",
+  "manifestPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-review-panel-manifest.json",
+  "manifestSHA256": "e825f89d9c0f82b429baa6515f0a3528bf27f2e9d7332ddecad0f1ee3a094578",
+  "groups": 192,
+  "expressions": 768,
+  "componentCounts": [
+    {
+      "id": "C01",
+      "groups": 20,
+      "parents": [
+        "catalog:cat1_mandatory_role"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C02",
+      "groups": 20,
+      "parents": [
+        "catalog:cat2_none_vs_obligation"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C03",
+      "groups": 20,
+      "parents": [
+        "catalog:cat3_same_span_mixed_vs_clear"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C04",
+      "groups": 20,
+      "parents": [
+        "catalog:cat4_prior_auth_vs_current_specific"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C05",
+      "groups": 20,
+      "parents": [
+        "catalog:cat5_single_cap_vs_pair_rule"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C06",
+      "groups": 20,
+      "parents": [
+        "catalog:cat6_context_object_vs_joint_request"
+      ],
+      "domains": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "C07",
+      "groups": 54,
+      "parents": [
+        "multi:M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+        "multi:M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+        "multi:M4_explicit_intent_param_conflict_vs_aligned"
+      ],
+      "domains": [
+        "air-quality",
+        "education-learning",
+        "repair-quote"
+      ]
+    },
+    {
+      "id": "C08",
+      "groups": 18,
+      "parents": [
+        "multi:M3_generic_caution_vs_explicit_clarification_condition"
+      ],
+      "domains": [
+        "air-quality",
+        "education-learning",
+        "repair-quote"
+      ]
+    }
+  ],
+  "canonicalMappingRows": 288,
+  "panelGroups": 66,
+  "panelExpressions": 264,
+  "panelClaims": 2100,
+  "panelSpans": 4880,
+  "reviewPack": {
+    "driveId": "1LvEDSDo87sWIHeI2S3bp-CB9FI1OJZn7",
+    "sha256": "a744b632f6f4a9981ce47379f8a714b00362a6e686d6b623ebdcc0f3db0b4b52",
+    "bytes": 111653
+  },
+  "reviewTask": {
+    "path": "examples/evolution/decision-model/r55-domain-pipeline/residual01-source-only-review-task.md",
+    "driveId": "18pQ3iFQcyH_VvV3to3Jgep6mabV3KPJl",
+    "sha256": "74b8d7d14340940b2e8c4c3f07acf923999ebdd0f2b6b815803ac8b73c72a1a9"
+  },
+  "independentReviewedExpressions": 0,
+  "fitDisposition": "NO_FIT_NOW",
+  "fitAuthorized": false,
+  "admitted": 0,
+  "formalSlotsAdded": 0,
+  "newNativeCalls": 0,
+  "modelCalls": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Local connected components only, no actual train/cal/dev split assigned; semantic lineage not independently qualified. Author digest discrepancy remains quarantined; mapping independently recomputed, not author correction. Selected panel covers known risks and mechanism branches, not a representative performance evaluation."
+}

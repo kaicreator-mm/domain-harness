@@ -1,0 +1,77 @@
+{
+  "schema": "dh-r52-m125-reference-construction/v1",
+  "status": "FROZEN_RESEARCH_CAL_DEV_SELF_AUTHORED",
+  "ownerApprovalComment": 7471888629,
+  "train": {
+    "rows": 120,
+    "families": 32,
+    "sha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254"
+  },
+  "stats": {
+    "compact-cal": {
+      "cases": 24,
+      "families": 12,
+      "calls": 32,
+      "complete": 30,
+      "reject": 2,
+      "asks": 4,
+      "changedResultPairs": 10
+    },
+    "language-cal": {
+      "cases": 12,
+      "families": 6,
+      "calls": 16,
+      "complete": 15,
+      "reject": 1,
+      "asks": 2,
+      "changedResultPairs": 5
+    },
+    "compact-dev": {
+      "cases": 24,
+      "families": 12,
+      "calls": 32,
+      "complete": 26,
+      "reject": 6,
+      "asks": 4,
+      "changedResultPairs": 10
+    },
+    "language-dev": {
+      "cases": 12,
+      "families": 6,
+      "calls": 16,
+      "complete": 13,
+      "reject": 3,
+      "asks": 2,
+      "changedResultPairs": 5
+    }
+  },
+  "actualUniqueNativeRuns": 96,
+  "boundaryControls": 6,
+  "generalMy": {
+    "cal": 6,
+    "dev": 6
+  },
+  "files": {
+    "compact-cal-inputs.json": "230d3d6335e7797779ec96a3c824a950f71caa76cff1530442a33e5506695816",
+    "compact-cal-references.json": "4677505e088c2271fc719e183a0c34c2ee023a26a361a1df937c34094f4fd223",
+    "language-cal-inputs.json": "0f516b6d6f41f6931015500d7765382b4aa11537a28627e5db0af77f49d396f4",
+    "language-cal-references.json": "fe60ee0d22164cdde7e7c145320ba85ca19177165d795ba66bcee979f5fd32ff",
+    "compact-dev-inputs.json": "a81c48bf1fbe7c902c3d64ab31752edb4fdb0c71ff6c733e90a6800c8bc09cd2",
+    "compact-dev-references.json": "04ac1dafbbcd8531543a7e73713924a64ebd6b1502a94acb4fd9cdf1accb5249",
+    "language-dev-inputs.json": "a3ec66abb7846058211a3569a4de09c0b7975b2aaac4f752cfb10d1d9c64cac3",
+    "language-dev-references.json": "2dc9f15816ab69a5374d78c40c1efac8a083d33dd51447802c28142f3e4cf859",
+    "my-general-cal-inputs.json": "1da2c5e779d2bb3f51f934e2a25ff2219f0a673fc48c9e3af300bf966ee424e5",
+    "my-general-cal-references.json": "997541b50b2414f4f12f51fbc3223ea66bcfe08d9f53fa29e14372ceeb231552",
+    "my-general-dev-inputs.json": "b96e7e061c8d39ac2448e9575ebefeae3ebed5386acdd3e7a2bc543bf2c5aa38",
+    "my-general-dev-references.json": "6b3d230579ed846a308492b858224832ae12bae487fe64ad94998d75bb63025f",
+    "boundary-controls.json": "a6b1604c9c6b97eec5d230e69f1538df29d1e4c6aa42a72ec19f136f67148f52"
+  },
+  "heldout": "NOT_AUTHORED_NOT_READ",
+  "authority": "SELF_AUTHORED_RESEARCH_ONLY",
+  "myToolBoundary": "Existing read-only native binding uses en language envelope only; my question unchanged and actual result post relabeled my. No my model or production language capability claimed.",
+  "limits": [
+    "Synthetic fixed price worlds; distinct newly authored task families, not independently authored. Old protected test never loaded. Final independent new family test only after candidate freeze.",
+    "Separate model inputs/reference files. Fixture price world is host-only; no gold or world in model input. Teacher-forced reference native runs not model results.",
+    "Burmese textual references self-authored, not native-human certified; general language probes limited."
+  ]
+}

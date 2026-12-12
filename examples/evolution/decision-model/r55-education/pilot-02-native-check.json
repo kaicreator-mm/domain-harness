@@ -1,0 +1,3287 @@
+{
+  "schema": "dh-r55-wave3-candidate-batch/v1",
+  "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+  "domain": "education-learning",
+  "cases": 80,
+  "families": 40,
+  "mechanismClusters": 20,
+  "stressRegimes": 2,
+  "actualWorkflowExecutions": 80,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 120,
+    "families": 60,
+    "splits": {
+      "train": 120,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "exactPairCollisions": [],
+  "semanticIndependence": "NOT_ESTABLISHED",
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-education-learning-train-0021-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0021-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9fcb680416e58e228157a18512b9bf38d4f18c0cf82a9994fa9254807e2b0c2b",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "c92ebadf5206d5dbb7d579b6b7021c843a45c0004c2639e100b5498d59407dc3"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0021-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0021-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "69920d1e4a486e472148b3341542980aa0718331776d8bf8b82d91aa4ac8be48"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0022-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0022-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3ef618568d1033dd45612cf46e82539f76dfc8a0472ede47d6d708d1b58ffbab",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "defc037903bea14387a6be27b724b219923207156328b4c3c49c385b9c14c197"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0022-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0022-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "061d0b6ee4edc67888dbf4554af7ab01273b1562331e878b17f11e905297ec24",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "995013d054fa34d986bb281fff8197f1f8d21d3140cdd3bcce8cb991e0696a03"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0023-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0023-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3ef618568d1033dd45612cf46e82539f76dfc8a0472ede47d6d708d1b58ffbab",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "defc037903bea14387a6be27b724b219923207156328b4c3c49c385b9c14c197"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0023-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0023-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3ef618568d1033dd45612cf46e82539f76dfc8a0472ede47d6d708d1b58ffbab",
+          "worldDigest": "631dc90a71f7c3b295e757c190036df5a5ee24a4982833150e4ad811a8737a1e",
+          "resultDigest": "66e007c6be27fc16c55261beb193c42f6f13dfc77b7ed6fd0c4ba34cd644557c"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0024-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "PREREQUISITE_CYCLE",
+          "message": "PREREQUISITE_CYCLE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0024-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "71a6a5ce92fef334435e11db8388bcea15ae55bc6cbbedbf600d7f62b12386e1",
+          "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+        },
+        "reasonCode": "PREREQUISITE_CYCLE"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0024-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0024-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "69920d1e4a486e472148b3341542980aa0718331776d8bf8b82d91aa4ac8be48"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0025-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "KNOWLEDGE_UNRESOLVED",
+          "message": "KNOWLEDGE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0025-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "fef246a6eac29fddf9d6212d124771000827be35dc3e6cc92db8c3fb06f7ac44",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+        },
+        "reasonCode": "KNOWLEDGE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0025-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0025-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "73098a595e16cf1c969056c0bb495fcaf15d74f81b8470a5af6a425cd9d572cc",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "28a20db1a52666ab539741915d88ddb01bb1aeb1fb6876bee1040deb3b8a8a74"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0026-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "LEARNING_INPUT_INVALID",
+          "message": "LEARNING_INPUT_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0026-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d8e84551492c420cdd9f7e77b23ada5fe9dde484edb81c7cb2cb67aee4ffc509",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+        },
+        "reasonCode": "LEARNING_INPUT_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0026-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0026-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "69920d1e4a486e472148b3341542980aa0718331776d8bf8b82d91aa4ac8be48"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0027-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0027-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "7d5843028d18a5f2a52ee7fa2e3d4bda354201d492dab6c43f3b275b1faece4f",
+          "worldDigest": "f2f10ee4cd929442dc24fd217568a86ca45f7ca020d16bc74861c59d07e58d01",
+          "resultDigest": "c92ebadf5206d5dbb7d579b6b7021c843a45c0004c2639e100b5498d59407dc3"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0027-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0027-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9fcb680416e58e228157a18512b9bf38d4f18c0cf82a9994fa9254807e2b0c2b",
+          "worldDigest": "f2f10ee4cd929442dc24fd217568a86ca45f7ca020d16bc74861c59d07e58d01",
+          "resultDigest": "3047c20c4e52f9c1ad522d82550292b94e7bd2c051afb6cd0bdb7a4fe456fbef"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0028-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "ANSWER_INVALID",
+          "message": "ANSWER_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0028-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "acea0c98fa008d4efe2df6e49d2bc0846aa01d92a35491a22b6940bf2aefb619",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "073f9ff6ebc4af93de9de42717ecb3ccf0ef3ade447f3171b1e287bbe34841e4"
+        },
+        "reasonCode": "ANSWER_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0028-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0028-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8a54b82c03ce0768cbce745dd20928b79017357aaf453da99b751b2adbf2593b",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "3047c20c4e52f9c1ad522d82550292b94e7bd2c051afb6cd0bdb7a4fe456fbef"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0029-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0029-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d5dbf4206bb91a1cec6bf4897cc1f945081fa008a5a248891c80ec1678236d5b",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "588aa77e3281fbf524a9e7b0996e5663bbfa91a323e926c20f56322cf74147e4"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0029-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0029-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8f775875216bd4d6844a07b302a75064114c07a2ebe266130421c3c7e6cc1878",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "2b77f876588dfa8c7833855cb09c1260b3252d443e42001d4411b3ecef24e738"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0030-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0030-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e41b46ea0281b66f4b2dfa29089008f89bb7b41ae8c49d3d6909068afdde9992",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "657c214b04aeb033afb904f40fecae1c838133b430c5c3f270e76642ab55906d"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0030-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0030-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d5dbf4206bb91a1cec6bf4897cc1f945081fa008a5a248891c80ec1678236d5b",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "588aa77e3281fbf524a9e7b0996e5663bbfa91a323e926c20f56322cf74147e4"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0031-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "QUESTION_UNRESOLVED",
+          "message": "QUESTION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0031-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2d1c8365907fcb07574959dae0bc766e3590e4f66ecc8604359bc179180ad026",
+          "worldDigest": "2868aa252555442a9cb68c9f92ac5bb70d730d221d98898bb59de91651d5da9f",
+          "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+        },
+        "reasonCode": "QUESTION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0031-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "module1",
+          "chapter": "ch4",
+          "prerequisites": [],
+          "missing": [],
+          "ready": true,
+          "questionId": "qx1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0031-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "5cda064982e2b61ca5e8d0c45c00f57de859c83c170c192e69d864ab975b7176",
+          "worldDigest": "2868aa252555442a9cb68c9f92ac5bb70d730d221d98898bb59de91651d5da9f",
+          "resultDigest": "7a9860d86300c9827bd0d80c6c86dbfe034964679eeb57eade7add7c377b9394"
+        },
+        "facts": {
+          "topic": "module1",
+          "chapter": "ch4",
+          "prerequisites": [],
+          "missing": [],
+          "ready": true,
+          "questionId": "qx1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0032-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "QUESTION_UNRESOLVED",
+          "message": "QUESTION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0032-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8a54b82c03ce0768cbce745dd20928b79017357aaf453da99b751b2adbf2593b",
+          "worldDigest": "b9da726a2bbdd9a57e32b9abcf880ca964a7f5645b32e830dc76978add009676",
+          "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+        },
+        "reasonCode": "QUESTION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0032-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0032-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8a54b82c03ce0768cbce745dd20928b79017357aaf453da99b751b2adbf2593b",
+          "worldDigest": "aa7e2ec312fa0fede9e9cf1abdd9ba1a7b72ddcadbe4dbe269b3aa206bb3299a",
+          "resultDigest": "c92ebadf5206d5dbb7d579b6b7021c843a45c0004c2639e100b5498d59407dc3"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0033-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "KNOWLEDGE_UNRESOLVED",
+          "message": "KNOWLEDGE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0033-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "30f9c88ca35da0ca7f025678f3e36ccc3bd732a9ac32899631694d1fe3f92f13",
+          "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+        },
+        "reasonCode": "KNOWLEDGE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0033-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0033-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "69920d1e4a486e472148b3341542980aa0718331776d8bf8b82d91aa4ac8be48"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0034-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0034-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3e15997b9d81f4b519503cc75f9bde9fbf86bf33d7215decd24f6be0f722610e",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0034-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0034-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "69920d1e4a486e472148b3341542980aa0718331776d8bf8b82d91aa4ac8be48"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0035-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0035-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "cfaafd8f1406c5baeef0e11f8734bd89b193ae30d2616edf8ba8908060365fb6",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0035-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0035-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b12224ec1954d28fa64607eb96ee501300c39bfb8ac7abe4e7f680f30c75248a",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "69920d1e4a486e472148b3341542980aa0718331776d8bf8b82d91aa4ac8be48"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0036-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0036-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f54802faedbc0e161e372a7ebe14614df3023924f6faeefc4c591d5650cf4dbb",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0036-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0036-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "73098a595e16cf1c969056c0bb495fcaf15d74f81b8470a5af6a425cd9d572cc",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "28a20db1a52666ab539741915d88ddb01bb1aeb1fb6876bee1040deb3b8a8a74"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0037-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0037-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "fc5609574d090c0a5c5a5af8c6ba0d25ecde3a3bae2b981e90458efb37513d0f",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "dfc56a26e178cabfb69bd2a89f5e528d318f7599b7d081247f4226137f5c1e27"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0037-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0037-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "fb73e89dcf6734d159ee07dc426d7d231496494223ee704afd3afdda5a1f54a5",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "2b77f876588dfa8c7833855cb09c1260b3252d443e42001d4411b3ecef24e738"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0038-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0038-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9fcb680416e58e228157a18512b9bf38d4f18c0cf82a9994fa9254807e2b0c2b",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "c92ebadf5206d5dbb7d579b6b7021c843a45c0004c2639e100b5498d59407dc3"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [
+            "equations",
+            "module1"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0038-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0038-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "01630bf1585eda11db862f9aecccfb20014fc3b7c707079897ade5f765ec1733",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "2b77f876588dfa8c7833855cb09c1260b3252d443e42001d4411b3ecef24e738"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module1"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0039-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0039-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "512a33b60b7ebbe4efc62b61ebfc3665949da309ff9a921fb717707070bcefde",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0039-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "QUESTION_UNRESOLVED",
+          "message": "QUESTION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0039-b",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "60b683e1bea132a36284219cc6eb3ec0dd9e1389a2d779bd70f98e9079794b71",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+        },
+        "reasonCode": "QUESTION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0040-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0040-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "c2f5ec0f7f51cfdc9c91f89dbdc7fddf8948990164f1e6ddcfa070f1bc42bca9",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0040-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "KNOWLEDGE_UNRESOLVED",
+          "message": "KNOWLEDGE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0040-b",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3026b009bee16a2187afb18d081b9d7878d75e601c7eed5ff3d200fc8601547c",
+          "worldDigest": "79c2b4df1ca83df0238360b4c5dab65a82be67203073054b2636a1bc0299b17a",
+          "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+        },
+        "reasonCode": "KNOWLEDGE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0041-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0041-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9fcb680416e58e228157a18512b9bf38d4f18c0cf82a9994fa9254807e2b0c2b",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "c4e56e6f52ba3e98097eea46428d6d69db6ce77877ce517122053497384cd77b"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0041-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0041-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "3f95eedf07cfbafbd446e84486cd775ff0b143751d2fae2117af330918926584"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0042-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0042-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "34eb2720344e599fa8ebb49f7004ddfb656a6219ca775511755cc3fbef16a25d",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "7a75505fe72dae2f910c442c9c3c27227c71bba2dd9b225558ebe8e5d2505a20"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0042-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0042-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "65ab46802223a8cffc3993f1d2fc52b70376ade32c2cefe3b8dc322bb1e38461",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "c55090c4858859f1469bd5e9d74147c7f38f92a7d6f3ff95715388ed0272da1b"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0043-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0043-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "34eb2720344e599fa8ebb49f7004ddfb656a6219ca775511755cc3fbef16a25d",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "7a75505fe72dae2f910c442c9c3c27227c71bba2dd9b225558ebe8e5d2505a20"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0043-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0043-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "34eb2720344e599fa8ebb49f7004ddfb656a6219ca775511755cc3fbef16a25d",
+          "worldDigest": "2a266b673b646c1c6a5116bd4602ff25b15dbff8f5c359962a71efa80172de9c",
+          "resultDigest": "eff4b84e4bf0c4bf0f2a882cca1036deb0ad094435a4b03c0964feceab6f8040"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0044-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "PREREQUISITE_CYCLE",
+          "message": "PREREQUISITE_CYCLE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0044-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "c284c0eef1dbdd41a23283fa0fd6169a74b26b845864e3b96bb75dd19db7d04a",
+          "resultDigest": "3c89ee357be0edba9928ef8d827b0cbe5826f9c4985a43aae7517d3686ff9130"
+        },
+        "reasonCode": "PREREQUISITE_CYCLE"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0044-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0044-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "3f95eedf07cfbafbd446e84486cd775ff0b143751d2fae2117af330918926584"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0045-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "KNOWLEDGE_UNRESOLVED",
+          "message": "KNOWLEDGE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0045-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3c1774e465b1ce9af85655afa5c4312fa8b88b387174277c25d4d3f8e7ee9281",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+        },
+        "reasonCode": "KNOWLEDGE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0045-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0045-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f16333f67c4404ac25361c530f48bca4fe572a5e5b09e6e52c2298a0321ef28e",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "43c17e1884c7c257f65e7783402bc9a891de9eb0a375e5b7a352792dd2f4b9bf"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0046-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "LEARNING_INPUT_INVALID",
+          "message": "LEARNING_INPUT_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0046-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ab442fb7ce56e191a7d0fffcb0d1106be235f380ccd522424b2bf989686d6c43",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "8a3941b8e52adb6d52133502bc965cb81f498eecd901e1bdb015c2b5fe4897c2"
+        },
+        "reasonCode": "LEARNING_INPUT_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0046-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0046-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "3f95eedf07cfbafbd446e84486cd775ff0b143751d2fae2117af330918926584"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0047-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0047-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2dc8caab320024f370ce216898687ee3cc27d673d61d04abf89a793dc05e5b7c",
+          "worldDigest": "1c5df6bb532d615b99812f3ade97be8490db2a25954b6cf5ed809a77fbdfb241",
+          "resultDigest": "c4e56e6f52ba3e98097eea46428d6d69db6ce77877ce517122053497384cd77b"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0047-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0047-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9fcb680416e58e228157a18512b9bf38d4f18c0cf82a9994fa9254807e2b0c2b",
+          "worldDigest": "1c5df6bb532d615b99812f3ade97be8490db2a25954b6cf5ed809a77fbdfb241",
+          "resultDigest": "81744a7dded4f7b45fa72b92e337833dfd530b4e89acbd115417634843dec2de"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0048-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "ANSWER_INVALID",
+          "message": "ANSWER_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0048-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "99d3e48b7cf5040ba3aad7d530c62a2d3ee2eae7a2a4e55da338a36cdb437f01",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "073f9ff6ebc4af93de9de42717ecb3ccf0ef3ade447f3171b1e287bbe34841e4"
+        },
+        "reasonCode": "ANSWER_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0048-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0048-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "0946d792c9742107deeacc83ceffd20851deedf09912b27302b340751a39d1e1",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "81744a7dded4f7b45fa72b92e337833dfd530b4e89acbd115417634843dec2de"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0049-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0049-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d0e9dbf65d0c223dfbf12a3a17b1ab5a386b412b66755ef4bd10b9ebbc143b7b",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "a17a0b576c91679bbe722e5ea1247cadf35f926f1bd21c9d01ae5d31941e7dda"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0049-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0049-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "58a3c71cb148be50e8717ca186440fd4f5a80b960c541d79488c322737f69776",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "558eaddecf29c4ad18e0017509d3f043e025682ad6ed8943fc65d5279721946e"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0050-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0050-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e41b46ea0281b66f4b2dfa29089008f89bb7b41ae8c49d3d6909068afdde9992",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "2aa6cfa46573b4a61fb2c431dbd0c4256b9bf1ab793e595b14b3cef9dbb61361"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0050-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0050-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d0e9dbf65d0c223dfbf12a3a17b1ab5a386b412b66755ef4bd10b9ebbc143b7b",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "a17a0b576c91679bbe722e5ea1247cadf35f926f1bd21c9d01ae5d31941e7dda"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "NOT_SUBMITTED",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0051-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "QUESTION_UNRESOLVED",
+          "message": "QUESTION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0051-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "26443d5830907682f41fb1e4eacc5e52d3df2110e4e4e30acf51838aa2ea122e",
+          "worldDigest": "3c1fb45ca47acec50c2878c0b714487a12d406d1ce6c32ab5a69bf96c6ab894e",
+          "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+        },
+        "reasonCode": "QUESTION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0051-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "module2",
+          "chapter": "ch5",
+          "prerequisites": [],
+          "missing": [],
+          "ready": true,
+          "questionId": "qx2",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0051-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "708f69e425baf4ec327356b080f1452b5d4ff9f67c7e036b639c7e57a4b4005b",
+          "worldDigest": "3c1fb45ca47acec50c2878c0b714487a12d406d1ce6c32ab5a69bf96c6ab894e",
+          "resultDigest": "ba3ba60f617a28a10827560f2962cb58fbaf38d7d641649c6812c2b2cea71395"
+        },
+        "facts": {
+          "topic": "module2",
+          "chapter": "ch5",
+          "prerequisites": [],
+          "missing": [],
+          "ready": true,
+          "questionId": "qx2",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0052-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "QUESTION_UNRESOLVED",
+          "message": "QUESTION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0052-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "0946d792c9742107deeacc83ceffd20851deedf09912b27302b340751a39d1e1",
+          "worldDigest": "a8bee4f07f000478a2c8c861d3e39db84f1e59bec87d259372d5db536dd80745",
+          "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+        },
+        "reasonCode": "QUESTION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0052-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0052-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "0946d792c9742107deeacc83ceffd20851deedf09912b27302b340751a39d1e1",
+          "worldDigest": "b3d196d575a62a7bac0671a65ae95e5e687cc9e7a57430dc91b26090f1272950",
+          "resultDigest": "c4e56e6f52ba3e98097eea46428d6d69db6ce77877ce517122053497384cd77b"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0053-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "KNOWLEDGE_UNRESOLVED",
+          "message": "KNOWLEDGE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0053-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "941503f1ba528886e53641851f1d4e6ffef4d4321fe0ba6438050b88eb825f12",
+          "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+        },
+        "reasonCode": "KNOWLEDGE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0053-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0053-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "3f95eedf07cfbafbd446e84486cd775ff0b143751d2fae2117af330918926584"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0054-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0054-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "44e7cbc846a8274410a728d1fc8d2e45f8314d1df166622eed88955115d51c8a",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0054-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0054-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "3f95eedf07cfbafbd446e84486cd775ff0b143751d2fae2117af330918926584"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0055-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0055-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3e026bc05d3bb0e38e78aaa72ba3f83c03d498d163b57aae718243f8fe57dda0",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0055-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0055-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "247d00cfb331899b1ac1e42ff42060eed9b6ddf4b9158347acf19422fb055122",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "3f95eedf07cfbafbd446e84486cd775ff0b143751d2fae2117af330918926584"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0056-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0056-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "a93ac69059c566d9b91cca012e7fdc3924434ba38945229b50a93bcb620b3912",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0056-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0056-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f16333f67c4404ac25361c530f48bca4fe572a5e5b09e6e52c2298a0321ef28e",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "43c17e1884c7c257f65e7783402bc9a891de9eb0a375e5b7a352792dd2f4b9bf"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "algebra",
+            "equations"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0057-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0057-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "fc5609574d090c0a5c5a5af8c6ba0d25ecde3a3bae2b981e90458efb37513d0f",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "51c2d4700d979abb49c7075e2e29160ef612f040dc49a01e4b9fe2cbd9579648"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0057-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0057-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "aa42a50a74e35b8d53946757f96d24e55d83ad6c451b85d98a48ae116ef0a42e",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "558eaddecf29c4ad18e0017509d3f043e025682ad6ed8943fc65d5279721946e"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0058-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0058-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9fcb680416e58e228157a18512b9bf38d4f18c0cf82a9994fa9254807e2b0c2b",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "c4e56e6f52ba3e98097eea46428d6d69db6ce77877ce517122053497384cd77b"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [
+            "equations",
+            "module2"
+          ],
+          "ready": false,
+          "questionId": "q1",
+          "answerCheck": "MATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0058-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0058-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "55fb8fb8b3cf5abf901e631322f1d2d428b657a5be482a48860987c1714c1bbb",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "558eaddecf29c4ad18e0017509d3f043e025682ad6ed8943fc65d5279721946e"
+        },
+        "facts": {
+          "topic": "graphs",
+          "chapter": "ch3",
+          "prerequisites": [
+            "algebra",
+            "equations",
+            "module2"
+          ],
+          "missing": [],
+          "ready": true,
+          "questionId": "q1",
+          "answerCheck": "MISMATCH",
+          "revision": "v1",
+          "grade": "NOT_ASSIGNED"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0059-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0059-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "2142699cfa111764be8f04f83e90e0a9c6580637635a9027a3c719897e64c771",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0059-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "QUESTION_UNRESOLVED",
+          "message": "QUESTION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0059-b",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3a52b2a19932e874c2d76cfff635e3bf36a41d0f7fcfb4a1a76afadb36c036c1",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "2b2d48793c5a2eb2f75e9e62127df103576b2cb1e0031a5f8be8bdf00f180dad"
+        },
+        "reasonCode": "QUESTION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0060-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0060-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "d40189280e87c717e14d63a09b63e2da319e7aba75328954b4c08d9a979c1fb8",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-education-learning-train-0060-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "KNOWLEDGE_UNRESOLVED",
+          "message": "KNOWLEDGE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-education-learning-train-0060-b",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f18df1c8c12ae4cdb171766b83054909b60c0134fc4bb1ac3b84f8f06a4cb1d2",
+          "worldDigest": "7aec7c30ffb2b06dd01c56a41349094b7b9b1c3b34f3aa32cdf656efbdb230dd",
+          "resultDigest": "f6ab23ab4d53e8175ef3188943436c194b684abb357a5827da6d84dd3e0dae0f"
+        },
+        "reasonCode": "KNOWLEDGE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    }
+  ]
+}

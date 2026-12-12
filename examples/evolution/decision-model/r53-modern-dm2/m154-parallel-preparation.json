@@ -1,0 +1,73 @@
+{
+  "schema": "dh-r53-m154-parallel-preparation/v1",
+  "status": "MC01_DOWNLOAD_AND_RUNTIME_BUILD_RUNNING_MC03_CORE_PREPARED",
+  "sourceHead": "eb638fe5d91ea51ce2a553860dd7531377e682b6",
+  "download": {
+    "job": "job_01M98BDAE80016KF76SQD1E418",
+    "lastObserved": "RUNNING",
+    "attempt": 2,
+    "priorBytes": 67108864,
+    "checkpointPersistedBytes": 1946157056,
+    "expectedBytes": 9115883936,
+    "checkpointPrefixSha256": "c682c75a44cb3493ebff3d7fde66bfbebcee7c9d62a6c86db90a7f68a52c5a68",
+    "checkpointElapsedSeconds": 557.5884848090063,
+    "priorAttemptSeconds": 28.062450311001157,
+    "wallBudgetSeconds": 7200,
+    "attemptBudget": 3,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m153-minicpm5-q4",
+    "terminal": "NOT_OBSERVED",
+    "fullShaVerified": false,
+    "progressSource": "actual remote durable progress JSON readback, job logs may lag"
+  },
+  "runtime": {
+    "job": "job_01M98BF9M200M3YE8AJ0KC22QS",
+    "lastObserved": "RUNNING",
+    "attempt": 1,
+    "attemptBudget": 2,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime",
+    "upstreamCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "upstreamPR": 32644,
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "toolchain": "existing CUDA12.4.131/conda gcc/g++ read-only",
+    "arch": 70,
+    "configure": "PASS",
+    "lastBuildLogPercent": 48,
+    "terminal": "NOT_OBSERVED",
+    "isolation": "separate source/build directories, no MT-Pruning modifications"
+  },
+  "preparation": {
+    "mc03": {
+      "head": "a98d35a9ed29f860b66c27b11b8771d3fed97e43",
+      "policyBlob": "66dcc1a67719352c4eea063b6ea396e9a3f55dbe",
+      "runnerBlob": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+      "hostBlob": "e27eda1502bffc3e2f05fcc4de3528ebb79523bc",
+      "testBlob": "67d841c959ac3e80bf170d6dcaad995a211dcc9d",
+      "actualTestJob": "job_01M98BPXER00348YQJZ61QPN90",
+      "exit": 0,
+      "pythonUnitPass": 9,
+      "hostInvalidProposalChecks": 4,
+      "unitLogSha256": "eebe8a8c0299cce8eec5e3f49a174df835059d7c91e25915d87ecd20d2abf1d3",
+      "artifactDir": "/home/cc/.cache/domain-harness/v01110/m154-mc03-prep/run.u7rbAh",
+      "notes": "Core evaluation helper, actual Host adapter and policy; tests use mocks for model/positive host. Actual Node invalid guard executed, zero calls/effects. No new business rows, no actual model calls. Final managed MC03 launcher not committed due connector disconnect; verify ref before next attempt."
+    },
+    "mc01": {
+      "head": "eb638fe5d91ea51ce2a553860dd7531377e682b6",
+      "runnerBlob": "8806aafbefa6cedcdfe7532ccfa560d4a3f37808",
+      "testBlob": "20b6e0138d226faa8347a794a036042ce90cf454",
+      "actualTestJob": "job_01M98BW2H900DHV326611MNW53",
+      "exit": 0,
+      "pythonUnitPass": 6,
+      "unitLogSha256": "8a639113aa3e31c3d5abca2cac4b48a95d7026400f54a6a5a2b3e0dc9725fa92",
+      "artifactDir": "/home/cc/.cache/domain-harness/v01110/m154-mc03-prep/runtime.g6uLa9",
+      "notes": "Source confirms default input tensor CPU; explicit token embedding override, all layers, no lazy/auto-fit, single device; log parser demands no CPU model/KV buffers and 29/29 layers, weight census, real two loads/generation with 4K context and sampled headroom. Unit fixtures only; actual compatibility unknown."
+    }
+  },
+  "gpu": {
+    "lastObservedMiB": 0,
+    "leaseAcquired": false,
+    "actualInference": 0,
+    "actualTraining": 0
+  },
+  "limitations": "Download/build actually launched and observed running, terminal not obtained. 15 unit tests and 4 guard checks pass only preparation, not model compatibility or business quality. MC03 managed launcher pending; no MC03 before exact TECH_PASS. Original M04-L2, independent Q, 44/68 and #1859 paused unchanged.",
+  "next": "Check existing durable jobs before any new dispatch; recover terminal download/build receipts and exact SHA. Do not duplicate attempts. Complete managed MC03 launcher/technical resource accounting; then execute MC01 only after full weight/build verified and shared lease free."
+}

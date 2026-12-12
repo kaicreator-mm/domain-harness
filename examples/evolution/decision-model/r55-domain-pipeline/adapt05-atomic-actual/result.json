@@ -1,0 +1,363 @@
+{
+  "schema": "dh-r55-adapt05-atomic-diagnostic/v1",
+  "status": "ACTUAL_TRAIN_ONLY_ATOMIC_JOINT_DIAGNOSTIC_NOT_QUALIFIED",
+  "protocolSHA256": "cba4106ca8a19bdc1148fa1618e355e3a36088d89162f1eb3eb91b5a8142ade9",
+  "journalSHA256": "50d39e7c6cdddfe245fd8fae6d57aa5fc75251a4e9781ac54e1d8adb34d396a1",
+  "chainHead": "741e12b898dc3c07d383b6df1b1871d6ce44359ccd67d2aac0f424dbdd325b82",
+  "spent": {
+    "endpointCalls": 224,
+    "modelCalls": 32,
+    "completionTokens": 1472,
+    "promptTokens": 13742,
+    "exposures": 32
+  },
+  "gpu": {
+    "wallSeconds": 9.505370982005843,
+    "peakMiB": 2229,
+    "finalMiB": 0
+  },
+  "responses": 32,
+  "validOutputs": 32,
+  "stop": null,
+  "boundary": {
+    "rows": 24,
+    "singleDistinct": 24,
+    "prefixExact": 96,
+    "singleToken": 96
+  },
+  "labelTokenIds": {
+    "S": [
+      72
+    ],
+    "O": [
+      68
+    ],
+    "I": [
+      62
+    ],
+    "U": [
+      74
+    ]
+  },
+  "metrics": {
+    "atomic": {
+      "positions": 24,
+      "valid": 24,
+      "matched": 9,
+      "STotal": 8,
+      "SMatched": 6,
+      "OTotal": 8,
+      "OMatched": 2,
+      "ITotal": 8,
+      "IMatched": 1
+    },
+    "joint": {
+      "positions": 24,
+      "valid": 24,
+      "matched": 6,
+      "STotal": 8,
+      "SMatched": 2,
+      "OTotal": 8,
+      "OMatched": 0,
+      "ITotal": 8,
+      "IMatched": 4
+    }
+  },
+  "confusion": {
+    "atomic": {
+      "S->S": 6,
+      "O->O": 2,
+      "I->S": 6,
+      "S->I": 1,
+      "I->I": 1,
+      "O->I": 3,
+      "O->S": 3,
+      "S->U": 1,
+      "I->U": 1
+    },
+    "joint": {
+      "S->S": 2,
+      "O->I": 2,
+      "I->O": 4,
+      "S->O": 5,
+      "O->S": 6,
+      "S->I": 1,
+      "I->I": 4
+    }
+  },
+  "paired": {
+    "repaired": 8,
+    "introduced": 5,
+    "changed": 20
+  },
+  "details": [
+    {
+      "id": "vis-d36f5316e72b:1:0",
+      "sourceId": "vis-d36f5316e72b",
+      "taskDigest": "7ec704656cfdf336525edeb4db9dd6842531540d433e45143ff68db2e890d539",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "S",
+      "atomic": "S",
+      "joint": "S"
+    },
+    {
+      "id": "vis-d36f5316e72b:1:3",
+      "sourceId": "vis-d36f5316e72b",
+      "taskDigest": "7ec704656cfdf336525edeb4db9dd6842531540d433e45143ff68db2e890d539",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "O",
+      "atomic": "O",
+      "joint": "I"
+    },
+    {
+      "id": "vis-d36f5316e72b:1:1",
+      "sourceId": "vis-d36f5316e72b",
+      "taskDigest": "7ec704656cfdf336525edeb4db9dd6842531540d433e45143ff68db2e890d539",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I",
+      "atomic": "S",
+      "joint": "O"
+    },
+    {
+      "id": "vis-f5de8b49c279:1:0",
+      "sourceId": "vis-f5de8b49c279",
+      "taskDigest": "dfab7a16e03a5d2159b7a95e993fe0ec0410800a2abc59d346ee6e044387c75b",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "S",
+      "atomic": "I",
+      "joint": "S"
+    },
+    {
+      "id": "vis-f5de8b49c279:1:3",
+      "sourceId": "vis-f5de8b49c279",
+      "taskDigest": "dfab7a16e03a5d2159b7a95e993fe0ec0410800a2abc59d346ee6e044387c75b",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "O",
+      "atomic": "O",
+      "joint": "I"
+    },
+    {
+      "id": "vis-f5de8b49c279:1:1",
+      "sourceId": "vis-f5de8b49c279",
+      "taskDigest": "dfab7a16e03a5d2159b7a95e993fe0ec0410800a2abc59d346ee6e044387c75b",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I",
+      "atomic": "I",
+      "joint": "O"
+    },
+    {
+      "id": "vis-dece84a657e4:1:8",
+      "sourceId": "vis-dece84a657e4",
+      "taskDigest": "fd5a0e3bb21067384cee83dd6fb58afe8f82184f3c8171d575ab36f0f4f355c5",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 8,
+      "label": "S",
+      "atomic": "S",
+      "joint": "O"
+    },
+    {
+      "id": "vis-dece84a657e4:1:0",
+      "sourceId": "vis-dece84a657e4",
+      "taskDigest": "fd5a0e3bb21067384cee83dd6fb58afe8f82184f3c8171d575ab36f0f4f355c5",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O",
+      "atomic": "I",
+      "joint": "S"
+    },
+    {
+      "id": "vis-dece84a657e4:1:1",
+      "sourceId": "vis-dece84a657e4",
+      "taskDigest": "fd5a0e3bb21067384cee83dd6fb58afe8f82184f3c8171d575ab36f0f4f355c5",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I",
+      "atomic": "S",
+      "joint": "O"
+    },
+    {
+      "id": "vis-6dee1038326d:1:8",
+      "sourceId": "vis-6dee1038326d",
+      "taskDigest": "7dbe4e0846315174f772db17f7b589f9b100449099bc5e95991c8b8b1fb07b9f",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 8,
+      "label": "S",
+      "atomic": "S",
+      "joint": "I"
+    },
+    {
+      "id": "vis-6dee1038326d:1:0",
+      "sourceId": "vis-6dee1038326d",
+      "taskDigest": "7dbe4e0846315174f772db17f7b589f9b100449099bc5e95991c8b8b1fb07b9f",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O",
+      "atomic": "S",
+      "joint": "S"
+    },
+    {
+      "id": "vis-6dee1038326d:1:1",
+      "sourceId": "vis-6dee1038326d",
+      "taskDigest": "7dbe4e0846315174f772db17f7b589f9b100449099bc5e95991c8b8b1fb07b9f",
+      "group": "4f00bacaf7f1fb65:r55-gen02-catalog-cat-none-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "I",
+      "atomic": "S",
+      "joint": "O"
+    },
+    {
+      "id": "vis-1b740372569f:1:1",
+      "sourceId": "vis-1b740372569f",
+      "taskDigest": "8a514c2ac1d70756ff045b3498d0eec55ab1ed0ed22ae8008c2fedf48a0a8397",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "S",
+      "atomic": "S",
+      "joint": "O"
+    },
+    {
+      "id": "vis-1b740372569f:1:0",
+      "sourceId": "vis-1b740372569f",
+      "taskDigest": "8a514c2ac1d70756ff045b3498d0eec55ab1ed0ed22ae8008c2fedf48a0a8397",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O",
+      "atomic": "I",
+      "joint": "S"
+    },
+    {
+      "id": "vis-1b740372569f:1:3",
+      "sourceId": "vis-1b740372569f",
+      "taskDigest": "8a514c2ac1d70756ff045b3498d0eec55ab1ed0ed22ae8008c2fedf48a0a8397",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I",
+      "atomic": "S",
+      "joint": "I"
+    },
+    {
+      "id": "vis-22ad39cbb761:1:1",
+      "sourceId": "vis-22ad39cbb761",
+      "taskDigest": "fbab2ae3ab977eda910518dd9881fbf70e3c1141e9f135937184afb3f3f591da",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 1,
+      "label": "S",
+      "atomic": "S",
+      "joint": "O"
+    },
+    {
+      "id": "vis-22ad39cbb761:1:0",
+      "sourceId": "vis-22ad39cbb761",
+      "taskDigest": "fbab2ae3ab977eda910518dd9881fbf70e3c1141e9f135937184afb3f3f591da",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O",
+      "atomic": "I",
+      "joint": "S"
+    },
+    {
+      "id": "vis-22ad39cbb761:1:3",
+      "sourceId": "vis-22ad39cbb761",
+      "taskDigest": "fbab2ae3ab977eda910518dd9881fbf70e3c1141e9f135937184afb3f3f591da",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I",
+      "atomic": "S",
+      "joint": "I"
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:2",
+      "sourceId": "vis-6dd3cc38a81e",
+      "taskDigest": "df466ea91ca6a2e5752d41a81accad415cfb862d3d0e872c10355ef066129a8c",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 2,
+      "label": "S",
+      "atomic": "S",
+      "joint": "O"
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:0",
+      "sourceId": "vis-6dd3cc38a81e",
+      "taskDigest": "df466ea91ca6a2e5752d41a81accad415cfb862d3d0e872c10355ef066129a8c",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O",
+      "atomic": "S",
+      "joint": "S"
+    },
+    {
+      "id": "vis-6dd3cc38a81e:1:3",
+      "sourceId": "vis-6dd3cc38a81e",
+      "taskDigest": "df466ea91ca6a2e5752d41a81accad415cfb862d3d0e872c10355ef066129a8c",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I",
+      "atomic": "S",
+      "joint": "I"
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:2",
+      "sourceId": "vis-c31c0c52fa29",
+      "taskDigest": "b16923937e16afe12925ddb4bb3835e43f73a6618f708cb63a8497eef1e62e33",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 2,
+      "label": "S",
+      "atomic": "U",
+      "joint": "O"
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:0",
+      "sourceId": "vis-c31c0c52fa29",
+      "taskDigest": "b16923937e16afe12925ddb4bb3835e43f73a6618f708cb63a8497eef1e62e33",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 0,
+      "label": "O",
+      "atomic": "S",
+      "joint": "S"
+    },
+    {
+      "id": "vis-c31c0c52fa29:1:3",
+      "sourceId": "vis-c31c0c52fa29",
+      "taskDigest": "b16923937e16afe12925ddb4bb3835e43f73a6618f708cb63a8497eef1e62e33",
+      "group": "2a6d5d940b7e0e18:r55-gen02-catalog-cat-role-g0001",
+      "spanIndex": 1,
+      "claimIndex": 3,
+      "label": "I",
+      "atomic": "U",
+      "joint": "I"
+    }
+  ],
+  "fitUpdates": 0,
+  "admitted": 0,
+  "evaluationLabelsRead": false,
+  "limits": "Same eight previously accepted training expressions and 24 preselected balanced coordinates; no independent generalization or parameter effect. Atomic prompt changes visible claim count and output schema, not isolated tokenization effect. Native prefix probes exclude EOG and do not prove teacher-forced capture parity. Class-balanced weights candidate, not actual training or measured business cost."
+}

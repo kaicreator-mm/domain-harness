@@ -1,0 +1,1 @@
+{"status": "PASS_TECHNICAL_TRAIN_ENTRY", "rows": 120, "promptTokens": 9739, "targetTokens": 3645, "maxSequence": 173, "oversizeRejected": true, "formalBlocked": true, "paddingMasked": true, "causalShiftGradient": true, "torch": "2.5.1+cu121", "formalFit": 0, "modelTraining": 0, "referenceAccess": "NONE"}

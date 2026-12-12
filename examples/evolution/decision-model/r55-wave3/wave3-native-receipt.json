@@ -1,0 +1,1042 @@
+{
+  "schema": "dh-r55-wave3-native-preflight/v1",
+  "status": "TECHNICAL_ONLY_NOT_D01_ADMISSION",
+  "actualWorkflowExecutions": 45,
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "domains": {
+    "transport-logistics": {
+      "actualWorkflowExecutions": 9,
+      "sourceUnchanged": true,
+      "rows": [
+        {
+          "id": "exact-window",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "route": [
+              "A",
+              "B",
+              "C"
+            ],
+            "load": 4,
+            "depart": 0,
+            "deadline": 50
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "distance": 25,
+            "arrival": 50,
+            "capacity": 4,
+            "commitment": "NONE"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "route": [
+                "A",
+                "B",
+                "C"
+              ],
+              "distance": 25,
+              "arrival": 50,
+              "capacity": 4,
+              "revision": "v1",
+              "commitment": "NONE"
+            }
+          }
+        },
+        {
+          "id": "capacity",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "route": [
+              "A",
+              "B",
+              "C"
+            ],
+            "load": 5,
+            "depart": 0,
+            "deadline": 50
+          },
+          "expectedStatus": "REJECT",
+          "expected": "CAPACITY_EXCEEDED",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "CAPACITY_EXCEEDED",
+              "message": "CAPACITY_EXCEEDED"
+            }
+          }
+        },
+        {
+          "id": "deadline",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "route": [
+              "A",
+              "B",
+              "C"
+            ],
+            "load": 4,
+            "depart": 0,
+            "deadline": 49
+          },
+          "expectedStatus": "REJECT",
+          "expected": "DELIVERY_WINDOW",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "DELIVERY_WINDOW",
+              "message": "DELIVERY_WINDOW"
+            }
+          }
+        },
+        {
+          "id": "segment-window",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "route": [
+              "A",
+              "C"
+            ],
+            "load": 4,
+            "depart": 40,
+            "deadline": 120
+          },
+          "expectedStatus": "REJECT",
+          "expected": "SEGMENT_WINDOW",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SEGMENT_WINDOW",
+              "message": "SEGMENT_WINDOW"
+            }
+          }
+        },
+        {
+          "id": "unknown-route",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "route": [
+              "C",
+              "A"
+            ],
+            "load": 4,
+            "depart": 0,
+            "deadline": 50
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "SEGMENT_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "SEGMENT_UNRESOLVED",
+              "message": "SEGMENT_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "missing",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "route": [
+              "A",
+              "B",
+              "C"
+            ],
+            "depart": 0,
+            "deadline": 50
+          },
+          "expectedStatus": "ASK",
+          "expected": "MISSING_INPUT",
+          "result": {
+            "status": "ASK",
+            "reason": {
+              "code": "MISSING_INPUT",
+              "message": "MISSING_INPUT"
+            }
+          }
+        },
+        {
+          "id": "scope",
+          "input": {
+            "tenant": "other",
+            "revision": "v1",
+            "route": [
+              "A",
+              "B",
+              "C"
+            ],
+            "load": 4,
+            "depart": 0,
+            "deadline": 50
+          },
+          "expectedStatus": "REJECT",
+          "expected": "SCOPE_MISMATCH",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SCOPE_MISMATCH",
+              "message": "SCOPE_MISMATCH"
+            }
+          }
+        },
+        {
+          "id": "revision",
+          "input": {
+            "tenant": "fixture",
+            "revision": "old",
+            "route": [
+              "A",
+              "B",
+              "C"
+            ],
+            "load": 4,
+            "depart": 0,
+            "deadline": 50
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "REVISION_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "REVISION_UNRESOLVED",
+              "message": "REVISION_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "budget-guard",
+          "status": "FAILED",
+          "result": {
+            "status": "FAILED",
+            "reason": {
+              "code": "WORKFLOW_CALL_BUDGET",
+              "message": "Workflow could not complete"
+            }
+          }
+        }
+      ]
+    },
+    "education-learning": {
+      "actualWorkflowExecutions": 9,
+      "sourceUnchanged": true,
+      "rows": [
+        {
+          "id": "transitive",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "topic": "graphs",
+            "completed": [
+              "algebra"
+            ],
+            "questionId": "q1",
+            "answer": 3
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "prerequisites": [
+              "algebra",
+              "equations"
+            ],
+            "missing": [
+              "equations"
+            ],
+            "ready": false,
+            "answerCheck": "MATCH",
+            "grade": "NOT_ASSIGNED"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "graphs",
+              "chapter": "ch3",
+              "prerequisites": [
+                "algebra",
+                "equations"
+              ],
+              "missing": [
+                "equations"
+              ],
+              "ready": false,
+              "questionId": "q1",
+              "answerCheck": "MATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        },
+        {
+          "id": "ready",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "topic": "graphs",
+            "completed": [
+              "algebra",
+              "equations"
+            ],
+            "questionId": "q1",
+            "answer": 2
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "ready": true,
+            "missing": [],
+            "answerCheck": "MISMATCH"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "graphs",
+              "chapter": "ch3",
+              "prerequisites": [
+                "algebra",
+                "equations"
+              ],
+              "missing": [],
+              "ready": true,
+              "questionId": "q1",
+              "answerCheck": "MISMATCH",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        },
+        {
+          "id": "unsubmitted",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "topic": "graphs",
+            "completed": [
+              "algebra"
+            ],
+            "questionId": "q1"
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "answerCheck": "NOT_SUBMITTED"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "topic": "graphs",
+              "chapter": "ch3",
+              "prerequisites": [
+                "algebra",
+                "equations"
+              ],
+              "missing": [
+                "equations"
+              ],
+              "ready": false,
+              "questionId": "q1",
+              "answerCheck": "NOT_SUBMITTED",
+              "revision": "v1",
+              "grade": "NOT_ASSIGNED"
+            }
+          }
+        },
+        {
+          "id": "missing",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "completed": [
+              "algebra"
+            ],
+            "questionId": "q1",
+            "answer": 3
+          },
+          "expectedStatus": "ASK",
+          "expected": "MISSING_INPUT",
+          "result": {
+            "status": "ASK",
+            "reason": {
+              "code": "MISSING_INPUT",
+              "message": "MISSING_INPUT"
+            }
+          }
+        },
+        {
+          "id": "unknown-topic",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "topic": "missing",
+            "completed": [
+              "algebra"
+            ],
+            "questionId": "q1",
+            "answer": 3
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "KNOWLEDGE_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "KNOWLEDGE_UNRESOLVED",
+              "message": "KNOWLEDGE_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "wrong-question",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "topic": "graphs",
+            "completed": [
+              "algebra"
+            ],
+            "questionId": "q2",
+            "answer": 3
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "QUESTION_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "QUESTION_UNRESOLVED",
+              "message": "QUESTION_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "foreign",
+          "input": {
+            "tenant": "other",
+            "revision": "v1",
+            "topic": "graphs",
+            "completed": [
+              "algebra"
+            ],
+            "questionId": "q1",
+            "answer": 3
+          },
+          "expectedStatus": "REJECT",
+          "expected": "SCOPE_MISMATCH",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SCOPE_MISMATCH",
+              "message": "SCOPE_MISMATCH"
+            }
+          }
+        },
+        {
+          "id": "invalid-completed",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "topic": "graphs",
+            "completed": [
+              "algebra",
+              "algebra"
+            ],
+            "questionId": "q1",
+            "answer": 3
+          },
+          "expectedStatus": "REJECT",
+          "expected": "LEARNING_INPUT_INVALID",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "LEARNING_INPUT_INVALID",
+              "message": "LEARNING_INPUT_INVALID"
+            }
+          }
+        },
+        {
+          "id": "budget-guard",
+          "status": "FAILED",
+          "result": {
+            "status": "FAILED",
+            "reason": {
+              "code": "WORKFLOW_CALL_BUDGET",
+              "message": "Workflow could not complete"
+            }
+          }
+        }
+      ]
+    },
+    "customer-support": {
+      "actualWorkflowExecutions": 9,
+      "sourceUnchanged": true,
+      "rows": [
+        {
+          "id": "sla-exact",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "ticketId": "T1",
+            "now": 40
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "elapsed": 30,
+            "threshold": 30,
+            "escalationCandidate": true,
+            "externalCommitment": "NONE"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "ticketId": "T1",
+              "state": "OPEN",
+              "level": "P1",
+              "article": "KB1",
+              "elapsed": 30,
+              "threshold": 30,
+              "escalationCandidate": true,
+              "revision": "v1",
+              "externalCommitment": "NONE"
+            }
+          }
+        },
+        {
+          "id": "sla-before",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "ticketId": "T1",
+            "now": 39
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "escalationCandidate": false
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "ticketId": "T1",
+              "state": "OPEN",
+              "level": "P1",
+              "article": "KB1",
+              "elapsed": 29,
+              "threshold": 30,
+              "escalationCandidate": false,
+              "revision": "v1",
+              "externalCommitment": "NONE"
+            }
+          }
+        },
+        {
+          "id": "waiting",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "ticketId": "T2",
+            "now": 40
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "state": "WAITING",
+            "escalationCandidate": false
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "ticketId": "T2",
+              "state": "WAITING",
+              "level": "P1",
+              "article": "KB1",
+              "elapsed": 30,
+              "threshold": 30,
+              "escalationCandidate": false,
+              "revision": "v1",
+              "externalCommitment": "NONE"
+            }
+          }
+        },
+        {
+          "id": "closed",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "ticketId": "T3",
+            "now": 40
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "state": "CLOSED",
+            "escalationCandidate": false
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "ticketId": "T3",
+              "state": "CLOSED",
+              "level": "P1",
+              "article": "KB1",
+              "elapsed": 30,
+              "threshold": 30,
+              "escalationCandidate": false,
+              "revision": "v1",
+              "externalCommitment": "NONE"
+            }
+          }
+        },
+        {
+          "id": "missing-kb",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "ticketId": "T4",
+            "now": 40
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "POLICY_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "POLICY_UNRESOLVED",
+              "message": "POLICY_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "missing-ticket",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "ticketId": "T5",
+            "now": 40
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "TICKET_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "TICKET_UNRESOLVED",
+              "message": "TICKET_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "missing-input",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "ticketId": "T1"
+          },
+          "expectedStatus": "ASK",
+          "expected": "MISSING_INPUT",
+          "result": {
+            "status": "ASK",
+            "reason": {
+              "code": "MISSING_INPUT",
+              "message": "MISSING_INPUT"
+            }
+          }
+        },
+        {
+          "id": "scope",
+          "input": {
+            "tenant": "other",
+            "revision": "v1",
+            "ticketId": "T1",
+            "now": 40
+          },
+          "expectedStatus": "REJECT",
+          "expected": "SCOPE_MISMATCH",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SCOPE_MISMATCH",
+              "message": "SCOPE_MISMATCH"
+            }
+          }
+        },
+        {
+          "id": "budget-guard",
+          "status": "FAILED",
+          "result": {
+            "status": "FAILED",
+            "reason": {
+              "code": "WORKFLOW_CALL_BUDGET",
+              "message": "Workflow could not complete"
+            }
+          }
+        }
+      ]
+    },
+    "energy-monitoring": {
+      "actualWorkflowExecutions": 9,
+      "sourceUnchanged": true,
+      "rows": [
+        {
+          "id": "aggregate",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "meter": "M1",
+            "start": 1,
+            "end": 3
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "totalWh": 291,
+            "peakWh": 101,
+            "exceedanceSlots": [
+              2
+            ],
+            "thresholdWh": 100,
+            "deviceAction": "NONE"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "meter": "M1",
+              "start": 1,
+              "end": 3,
+              "totalWh": 291,
+              "peakWh": 101,
+              "exceedanceSlots": [
+                2
+              ],
+              "thresholdWh": 100,
+              "revision": "v1",
+              "deviceAction": "NONE"
+            }
+          }
+        },
+        {
+          "id": "equality",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "meter": "M1",
+            "start": 1,
+            "end": 1
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "totalWh": 100,
+            "exceedanceSlots": []
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "meter": "M1",
+              "start": 1,
+              "end": 1,
+              "totalWh": 100,
+              "peakWh": 100,
+              "exceedanceSlots": [],
+              "thresholdWh": 100,
+              "revision": "v1",
+              "deviceAction": "NONE"
+            }
+          }
+        },
+        {
+          "id": "gap",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "meter": "M1",
+            "start": 1,
+            "end": 5
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "MISSING_OR_INVALID_MEASUREMENT",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "MISSING_OR_INVALID_MEASUREMENT",
+              "message": "MISSING_OR_INVALID_MEASUREMENT"
+            }
+          }
+        },
+        {
+          "id": "unit",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "meter": "M1",
+            "start": 6,
+            "end": 6
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "MISSING_OR_INVALID_MEASUREMENT",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "MISSING_OR_INVALID_MEASUREMENT",
+              "message": "MISSING_OR_INVALID_MEASUREMENT"
+            }
+          }
+        },
+        {
+          "id": "unknown-meter",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "meter": "M2",
+            "start": 1,
+            "end": 3
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "RULE_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "RULE_UNRESOLVED",
+              "message": "RULE_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "invalid-window",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "meter": "M1",
+            "start": 1,
+            "end": 0
+          },
+          "expectedStatus": "REJECT",
+          "expected": "WINDOW_INVALID",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "WINDOW_INVALID",
+              "message": "WINDOW_INVALID"
+            }
+          }
+        },
+        {
+          "id": "missing",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "meter": "M1",
+            "end": 3
+          },
+          "expectedStatus": "ASK",
+          "expected": "MISSING_INPUT",
+          "result": {
+            "status": "ASK",
+            "reason": {
+              "code": "MISSING_INPUT",
+              "message": "MISSING_INPUT"
+            }
+          }
+        },
+        {
+          "id": "scope",
+          "input": {
+            "tenant": "other",
+            "revision": "v1",
+            "meter": "M1",
+            "start": 1,
+            "end": 3
+          },
+          "expectedStatus": "REJECT",
+          "expected": "SCOPE_MISMATCH",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SCOPE_MISMATCH",
+              "message": "SCOPE_MISMATCH"
+            }
+          }
+        },
+        {
+          "id": "budget-guard",
+          "status": "FAILED",
+          "result": {
+            "status": "FAILED",
+            "reason": {
+              "code": "WORKFLOW_CALL_BUDGET",
+              "message": "Workflow could not complete"
+            }
+          }
+        }
+      ]
+    },
+    "document-compliance": {
+      "actualWorkflowExecutions": 9,
+      "sourceUnchanged": true,
+      "rows": [
+        {
+          "id": "complete",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "documentId": "D1"
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "readyForReview": true,
+            "missingAttachments": [],
+            "recordedApproval": "RECORDED",
+            "certification": "NONE"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "D1",
+              "revision": "v1",
+              "missingAttachments": [],
+              "recordedApproval": "RECORDED",
+              "readyForReview": true,
+              "certification": "NONE"
+            }
+          }
+        },
+        {
+          "id": "pending",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "documentId": "D2"
+          },
+          "expectedStatus": "COMPLETE",
+          "expected": {
+            "readyForReview": false,
+            "missingAttachments": [
+              "receipt"
+            ],
+            "recordedApproval": "PENDING"
+          },
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "documentId": "D2",
+              "revision": "v1",
+              "missingAttachments": [
+                "receipt"
+              ],
+              "recordedApproval": "PENDING",
+              "readyForReview": false,
+              "certification": "NONE"
+            }
+          }
+        },
+        {
+          "id": "missing-field",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "documentId": "D3"
+          },
+          "expectedStatus": "ASK",
+          "expected": "REQUIRED_FIELD_MISSING",
+          "result": {
+            "status": "ASK",
+            "reason": {
+              "code": "REQUIRED_FIELD_MISSING",
+              "message": "REQUIRED_FIELD_MISSING"
+            }
+          }
+        },
+        {
+          "id": "stale-file",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "documentId": "D4"
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "DOCUMENT_IDENTITY_MISMATCH",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "DOCUMENT_IDENTITY_MISMATCH",
+              "message": "DOCUMENT_IDENTITY_MISMATCH"
+            }
+          }
+        },
+        {
+          "id": "bad-field",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "documentId": "D5"
+          },
+          "expectedStatus": "REJECT",
+          "expected": "DOCUMENT_FIELD_INVALID",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "DOCUMENT_FIELD_INVALID",
+              "message": "DOCUMENT_FIELD_INVALID"
+            }
+          }
+        },
+        {
+          "id": "bad-json",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "documentId": "D6"
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "FILE_INVALID",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "FILE_INVALID",
+              "message": "FILE_INVALID"
+            }
+          }
+        },
+        {
+          "id": "missing-document",
+          "input": {
+            "tenant": "fixture",
+            "revision": "v1",
+            "documentId": "D7"
+          },
+          "expectedStatus": "UNKNOWN",
+          "expected": "DOCUMENT_OR_RULE_UNRESOLVED",
+          "result": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "DOCUMENT_OR_RULE_UNRESOLVED",
+              "message": "DOCUMENT_OR_RULE_UNRESOLVED"
+            }
+          }
+        },
+        {
+          "id": "scope",
+          "input": {
+            "tenant": "other",
+            "revision": "v1",
+            "documentId": "D1"
+          },
+          "expectedStatus": "REJECT",
+          "expected": "SCOPE_MISMATCH",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "SCOPE_MISMATCH",
+              "message": "SCOPE_MISMATCH"
+            }
+          }
+        },
+        {
+          "id": "budget-guard",
+          "status": "FAILED",
+          "result": {
+            "status": "FAILED",
+            "reason": {
+              "code": "WORKFLOW_CALL_BUDGET",
+              "message": "Workflow could not complete"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

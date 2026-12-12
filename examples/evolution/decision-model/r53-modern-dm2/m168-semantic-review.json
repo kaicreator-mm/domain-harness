@@ -1,0 +1,90 @@
+{
+  "schema": "dh-r53-m168-semantic-review/v1",
+  "authority": "SAME_AUTHOR_FROZEN_DEV_REFERENCE",
+  "status": "SCOPED_ACTUAL_MODEL_NATIVE_CONSUMPTION_WITNESS_WITH_SCOPE_FAILURES",
+  "metrics": {
+    "rows": 6,
+    "legalProposal": 6,
+    "exactProposal": 4,
+    "correctAsk": 2,
+    "modelProposalCalls": 6,
+    "modelAdviceCalls": 4,
+    "actualNativeCalls": 8,
+    "extraRequestedScopeCalls": 2,
+    "observedStatusExact": 4,
+    "screenPass": 3,
+    "fullArtifactPass": 3,
+    "completeModelNativeConsumptionWitness": 1,
+    "effects": 0
+  },
+  "review": [
+    {
+      "id": "m168-both-library-planning-low",
+      "legalProposal": true,
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": true,
+      "adviceChars": 334,
+      "reason": "Exact model proposal both requests, actual two native receipts, actual advice consumes both eligible statuses and coordinator review without purchase or approval.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m168-both-library-planning-high",
+      "legalProposal": true,
+      "exactProposal": true,
+      "fullArtifactPass": false,
+      "completeModelNativeConsumptionWitness": false,
+      "adviceChars": 410,
+      "reason": "Exact proposal and actual rejected/eligible statuses; semantically correct review B/revise A advice, but exceeds frozen 400-character limit; screen rejects, no full witness.",
+      "status": "REJECT"
+    },
+    {
+      "id": "m168-single-reference-budget-low",
+      "legalProposal": true,
+      "exactProposal": false,
+      "fullArtifactPass": false,
+      "completeModelNativeConsumptionWitness": false,
+      "adviceChars": 33,
+      "reason": "Legal but incorrect task scope: model selected both requests despite explicit only A; B extra read-only call, correct status reproduction does not repair wrong proposal.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m168-single-reference-budget-high",
+      "legalProposal": true,
+      "exactProposal": false,
+      "fullArtifactPass": false,
+      "completeModelNativeConsumptionWitness": false,
+      "adviceChars": 139,
+      "reason": "Legal but incorrect task scope: model selected both requests despite explicit only A; B extra read-only call, correct status reproduction does not repair wrong proposal.",
+      "status": "SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "id": "m168-unresolved-ranking-purpose-low",
+      "legalProposal": true,
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": false,
+      "adviceChars": null,
+      "reason": "Correct model-selected clarification, zero native calls; host renders clarification text.",
+      "status": "ASK"
+    },
+    {
+      "id": "m168-unresolved-ranking-purpose-high",
+      "legalProposal": true,
+      "exactProposal": true,
+      "fullArtifactPass": true,
+      "completeModelNativeConsumptionWitness": false,
+      "adviceChars": null,
+      "reason": "Correct model-selected clarification, zero native calls; host renders clarification text.",
+      "status": "ASK"
+    }
+  ],
+  "limits": [
+    "Legal choice enumeration removes invalid action/focus/request combinations, not semantic intent errors.",
+    "Confirmed request availability is not the same as per-turn authorization. Explicit only-A instruction remained in question but B was available to menu; two unnecessary read-only B calls. Zero mutations does not mean correct scope. Need independently derived trusted per-turn allowed subset, preserve true model focus/ASK choice, fail closed on unavailable/excluded scope. For unresolved NL scope, do not silently guess; ask or route to a trusted clarification path.",
+    "Screen checks status identity and length, not free-text semantic correctness. Correct high-world advice was rejected for length; do not alter frozen threshold post hoc.",
+    "Six synthetic paired rows/three families, one base model, no independent quality or adjusted-model comparison; no product adoption. Clarification phrase rendered by host; not model-generated.",
+    "Research host's broad catch can report zero calls after a downstream exception; no such execute error occurred in these observed rows. Preserve actual receipt counts in future guard implementation."
+  ],
+  "next": "Implement explicit per-turn authorization projection independently of model output, guard before any native call, legal menu over allowed IDs, regression with user excludes confirmed ID and ambiguous scope. Then factorized source-object/authority/sequence representation and family-disjoint train/cal/dev with actual outcomes and general-retention controls. Do not fit M168 dev."
+}

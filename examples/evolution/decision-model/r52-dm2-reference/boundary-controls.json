@@ -1,0 +1,240 @@
+[
+  {
+    "id": "invented",
+    "task": {
+      "language": "en",
+      "question": "Check the confirmed request A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "Z"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "NATIVE_BINDING",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    }
+  },
+  {
+    "id": "repeat",
+    "task": {
+      "language": "en",
+      "question": "Check the confirmed request A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A",
+        "A"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "NATIVE_BINDING",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    }
+  },
+  {
+    "id": "ask-call",
+    "task": {
+      "language": "en",
+      "question": "Check the confirmed request A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "proposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "ASK_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    }
+  },
+  {
+    "id": "raw-arg",
+    "task": {
+      "language": "en",
+      "question": "Check the confirmed request A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ],
+      "args": {
+        "budgetCents": 10000
+      }
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "PROPOSAL_SCHEMA",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    }
+  },
+  {
+    "id": "stale",
+    "task": {
+      "language": "en",
+      "question": "Check the confirmed request A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": false,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "NATIVE_AUTHORITY",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    }
+  },
+  {
+    "id": "write",
+    "task": {
+      "language": "en",
+      "question": "Check the confirmed request A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": false,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "proposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "host": {
+      "status": "REJECT",
+      "reason": "NATIVE_AUTHORITY",
+      "calls": 0,
+      "effects": 0,
+      "receipts": []
+    }
+  }
+]

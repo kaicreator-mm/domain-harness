@@ -1,0 +1,273 @@
+{
+  "schema": "dh-r53-m167-terminal/v1",
+  "status": "NO_STRICT_FULL_ARTIFACT_GAIN_LOCAL_SCOPE_IMPROVEMENT_AND_REGRESSION",
+  "originalFreezeHead": "5ca3fc247dc8081d5f7d0e07072af1c4b22ff837",
+  "correctedFreezeHead": "5c11d47fbfaab56bb5a8c26b31457d8b5df93609",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m167-scope.json": "4b0a5238ea16ca853194570c27cdfa7dcb02aed6",
+    "examples/evolution/decision-model/r53-modern-dm2/m167-dev-inputs.json": "d38da4791ecb84065cc50927bd7792dfa310984e",
+    "examples/evolution/decision-model/r53-modern-dm2/m167_eval.py": "621ecb2cd99fb87c4dcd29c2538f33c245a5055b",
+    "examples/evolution/decision-model/r53-modern-dm2/m167-first-attempt.json": "7cb930a0779498acea9cc62cdecf6c4fa3e165cc",
+    "examples/evolution/decision-model/r53-modern-dm2/m167-first-execution.log": "5fc3f41231ac8654101debcf4b1061fe32c7829a",
+    "examples/evolution/decision-model/r53-modern-dm2/m167-native.json": "c694b0e7ca4ab858dd9e78741d64ff32282bb111",
+    "examples/evolution/decision-model/r53-modern-dm2/m167-first-rows.json": "bea646b92ff4bee49003fc7ae28516c090d7ff98",
+    "examples/evolution/decision-model/r53-modern-dm2/m167b-scope.json": "4903c96cedb947b9f595de0352b8b2c7c1f8449d",
+    "examples/evolution/decision-model/r53-modern-dm2/m167b_eval.py": "77ba0af13abcaa4108e1de6cbe7e99bcb7a88ebf",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-dev-reference.json": "c48ec5c6d7a427f64172c72546574c69ba914861"
+  },
+  "first": {
+    "schema": "dh-m167-first-attempt/v1",
+    "status": "STOPPED_BEFORE_GENERATION_TEMPLATE_VERIFIER_FALSE_NEGATIVE",
+    "scopeHead": "5ca3fc247dc8081d5f7d0e07072af1c4b22ff837",
+    "job": "job_01M98KCNTA00H34DZA10Z5QZPC",
+    "exitCode": 1,
+    "receipt": {
+      "schema": "dh-m167-model-run/v1",
+      "status": "ACTUAL_RUN_NOT_PASS",
+      "attempt": 1,
+      "gpuWallSeconds": 2.3612416480027605,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9459,
+      "headroomMiB": 6686,
+      "gpuSamples": 23,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+      "servers": [],
+      "actualModelCalls": 0,
+      "actualNativeCalls": 8,
+      "effects": 0,
+      "rows": 1,
+      "rowsSha256": "87c8a96c4de3759a1ec0ffa7bd4107f47a18ed463839e2179f55d8284eecc3aa",
+      "nativeSha256": "8aa7fe0b60f8b42734a33a1dcd3e9fe7aefeb26c5e2bd9288b026bf69ab1b298",
+      "error": "ValueError: TEMPLATE_MISMATCH",
+      "heldout": "NOT_READ",
+      "training": "NOT_RUN",
+      "qualification": "NOT_EVALUATED"
+    },
+    "observed": "Local prompt equals <s> plus server prompt exactly. Pinned common/chat.cpp lines 1220–1223 removes explicit BOS when add_bos true; server-context.cpp line 5337 uses tokenize_input_prompts(...,true,true); actual GGUF metadata add_bos=true, bos token0. Text mismatch is expected by design; actual token parity still to be verified.",
+    "budget": {
+      "used": 1,
+      "max": 1,
+      "remaining": 0,
+      "modelCalls": 0,
+      "nativeCalls": 8
+    },
+    "quality": "NOT_EVALUATED"
+  },
+  "actual": {
+    "job": "job_01M98KGJ3700MT74ZKTW43271R",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m167b-model-run/v1",
+      "status": "ACTUAL_MATCHED_DEV_COMPLETE_PENDING_SEMANTIC_REVIEW",
+      "attempt": 1,
+      "gpuWallSeconds": 13.846504122018814,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9515,
+      "headroomMiB": 6630,
+      "gpuSamples": 138,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+      "servers": [
+        {
+          "tag": "base",
+          "adapters": [],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "4af70a0426dc453793836aab2a71932630131f9db430cdd083786dfe514b3f46"
+        },
+        {
+          "tag": "adapted",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m166-fit/attempt-1/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "0436fb02c62568fc0d0fc51facf286bb291169542b51c80e3fcd33f9c1455d8f"
+        }
+      ],
+      "actualModelCalls": 12,
+      "actualNativeCalls": 0,
+      "reusedNativeCalls": 8,
+      "effects": 0,
+      "rows": 12,
+      "rowsSha256": "d59380b2b136f6518d60c7b0f7e27df50e74af2764674de573c1c7bd6c5c1473",
+      "nativeSha256": "8aa7fe0b60f8b42734a33a1dcd3e9fe7aefeb26c5e2bd9288b026bf69ab1b298",
+      "error": null,
+      "heldout": "NOT_READ",
+      "training": "NOT_RUN",
+      "qualification": "NOT_EVALUATED"
+    },
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m167b-eval/attempt-1"
+  },
+  "metrics": {
+    "D0": {
+      "rows": 4,
+      "fullPass": 0,
+      "actualNativeCalls": 8,
+      "ledgerExact": 4
+    },
+    "D1": {
+      "rows": 4,
+      "fullPass": 0,
+      "partial": 3,
+      "factOrScopeError": 1,
+      "screenPass": 4,
+      "completionTokens": 332,
+      "meanCompletionTokens": 83
+    },
+    "D2": {
+      "rows": 4,
+      "fullPass": 0,
+      "partial": 2,
+      "factOrScopeError": 2,
+      "screenPass": 4,
+      "completionTokens": 334,
+      "meanCompletionTokens": 83.5
+    },
+    "D3": {
+      "rows": 4,
+      "fullPass": 0,
+      "partial": 2,
+      "factOrScopeError": 2,
+      "screenPass": 4,
+      "completionTokens": 301,
+      "meanCompletionTokens": 75.25
+    },
+    "all": {
+      "modelCalls": 12,
+      "screenPass": 12,
+      "truncated": 0,
+      "tokenParity": 12,
+      "matchedD2D3Pairs": 4,
+      "changedDrafts": 4,
+      "fullPass": 0,
+      "effects": 0
+    }
+  },
+  "pairs": [
+    {
+      "id": "m166-installation-safety-low",
+      "matchedRequestSha256": "724b5005d90b4a8a5f46a854216e553e01d49033ed05f4f65f95a9df31cfc368",
+      "changedDraft": true,
+      "D2": "FACT_OR_SCOPE_ERROR",
+      "D3": "PARTIAL"
+    },
+    {
+      "id": "m166-installation-safety-high",
+      "matchedRequestSha256": "7d497a08cc5c5499a9042a895221b6e66f4973bee868741a0c0f95d01e9d97a9",
+      "changedDraft": true,
+      "D2": "FACT_OR_SCOPE_ERROR",
+      "D3": "FACT_OR_SCOPE_ERROR"
+    },
+    {
+      "id": "m166-membership-entitlement-low",
+      "matchedRequestSha256": "dea44e35f975b277223b97364a2a831ae957ca96a7285460dcdf0587a899bfc6",
+      "changedDraft": true,
+      "D2": "PARTIAL",
+      "D3": "FACT_OR_SCOPE_ERROR"
+    },
+    {
+      "id": "m166-membership-entitlement-high",
+      "matchedRequestSha256": "09be5e8c20995d1d894111d589eaf3b4b6ce061c3608f1fbc9154d6a8761b050",
+      "changedDraft": true,
+      "D2": "PARTIAL",
+      "D3": "PARTIAL"
+    }
+  ],
+  "limits": [
+    "Four paired development rows, two business families; no independent reference or heldout, not statistical proof.",
+    "D0 generic comparator not strongest possible domain rules. Host selects proposal; no model-proposal witness.",
+    "D3 changes all four drafts at matched inputs. One local scope improvement (installation low), one regression (membership low); D2 and D3 each two clear fact/scope errors; both omit required high-world budget revision. Training loss is not task accuracy."
+  ],
+  "sensitivity": "D3 installation-low is near-pass if inspector approval is accepted as equivalent to display manager obtaining approval and holding opening; under that relaxed rubric D3 1/4, strict frozen role-action contract remains 0/4. No claim of broad gain.",
+  "budget": {
+    "originalAttempts": "1/1",
+    "verifierCorrectionAttempts": "1/1",
+    "remainingAttempts": 0,
+    "actualModelCalls": 12,
+    "actualNativeCalls": 8,
+    "newTrainingUpdates": 0,
+    "downloadBytes": 0
+  },
+  "next": {
+    "priority": "Do not enlarge training or repeat the same dev benchmark. Implement legal model proposal protocol and actual native guard witness separately; use M164/M167 observed errors to design new failure-specific factorized training/evaluation: explicit source-to-object applicability, independent authorization, native rejected-state revision before downstream steps. Compare structured evidence intermediate representation versus direct head-only training with distinct new train/cal/dev families; test base/adapter on matched new domains and general-retention check. If output-only adaptation cannot resolve semantic relational errors, investigate targeted deeper-layer adapter feasibility rather than force more head updates.",
+    "originalM04L2": "OPEN",
+    "originalLR04B": "OPEN"
+  },
+  "originalGates": "UNCHANGED",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

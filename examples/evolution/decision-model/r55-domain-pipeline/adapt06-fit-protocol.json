@@ -1,0 +1,66 @@
+{
+  "schema": "dh-r55-adapt06-technical-fit/v1",
+  "scope": "NEW_AUTHOR_CONSTRUCTED_TECHNICAL_FIT_ONLY",
+  "sourceHead": "b196cd2034737d65e31cf2d9659cea624cbe40d2",
+  "pins": {
+    "adapt06-fit-capture.cpp": "31483fada2374635462320d3abb677eda41b20352ae143282555f1e6eb7380be",
+    "adapt06-fit-render.py": "673809f6959b62623dfc466d3b7876b243e4b7c246073f25f1a3014c6aa7f101",
+    "adapt06-fit-run.py": "39a4403a4f9e95ce282099234ff172c787d96066ab6bf8fc67a276a1c1ee2f5b",
+    "adapt06-fit-train.json": "2b1ec9213533fa0358ab8cab27054861733b16c38f379b9e0852f34f4e3b4ff0"
+  },
+  "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "labelIds": {
+    "S": 72,
+    "O": 68,
+    "I": 62,
+    "U": 74
+  },
+  "rows": 96,
+  "labels": {
+    "S": 24,
+    "O": 24,
+    "I": 24,
+    "U": 24
+  },
+  "rank": 4,
+  "seed": 165,
+  "updatesPerArm": 12,
+  "learningRates": {
+    "A": 0.01,
+    "B": 0.15
+  },
+  "arms": [
+    "ordinary",
+    "cost"
+  ],
+  "costMatrix": [
+    [
+      0,
+      2,
+      1,
+      1
+    ],
+    [
+      3,
+      0,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      0,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      0
+    ]
+  ],
+  "riskLambda": 0.5,
+  "costMeaning": "Illustrative synthetic risk penalty, rows and columns SOIU; not measured or approved business costs. Equal class counts, no frequency weighting.",
+  "qualification": "NOT_QUALIFIED",
+  "fitScope": "technical only, newly constructed training data; no independent evaluation or past scored coordinates used."
+}

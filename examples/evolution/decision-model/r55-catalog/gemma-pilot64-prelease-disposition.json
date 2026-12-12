@@ -1,0 +1,154 @@
+{
+  "schema": "dh-r55-gemma-pilot64-prelease-disposition/v1",
+  "status": "BLOCKED_PRELEASE_NO_GPU_ATTEMPT_CONSUMED",
+  "executionHead": "d9b0db02e858d036a8df50c30f947c7a9a018994",
+  "protocolSHA256": "4de06f3ef358402f649ae1854447b93163050f9f7797cbe8df88d69cd73b9e7a",
+  "executionJob": "job_01M9C9AHQD00Y606QPS5YPFEE7",
+  "gpuAttempts": 0,
+  "modelCalls": 0,
+  "devCasesExecuted": 0,
+  "nativeCalls": 0,
+  "fitUpdates": 0,
+  "baseUnchanged": true,
+  "regression": [
+    {
+      "test": "artifact-rubric-v2.test.mjs",
+      "status": "PASS",
+      "stdoutSHA256": "7dfa06ba6d529abb086ea0414cfbb45c4d91c8364bdf27a6db74de38755ce989",
+      "summary": {
+        "schema": "dh-r55-catalog-artifact-rubric-v2-technical/v1",
+        "orderChecks": 52,
+        "status": "TECHNICAL_STRUCTURED_RUBRIC_NOT_FROZEN_NOT_EVALUATION",
+        "templates": 14,
+        "executions": 28,
+        "nativeCalls": 44,
+        "negativeGuards": 127,
+        "devScored": 0,
+        "modelCalls": 0,
+        "heldout": "NOT_READ"
+      }
+    },
+    {
+      "test": "business-brief.test.mjs",
+      "status": "PASS",
+      "stdoutSHA256": "565c7828e0a946045b875c3ee6017a57e8aae959e4ddd963232d80a696f23785",
+      "summary": {
+        "schema": "dh-r55-catalog-matched-continuation-technical/v1",
+        "status": "TECHNICAL_BUSINESS_BRIEF_NOT_MODEL_SCORE",
+        "briefGuards": 32,
+        "conditionalChecks": 8,
+        "matched": 32,
+        "permutationChecks": 30,
+        "templates": 16,
+        "executions": 32,
+        "nativeCalls": 52,
+        "negativeGuards": 182,
+        "devScored": 0,
+        "modelCalls": 0,
+        "heldout": "NOT_READ"
+      }
+    },
+    {
+      "test": "hybrid-routing.test.mjs",
+      "status": "PASS",
+      "stdoutSHA256": "89b54a757a66c32b8dc3a23d98876becf896f5b67517a3ac1a4bb331c1db4eb6",
+      "summary": {
+        "deterministicChecks": 36,
+        "status": "PASS_SCOPED",
+        "tests": 16
+      }
+    },
+    {
+      "test": "matched-continuation-v2.test.mjs",
+      "status": "PASS",
+      "stdoutSHA256": "fe8e4ae1199513602614e437f54f926046a7cae6562444595326c91b986c87e7",
+      "summary": {
+        "schema": "dh-r55-catalog-matched-continuation-technical/v1",
+        "status": "TECHNICAL_REFERENCE_SUPPLIED_NOT_MODEL_SCORE",
+        "matched": 28,
+        "permutationChecks": 26,
+        "templates": 14,
+        "executions": 28,
+        "nativeCalls": 44,
+        "negativeGuards": 158,
+        "devScored": 0,
+        "modelCalls": 0,
+        "heldout": "NOT_READ"
+      }
+    },
+    {
+      "test": "matched-runtime-technical-v3.test.mjs",
+      "status": "PASS",
+      "stdoutSHA256": "18ab7d6f3d3fa72611793d25807c11ff18e271bad3d6a0c5e4c8efcce1177acb",
+      "summary": {
+        "status": "LOCAL_HTTP_TRANSPORT_TECHNICAL_ONLY",
+        "identity": {
+          "identity": {
+            "architecture": "llama",
+            "ggufArchitecture": "llama",
+            "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+            "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+            "bytes": 1561318368,
+            "quantization": "Q4_K_M",
+            "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+            "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+            "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+            "device": "SM70"
+          },
+          "identityDigest": "7f8ad83f01d55b72d936edcfba0552b964017c69e992cefc2118e93d21e14777",
+          "historicalReceiptStatus": "PASS_SCOPED_ACTUAL_COMMON_NATIVE_EXECUTION",
+          "currentRuntimeVerified": false,
+          "dispatch": false
+        },
+        "positiveCases": 6,
+        "negativeGuards": 9,
+        "mockTokenization": true,
+        "currentRuntimeTokenizationVerified": false,
+        "ledger": {
+          "status": "TECHNICAL_ONLY_NO_DISPATCH",
+          "caps": {
+            "caseExposures": 12,
+            "tokenizations": 24,
+            "transportCalls": 24,
+            "promptTokens": 2400,
+            "completionTokens": 6144,
+            "nativeCalls": 24
+          },
+          "spent": {
+            "caseExposures": 12,
+            "tokenizations": 16,
+            "transportCalls": 15,
+            "promptTokens": 1500,
+            "completionTokens": 3840,
+            "nativeCalls": 8
+          },
+          "events": 47,
+          "chainHead": "41a34fc439d80d25800f0ed0196a2cc552a1ef77553686e8ccfdb7b030317fed",
+          "dispatch": false
+        },
+        "httpCalls": 15,
+        "nativeCalls": 8,
+        "modelCalls": 0,
+        "devScored": 0,
+        "heldout": "NOT_READ"
+      }
+    },
+    {
+      "test": "paired-accounting.test.mjs",
+      "status": "PASS",
+      "stdoutSHA256": "6d77e0a86f1002a6a7f42a0e66ee0d6c6d61bda68816e9bebaaf2a1cadd7dac0",
+      "summary": {
+        "schema": "dh-r55-paired-accounting-technical/v1",
+        "status": "TECHNICAL_ONLY",
+        "positive": 4,
+        "negative": 15,
+        "devScored": 0,
+        "modelCalls": 0,
+        "dispatch": false,
+        "heldout": "NOT_READ"
+      }
+    }
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "next": "Separate lawful readmission after shared lease availability; no automatic redispatch. Preserve zero-consumption denial and all original gates. No formal score."
+}

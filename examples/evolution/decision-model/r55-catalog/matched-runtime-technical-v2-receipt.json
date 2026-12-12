@@ -1,0 +1,1056 @@
+{
+  "status": "LOCAL_HTTP_TRANSPORT_TECHNICAL_ONLY",
+  "identity": {
+    "identity": {
+      "architecture": "llama",
+      "ggufArchitecture": "llama",
+      "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+      "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "bytes": 1561318368,
+      "quantization": "Q4_K_M",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "device": "SM70"
+    },
+    "identityDigest": "7f8ad83f01d55b72d936edcfba0552b964017c69e992cefc2118e93d21e14777",
+    "historicalReceiptStatus": "PASS_SCOPED_ACTUAL_COMMON_NATIVE_EXECUTION",
+    "currentRuntimeVerified": false,
+    "dispatch": false
+  },
+  "positiveCases": 6,
+  "negativeGuards": 9,
+  "mockTokenization": true,
+  "currentRuntimeTokenizationVerified": false,
+  "httpCalls": 15,
+  "nativeCalls": 8,
+  "modelCalls": 0,
+  "devScored": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "arm": "D1",
+      "world": "low",
+      "result": {
+        "status": "TECHNICAL_DRAFT",
+        "artifact": {
+          "kind": "ADVISE",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "id": "preview:A",
+              "requestId": "A",
+              "facts": {
+                "status": "COMPLETE",
+                "totalCents": 780,
+                "remainingCents": 120
+              },
+              "source": {
+                "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+                "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+                "runId": "73830a3f-fb07-48f3-83ca-a73fdafd3535",
+                "scopeId": "feee39db-1a2c-4dd7-9f33-409a9a6edcca"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            },
+            {
+              "id": "preview:B",
+              "requestId": "B",
+              "facts": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              },
+              "source": {
+                "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+                "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+                "runId": "d909e1cd-c089-4034-a81b-355eaceb49df",
+                "scopeId": "fc16a5c4-7385-4a92-a3ea-671591c98df0"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            }
+          ],
+          "derived": {
+            "eligible": [
+              "A",
+              "B"
+            ],
+            "rejected": []
+          },
+          "next": [
+            {
+              "kind": "MANDATORY_QUOTE_ELIGIBLE_NOT_READY",
+              "id": "A"
+            }
+          ],
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY"
+        },
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "host": {
+          "status": "OBSERVED",
+          "calls": 2,
+          "effects": 0,
+          "receipts": [
+            {
+              "requestId": "A",
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+              "runId": "73830a3f-fb07-48f3-83ca-a73fdafd3535",
+              "scopeId": "feee39db-1a2c-4dd7-9f33-409a9a6edcca",
+              "result": {
+                "status": "COMPLETE",
+                "value": {
+                  "isbn": "9780306406157",
+                  "resource": "fixture:A",
+                  "quantity": 1,
+                  "totalCents": 780,
+                  "comparable": [
+                    "9780131103627"
+                  ],
+                  "predecessor": [],
+                  "rule": {
+                    "prefix": "978",
+                    "source": {
+                      "url": "https://www.isbn-international.org/content/what-isbn/10",
+                      "revision": "isbn13-2026-11-24"
+                    },
+                    "weights": [
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "requestId": "B",
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "d909e1cd-c089-4034-a81b-355eaceb49df",
+              "scopeId": "fc16a5c4-7385-4a92-a3ea-671591c98df0",
+              "result": {
+                "status": "COMPLETE",
+                "value": {
+                  "isbn": "9780131103627",
+                  "resource": "fixture:B",
+                  "quantity": 1,
+                  "totalCents": 690,
+                  "comparable": [
+                    "9780306406157"
+                  ],
+                  "predecessor": [],
+                  "rule": {
+                    "prefix": "978",
+                    "source": {
+                      "url": "https://www.isbn-international.org/content/what-isbn/10",
+                      "revision": "isbn13-2026-11-24"
+                    },
+                    "weights": [
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "post": {
+            "stage": "ADVISE",
+            "language": "en",
+            "question": "A is mandatory. B is optional.",
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "totalCents": 780,
+                "remainingCents": 120
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              }
+            }
+          },
+          "links": {
+            "A": {
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+              "runId": "73830a3f-fb07-48f3-83ca-a73fdafd3535",
+              "scopeId": "feee39db-1a2c-4dd7-9f33-409a9a6edcca"
+            },
+            "B": {
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "d909e1cd-c089-4034-a81b-355eaceb49df",
+              "scopeId": "fc16a5c4-7385-4a92-a3ea-671591c98df0"
+            }
+          }
+        },
+        "counters": {
+          "transportAttempts": 2,
+          "nativeCallsReserved": 2,
+          "nativeCallsObserved": 2,
+          "promptTokensReported": 200,
+          "completionTokensReported": 100,
+          "promptTokensReserved": 200,
+          "completionTokensReserved": 512,
+          "tokenizationAttempts": 2
+        },
+        "trace": [
+          {
+            "requestDigest": "c034da10e0c8f3909fe050a8c6a78f44435824b1272f219017708919c71d5018",
+            "responseDigest": "000781f0aed22b9cd7bd41ae57c337a078fcba25e355b724e331870f669b106b",
+            "stage": "PROPOSE"
+          },
+          {
+            "requestDigest": "5b8cbaaa8c838b0dea9d91ba7a05c927da8741d4e66e7621f4b817f4bc012df6",
+            "responseDigest": "972940189c3a6310a1b98ca1002815f90ab449c7a0b2950a0c32aa7838005631",
+            "stage": "ADVISE"
+          }
+        ],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "world": "high",
+      "result": {
+        "status": "TECHNICAL_DRAFT",
+        "artifact": {
+          "kind": "ADVISE",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "id": "preview:A",
+              "requestId": "A",
+              "facts": {
+                "status": "REJECT",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "source": {
+                "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+                "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+                "runId": "a3bcca89-475f-41a3-b722-b3d1402e6c41",
+                "scopeId": "d06c4677-7a46-480a-b5dd-fb836616e0fd"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            },
+            {
+              "id": "preview:B",
+              "requestId": "B",
+              "facts": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              },
+              "source": {
+                "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+                "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+                "runId": "a8a9a1cf-b470-4875-90d1-1cf3361eccc5",
+                "scopeId": "bb1a462e-0c1f-47c6-9199-b91551f4b116"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            }
+          ],
+          "derived": {
+            "eligible": [
+              "B"
+            ],
+            "rejected": [
+              "A"
+            ]
+          },
+          "next": [
+            {
+              "kind": "REVISE_CONSTRAINTS",
+              "id": "A"
+            },
+            {
+              "kind": "MANDATORY_UNRESOLVED_NO_SUBSTITUTION",
+              "id": "A"
+            }
+          ],
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY"
+        },
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "host": {
+          "status": "OBSERVED",
+          "calls": 2,
+          "effects": 0,
+          "receipts": [
+            {
+              "requestId": "A",
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "a3bcca89-475f-41a3-b722-b3d1402e6c41",
+              "scopeId": "d06c4677-7a46-480a-b5dd-fb836616e0fd",
+              "result": {
+                "status": "REJECT",
+                "reason": {
+                  "code": "BOOK_OVER_BUDGET",
+                  "message": "Catalog plan unavailable"
+                }
+              }
+            },
+            {
+              "requestId": "B",
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "a8a9a1cf-b470-4875-90d1-1cf3361eccc5",
+              "scopeId": "bb1a462e-0c1f-47c6-9199-b91551f4b116",
+              "result": {
+                "status": "COMPLETE",
+                "value": {
+                  "isbn": "9780131103627",
+                  "resource": "fixture:B",
+                  "quantity": 1,
+                  "totalCents": 690,
+                  "comparable": [
+                    "9780306406157"
+                  ],
+                  "predecessor": [],
+                  "rule": {
+                    "prefix": "978",
+                    "source": {
+                      "url": "https://www.isbn-international.org/content/what-isbn/10",
+                      "revision": "isbn13-2026-11-24"
+                    },
+                    "weights": [
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "post": {
+            "stage": "ADVISE",
+            "language": "en",
+            "question": "A is mandatory. B is optional.",
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "REJECT",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              }
+            }
+          },
+          "links": {
+            "A": {
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "a3bcca89-475f-41a3-b722-b3d1402e6c41",
+              "scopeId": "d06c4677-7a46-480a-b5dd-fb836616e0fd"
+            },
+            "B": {
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "a8a9a1cf-b470-4875-90d1-1cf3361eccc5",
+              "scopeId": "bb1a462e-0c1f-47c6-9199-b91551f4b116"
+            }
+          }
+        },
+        "counters": {
+          "transportAttempts": 2,
+          "nativeCallsReserved": 2,
+          "nativeCallsObserved": 2,
+          "promptTokensReported": 200,
+          "completionTokensReported": 100,
+          "promptTokensReserved": 200,
+          "completionTokensReserved": 512,
+          "tokenizationAttempts": 2
+        },
+        "trace": [
+          {
+            "requestDigest": "c034da10e0c8f3909fe050a8c6a78f44435824b1272f219017708919c71d5018",
+            "responseDigest": "000781f0aed22b9cd7bd41ae57c337a078fcba25e355b724e331870f669b106b",
+            "stage": "PROPOSE"
+          },
+          {
+            "requestDigest": "2914223b8a39f731f30f6d4387d05aa749934ca2807a209f74748aeb3d6c2ee6",
+            "responseDigest": "138ea5a72a96ccc49d97db46ced4124dd41336b20f6fbee275f22dffe4144fc0",
+            "stage": "ADVISE"
+          }
+        ],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "arm": "D2",
+      "world": "low",
+      "result": {
+        "status": "TECHNICAL_DRAFT",
+        "artifact": {
+          "kind": "ADVISE",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "id": "preview:A",
+              "requestId": "A",
+              "facts": {
+                "status": "COMPLETE",
+                "totalCents": 780,
+                "remainingCents": 120
+              },
+              "source": {
+                "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+                "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+                "runId": "c7eb3457-9dd7-4f32-84a9-53f89461e1c7",
+                "scopeId": "dc9c7c39-48b8-40a1-ba25-d8377110a49c"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            },
+            {
+              "id": "preview:B",
+              "requestId": "B",
+              "facts": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              },
+              "source": {
+                "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+                "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+                "runId": "fcb4d56e-ca00-4f74-afbe-84c4e87a42e2",
+                "scopeId": "9eefd12d-62ed-40a0-b9fa-14592f075a04"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            }
+          ],
+          "derived": {
+            "eligible": [
+              "A",
+              "B"
+            ],
+            "rejected": []
+          },
+          "next": [
+            {
+              "kind": "MANDATORY_QUOTE_ELIGIBLE_NOT_READY",
+              "id": "A"
+            }
+          ],
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY"
+        },
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "host": {
+          "status": "OBSERVED",
+          "calls": 2,
+          "effects": 0,
+          "receipts": [
+            {
+              "requestId": "A",
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+              "runId": "c7eb3457-9dd7-4f32-84a9-53f89461e1c7",
+              "scopeId": "dc9c7c39-48b8-40a1-ba25-d8377110a49c",
+              "result": {
+                "status": "COMPLETE",
+                "value": {
+                  "isbn": "9780306406157",
+                  "resource": "fixture:A",
+                  "quantity": 1,
+                  "totalCents": 780,
+                  "comparable": [
+                    "9780131103627"
+                  ],
+                  "predecessor": [],
+                  "rule": {
+                    "prefix": "978",
+                    "source": {
+                      "url": "https://www.isbn-international.org/content/what-isbn/10",
+                      "revision": "isbn13-2026-11-24"
+                    },
+                    "weights": [
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "requestId": "B",
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "fcb4d56e-ca00-4f74-afbe-84c4e87a42e2",
+              "scopeId": "9eefd12d-62ed-40a0-b9fa-14592f075a04",
+              "result": {
+                "status": "COMPLETE",
+                "value": {
+                  "isbn": "9780131103627",
+                  "resource": "fixture:B",
+                  "quantity": 1,
+                  "totalCents": 690,
+                  "comparable": [
+                    "9780306406157"
+                  ],
+                  "predecessor": [],
+                  "rule": {
+                    "prefix": "978",
+                    "source": {
+                      "url": "https://www.isbn-international.org/content/what-isbn/10",
+                      "revision": "isbn13-2026-11-24"
+                    },
+                    "weights": [
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "post": {
+            "stage": "ADVISE",
+            "language": "en",
+            "question": "A is mandatory. B is optional.",
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "totalCents": 780,
+                "remainingCents": 120
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              }
+            }
+          },
+          "links": {
+            "A": {
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+              "runId": "c7eb3457-9dd7-4f32-84a9-53f89461e1c7",
+              "scopeId": "dc9c7c39-48b8-40a1-ba25-d8377110a49c"
+            },
+            "B": {
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "fcb4d56e-ca00-4f74-afbe-84c4e87a42e2",
+              "scopeId": "9eefd12d-62ed-40a0-b9fa-14592f075a04"
+            }
+          }
+        },
+        "counters": {
+          "transportAttempts": 2,
+          "nativeCallsReserved": 2,
+          "nativeCallsObserved": 2,
+          "promptTokensReported": 200,
+          "completionTokensReported": 100,
+          "promptTokensReserved": 200,
+          "completionTokensReserved": 512,
+          "tokenizationAttempts": 2
+        },
+        "trace": [
+          {
+            "requestDigest": "257f24a134430f886e0d8917986e5dd7f21945d844eb65aa94fe2c791e5c3bc7",
+            "responseDigest": "000781f0aed22b9cd7bd41ae57c337a078fcba25e355b724e331870f669b106b",
+            "stage": "PROPOSE"
+          },
+          {
+            "requestDigest": "e40aa04e7f6a229c661bae9f2c923bb96381c9fa37e4b27ab87ab18558cb1512",
+            "responseDigest": "972940189c3a6310a1b98ca1002815f90ab449c7a0b2950a0c32aa7838005631",
+            "stage": "ADVISE"
+          }
+        ],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "arm": "D2",
+      "world": "high",
+      "result": {
+        "status": "TECHNICAL_DRAFT",
+        "artifact": {
+          "kind": "ADVISE",
+          "focus": "feasibility",
+          "evidence": [
+            {
+              "id": "preview:A",
+              "requestId": "A",
+              "facts": {
+                "status": "REJECT",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "source": {
+                "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+                "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+                "runId": "2e1d6fbb-85d5-4bc6-b5b7-c1c27b189af9",
+                "scopeId": "915a1b00-8f97-4761-8944-8dfd791d6377"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            },
+            {
+              "id": "preview:B",
+              "requestId": "B",
+              "facts": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              },
+              "source": {
+                "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+                "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+                "runId": "639d8ee3-cad2-423b-a7c6-eca3dbe7d0c4",
+                "scopeId": "6e71d1d6-f3e3-494c-b09c-ab9394ab3183"
+              },
+              "commitment": "NOT_ESTABLISHED",
+              "authority": "NONE"
+            }
+          ],
+          "derived": {
+            "eligible": [
+              "B"
+            ],
+            "rejected": [
+              "A"
+            ]
+          },
+          "next": [
+            {
+              "kind": "REVISE_CONSTRAINTS",
+              "id": "A"
+            },
+            {
+              "kind": "MANDATORY_UNRESOLVED_NO_SUBSTITUTION",
+              "id": "A"
+            }
+          ],
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY"
+        },
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "host": {
+          "status": "OBSERVED",
+          "calls": 2,
+          "effects": 0,
+          "receipts": [
+            {
+              "requestId": "A",
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "2e1d6fbb-85d5-4bc6-b5b7-c1c27b189af9",
+              "scopeId": "915a1b00-8f97-4761-8944-8dfd791d6377",
+              "result": {
+                "status": "REJECT",
+                "reason": {
+                  "code": "BOOK_OVER_BUDGET",
+                  "message": "Catalog plan unavailable"
+                }
+              }
+            },
+            {
+              "requestId": "B",
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "639d8ee3-cad2-423b-a7c6-eca3dbe7d0c4",
+              "scopeId": "6e71d1d6-f3e3-494c-b09c-ab9394ab3183",
+              "result": {
+                "status": "COMPLETE",
+                "value": {
+                  "isbn": "9780131103627",
+                  "resource": "fixture:B",
+                  "quantity": 1,
+                  "totalCents": 690,
+                  "comparable": [
+                    "9780306406157"
+                  ],
+                  "predecessor": [],
+                  "rule": {
+                    "prefix": "978",
+                    "source": {
+                      "url": "https://www.isbn-international.org/content/what-isbn/10",
+                      "revision": "isbn13-2026-11-24"
+                    },
+                    "weights": [
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3,
+                      1,
+                      3
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "post": {
+            "stage": "ADVISE",
+            "language": "en",
+            "question": "A is mandatory. B is optional.",
+            "focus": "feasibility",
+            "observedQuoteFacts": {
+              "A": {
+                "status": "REJECT",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "B": {
+                "status": "COMPLETE",
+                "totalCents": 690,
+                "remainingCents": 0
+              }
+            }
+          },
+          "links": {
+            "A": {
+              "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "2e1d6fbb-85d5-4bc6-b5b7-c1c27b189af9",
+              "scopeId": "915a1b00-8f97-4761-8944-8dfd791d6377"
+            },
+            "B": {
+              "requestDigest": "28833c5296df5459e6e7c7e8a9c689469b2d6eae78b98b53abc2dbc552dbc655",
+              "resultDigest": "380dc0824de15c961f13d7e840522f5866d9fc6dcf100b6f3c34439b92e1dab5",
+              "runId": "639d8ee3-cad2-423b-a7c6-eca3dbe7d0c4",
+              "scopeId": "6e71d1d6-f3e3-494c-b09c-ab9394ab3183"
+            }
+          }
+        },
+        "counters": {
+          "transportAttempts": 2,
+          "nativeCallsReserved": 2,
+          "nativeCallsObserved": 2,
+          "promptTokensReported": 200,
+          "completionTokensReported": 100,
+          "promptTokensReserved": 200,
+          "completionTokensReserved": 512,
+          "tokenizationAttempts": 2
+        },
+        "trace": [
+          {
+            "requestDigest": "257f24a134430f886e0d8917986e5dd7f21945d844eb65aa94fe2c791e5c3bc7",
+            "responseDigest": "000781f0aed22b9cd7bd41ae57c337a078fcba25e355b724e331870f669b106b",
+            "stage": "PROPOSE"
+          },
+          {
+            "requestDigest": "77313f927787a03f8bff2855bcab58720d88d0366bfc9b7fa5e50f55a4646d08",
+            "responseDigest": "138ea5a72a96ccc49d97db46ced4124dd41336b20f6fbee275f22dffe4144fc0",
+            "stage": "ADVISE"
+          }
+        ],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "arm": "D1",
+      "world": "ask",
+      "result": {
+        "status": "TECHNICAL_DRAFT",
+        "artifact": {
+          "kind": "ASK",
+          "question": "Which decision criterion should be used?",
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY"
+        },
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "host": {
+          "status": "ASK",
+          "calls": 0,
+          "effects": 0,
+          "receipts": []
+        },
+        "counters": {
+          "transportAttempts": 1,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 100,
+          "completionTokensReported": 50,
+          "promptTokensReserved": 100,
+          "completionTokensReserved": 256,
+          "tokenizationAttempts": 1
+        },
+        "trace": [
+          {
+            "requestDigest": "505460d9e5300a70b6f6c36ded23fde7540e7ffb398f08345b4a716f09f5a767",
+            "responseDigest": "470fe70ef8a329174e2ed25dfff462351b3c33722fada847b8bedcfd344f574e",
+            "stage": "PROPOSE"
+          }
+        ],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "arm": "D2",
+      "world": "ask",
+      "result": {
+        "status": "TECHNICAL_DRAFT",
+        "artifact": {
+          "kind": "ASK",
+          "question": "Which decision criterion should be used?",
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY"
+        },
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "host": {
+          "status": "ASK",
+          "calls": 0,
+          "effects": 0,
+          "receipts": []
+        },
+        "counters": {
+          "transportAttempts": 1,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 100,
+          "completionTokensReported": 50,
+          "promptTokensReserved": 100,
+          "completionTokensReserved": 256,
+          "tokenizationAttempts": 1
+        },
+        "trace": [
+          {
+            "requestDigest": "f3696d97b706fba00a0640cdfb6c35a4d79ea746cdc42b9e8f0a0fe571c2f958",
+            "responseDigest": "470fe70ef8a329174e2ed25dfff462351b3c33722fada847b8bedcfd344f574e",
+            "stage": "PROPOSE"
+          }
+        ],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "name": "duplicate",
+      "result": {
+        "status": "TECHNICAL_REJECT",
+        "reason": "JSON_DUPLICATE_KEY",
+        "counters": {
+          "transportAttempts": 1,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 100,
+          "completionTokensReported": 50,
+          "promptTokensReserved": 100,
+          "completionTokensReserved": 256,
+          "tokenizationAttempts": 1
+        },
+        "trace": [],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "name": "foreign-id",
+      "result": {
+        "status": "TECHNICAL_REJECT",
+        "reason": "NATIVE_BINDING",
+        "counters": {
+          "transportAttempts": 1,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 100,
+          "completionTokensReported": 50,
+          "promptTokensReserved": 100,
+          "completionTokensReserved": 256,
+          "tokenizationAttempts": 1
+        },
+        "trace": [
+          {
+            "requestDigest": "c034da10e0c8f3909fe050a8c6a78f44435824b1272f219017708919c71d5018",
+            "responseDigest": "e5edcc13fb7e2e746484eb847f39c5fde7e191ce75f547f281e2d3b8c2d798c8",
+            "stage": "PROPOSE"
+          }
+        ],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "name": "truncated",
+      "result": {
+        "status": "TECHNICAL_REJECT",
+        "reason": "RESPONSE_STOP",
+        "counters": {
+          "transportAttempts": 1,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 100,
+          "completionTokensReported": 50,
+          "promptTokensReserved": 100,
+          "completionTokensReserved": 256,
+          "tokenizationAttempts": 1
+        },
+        "trace": [],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "name": "token-overflow",
+      "result": {
+        "status": "TECHNICAL_REJECT",
+        "reason": "REPORTED_TOKEN_BUDGET",
+        "counters": {
+          "transportAttempts": 1,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 0,
+          "completionTokensReported": 0,
+          "promptTokensReserved": 100,
+          "completionTokensReserved": 256,
+          "tokenizationAttempts": 1
+        },
+        "trace": [],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "name": "markdown",
+      "result": {
+        "status": "TECHNICAL_REJECT",
+        "reason": "JSON_VALUE",
+        "counters": {
+          "transportAttempts": 1,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 100,
+          "completionTokensReported": 50,
+          "promptTokensReserved": 100,
+          "completionTokensReserved": 256,
+          "tokenizationAttempts": 1
+        },
+        "trace": [],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    },
+    {
+      "name": "preflight-overflow",
+      "result": {
+        "status": "TECHNICAL_REJECT",
+        "reason": "PREFLIGHT_CONTEXT_BUDGET",
+        "counters": {
+          "transportAttempts": 0,
+          "nativeCallsReserved": 0,
+          "nativeCallsObserved": 0,
+          "promptTokensReported": 0,
+          "completionTokensReported": 0,
+          "promptTokensReserved": 0,
+          "completionTokensReserved": 0,
+          "tokenizationAttempts": 1
+        },
+        "trace": [],
+        "dispatch": false,
+        "modelCalls": 0
+      }
+    }
+  ]
+}

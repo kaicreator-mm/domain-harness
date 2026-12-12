@@ -1,0 +1,123 @@
+{
+  "schema": "r52-registered-entry-complete-reproduction/v1",
+  "status": "ALL_FIVE_REGISTERED_BATCHES_ACTUALLY_REPRODUCED_EXACT",
+  "sourceHead": "5927546d461dbaf8c9d3ef53c78c9fef32b817ca",
+  "entry": {
+    "path": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py",
+    "blob": "c52a6d252c1d27d33b449e08bba9f04c3f64bce4"
+  },
+  "registry": {
+    "path": "examples/evolution/decision-model/r5_1-generation-core/registered-batches.json",
+    "blob": "26a96c2c2149822df69e5551be89c8b7bfd8a3d0"
+  },
+  "batches": [
+    {
+      "id": "tabular",
+      "fits": 12,
+      "exactCandidateAndConsumption": 12,
+      "execution": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/tabular-execution.json",
+        "blob": "f7d73fbc5c136074e2f132cddfd39c13ae19d46f"
+      },
+      "trainingReceipt": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/tabular-training-receipt.json",
+        "blob": "112d9c85e05c5156e8d035b00ccead41faf5e4b0"
+      },
+      "maxReloadDelta": 8.881784197001252e-16
+    },
+    {
+      "id": "extended",
+      "fits": 8,
+      "exactCandidateAndConsumption": 8,
+      "execution": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/extended-execution.json",
+        "blob": "6fa745b7f179d00e27d26e37e9ca051eaaaf6a81"
+      },
+      "trainingReceipt": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/extended-training-receipt.json",
+        "blob": "bb62ec2aa4a644dfcf9b87632d9e0c273237ac49"
+      },
+      "maxReloadDelta": 8.881784197001252e-15
+    },
+    {
+      "id": "set",
+      "fits": 6,
+      "exactCandidateAndConsumption": 6,
+      "execution": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/set-execution.json",
+        "blob": "9b62f606517b60080efd4246eecba5f4c9cc0f52"
+      },
+      "trainingReceipt": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/set-training-receipt.json",
+        "blob": "50b367b215b1ea9330232e9f485da865594286b1"
+      },
+      "maxReloadDelta": 5.329070518200751e-15
+    },
+    {
+      "id": "temporal",
+      "fits": 4,
+      "exactCandidateAndConsumption": 4,
+      "execution": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/temporal-execution.json",
+        "blob": "c1b99b1355df27c8ee0b1c8b7c4acee1bf56edfb"
+      },
+      "trainingReceipt": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/temporal-training-receipt.json",
+        "blob": "c1d0b5ce7006112c517f4098a1efc60cae258500"
+      },
+      "maxReloadDelta": 5.551115123125783e-16
+    },
+    {
+      "id": "graph",
+      "fits": 2,
+      "exactCandidateAndConsumption": 2,
+      "execution": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/graph-execution.json",
+        "blob": "8f46cb4829bd44b4964b5605e55a71df15da5b41"
+      },
+      "trainingReceipt": {
+        "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/graph-training-receipt.json",
+        "blob": "674fae7dfbb854a178c2b1cc172495623076df5c"
+      },
+      "maxReloadDelta": 1.3322676295501878e-15
+    }
+  ],
+  "totalFits": 32,
+  "exactCandidateAndConsumption": 32,
+  "recipeRows": 16,
+  "concreteRoutes": 9,
+  "latestActualJob": "job_01M967ZZKX00M8M5MDKSDTZC60",
+  "latestActualJobExit": 0,
+  "latestEnvironment": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu121",
+    "node": "v22.12.0",
+    "device": "CPU",
+    "cudaVisibleDevices": "",
+    "threadCount": 1,
+    "nice": 15
+  },
+  "temporalReloadRows": 1352,
+  "temporalPaddingMaxDelta": 0,
+  "graphReloadStates": 1041,
+  "graphReloadScores": 2037,
+  "graphPermutationMaxDelta": 8.881784197001252e-16,
+  "graphRelabelMaxDelta": 0,
+  "historicalWorkflow": {
+    "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/workflow-summary.json",
+    "blob": "024db42921c3bdbfbffb8cf1353fc16adbf190c0",
+    "actualCalls": 128,
+    "negativeRejected": 160
+  },
+  "genericDomainPack": {
+    "path": "examples/evolution/decision-model/r5_1-generation-core/domain-pack-results/test-receipt.json",
+    "blob": "5497d67ceabc608e1a893900f1b4fab095e407e8",
+    "actualCalls": 160,
+    "negativeRejected": 14
+  },
+  "limits": [
+    "Reproduction of historical registered train-only batches, not new model candidate quality or new independent research.",
+    "No new Workflow runs in this round; existing technical fixture evidence reused.",
+    "Original-law retention and original business witness/qualification remain separate. No aggregate closure or product Q/adoption/release."
+  ]
+}

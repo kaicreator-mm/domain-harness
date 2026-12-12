@@ -1,0 +1,266 @@
+{
+  "schema": "dh-r5-1-d1-02-technology-register/v1",
+  "status": "SCOPED_TECHNOLOGY_REGISTER_READY",
+  "sourceHead": "401b218b6b37c417112a2d8fb2937f983d19b9f0",
+  "fixtureBlob": "708c0924160ce4588de8301d17a340c5ff2bfe81",
+  "implementationPins": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "torch": "2.10.0+cpu",
+    "device": "cpu"
+  },
+  "sources": [
+    {
+      "url": "https://scikit-learn.org/1.8/index.html",
+      "use": "version/license"
+    },
+    {
+      "url": "https://scikit-learn.org/1.8/user_guide.html",
+      "use": "estimator families"
+    },
+    {
+      "url": "https://scikit-learn.org/1.8/modules/ensemble.html",
+      "use": "separate RF and GBDT"
+    },
+    {
+      "url": "https://github.com/pytorch/pytorch",
+      "use": "BSD-style license; notice inventory still required"
+    },
+    {
+      "url": "https://github.com/pytorch/pytorch/releases",
+      "use": "v2.10.0 release; actual CPU pin from fixture"
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html",
+      "use": "GRU API semantics; stable docs newer than pinned build, not version identity"
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html",
+      "use": "convolution primitive; explicit causal left padding"
+    },
+    {
+      "url": "https://arxiv.org/abs/1703.06114",
+      "use": "Deep Sets architectural inspiration"
+    },
+    {
+      "url": "https://arxiv.org/abs/1803.01271",
+      "use": "TCN vs recurrent sequence modeling motivation, no performance extrapolation"
+    },
+    {
+      "url": "https://arxiv.org/abs/1609.02907",
+      "use": "graph-convolution motivation, not exact implementation"
+    },
+    {
+      "url": "https://doi.org/10.1145/1102351.1102363",
+      "use": "pairwise RankNet objective motivation, actual comparison in D1-03/F06"
+    }
+  ],
+  "routes": [
+    {
+      "node": "D1-F01",
+      "route": "linear",
+      "implementation": "sklearn.linear_model.LogisticRegression",
+      "hypothesis": "tabular prediction; cost regression separately",
+      "control": "linear/low-dimensional control",
+      "limitation": "Logistic probability and cost fitting must distinguish objective; old linear evidence only within scope",
+      "version": "scikit-learn 1.8.0",
+      "license": "scikit-learn BSD-3-Clause",
+      "technicalFixture": {
+        "fit": true,
+        "reload": true,
+        "finite": true,
+        "artifact_bytes": 737
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F02",
+      "route": "tree",
+      "implementation": "sklearn.tree.DecisionTreeClassifier",
+      "hypothesis": "nonlinear tabular interactions",
+      "control": "bounded depth vs linear and explicit native features",
+      "limitation": "standalone tree, not boosting internal tree",
+      "version": "scikit-learn 1.8.0",
+      "license": "scikit-learn BSD-3-Clause",
+      "technicalFixture": {
+        "fit": true,
+        "reload": true,
+        "finite": true,
+        "artifact_bytes": 2665
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F03",
+      "route": "rf",
+      "implementation": "sklearn.ensemble.RandomForestClassifier",
+      "hypothesis": "tabular interaction, noise",
+      "control": "matched single tree and boosting control",
+      "limitation": "measure memory and fit cost vs simpler control",
+      "version": "scikit-learn 1.8.0",
+      "license": "scikit-learn BSD-3-Clause",
+      "technicalFixture": {
+        "fit": true,
+        "reload": true,
+        "finite": true,
+        "artifact_bytes": 16417
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F04",
+      "route": "gbdt",
+      "implementation": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "hypothesis": "tabular residual decision and prediction",
+      "control": "statistical/linear/tree controls",
+      "limitation": "previous residual trees not equivalent to this library estimator",
+      "version": "scikit-learn 1.8.0",
+      "license": "scikit-learn BSD-3-Clause",
+      "technicalFixture": {
+        "fit": true,
+        "reload": true,
+        "finite": true,
+        "artifact_bytes": 14336
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F05",
+      "route": "mlp",
+      "implementation": "sklearn.neural_network.MLPClassifier",
+      "hypothesis": "nonlinear tabular and local scorer",
+      "control": "linear, tree and independent scoring",
+      "limitation": "scope-specific cost regression/pointwise scorer must use registered recipe",
+      "version": "scikit-learn 1.8.0",
+      "license": "scikit-learn BSD-3-Clause",
+      "technicalFixture": {
+        "fit": true,
+        "reload": true,
+        "finite": true,
+        "artifact_bytes": 7601
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F06",
+      "route": "deep_sets",
+      "implementation": "repository learned phi + invariant mean + rho",
+      "hypothesis": "variable candidate set and relative context",
+      "control": "pointwise scoring and explicit aggregate + MLP",
+      "limitation": "trainable pooling; actual pairwise rank objective separate from pointwise",
+      "version": "torch 2.10.0+cpu",
+      "license": "PyTorch BSD-style; bundled dependency notices separately checked before distribution",
+      "technicalFixture": {
+        "fit": true,
+        "updated": true,
+        "reload": true,
+        "finite": true,
+        "parameters": 53,
+        "artifact_bytes": 2589,
+        "permutation_and_padding": true
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F07",
+      "route": "gru",
+      "implementation": "torch.nn.GRU + linear",
+      "hypothesis": "causal history-sensitive risk",
+      "control": "latest observation and sliding-window feature control",
+      "limitation": "variable sequence length; prefix causality, no future observation",
+      "version": "torch 2.10.0+cpu",
+      "license": "PyTorch BSD-style; bundled dependency notices separately checked before distribution",
+      "technicalFixture": {
+        "fit": true,
+        "updated": true,
+        "reload": true,
+        "finite": true,
+        "parameters": 345,
+        "artifact_bytes": 4117,
+        "prefix_causality": true
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F07",
+      "route": "tcn",
+      "implementation": "torch.nn.Conv1d causal padding + head",
+      "hypothesis": "short causal sequences",
+      "control": "same family split and sliding-window/GRU controls",
+      "limitation": "fixture single causal convolution is minimal TCN route, deeper receptive field only if justified",
+      "version": "torch 2.10.0+cpu",
+      "license": "PyTorch BSD-style; bundled dependency notices separately checked before distribution",
+      "technicalFixture": {
+        "fit": true,
+        "updated": true,
+        "reload": true,
+        "finite": true,
+        "parameters": 113,
+        "artifact_bytes": 2781,
+        "prefix_causality": true
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    },
+    {
+      "node": "D1-F08",
+      "route": "gnn",
+      "implementation": "repository two-layer mean message passing",
+      "hypothesis": "multihop topology and residual risk",
+      "control": "explicit graph query/aggregate + MLP and DM0",
+      "limitation": "not paper reproduction; known graph constraints remain native",
+      "version": "torch 2.10.0+cpu",
+      "license": "PyTorch BSD-style; bundled dependency notices separately checked before distribution",
+      "technicalFixture": {
+        "fit": true,
+        "updated": true,
+        "reload": true,
+        "finite": true,
+        "parameters": 217,
+        "artifact_bytes": 3605,
+        "permutation_equivariance": true
+      },
+      "exportStatus": "local trusted reload only; D1-04 portable target export and ordinary Workflow inference not validated",
+      "resourceStatus": "CPU technical fit; recorded serialized bytes are not peak RSS or model-runtime footprint; D1-F/D1-07 measure actual target"
+    }
+  ],
+  "conditional": [
+    {
+      "option": "small Transformer",
+      "disposition": "DEFER_TO_D1-08",
+      "trigger": "measured GRU/TCN receptive-field or context gap"
+    },
+    {
+      "option": "Bayesian model",
+      "disposition": "DEFER_TO_D1-08",
+      "trigger": "meaningful calibrated uncertainty gap vs statistical/native"
+    },
+    {
+      "option": "policy/value",
+      "disposition": "DEFER_TO_D1-08",
+      "trigger": "actual multistep improvement hypothesis beyond bounded DP"
+    },
+    {
+      "option": "contextual bandit",
+      "disposition": "DEFER_TO_D1-08",
+      "trigger": "authorized feedback and sufficient action/propensity data"
+    },
+    {
+      "option": "Neural+Solver/Search",
+      "disposition": "DEFER_TO_D1-08",
+      "trigger": "existing prediction+native optimizer insufficient under matched task; no new solver if unnecessary"
+    }
+  ],
+  "limits": [
+    "Sources establish method/API, not model qualification. No new dependency introduced into SDK. Exact package transitive lock and safe deployment/export are D1-04; actual isolated resources are D1-F/D1-07.",
+    "Conditional techniques not validated or selected; exact implementation/version/license research only if triggered."
+  ]
+}

@@ -1,0 +1,1157 @@
+{
+  "status": "TECHNICAL_CANDIDATE_PIPELINE_NOT_SEALED_OR_SCORED",
+  "actualWorkflowExecutions": 80,
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "domains": [
+    {
+      "domain": "repair-quote",
+      "inspection": {
+        "status": "CANDIDATE_ONLY",
+        "cases": 40,
+        "families": 20,
+        "splits": {
+          "train": 40,
+          "cal": 0,
+          "dev": 0
+        },
+        "crossSplitRequestGroups": [],
+        "crossSplitQuestionGroups": [],
+        "sealed": false,
+        "scoreAuthorized": false,
+        "fitAuthorized": false
+      },
+      "checks": [
+        "missing pair rejected",
+        "reference leakage rejected",
+        "duplicate reference rejected",
+        "slot drift rejected",
+        "identical pair rejected",
+        "tampered native fact rejected",
+        "unsupported outcome rejected"
+      ],
+      "actualWorkflowExecutions": 40,
+      "rows": [
+        {
+          "caseId": "r55-repair-quote-train-0001-a",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "e1e2ee9030b5bf4c20e08676a6319ae907ce700836df9ab51ed4d2738bb222f4",
+            "resultDigest": "8fe50830161a61573ea8c1d7a114c08bcefaa3be6e04e9b7790374cdfaad1c8c"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 80,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0001-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "7dab36b6de30e49bb5e35d02dd6a86bb9f7975127e3702d2b189e41f7e35e8f9",
+            "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0002-a",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "973c6fc5c9abde1f2a9575b15f6bf1321f249277ceb0e371c5322db0f7afce3b",
+            "resultDigest": "9499a6af68bd599ad62ed8e188ab044aba12fc5d6e1b9d5288223b0a85ba6bc0"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 119,
+            "ceiling": 120,
+            "ruleId": "b-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0002-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "f236fe014082bc9dd4708f924484e8dd4f67e9a1b6e39d2618dbaa8326400b81",
+            "resultDigest": "36c14234e54942d88a315f9643c6f37fe60ab7fbb0d3e7665002004a8260806e"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0003-a",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "a5b732c755f1f404065c17b9c3b46afaa337f1a451d7004ad9e6caed0c248cf4",
+            "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INSPECTION_PENDING"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0003-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "d6d6e72567cbeeea98aa6170d92e0d12ecff1be6d0dc5b0cea4131cf4b3fb214",
+            "resultDigest": "e43035f4e991dd365723f30373f160825f40b64abab869a2d430edefbe6eb5b2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 70,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0004-a",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "a5b732c755f1f404065c17b9c3b46afaa337f1a451d7004ad9e6caed0c248cf4",
+            "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INSPECTION_PENDING"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0004-b",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "65513758059776f54c2cbadd9a4942e6928a778df46e9f385c66b4f4d28ff26d",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0005-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "defa9079ae842e737628f844b7131e60cf02f21432873ca923e6fb65d80cd62a",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0005-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "d3a232a1f627c54a60a4747dbe6691f4d6e7044a0c1d46a8360d5c66ac44c9ca",
+            "resultDigest": "e4a9994afddef618c4bb3a91c2eb16216ab7239840ab67b405550bfe44274a24"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 75,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0006-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "3f8090c4a98d9f50a30138b8aef71c0ea498662db9b4a57f897b2ff8772d4f6d",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0006-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "d6d6e72567cbeeea98aa6170d92e0d12ecff1be6d0dc5b0cea4131cf4b3fb214",
+            "resultDigest": "e43035f4e991dd365723f30373f160825f40b64abab869a2d430edefbe6eb5b2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 70,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0007-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "ddb192f44e55d2bc817da3a535b1296db57a0f1e7165eba02f2a4abfa103cd4d",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0007-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "d6d6e72567cbeeea98aa6170d92e0d12ecff1be6d0dc5b0cea4131cf4b3fb214",
+            "resultDigest": "e43035f4e991dd365723f30373f160825f40b64abab869a2d430edefbe6eb5b2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 70,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0008-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "577fe05cb170fc7f689c965bfe3f240d62ab7803b3a27f40f797b31a8a280307",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0008-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "fcad0fc7c78073d72d716164cde3d7f7ac4a5e4b5341e44b5fcf056321307929",
+            "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0009-a",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "1937a0825423dccf3805076f82fd8d20ed1e289cf5ca428e86294611b72d4d89",
+            "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0009-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "d6d6e72567cbeeea98aa6170d92e0d12ecff1be6d0dc5b0cea4131cf4b3fb214",
+            "resultDigest": "e43035f4e991dd365723f30373f160825f40b64abab869a2d430edefbe6eb5b2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 70,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0010-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "fe846a9f9e9e20c1e3908227eb3eebe4165dcdd239380492fdac5c4ead448bd9",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0010-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "1532f5429b8768c19ce0e0ec02c0df34bbb00cfbc7eed1881d8d5c7afd47398c",
+            "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0011-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "6f17406428ba9f9f80efc1f93c3b8fb19d40165a03035d53a3fa21fb831bd13a",
+            "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_RULE_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0011-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "d6d6e72567cbeeea98aa6170d92e0d12ecff1be6d0dc5b0cea4131cf4b3fb214",
+            "resultDigest": "e43035f4e991dd365723f30373f160825f40b64abab869a2d430edefbe6eb5b2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 70,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0012-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "47980ed2af3b941c66959f4062500ee8ec4600fda7a9ff0e14e99491ecfcb962",
+            "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_RULE_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0012-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "cdeb95034c7f2eb585015fff41623e29a93f32eacfbe8fef7aa2fc29840b270e",
+            "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0013-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "56f38edf254f3538c8bdeb7b23f25ad8731d6d19bb4757d922ab8edb3fccd9ee",
+            "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_RULE_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0013-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "d6d6e72567cbeeea98aa6170d92e0d12ecff1be6d0dc5b0cea4131cf4b3fb214",
+            "resultDigest": "e43035f4e991dd365723f30373f160825f40b64abab869a2d430edefbe6eb5b2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 70,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0014-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "a65f61f0d24cd79fd36d235af2f190d224ef600b1c099a14538a79db927e5e2b",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0014-b",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "33f1627c8c15851977d896dc03367cdca3d0374e39f8c2351690cb046762bb36",
+            "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_RULE_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0015-a",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "01393588fe89c922671d1b00d9ed4b36fe9f1f06b9f795f585c881cd104f9f99",
+            "resultDigest": "e43035f4e991dd365723f30373f160825f40b64abab869a2d430edefbe6eb5b2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 70,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0015-b",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "fa5038140d504fbc1cf0e6993cd43e7e334d02a0810b2d34a242c4020b18c731",
+            "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_RULE_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0016-a",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "17059031bb97779eeb19ae47f34c8788d02ae40d9f3c7649da84ff36fd65ff7d",
+            "resultDigest": "964a34e969e99287c99566dd00d66c089a5121a2e7cabb83ced72d328c436054"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_SCOPE_OR_INPUT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0016-b",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "a25df4af3a0d3e82341dd992b67d7b43464aa483ceae3789694da1600f5e2d29",
+            "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_RULE_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0017-a",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "093c7c6056701c3e057b62d2aacb0d3e28f91ec5e2b1cacd59ef1cbd1f65cad9",
+            "resultDigest": "5974a8961e7f5ca821cfe0cec911a0f3bc1f280a278a0fda58484b03458c7da1"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "quote": 79,
+            "ceiling": 80,
+            "ruleId": "a-brake",
+            "ruleFeasible": true,
+            "operationalApproval": "NOT_GRANTED"
+          }
+        },
+        {
+          "caseId": "r55-repair-quote-train-0017-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "3147c812f330274af611b809c37e7c374a19f67696aab6c2928f8a403df67ee5",
+            "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0018-a",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "a5b732c755f1f404065c17b9c3b46afaa337f1a451d7004ad9e6caed0c248cf4",
+            "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INSPECTION_PENDING"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0018-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "1790f00cddff1a589b5e08229494a4d9c2981500589b2544e227681b1555b3a9",
+            "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0019-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "65513758059776f54c2cbadd9a4942e6928a778df46e9f385c66b4f4d28ff26d",
+            "resultDigest": "3eeac27e488faed6cdbc9cc87460083d7d8a0e0addf77ef49ab0e31060d1cd88"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0019-b",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "6f17406428ba9f9f80efc1f93c3b8fb19d40165a03035d53a3fa21fb831bd13a",
+            "resultDigest": "4d1fa1737ac88a915cbe0d60319e077c1bdf1344446c7ff5af4cd78c1d5024c9"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_RULE_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0020-a",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "13a9d66ab75a9002318e6a4b136cba0e47f661cf73a9088a4e7dfa44acce8e40",
+            "resultDigest": "7ce18b5bc6fa9d1cbb99c530a88679d9e4bfc176e768531e9bc0d392feeeebf2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_QUOTE_OVER_LIMIT"
+        },
+        {
+          "caseId": "r55-repair-quote-train-0020-b",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "a5b732c755f1f404065c17b9c3b46afaa337f1a451d7004ad9e6caed0c248cf4",
+            "resultDigest": "705e70ca1841a836827a50709e502dcf305a6519e6617d257a1554dbefdc1f17"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "REPAIR_INSPECTION_PENDING"
+        }
+      ]
+    },
+    {
+      "domain": "air-quality",
+      "inspection": {
+        "status": "CANDIDATE_ONLY",
+        "cases": 40,
+        "families": 20,
+        "splits": {
+          "train": 40,
+          "cal": 0,
+          "dev": 0
+        },
+        "crossSplitRequestGroups": [],
+        "crossSplitQuestionGroups": [],
+        "sealed": false,
+        "scoreAuthorized": false,
+        "fitAuthorized": false
+      },
+      "checks": [
+        "missing pair rejected",
+        "reference leakage rejected",
+        "duplicate reference rejected",
+        "slot drift rejected",
+        "identical pair rejected",
+        "tampered native fact rejected",
+        "unsupported outcome rejected"
+      ],
+      "actualWorkflowExecutions": 40,
+      "rows": [
+        {
+          "caseId": "r55-air-quality-train-0001-a",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "671907b2d474e332886df145c89f7848c9115830edc298f76f37e0b80d4817cf",
+            "resultDigest": "2d52bab310f0cf7698e8a711fe5948cca4c616d9b10af4669bfd7c3be9853720"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 50,
+            "category": "GOOD",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "GOOD",
+              "min": 0,
+              "max": 50
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0001-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "65cc61ea0da87095b6fb8ccd6d0f928d9096f95d42011f28483ca9386f354e8b",
+            "resultDigest": "a826771e4e28d46cbc9905261741849854c1fdea6a9e582f6670c8d4ee36a23e"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 51,
+            "category": "MODERATE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0002-a",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "45755ac2ed3a838bef590a44b0660c2face4e56df6f219031bb823ddf591410f",
+            "resultDigest": "96670765347e8f0541a2616de68adc59a46198f4679c468a8919064d82f3d7fb"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 150,
+            "category": "SENSITIVE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0002-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "e054218a5df4382aa5461c3a92fa05f5da32de43d54add65d5e65a95feaa3bd3",
+            "resultDigest": "078f12bc36193fca0890be52280bcb80693b1c8ec4ba75d267cbddbc84356701"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 151,
+            "category": "UNHEALTHY",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "UNHEALTHY",
+              "min": 151,
+              "max": 200
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0003-a",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "850681ec23777780b32a444f80e20c4f721295911930cfa6a945b522d8ce4eff",
+            "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_PENDING"
+        },
+        {
+          "caseId": "r55-air-quality-train-0003-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "ee637f4a93879118a227f883d11eb01b200fddea37c0981d72d3332bf9179ad9",
+            "resultDigest": "9546ab26793e96fae85be1da2d20d75485c08dfb7bad3a482d1664c9bb2ff36d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 100,
+            "category": "MODERATE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0004-a",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "850681ec23777780b32a444f80e20c4f721295911930cfa6a945b522d8ce4eff",
+            "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_PENDING"
+        },
+        {
+          "caseId": "r55-air-quality-train-0004-b",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+            "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_REQUIRED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0005-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+            "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_REQUIRED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0005-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "0b7f451608f861e8b3d78e6ebfe96f01405d4e1553839b15554fcda2b807096f",
+            "resultDigest": "87ee35e4d123a0814600e7da587f690441cb8c94ae400cfab7e74a9673722bef"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 73,
+            "category": "MODERATE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0006-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+            "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_REQUIRED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0006-b",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "6e3bca24615cfd0f4040dc10f8699187337380d7214491b602abd0e0c9275f4f",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0007-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "d8f7648f78ff6ef2d71d004277e6051b38c86feee7d80b735cfb423f1aeb7825",
+            "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0007-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "aef8db662065735285d7815ed9c03f1428edf4a56886e59e4f02e5c8c4c4d655",
+            "resultDigest": "9546ab26793e96fae85be1da2d20d75485c08dfb7bad3a482d1664c9bb2ff36d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 100,
+            "category": "MODERATE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0008-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "e6bf804db942fa0d62d5227930b7ae7d872a7d0bb739b654498ea3203c799fc1",
+            "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0008-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "38d61e8ca820b6ca1e5ef3b32d9614da75603904ae16a6c62d00cb5006bfbc81",
+            "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_SCOPE"
+        },
+        {
+          "caseId": "r55-air-quality-train-0009-a",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "13eec74d6cecb6a4877413bc80199e6efc62bbe96cc8bfe626042b902dff9a9f",
+            "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_SCOPE"
+        },
+        {
+          "caseId": "r55-air-quality-train-0009-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "aef8db662065735285d7815ed9c03f1428edf4a56886e59e4f02e5c8c4c4d655",
+            "resultDigest": "9546ab26793e96fae85be1da2d20d75485c08dfb7bad3a482d1664c9bb2ff36d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 100,
+            "category": "MODERATE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0010-a",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "13eec74d6cecb6a4877413bc80199e6efc62bbe96cc8bfe626042b902dff9a9f",
+            "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_SCOPE"
+        },
+        {
+          "caseId": "r55-air-quality-train-0010-b",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+            "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_REQUIRED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0011-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "54877d64582cf5fe3a70a221694a1657ea3eab716e0469c9965b2167f6267bfb",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0011-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "42a30cef728307d213db49fa45576509da0cfff1ff993ac727ac9f8034dcc4cb",
+            "resultDigest": "546a2f432f571c35d4ecfef50b75aa184e21ac659d545944bbf44a22d48ad38a"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 110,
+            "category": "SENSITIVE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0012-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "58ea7469f3007149d65696a318ba98ed7649da3699be67a38f78f24e3c432e4c",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0012-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "f8dba5437304c6a9cd31aa5c70ad2c7d4292c48b2d1fc4eda04fef24c49b8bd5",
+            "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_INVALID_OBSERVATION"
+        },
+        {
+          "caseId": "r55-air-quality-train-0013-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "c13667edc322d6a52bf53d5b5260546bd65c5b259f4ec02a148f7ef550f3f688",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0013-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "8c3b3e54ca39ba451bb70acb9a71ab3f1f25580c00ec9f7c0d040a88c5d0e37b",
+            "resultDigest": "c3c96a2bd14b26bd99026fa5a0cb22c5d7ccd16d308adc8af9e607055e3e5fce"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 130,
+            "category": "SENSITIVE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0014-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "87d94b89872e08024a60c2075b8c65f16f436b05ca0d5c0b4a16393c52a89f8a",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0014-b",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "13eec74d6cecb6a4877413bc80199e6efc62bbe96cc8bfe626042b902dff9a9f",
+            "resultDigest": "943e7b176148b1ab12c48a428591a7df37c2a3457abe34fa8abd94aa6864b365"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_SCOPE"
+        },
+        {
+          "caseId": "r55-air-quality-train-0015-a",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "9535aebc383228702a300036bd6a601b04005fe55a909a993a330c849dcc9f54",
+            "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_INVALID_OBSERVATION"
+        },
+        {
+          "caseId": "r55-air-quality-train-0015-b",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "d9ea6380aa1d5f012dfc974d696be631e12d92f73fe0dded2f9ee5d58b982bea",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0016-a",
+          "status": "REJECT",
+          "evidence": {
+            "requestDigest": "e58f85a4d7857b196814593175779b82051c9ed413344b0c055c359384c8d661",
+            "resultDigest": "03d683627f9f96fae5a4e8d58ef2e90911247c79861af1ed15c7ce69b1e559e2"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_INVALID_OBSERVATION"
+        },
+        {
+          "caseId": "r55-air-quality-train-0016-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "417ae8876b4a87f17f3c6aa52a5dd83d9b0ce77ea9e9878bcfedc5a874f631a3",
+            "resultDigest": "59c7cfd578fc5bc6bb7b7eb6e71381f68d79e64440e6103c768907f666e5a7db"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 500,
+            "category": "HAZARDOUS",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "HAZARDOUS",
+              "min": 301,
+              "max": 500
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0017-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "00a9367af808f2971e2b6157b57d5e02516de07f5f54f8f0e40c3268640788d0",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0017-b",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "aef8db662065735285d7815ed9c03f1428edf4a56886e59e4f02e5c8c4c4d655",
+            "resultDigest": "9546ab26793e96fae85be1da2d20d75485c08dfb7bad3a482d1664c9bb2ff36d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 100,
+            "category": "MODERATE",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0018-a",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "d8f7648f78ff6ef2d71d004277e6051b38c86feee7d80b735cfb423f1aeb7825",
+            "resultDigest": "600fbd9a8742e948d3e9cab5a942f247c79bf713198af02387994a7734f3a92b"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_INPUT_REQUIRED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0018-b",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "850681ec23777780b32a444f80e20c4f721295911930cfa6a945b522d8ce4eff",
+            "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_PENDING"
+        },
+        {
+          "caseId": "r55-air-quality-train-0019-a",
+          "status": "COMPLETE",
+          "evidence": {
+            "requestDigest": "e9b4859fb9da70cd64ea3ac85a078ba4614c376c7575a9413d13f8e9d836e546",
+            "resultDigest": "973735fd4db7ad4fa59db1d4dbcb2630412c958be790d1ae74edfb4df91dbdd0"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "facts": {
+            "station": "fixture-station",
+            "day": 4,
+            "index": 201,
+            "category": "VERY_UNHEALTHY",
+            "observationSource": "example-observation",
+            "rule": {
+              "category": "VERY_UNHEALTHY",
+              "min": 201,
+              "max": 300
+            }
+          }
+        },
+        {
+          "caseId": "r55-air-quality-train-0019-b",
+          "status": "WAIT",
+          "evidence": {
+            "requestDigest": "850681ec23777780b32a444f80e20c4f721295911930cfa6a945b522d8ce4eff",
+            "resultDigest": "d6afefadf18e42dc9656be428b7a8dabf71ec9aac553a61cda2244cdf96e43c1"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_PENDING"
+        },
+        {
+          "caseId": "r55-air-quality-train-0020-a",
+          "status": "UNKNOWN",
+          "evidence": {
+            "requestDigest": "9906cf3d5462ffe3429afdcc36746054fce65d293cc93678f36c68348e21213a",
+            "resultDigest": "620e7a30fcf84873f891686da903152b4d0734b111977fdb8846c6cf9df7113d"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_FACT_UNRESOLVED"
+        },
+        {
+          "caseId": "r55-air-quality-train-0020-b",
+          "status": "ASK",
+          "evidence": {
+            "requestDigest": "a4eeb1b46d08183db98f2ad69313fa4a578ae1edcae7ba79edb0889976da83db",
+            "resultDigest": "fe6725a96860e9d505140e6215516f38015c45e8af592a87c99b7a93be82e50e"
+          },
+          "authority": "NONE",
+          "publication": "DRAFT_ONLY",
+          "reasonCode": "AQI_OBSERVATION_REQUIRED"
+        }
+      ]
+    }
+  ]
+}

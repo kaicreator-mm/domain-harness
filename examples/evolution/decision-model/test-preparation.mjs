@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {prepare} from './prepare-training.mjs';
+const input={decisionId:'catalog.preview-intent',goal:'Choose read-only intent',context:{utterance:'Could I see the total?',task:'Read-only'},candidates:[{id:'preview',definition:'quote only'},{id:'not-preview',definition:'other action'}]};
+const row={id:'synthetic-control',family:'control-a',sourceGroup:'control-source',split:'train',input};
+const ref={id:row.id,status:'ACCEPTED',inputSha256:createHash('sha256').update(JSON.stringify(input)).digest('hex'),referenceId:'synthetic-control-reference',reason:'Explicit quote request',target:'preview'};
+assert.equal(prepare([row],[ref],'train')[0].expected.choice,'preview');
+assert.throws(()=>prepare([row],[],'train'),/REFERENCE_REQUIRED/);
+assert.throws(()=>prepare([row],[{...ref,target:'unknown'}],'train'),/TARGET_NOT_ELIGIBLE/);
+assert.throws(()=>prepare([row,{...row,id:'other',split:'validation'}],[ref],'train'),/SPLIT_LEAKAGE/);
+assert.throws(()=>prepare([row],[{...ref,inputSha256:'wrong'}],'train'),/REFERENCE_REQUIRED/);
+assert.throws(()=>prepare([{...row,input:{...input,context:{...input.context,request:{outcome:'COMPLETE'}}}}],[ref],'train'),/POST_OUTCOME_INPUT/);
+assert.throws(()=>prepare([row,{...row,family:'control-b'}],[ref],'train'),/DUPLICATE_STATE/);
+console.log('DATA_PREPARATION_CONTROLS_PASS 7/7');

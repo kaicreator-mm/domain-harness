@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ret-extract-en",
+    "question": "From the text 'The archive opens on Monday and closes on Friday', extract the closing weekday."
+  },
+  {
+    "id": "ret-extract-zh",
+    "question": "从文字“甲计划周二出发，乙计划周四出发”提取乙的出发日期。只填星期。"
+  },
+  {
+    "id": "ret-arithmetic",
+    "question": "What is 17 plus 26? Return the number as a string."
+  },
+  {
+    "id": "ret-logic",
+    "question": "All approved tickets are green. Ticket K is red. Can ticket K be approved? Answer yes or no."
+  }
+]

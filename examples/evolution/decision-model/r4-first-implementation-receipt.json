@@ -1,0 +1,82 @@
+{
+  "schema": "dh-r4-first-implementation-receipt/v1",
+  "status": "ACTUAL_TECHNICAL_BASELINE_AND_CAUSAL_CONTROL",
+  "sourceHead": "549dded693c2b9df61de91708598df0c9b6f48bd",
+  "sourceTree": "59e77369011ae13369a8d94567bd137dd7c956a3",
+  "priorEvidenceRefs": [
+    "#1847/7442064463",
+    "R11 exact source and actual compiled native solver",
+    "R14 275M source pins",
+    "R15/R15.2 negative typed results"
+  ],
+  "applicabilityAndReuseDecision": "Use existing native solver and base weights; no SDK changes, no heldout input. Initial technical fixture found uncertainty mask defect, fixed and re-run. Causal continuation is new mechanism not prior typed readout.",
+  "necessaryDeltaAndReason": "Actual simple baseline before DM1 size growth and actual full-LM output path before DM2 domain training.",
+  "actualResult": {
+    "B0": {
+      "sourceHead": "3c1c6c218cde041a6601dc8dd65577178b2fbda6",
+      "runnerBlob": "95fe89ee8468f24ea03d7ec1d6a0151385c08896",
+      "runnerSha256": "ef6b67bda0e4940af57e9efcb6d80e255dd8cdb1c50ffe6042a3911c1ff9691b",
+      "jobs": [
+        "job_01M93KWFP600MFFNHNFRKVTVXR",
+        "job_01M93KZCP600B6GN33983DXZWB"
+      ],
+      "solverSourceBlob": "a96b13661f1db1b7e0bff1a81bbe0b9314b645e0",
+      "workshopSourceBlob": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
+      "solverDistSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+      "artifactSha256": "892b19a2b1190fad2c0b1db732214d6da482ee54e908db41fc703ba2aee93bd4",
+      "status": "COMPLETE_SCOPED_TECHNICAL_BASELINE",
+      "utility": "NOT_ESTABLISHED_INDEPENDENTLY"
+    },
+    "LP": {
+      "sourceHead": "549dded693c2b9df61de91708598df0c9b6f48bd",
+      "runnerBlob": "8c9ca45d26be73e9bcb9ce2b991918461ae4727b",
+      "runnerSha256": "8cfc86a846d1fc0ef4b6b0ffcdf2675d784439e6bd7e136714ab88accacf8904",
+      "job": "job_01M93M31XX00V0HZP5J0449SA6",
+      "artifactSha256": "f96ae3933519924765f96ca4366ef5783e14777234b18cecc13b87ad2ecda88e",
+      "status": "IN_PROGRESS_CAUSAL_CONTROL_PASS_FEW_B_PENDING",
+      "representativeNext": {
+        "id": "allenai/olmicro-2.7b-base",
+        "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+        "metadataStoredParameters": 2688613632,
+        "license": "Apache-2.0 per pinned R14 metadata",
+        "reason": "Same family with actual known V100 fallback and open base/intermediate research ecosystem; actual representative weights/code and causal load/gradient/reload must be verified, not assumed. Qwen3.5-2B alternate only if task/runtime evidence warrants.",
+        "weights": "NOT_ACQUIRED_OR_VERIFIED",
+        "qualification": "NOT_QUALIFIED"
+      }
+    }
+  },
+  "rawReceipts": [
+    {
+      "path": "examples/evolution/decision-model/r4-b0-initial-technical-receipt.json",
+      "gitBlob": "7d8c68abaca3a8be1ee2e28d91924e859d3a5038",
+      "sha256": "66ac42754fdd4d49d9c7cc3fa24dd6d1ea8d89c1cabc9bd184c032a0fe5aa25c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r4-b0-guarded-technical-receipt.json",
+      "gitBlob": "b329d668f55a01bbffb3b1bdb680b40a36dbb6d0",
+      "sha256": "70e49dcb6ee6793045677d1057766dcddfc902fa8618a066d4d16b93788824d4"
+    },
+    {
+      "path": "examples/evolution/decision-model/r4-lp-causal-control-receipt.json",
+      "gitBlob": "f5d0988d0354af82163deb6748cf4ec608918f7d",
+      "sha256": "bf7cc3defc0fd6c5134076fb061f1f522ee2a516723c1c5c2eff6e1bc58a3f52"
+    }
+  ],
+  "readbackJob": "job_01M93M51B5003K3NVTZ2NEYVFB",
+  "gpuAfter": "0 MiB, 0%",
+  "experienceAndMethodRefs": [
+    "examples/evolution/decision-model/training-experience.json",
+    "examples/evolution/decision-model/FOUNDATION_RESEARCH_METHOD.md"
+  ],
+  "limitations": [
+    "Author technical fixture and own heuristic only; no independent labels or model quality.",
+    "CPU baseline uses existing prior compiled solver whose source identity matched; no new independent compilation or business Workflow integration qualification.",
+    "No formal train or independent-test inference. Few-B acquisition and feasibility pending.",
+    "No new CI, SDK, release or adoption."
+  ],
+  "next": [
+    "M02-B and M02-L2 independent reference author; M02-LA scoped corpus and retention reference",
+    "M03-LP actual representative few-B acquisition and feasibility",
+    "M03-B1 only if M02-B and comparator justify learning; M03-L2 only after required references and actual feasibility"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schema": "dh-r4-m01-task-scopes/v1",
+  "status": "SCOPED_CONTRACTS_RECORDED",
+  "sourceHead": "23128a7699e2bf6ad377d8113323a7c94c507e31",
+  "sourceTree": "daaffef20722a1392d1f4a7528bf7370693f1cd9",
+  "acceptance": "#1847/7441866777",
+  "contractDigestRule": "SHA256 UTF8 JSON recursively sorted object keys; preserve array order",
+  "originalWitnessCrosswalk": [
+    {
+      "witnessId": "catalog.preview-intent",
+      "contract": "catalog.preview-intent",
+      "businessWitnessIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "independentTestCount": 48,
+      "originalReferenceApplicability": "EXACT_ORIGINAL_CONTRACT_RETAINED",
+      "referenceSeal": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787"
+      },
+      "contractDigest": null,
+      "candidateDigest": null,
+      "qualificationReceipt": null,
+      "adoptionReceipt": null,
+      "actualResultReceipt": null,
+      "successorScope": "Original exact semantic decision contract retained; resolve exact pins and applicable qualification during M02/M05/Q/M06. Not replaced by new scope."
+    },
+    {
+      "witnessId": "workshop.schedule-goal",
+      "contract": "workshop.schedule-goal",
+      "businessWitnessIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestCount": 48,
+      "originalReferenceApplicability": "EXACT_ORIGINAL_CONTRACT_RETAINED",
+      "referenceSeal": {
+        "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+        "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+        "receipt": "#1847/7433727787"
+      },
+      "contractDigest": null,
+      "candidateDigest": null,
+      "qualificationReceipt": null,
+      "adoptionReceipt": null,
+      "actualResultReceipt": null,
+      "successorScope": "Original exact semantic decision contract retained; resolve exact pins and applicable qualification during M02/M05/Q/M06. Not replaced by new scope."
+    }
+  ],
+  "scopes": [
+    {
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "role": "DM1",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "contract": {
+        "scopeId": "workshop.forecast-evidence-policy/v1",
+        "role": "DM1",
+        "scopeType": "ADDITIVE_SIMULATOR_RESEARCH",
+        "domain": "Workshop",
+        "task": "Choose next read-only evidence acquisition or ASK/STOP for a confirmed hypothetical forecast when repair duration is not known; not re-predict known goal or known-duration optimum.",
+        "observed": "validateTasks requires positive durations, two orders/six operations and horizon 8..12; exact native solveResourceSchedule/validateSchedule adequate on known facts. Actual historical KNN consumed synthetic workload duration. No demonstrated learned residual on current authoritative schedule, no production uncertainty data.",
+        "input": [
+          "confirmed hypothetical goal, eligible policy and task IDs",
+          "typed workload/history available at decision time",
+          "known/missing duration and provenance",
+          "closed slots, horizon, user-provided due-time and forecast tolerance",
+          "remaining calls, declared acquisition cost"
+        ],
+        "excluded": [
+          "latent actual duration",
+          "future measurement/tool result",
+          "reference optimal action",
+          "old intent labels"
+        ],
+        "candidates": [
+          {
+            "id": "read-duration",
+            "binding": "eligible unresolved task ID; simulator authoritative measurement source, result not known before call"
+          },
+          {
+            "id": "estimate-duration",
+            "binding": "typed workload + train-only history, existing CliKnnRegressor/native estimate; only authorized hypothetical forecast"
+          },
+          {
+            "id": "solve-forecast",
+            "binding": "native validated complete hypothetical tasks + policy, estimate provenance retained; actual existing solver"
+          },
+          {
+            "id": "stop-ask",
+            "binding": "no effect"
+          }
+        ],
+        "nativeBoundary": "Mask unavailable/ineligible tools; use known authoritative facts directly via DM0; no assumption that simulator source exists in production. At most 2 evidence reads/estimates then 1 solver, no calendar changes/dispatch. ASK if no valid information/permission/budget, guard verifies currentness, bindings, schedule and uncertainty disclosure. Same starting state differing observed return must lead to appropriate next state or result. Estimates never measured truth.",
+        "comparator": [
+          "Direct native known facts -> exact solver",
+          "Always read/ASK when missing",
+          "Train-only empirical uncertainty and native expected-value-of-information rule",
+          "Simple linear/tree/MLP before 100K–1M shared candidate scorer"
+        ],
+        "utility": "Held-back measured-duration scenario: absolute forecast makespan error in slots plus independently declared acquisition cost in slot equivalents. Report ASK/coverage separately (no zero-loss shortcut), errors, calls, latency and regret; independently fix tolerances and acceptable ties before training. No learned model if deterministic/empirical comparator sufficient. M03-B0 actual baseline and M02-B independent reference are prerequisites; simulator cannot substitute for original actual business witness.",
+        "evidence": "CONTRACT_ONLY; explicit simulated latent outcomes/acquisition costs, existing real solver/ML reusable. No new data or actual model result."
+      },
+      "originalWitnessCrosswalk": [
+        "workshop.schedule-goal"
+      ],
+      "mixedRequirement": "NOT_APPLICABLE",
+      "routeRequirement": "NOT_APPLICABLE",
+      "reason": "Structured-only simulator; standalone native guarded path, no cross-role routing.",
+      "referenceSeal": null,
+      "thresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "runtimeRepresentationDigest": null,
+      "projectionSchemaAdapterDigest": null,
+      "routeManifestDigest": null,
+      "qualificationReceipt": null,
+      "adoptionReceipt": null
+    },
+    {
+      "scopeId": "catalog.grounded-budget-advisory/v1",
+      "role": "DM2",
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "contract": {
+        "scopeId": "catalog.grounded-budget-advisory/v1",
+        "role": "DM2",
+        "scopeType": "ADDITIVE_EXISTING_BUSINESS_EXTENSION",
+        "domain": "Catalog",
+        "task": "Grounded dynamic procurement/budget explanation or comparison for user request, using actual verified catalog preview(s) for one or two confirmed quantities; content must address user focus, not merely copy quote JSON.",
+        "observed": "runCatalogReasoning existing exact one catalog_preview proposal -> planIn -> verifyCurrent -> actual summary continuation; asset-business actualQuote/quoteCheck and current budget computation. Existing source rejects over-budget without quote value; no inferred price.",
+        "input": [
+          "confirmed ISBN, revision, quantity 1..100 and safe nonnegative budget for each allowlisted request (max 2)",
+          "authorized visible question/prior context and language en/zh",
+          "read-only scope/currentness and request identity"
+        ],
+        "excluded": [
+          "future quote prior to tool invocation",
+          "unconfirmed request",
+          "reference result",
+          "authority token/reservation capability"
+        ],
+        "eligibleTools": [
+          {
+            "id": "catalog_preview",
+            "implementation": "BookCatalogElement.planIn + verifyCurrent, existing ModelElement schema",
+            "args": [
+              "isbn",
+              "revision",
+              "quantity",
+              "budgetCents"
+            ],
+            "binding": "exact equality with one native allowlisted confirmed request; no model-created quantity or candidate",
+            "result": "verified current Plan on COMPLETE or typed terminal status/reason; BOOK_OVER_BUDGET REJECT carries no price/total"
+          }
+        ],
+        "workflow": [
+          "DM0 handles known exact preview/standard template and arithmetic; unresolved request ASK. DM2 only for residual language focus and genuinely dynamic content.",
+          "Model proposal -> native eligible exact typed binding/currentness/read-only guard -> actual existing tool -> re-read verification. Pass actual result to DM2; max 2 distinct calls and 3 model turns, no repeated same request; fail closed on stale/invalid.",
+          "Generate source-linked status and verified amounts/remaining/delta only where available, focus-specific explanation, no unverified assertions/effects. Native verifies numeric fields against actual result; independent semantic content review. No numeric total from rejected/unverified response."
+        ],
+        "comparator": [
+          "Native explicit typed focus + same actual tool results + deterministic template or ASK",
+          "Pinned original few-B base same task/tool/limits",
+          "Adapted model same information/tools; measure relevance/correctness, valid tool proposals, ASK, zero effects, task utility/cost"
+        ],
+        "reference": "Independent new task-specific source/semantic result, valid eligible typed bindings/multiple solutions and actual tool-result counterfactual; verify native/base/tuned, real proposal→guard→tool→actual result consumed→verified content. Prior provider replay, DM1 tool use or mock result cannot substitute.",
+        "foundation": "Few-B trainable Base (<10B total), structured generation/continuation, pinned licensing/tokenizer, V100 measured load/gradient/reload. Reuse matrix and R14; M03-LP selects representative. Burmese onboarding and en/zh retention remain. No base selected or downloaded yet.",
+        "evidence": "CONTRACT_ONLY; actual existing business mechanism prior evidence, new DM2 dynamic behavior untested."
+      },
+      "originalWitnessCrosswalk": [
+        "catalog.preview-intent"
+      ],
+      "mixedRequirement": "UNRESOLVED",
+      "routeRequirement": "NOT_APPLICABLE",
+      "reason": "Standalone native Catalog guarded path, no cross-role routing enabled. Language+typed facts serialized currently; need for mixed representation unresolved and must be settled per R4 before affected scope release. Late discovery requires exact C/X receipt and affected loop.",
+      "referenceSeal": null,
+      "thresholdPolicyDigest": null,
+      "candidateDigest": null,
+      "runtimeRepresentationDigest": null,
+      "projectionSchemaAdapterDigest": null,
+      "routeManifestDigest": null,
+      "qualificationReceipt": null,
+      "adoptionReceipt": null
+    }
+  ],
+  "thirdConfig": "M04-T current executable configuration and appropriate adapter still required; no third GPU training",
+  "limits": "Original ten shadow and 96 test retained; no change to mandatory scope. New tasks additive, independent affected references before training. DM1 simulated research not real factory data. No model trained or qualified."
+}

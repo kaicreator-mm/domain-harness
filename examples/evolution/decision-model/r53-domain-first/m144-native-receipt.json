@@ -1,0 +1,25 @@
+{
+  "schema": "dh-r53-m144-maintenance-residual-evidence/v1",
+  "source": {
+    "head": "6ec922f9e0b16498c1af122ccb56f1765d4ea255",
+    "blobs": {
+      "examples/native-domain-app/maintenance/plan.ts": "6f0629e845f4d736b6f14b5ebd70976783779671",
+      "examples/qualification/procurement-witness/procurement.ts": "b578da5f6c40df69c7d46691f792260a42c011d3",
+      "examples/qualification/procurement-witness/offers.ts": "a1de248cd8ad1faeb1ba5b4249bac5b7fae4d06e",
+      "examples/qualification/workshop/plan.ts": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
+      "examples/qualification/workshop/solver.py": "05fedb63670e007eec7cd0a443c88dbd4f920aae",
+      "examples/evolution/decision-model/r52-dm2-compact/qwen_route.py": "21ce4d4d19589da70db9cd248ac4174123d77ee2",
+      "examples/evolution/decision-model/r53-domain-first/maintenance-evidence.mjs": "abd6c84efe6720d2d7d9ca777e2829f788cac223",
+      "examples/evolution/decision-model/r53-domain-first/m143-maintenance-pilot-terminal.json": "713292e07a4e4c32a4b2d18e97a15c69323c0146"
+    }
+  },
+  "node": "v22.12.0",
+  "cases": 5,
+  "actualWorkflowRuns": 15,
+  "solverCalls": 14,
+  "modelCalls": 0,
+  "actualSha256": "184426a0a4842417e49a7383fc6f0e37254903b27cf29312658483cff55fbc47",
+  "limits": [
+    "Synthetic compound and counterfactual snapshots, actual read-only nested Workflow and numerical solver, not customer data. Option is a separately executed hypothetical, not authorized action."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-20",
+      "version": "R5.5",
+      "topic": "ADAPT08 多匹配关系与冻结分类头前瞻迁移边界",
+      "trigger": "角色交换训练池排序较好但绝对分类不稳定，需检验多实体及未确定目标",
+      "observedEvidenceSummary": "冻结12个分类头后新建96坐标、12组、48对，单/双/无匹配及歧义各24；原生35/96，Block29四分类51、最终层52；最终层旧/角色/合并分解49/48/49，宏召回均低于最终层四分类。六个相关性头单匹配排序12/12、双匹配配对正确0/12；最终层角色头单匹配4/12、无匹配10/12、歧义最终U10/24。有效性及极性在新表述也退化。",
+      "method": "先冻结全部候选及固定组合再生成新机制对照；同时验证单匹配、多匹配、零匹配和未决目标；未知相关性从二分类指标隔离并在最终语义结果单独评价，报告完整配对、宏召回及各条件子能力。",
+      "applicability": "同一冻结模型与声明合同、人工构造的前瞻对照、训练内三种声明家族的新表述",
+      "contraindications": "不能从相对排名推断绝对分类或假设每对恰有一个匹配；本轮二元相关性头不能表达UNKNOWN；仅现行有效性参考，不覆盖完整有效性机制；同作者合成数据不等于独立泛化或真实业务资格。分解负结果不否定所有分解架构。",
+      "action": "新建三态相关性、多实体绑定及困难无关监督，研究claim/span交互表示；可信结构化身份可由确定性逻辑处理。保留平面与分解对照，不在评分面板上训练或选择阈值；重新冻结新机制评价。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "ab5e8d5f09c59115dcb482fcb9bf955b5ad0856d",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-frozen-prospective-disposition.json",
+          "sha256": "194151bffb382777bba0a3d196e3d5be1c0d82b2f4a7139635ed9ba4a8b3119c"
+        },
+        {
+          "sourceHead": "ab5e8d5f09c59115dcb482fcb9bf955b5ad0856d",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-frozen-actual/result.json",
+          "sha256": "73da8763ac1ed20da8b4d6288af28b5e82045235816e637cb8f0298ee17d577d"
+        },
+        {
+          "sourceHead": "ab5e8d5f09c59115dcb482fcb9bf955b5ad0856d",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-frozen-heads.json",
+          "sha256": "a9d869246ef5e68197769144999319bcd5e09b7f119a4a9db6b9c8d8f527a92d"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "claim binding, cardinality, uncertainty semantics, model/runtime/backend or evaluation scope changed"
+      ]
+    }
+  ]
+}

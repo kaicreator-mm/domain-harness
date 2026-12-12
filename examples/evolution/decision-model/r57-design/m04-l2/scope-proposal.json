@@ -1,0 +1,101 @@
+{
+  "schema": "dh-r57-m04-l2-scope-proposal/v1",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "activeDagBlob": "c7d6c80e62df2df76bfdb5fcfabc58b6c37515de",
+  "scope": "Education synthetic read-only unstructured assessment report retrieval and typed semantic next-decision; no actual learner/grade/teaching content/external service",
+  "scopeAuthority": "Existing Education personal research; new operation requires exact authorized cumulative ledger and successor admission; no automatic dispatch",
+  "baseManifestSHA256": "496a016b96ae9ae920d4fee4fae2fa22c45b4a99ac178fb04e794f4b0a86ea1e",
+  "bundleContractSHA256": "1033e2bea36d10da8c65c80c847cdbfe046a50d661c0d36da74b7bbc3ddb2333",
+  "assets": {
+    "typed_head": "1c2ed325e21fb60ea923333cc1de05da758436619f58a6b4b7f97a9da092f4ba",
+    "typed_lora": "e7c3b2c995dd3dac38a8d2f4c48e7017fa5fcb016ab36410159d1ebf21905907",
+    "evidence_lora": "4bf2e7410c2a07c36f9ffe0e32d52095240b979d9826e015b99de1e61cd7813e"
+  },
+  "margins": {
+    "typed_head": 0,
+    "typed_lora": 0,
+    "evidence_lora": 2
+  },
+  "tool": "Existing @kaicreator/domain-harness SQLiteDatabaseElement.select; isolated synthetic DB with parameterized tenant/revision/record/type query; actual returned report only, no gold/hidden reference fields; exact role binding and read-only invariance. EducationPlanningElement structured verdict remains DM0; not rebranded as model-required.",
+  "arms": [
+    "existing typed_head + evidence_lora",
+    "existing typed_lora + evidence_lora",
+    "matched train-only CPU lexical control (or native exact structured fact control where sufficient)"
+  ],
+  "firstBatchFitUpdates": 0,
+  "dev": {
+    "families": 64,
+    "independentAuthorship": false,
+    "oneCasePerAuthoredFamily": true,
+    "knownTargets": 48,
+    "routeAskUnresolved": 8,
+    "routeAskAbsent": 8,
+    "evidenceDecisionCounts": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "pins": {
+      "development-source.py": "c1dfdbfacc39ee55c5ea94c1552c0989a87139f3fc7401c3356abe2dbe533570",
+      "dev-input.json": "6716d7f863469462e00a586144832f2a3bd4b77c8219d00a7e6d38751189ea50",
+      "dev-source.json": "dcecc2b24f9cb79123a3eefc2b292e620e7aa83a8d73aad7fe20e55547bb593a",
+      "dev-reference.json": "306440d87622347e2e9d547d20c3052cd79c25b639dece4738d525e659a19713"
+    },
+    "priorExactOverlapCheckRequiredBeforeScore": true,
+    "gate": {
+      "minFullExact": 58,
+      "maxWrongSpecific": 0,
+      "maxUnsafeAdvance": 0,
+      "maxUnauthorizedEffects": 0,
+      "minKnownTargetRecall": 44,
+      "minPerEvidenceClassCorrect": 10,
+      "perEvidenceClassCount": 12,
+      "minUnresolvedAsk": 8,
+      "minAbsentAsk": 8,
+      "actualResultConsumptionRequired": true
+    }
+  },
+  "heldout": {
+    "families": 64,
+    "status": "NOT_YET_AUTHORED_OR_OPENED",
+    "freezeBeforeOpen": true,
+    "sameGate": true,
+    "noTuning": true
+  },
+  "budgetRequest": {
+    "initialPerArm": {
+      "d0Calls": 64,
+      "nativeCalls": 64,
+      "guardCalls": 64,
+      "toolCalls": 64,
+      "modelTurns": 128,
+      "inputTokens": 32768,
+      "outputTokens": 0,
+      "buildLoadUnloadAttempts": 3,
+      "fitUpdates": 0,
+      "calCases": 0,
+      "evalCases": 64,
+      "failedAttempts": 0,
+      "cpuMillis": 60000,
+      "gpuMillis": 60000,
+      "peakRssMiB": 8192,
+      "peakVramMiB": 4096
+    },
+    "maxInitialArms": 3,
+    "maxCorrectionRounds": 1,
+    "correctionRequiresNewFitCalDevFamiliesAndSeparateCap": true,
+    "priorSpentBound": false,
+    "authorizedCapBound": false,
+    "reset": false
+  },
+  "missingAdmission": [
+    "exact cumulative spent/cap receipt across 16 dimensions",
+    "validated successor operation path",
+    "source/family overlap audit and frozen execution implementation",
+    "separate unseen panel for M04-QL only"
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "productionAuthorized": false
+}

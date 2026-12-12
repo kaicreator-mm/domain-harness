@@ -1,0 +1,39 @@
+{
+  "schema": "dh-r54-experience-registry-validation/v1",
+  "status": "PARTIAL_C03_EXECUTABLE_REGISTRY_TEST_PASS",
+  "sourceHead": "d5daee06444ae2db2d65e26db3fbbf97653362c5",
+  "job": "job_01M9AR68110093ZSA66VD0G9AY",
+  "exitCode": 0,
+  "registryBlob": "4f004be25d991c09063af1d40897447a25633aa8",
+  "moduleBlob": "0eab7cab52938bd3ba22d4a231cb868c90b2221e",
+  "testBlob": "a28caf8f14f12b163cad9433a59c1d61ff2a64be",
+  "contractBlob": "f30705e347f530f9a1dd3ec7500bd53d6e11e5ef",
+  "canonicalInputBlob": "6aa50e0a5befa3dce4f1877765c6de9a21fb5b70",
+  "actual": {
+    "entries": 8,
+    "positive": 5,
+    "negative": 3,
+    "architectures": 3,
+    "sourcePins": "20/20",
+    "receiptPins": "9/9",
+    "implementationPins": "11/11",
+    "testCases": "14/14",
+    "inheritedContractChecks": "70/70",
+    "node": "24.21.0",
+    "execution": "Temporary CPU staging on jump host, exact Git blobs; no GPU or model execution."
+  },
+  "priorStaging": {
+    "job": "job_01M9AR48PA00AP867DF9H7MQ7V",
+    "exitCode": 0,
+    "tests": "13/13",
+    "receiptPins": "9/9",
+    "improvement": "Normalize and verify exact implementation commit/path/blob, add validation regression; final source audit covers both receipts and code."
+  },
+  "log": "SOURCE_PIN_PASS d6612a4e038cd381ec685e5615c7dbbf636086ab examples/evolution/decision-model/model-processing/r54-head-fit-terminal.json\nSOURCE_PIN_PASS 465a3c02fecd65a3219b9cc3dc118ed876506a61 examples/evolution/decision-model/model-processing/r54_head_fit.py\nSOURCE_PIN_PASS 05709226c892a61443a6ff7bd5dee0c8a0e0cce2 examples/evolution/decision-model/model-processing/r54-head-reload.cpp\nSOURCE_PIN_PASS 9fd11815c080b17e704ba9f253b0ec189843a7db examples/evolution/decision-model/model-processing/r54-internal-down-attempt01.json\nSOURCE_PIN_PASS 233b7e7ed607d123df82e45792f37940081c71a3 examples/evolution/decision-model/model-processing/r54_internal_down.py\nSOURCE_PIN_PASS 059742eb20324dbe9a9a5cae27dd02d5dd1e7bdb examples/evolution/decision-model/model-processing/r54-internal-down-d4-terminal.json\nSOURCE_PIN_PASS bc4cf85f507f6f65a0c03584e7b16854e5089b7e examples/evolution/decision-model/model-processing/r54_internal_down_d4.py\nSOURCE_PIN_PASS bcc2c66411505aeead4a3b0b5171ea57ad86ad04 examples/evolution/decision-model/model-processing/r54-g12-a06-fit/fit.json\nSOURCE_PIN_PASS 1494f853c47f0c4979e95863d56f40ed6c6c6911 examples/evolution/decision-model/model-processing/r54-g12-a04-a05-terminal.json\nSOURCE_PIN_PASS e062cc26e5eef05061ac31ee9dc33577e2bda31c examples/evolution/decision-model/model-processing/r54-g12-a06-fit/fit.py\nSOURCE_PIN_PASS af215a40df94015cf1df83b05ce7bbe47e498954 examples/evolution/decision-model/model-processing/r54-g12-a06-reload/attempt-01/receipt.json\nSOURCE_PIN_PASS 401df8d62cdca21d80f5eb0d68bf7962f268dcf3 examples/evolution/decision-model/model-processing/r54-g12-a06-fit/attempt-02/fit.json\nSOURCE_PIN_PASS 48f5f0234df9b9c1b6100a3b2347dceb7099c385 examples/evolution/decision-model/model-processing/r54-g12-a06-reload/reload.py\nSOURCE_PIN_PASS c3b096034594678509138916e578a57e6ec9f3e9 examples/evolution/decision-model/model-processing/r54-g12-a06-fit/attempt-02/fit.py\nSOURCE_PIN_PASS 5f4f14921839921949a75bd8067394510fddc213 examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json\nSOURCE_PIN_PASS 3fa7e70de13376a55c8bac3243eea76d123b2405 examples/evolution/decision-model/r53-modern-dm2/m165_head_fit.py\nSOURCE_PIN_PASS cafb0b7dd87bec12a0bbcdf1875d190e1b95fcec examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp\nSOURCE_PIN_PASS 836547628c6217bc83de147f11ba1f695990d506 examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json\nSOURCE_PIN_PASS 9cc2dde5fd41fe45351e24ddbc5b905bc3d48fd5 examples/evolution/decision-model/r53-modern-dm2/m175_q8_ste.py\nSOURCE_PIN_PASS 2203291a41a136fd6cae6116927c696d2e70b73f examples/evolution/decision-model/r53-modern-dm2/m175-capture.cpp\nSOURCE_PINS 20 20\n✔ accepted base contract regression (7.306578ms)\n✔ actual source registry structure (1.908607ms)\n✔ positive and negative coexist under same query (4.894091ms)\n✔ different architectures remain isolated (0.887012ms)\n✔ missing query dimension fails closed (1.505596ms)\n✔ foreign model query cannot match (0.470022ms)\n✔ unknown query key rejected (1.260615ms)\n✔ duplicate ID rejected (3.382636ms)\n✔ malformed source ref rejected (1.374318ms)\n✔ lookup dependency mismatch rejected (1.556496ms)\n✔ migration isolates changed runtime (1.607775ms)\n✔ missing migration target blocks only affected (1.493913ms)\n✔ unknown migration ID rejected (1.16098ms)\n✔ malformed implementation ref rejected (2.553707ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 221.244045\n",
+  "command": "set -euo pipefail\nR=kaicreator-mm/domain-harness; H=d5daee06444ae2db2d65e26db3fbbf97653362c5\nD=$(mktemp -d /tmp/dh-e51.XXXXXX); trap 'rm -rf \"$D\"' EXIT\nexport R H D\npython3 - <<'PY'\nimport os,pathlib,json,base64,subprocess,hashlib\nd=pathlib.Path(os.environ[\"D\"]);r=os.environ[\"R\"];h=os.environ[\"H\"]\ndef api(path):return json.loads(subprocess.check_output([\"gh\",\"api\",path]))\ndef write(name,obj,want):\n b=base64.b64decode(obj[\"content\"]); assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==want\n (d/name).write_bytes(b)\nfor name,sha in {\"experience-registry.json\":\"4f004be25d991c09063af1d40897447a25633aa8\",\"experience-registry.mjs\":\"0eab7cab52938bd3ba22d4a231cb868c90b2221e\",\"experience-registry.test.mjs\":\"a28caf8f14f12b163cad9433a59c1d61ff2a64be\",\"experience-contract.mjs\":\"f30705e347f530f9a1dd3ec7500bd53d6e11e5ef\",\"dag.json\":\"6aa50e0a5befa3dce4f1877765c6de9a21fb5b70\"}.items():\n write(name,api(f\"repos/{r}/git/blobs/{sha}\"),sha)\nreg=json.loads((d/\"experience-registry.json\").read_bytes())\nseen=set()\nfor e in [e for row in reg[\"entries\"] for e in row[\"testAndEvidenceRefs\"]+row[\"implementationRef\"]]:\n key=(e[\"commit\"],e[\"path\"],e[\"digest\"])\n if key in seen:continue\n seen.add(key)\n obj=api(f\"repos/{r}/contents/{e['path']}?ref={e['commit']}\")\n assert obj[\"sha\"]==e[\"digest\"],key\n b=base64.b64decode(obj[\"content\"]);assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==e[\"digest\"]\n print(\"SOURCE_PIN_PASS\",e[\"digest\"],e[\"path\"])\nprint(\"SOURCE_PINS\",len(seen),len(seen))\nPY\n(cd \"$D\"; node --test experience-registry.test.mjs)",
+  "scope": "Read-only lookup and migration diff returns candidates or blocks, never qualification or dispatch. No global C03 closure: registry coverage expansion, real migration rehearsal and all supported adapter regressions remain; L03 remains open. D01/D02/D03 actual residual admission separate.",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "gpu": "NOT_RUN",
+  "fit": "NOT_RUN"
+}

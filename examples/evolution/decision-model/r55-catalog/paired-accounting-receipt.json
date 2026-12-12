@@ -1,0 +1,31 @@
+{
+  "schema": "dh-r55-paired-accounting-technical/v1",
+  "status": "TECHNICAL_ONLY",
+  "positive": 4,
+  "negative": 15,
+  "tests": [
+    "complete actual planned denominator",
+    "incomplete whole family intersection",
+    "hard failure retained even with incomplete pair",
+    "no verified completions",
+    "duplicate outcome",
+    "wrong case digest",
+    "wrong arm identity",
+    "wrong scope",
+    "wrong protocol",
+    "unsafe pass",
+    "missing hard count",
+    "pass timeout",
+    "missing receipt",
+    "unknown case",
+    "unknown arm",
+    "partial family",
+    "relaxed threshold",
+    "live mode",
+    "zero gain threshold"
+  ],
+  "devScored": 0,
+  "modelCalls": 0,
+  "dispatch": false,
+  "heldout": "NOT_READ"
+}

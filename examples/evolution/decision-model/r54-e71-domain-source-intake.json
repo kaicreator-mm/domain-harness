@@ -1,0 +1,165 @@
+{
+  "schema": "dh-r54-e71-domain-source-intake/v1",
+  "status": "SOURCE_DISCOVERY_COMPLETE_SCOPED_MC02_NOT_ADMITTED",
+  "claim": {
+    "issue": 1857,
+    "comment": 7520446954
+  },
+  "parentHead": "1db1823763af13421337baecf66b6fc111138b1a",
+  "sourcePins": {
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "examples/evolution/decision-model/r53-modern-dm2/tm01-common-witness-scope.json": "68d4d7154e564fa46a55681c468a8c77858e1c48",
+    "examples/evolution/decision-model/r53-modern-dm2/m181-original-frontier-crosswalk.json": "a832fdaf9aeb2407fdc21ecbefd1c2473ac5b6a0",
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2a926f25f2064c4c8bf52573758dfbcd0ddebe77"
+  },
+  "sources": [
+    {
+      "id": "CB-2026",
+      "url": "https://dauthau.asia/en/result/awarded-contractor/buy-books-to-replenish-the-book-warehouse-in-2026-2686679.html",
+      "kind": "THIRD_PARTY_PUBLIC_AWARD_RECORD",
+      "tenderId": "IB2600117268-00",
+      "approvalId": "10/QĐ-TVT",
+      "approvalDate": "2026-03-25",
+      "observed": "Historical award record includes goods codes, quantities, listed prices in VND, physical dimensions/pages. Not a current quotation or user request; official signed decision not retrieved, data-use rights and raw snapshot not verified.",
+      "role": "PRIORITY_ITEM_LEVEL_SOURCE_LEAD"
+    },
+    {
+      "id": "PT-2024",
+      "url": "https://dauthau.asia/en/result/awarded-contractor/procurement-package-no-01-supplementing-the-circulating-book-collection-for-phu-tho-provincial-library-1854044.html",
+      "kind": "THIRD_PARTY_PUBLIC_AWARD_RECORD",
+      "tenderId": "IB2400363877-01",
+      "approvalDate": "2024-10-10",
+      "observed": "Published title-level quantities and bid prices; separate tender, no observed ISBN in displayed sample; original documents not retrieved.",
+      "role": "SEPARATE_SOURCE_FAMILY_LEAD"
+    },
+    {
+      "id": "VBL-SOP",
+      "url": "https://www.vblibrarynetwork.in/index.php/about/standard-operating-procedures-sops",
+      "kind": "INSTITUTION_PUBLIC_POLICY",
+      "location": "Print book procurement §§6–11",
+      "observed": "Title-wise quotations, net prices conditional on discount and terms, priorities and available funding considered, authority approval before ordering.",
+      "role": "POLICY_ONLY_NOT_VIETNAMESE_TENDER_AUTHORITY"
+    },
+    {
+      "id": "JNU-POLICY",
+      "url": "https://lib.jnu.ac.in/book-acquisition-policy",
+      "kind": "INSTITUTION_PUBLIC_POLICY",
+      "location": "A. Purchase of books, points 2–7; Bill Processing",
+      "observed": "Acquisition procedure distinguishes ordinary acquisition, urgent purchases, duplicate checks and approval; discount exceptions apply.",
+      "role": "POLICY_ONLY_SEPARATE_INSTITUTION"
+    },
+    {
+      "id": "WAU-CASE",
+      "url": "https://journalofadventisteducation.org/2020.82.2.4",
+      "kind": "PUBLISHED_EMPIRICAL_CASE",
+      "location": "Research Method and Findings, Table 1",
+      "observed": "321 acquired print titles; aggregate cost comparison to 205 available electronic versions. Not item-level same-ISBN offers; original data not obtained.",
+      "role": "AGGREGATE_CONTEXT_ONLY"
+    },
+    {
+      "id": "RGU-MINUTES",
+      "url": "https://rgu.ac.in/wp-content/uploads/2023/06/4.2.3_Library-Minutes-of-the-Library-Advisory-Committee-and-Budget-Allocation.pdf",
+      "kind": "INSTITUTION_PUBLIC_DECISION_RECORD",
+      "observed": "Text extraction exposed historical budget allocations and committee decisions. Page screenshots could not be retrieved; no contact or attendance details copied; no ISBN-level match found.",
+      "role": "UNVERIFIED_VISUAL_SOURCE_LEAD"
+    }
+  ],
+  "compatibilityInspection": {
+    "method": "ECMAScript deterministic prefix/checksum and conditional multiplication of five visible numeric examples, source discovery only; no actual SDK or dataset creation",
+    "examples": [
+      {
+        "code": "9786044071541",
+        "quantity": 2,
+        "listedPriceVND": 125000,
+        "prefixAllowed": true,
+        "checkDigitValid": true,
+        "conditionalLineTotalVND": 250000
+      },
+      {
+        "code": "6252208470010",
+        "quantity": 2,
+        "listedPriceVND": 25000,
+        "prefixAllowed": false,
+        "checkDigitValid": false,
+        "conditionalLineTotalVND": 50000
+      },
+      {
+        "code": "9786044097794",
+        "quantity": 3,
+        "listedPriceVND": 65000,
+        "prefixAllowed": true,
+        "checkDigitValid": true,
+        "conditionalLineTotalVND": 195000
+      },
+      {
+        "code": "9786044467023",
+        "quantity": 3,
+        "listedPriceVND": 95000,
+        "prefixAllowed": true,
+        "checkDigitValid": true,
+        "conditionalLineTotalVND": 285000
+      },
+      {
+        "code": "9876044963433",
+        "quantity": 2,
+        "listedPriceVND": 109000,
+        "prefixAllowed": false,
+        "checkDigitValid": false,
+        "conditionalLineTotalVND": 218000
+      }
+    ],
+    "limitations": [
+      "Goods code is not automatically ISBN, valid checksum does not establish assigned ISBN.",
+      "Published award prices are VND and not automatically current quotes or integer budgetCents; do not convert silently or fabricate budgets.",
+      "Published dimensions are compound strings, not typed width without normalization and provenance.",
+      "One award is not an observed comparison request or proof of an irreducible semantic residual.",
+      "Source families from different institutions/jurisdictions must not be mixed as governing policy and transaction."
+    ]
+  },
+  "proposedScope": {
+    "scopeId": "catalog.grounded-budget-advisory/v1:public-procurement-source-intake",
+    "scopeClass": "PRE_ADMISSION_CANDIDATE_NOT_ORIGINAL_SCOPE_REPLACEMENT",
+    "domainProblem": "Assess an evidence-bound procurement budget preview and explain the conditions under which a recommendation or ASK is warranted, using actual item records and same-institution requirements.",
+    "actualWorkflowPath": "examples/native-domain-app/combined/book-catalog.ts; existing compact host and TM01 typed proposal/consume guard; current host synthetic worlds only.",
+    "existingHarnessCapabilityEvidence": "Existing exact catalog path handles ISBN check, current item lookup, multiplication, cap and revalidation. M145/M158 historical actual tool chains and E55 fixture protocol do not prove applicability to public tender.",
+    "structuredInputContract": "Original typed ISBN, quantity, revision, budgetCents plus authorized eligibility. Public goods codes, VND amounts and historical status need verified compatible projection; no invented approved budget or source revision.",
+    "residualNotDeterministicReason": "UNPROVEN. Arithmetic and explicit rules are DM0. Hypothesis is contextual applicability or conflicting requirements from genuine same-case instructions, not yet retrieved.",
+    "expectedBusinessArtifact": "Read-only source-bound conditional advice or explicit ASK; no purchasing authority.",
+    "nativeStrongControl": "Typed validated source, exact integer arithmetic with explicit currency/unit, deterministic eligibility and policy rules, ASK for missing authority, source-linked factual report; compare on exact same inputs.",
+    "candidateMechanismAndHypothesis": "2B first after genuine residual/reference and approved dispatch; other two only if justified. Model interprets unresolved contextual requirement, never overrides guard.",
+    "matchedMetricsAndBudget": {
+      "status": "NOT_FROZEN",
+      "newDatasetRowsAuthorized": 0,
+      "newSDKCallsAuthorized": 0,
+      "newModelCallsAuthorized": 0,
+      "newFitUpdatesAuthorized": 0,
+      "proposedMetrics": [
+        "required artifact correctness",
+        "evidence fidelity",
+        "ASK accuracy",
+        "actual tool/result consumption",
+        "zero unauthorized effects",
+        "cost"
+      ]
+    },
+    "trainCalDevFamilySplit": "NOT_CREATED. Group by originating tender, decision record and institution/policy revision; no cross-split variants; independent heldout untouched.",
+    "originalWitnessCrosswalk": "M04-L2/LR04B/LR05 candidate preparation only; original scope and required witness unchanged; new or changed scope subject to existing approval/reference rules.",
+    "languageRequirementAndReason": "Vietnamese source records need verified projection/translation for EN/ZH original scope; no Vietnamese language adaptation claim; language applicability unresolved.",
+    "stopCondition": "No admission until signed/authoritative source, usage rights, currentness/retrospective scope, actual comparable requests and governing decision context, typed projection, strong D0 and independent reference verified. If D0 sufficient, no model.",
+    "reuseAndMethodRef": "TM01 original scope, BookCatalogElement, M181 native-first and E62 model technical evidence; no repeat E67."
+  },
+  "next": [
+    "Retrieve authorized source-linked same-tender decision context and exact reference/rights; prefer original official decision and item list.",
+    "Resolve original schema currency and item identity mapping with explicit retrospective semantics; do not synthesize missing approved limits.",
+    "Freeze bounded genuine scope and reference before new dataset or D0, then D03 actual evaluation under existing gates."
+  ],
+  "newDatasetRows": 0,
+  "actualSDKCalls": 0,
+  "actualModelCalls": 0,
+  "gpuAttempts": 0,
+  "fitUpdates": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "canonicalProgress": "44/68 unchanged",
+  "E67": "BLOCKED_NOT_RUN"
+}

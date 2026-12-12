@@ -1,0 +1,118 @@
+{
+  "schema": "dh-m165-technical-run/v1",
+  "status": "TECH_PASS",
+  "attempt": 1,
+  "wallSeconds": 4.840256311028497,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 9355,
+  "headroomMiB": 6790,
+  "gpuSamples": 48,
+  "cleanUnload": true,
+  "error": null,
+  "artifactSha256": {
+    "reload.bin": "8243d74d4dd1a177d69de006cfa6aba1a1bbf7d45aba6f2ecfcc964e202e1cb3",
+    "base.log": "0e12aeacb944b219de42cc465c98d597818b3ea24f8c44bbb0519b89e7a30d35",
+    "fit.json": "8548eb2cd90017c89784304ed77920b61aa22b6b2c728fe9eb2727ce151617f4",
+    "start.json": "d3cdde53f897bd3d5cf343e90ce0cef7f90d270ea9e87fe068f6a9cea1b47942",
+    "reload.tsv": "fe733dcd70f3838fba797ece751381b269413dfd822abb11500e1325e12bdfe3",
+    "gpu.csv": "b26597b9f8e2af96b6caace273a4d5d9cfb949997d4bbc97845d4cef6a6d2969",
+    "base.bin": "984dd92db77fd7ead5af8022c05542f722db83be5f8bf9e9e5f8d55a91890f6e",
+    "weights.npz": "fc739689b6c52f5bfaa45e02463145acb62ad947945f4eded4a4efcc0674a44d",
+    "fit.log": "50714bbd49feb6691625b988dcf5c3674269766d1824af0d96fa63aac9a1b70e",
+    "reload.log": "82f60ceb24aeb24e710cb2f2cf1ed1c38a799eeebdf25747040f53ba6614401a",
+    "adapter.gguf": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+    "base.tsv": "fe733dcd70f3838fba797ece751381b269413dfd822abb11500e1325e12bdfe3",
+    "check.log": "5e11ee971b4071f7a6c6eb16f5db135843c5c46aaa5e847145c7512dc98a69b9",
+    "reload.json": "05767d1757291f2cb25d8f3d471c967ca69877dcffee457f103d0f075adc25da"
+  },
+  "baseResidency": {
+    "offloadedLayers": [
+      [
+        "29",
+        "29"
+      ]
+    ],
+    "modelBuffersMiB": [
+      [
+        "CUDA0",
+        8688.67
+      ]
+    ],
+    "kvBuffersMiB": [
+      [
+        "CUDA0",
+        14
+      ]
+    ],
+    "gpuModelMiB": 8688.67,
+    "fullGpuWeights": true
+  },
+  "reloadResidency": {
+    "offloadedLayers": [
+      [
+        "29",
+        "29"
+      ]
+    ],
+    "modelBuffersMiB": [
+      [
+        "CUDA0",
+        8688.67
+      ]
+    ],
+    "kvBuffersMiB": [
+      [
+        "CUDA0",
+        14
+      ]
+    ],
+    "gpuModelMiB": 8688.67,
+    "fullGpuWeights": true
+  },
+  "fit": {
+    "status": "ACTUAL_HEAD_SGD_UPDATE",
+    "rank": 4,
+    "params": 530432,
+    "updates": 12,
+    "trainingRows": 4,
+    "technicalProbeRows": 2,
+    "initialCE": 0.21640270948410034,
+    "finalCE": 0.06489233672618866,
+    "curve": [
+      0.19932818412780762,
+      0.15768548846244812,
+      0.10940593481063843,
+      0.08559083193540573,
+      0.07233524322509766,
+      0.06470021605491638,
+      0.06997613608837128,
+      0.07041865587234497,
+      0.08521560579538345,
+      0.08686113357543945,
+      0.08267073333263397,
+      0.06489233672618866
+    ],
+    "deltaANorm": 0.04870305955410004,
+    "deltaBNorm": 0.3658711612224579,
+    "adapterSHA256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+    "weightsSHA256": "fc739689b6c52f5bfaa45e02463145acb62ad947945f4eded4a4efcc0674a44d"
+  },
+  "reload": {
+    "status": "ACTUAL_ADAPTER_RELOAD_PARITY_PASS",
+    "hiddenMaxAbs": 0,
+    "actualLogitDeltaMaxAbs": 4.419314384460449,
+    "expectedLogitDeltaMaxAbs": 4.419316291809082,
+    "maxAbsPredictedVsReloaded": 0.0000019073486328125,
+    "trainBaseCE": 0.21640270948410034,
+    "trainReloadCE": 0.06489233672618866,
+    "technicalProbeBaseCE": 0.12199265509843826,
+    "technicalProbeReloadCE": 0.025805961340665817,
+    "adapterSHA256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+    "quality": "NOT_EVALUATED"
+  }
+}

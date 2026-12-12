@@ -1,0 +1,35 @@
+{
+  "schema": "dh-r55-general-auth-train-witness/v1",
+  "status": "FROZEN_GENERAL_AUTH_TRAIN_WITNESS",
+  "sourceHead": "cd65bfbda4ac489623fa6e3ef44085abbd6db330",
+  "families": [
+    "r55-cat-train-1239",
+    "r55-cat-train-1219",
+    "r55-cat-train-1220",
+    "r55-cat-train-1400",
+    "r55-cat-train-1160"
+  ],
+  "caps": {
+    "cases": 10,
+    "nativeCalls": 20,
+    "wallMs": 60000,
+    "retries": 0
+  },
+  "pins": {
+    "general-auth-train-witness.mjs": "8760100a26bee944a66d0c1a92832cb7de5d1252",
+    "contextual-brief-extension.mjs": "37439865123f336617e8ffbff791d5e82d4fbe41",
+    "hybrid-routing.mjs": "084f456629006707b0bfc1286d34e100e8fc99b0",
+    "strong-d0.mjs": "a515e30fad423a069efec3c0366ef76af694356a",
+    "matched-continuation-v2.mjs": "c1ab3dbecf89cf4646e94a779468070073201e12",
+    "artifact-rubric-v2.mjs": "709562c8cdd52980fb040d99ca58a6f5ded31f2b",
+    "business-brief.mjs": "4c1b251c82cae888a40ce760dee0549890f3ad56",
+    "train-visible-review-panel.json": "a27e72115bbeedfe08b38f0bb2b2ce003b974fb3",
+    "visible-fit-candidate-compilation.json": "588f2b1a2fabeb5885d69be3ecccf91906ddfe69",
+    "visible-train-diagnostic-result.json": "042733c26786ae72946a51d4174c33f105e0380d",
+    "visible-codebook-result.json": "1bc5f96a91dfa1279b24e973499395aaccfa7a84"
+  },
+  "scope": "Existing accepted proposal train-only families; deterministic public-contract extension, no model repair or qualification",
+  "fit": false,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ"
+}

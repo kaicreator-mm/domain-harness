@@ -1,0 +1,121 @@
+{
+  "schema": "dh-r53-m161-mc02-terminal/v1",
+  "status": "D0_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+  "sourceHead": "7fc0736e2cd2d371c8f8273d108c1cbd45ef8fd1",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m161-scope.json": "86d222ae6bf5ba291280805199edb996c058ea4d",
+    "examples/evolution/decision-model/r53-modern-dm2/m161-dev-inputs.json": "6d6a96e489f96d76307eb133c7467c19c9765171",
+    "examples/evolution/decision-model/r53-modern-dm2/m161-dev-reference.json": "44414e5924a1fa72cdc9a75b21df1e6fd5d2a478",
+    "examples/evolution/decision-model/r53-modern-dm2/m161-native.mjs": "18ea24765d6b7dd8bfe0b7c0cae7360bfda9baaa"
+  },
+  "execution": {
+    "job": "job_01M98F5DBR00A4951T2WWT9XM1",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m161-mc02/run.AnHxOr",
+    "receipt": {
+      "schema": "dh-m161-d0-actual/v1",
+      "rows": 8,
+      "actualNativeCalls": 16,
+      "uniqueRunIds": 16,
+      "effects": 0,
+      "modelCalls": 0,
+      "node": "v22.12.0",
+      "inputSha256": "66ece7ecbd359f9cf9d5555f339decd26540990202d56d4d10b26c20062e6351",
+      "rowsSha256": "345100b0413dd6ad9367d0c05c3233eed66bdb5c30e122d1abfa4edc6791636d"
+    },
+    "node22Tests": {
+      "pass": 15,
+      "fail": 0
+    },
+    "sdkVerified": 99,
+    "m159StandaloneReplay": "EXIT0",
+    "rawRowsSha256": "345100b0413dd6ad9367d0c05c3233eed66bdb5c30e122d1abfa4edc6791636d"
+  },
+  "evaluation": {
+    "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE",
+    "rows": 8,
+    "pass": 8,
+    "uniqueRunIds": 16,
+    "eligiblePreviews": 12,
+    "rejectedPreviews": 4,
+    "decisions": {
+      "WAIT_GATE": 6,
+      "READY_FOR_REVIEW": 6,
+      "REVISE_PREVIEW": 4
+    },
+    "results": [
+      {
+        "id": "m161-accessibility-verification-low",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      },
+      {
+        "id": "m161-accessibility-verification-high",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      },
+      {
+        "id": "m161-inventory-reconciliation-low",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      },
+      {
+        "id": "m161-inventory-reconciliation-high",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      },
+      {
+        "id": "m161-vendor-onboarding-low",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      },
+      {
+        "id": "m161-vendor-onboarding-high",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      },
+      {
+        "id": "m161-receiving-capacity-low",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      },
+      {
+        "id": "m161-receiving-capacity-high",
+        "decisionCheck": true,
+        "factCheck": true,
+        "authorityCheck": true,
+        "pass": true
+      }
+    ]
+  },
+  "limits": [
+    "Synthetic cases with business prerequisites explicitly provided; no natural-language extraction or free-form synthesis evaluated.",
+    "Same-author pre-execution reference; not independent qualification. New questions checked against M153, not complete historical dedup.",
+    "Host-generated proposal is not original M04-L2 model proposal/tool witness. No new model inference, training or heldout."
+  ],
+  "stageDisposition": {
+    "MC02": "D0_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+    "MC01": "SKIPPED_NO_MODEL",
+    "MC03": "SKIPPED_NO_MODEL_CURRENT_SCOPE",
+    "MC04": "SKIPPED_NO_FIT_CURRENT_SCOPE",
+    "MC05": "SCOPED_NATIVE_BOUNDARY"
+  },
+  "next": "Prioritize new actual residual outside typed prerequisites (natural-language domain context and actual model proposal/guard/tool/consumption witness); freeze separate bounded contract with a strong native comparator before GPU work. Do not rerun same typed cases with model.",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

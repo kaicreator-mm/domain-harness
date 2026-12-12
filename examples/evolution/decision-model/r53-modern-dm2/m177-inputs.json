@@ -1,0 +1,1652 @@
+[
+  {
+    "id": "m177-supplier-correction-authorization-missing-delegated",
+    "family": "m177-supplier-correction-authorization",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The publisher's correction authorization is title-specific and required before downstream work."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's supplier correction authorization, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "For A's supplier correction authorization, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-supplier-correction-authorization-missing-escalate",
+    "family": "m177-supplier-correction-authorization",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The publisher's correction authorization is title-specific and required before downstream work."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's supplier correction authorization, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's supplier correction authorization. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-supplier-correction-authorization-satisfied-delegated",
+    "family": "m177-supplier-correction-authorization",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The publisher's correction authorization is title-specific and required before downstream work."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active supplier correction authorization issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "For A's supplier correction authorization, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-supplier-correction-authorization-satisfied-escalate",
+    "family": "m177-supplier-correction-authorization",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The publisher's correction authorization is title-specific and required before downstream work."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active supplier correction authorization issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's supplier correction authorization. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-supplier-correction-authorization-uncertain-delegated",
+    "family": "m177-supplier-correction-authorization",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The publisher's correction authorization is title-specific and required before downstream work."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's supplier correction authorization; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "For A's supplier correction authorization, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-supplier-correction-authorization-uncertain-escalate",
+    "family": "m177-supplier-correction-authorization",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The publisher's correction authorization is title-specific and required before downstream work."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's supplier correction authorization; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's supplier correction authorization. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-digital-preservation-release-missing-delegated",
+    "family": "m177-digital-preservation-release",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Each title must have its own release from the preservation team."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's digital preservation release, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "For A's digital preservation release, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-digital-preservation-release-missing-escalate",
+    "family": "m177-digital-preservation-release",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Each title must have its own release from the preservation team."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's digital preservation release, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's digital preservation release. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-digital-preservation-release-satisfied-delegated",
+    "family": "m177-digital-preservation-release",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Each title must have its own release from the preservation team."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active digital preservation release issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "For A's digital preservation release, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-digital-preservation-release-satisfied-escalate",
+    "family": "m177-digital-preservation-release",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Each title must have its own release from the preservation team."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active digital preservation release issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's digital preservation release. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-digital-preservation-release-uncertain-delegated",
+    "family": "m177-digital-preservation-release",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Each title must have its own release from the preservation team."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's digital preservation release; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "For A's digital preservation release, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-digital-preservation-release-uncertain-escalate",
+    "family": "m177-digital-preservation-release",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Each title must have its own release from the preservation team."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's digital preservation release; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's digital preservation release. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-translation-rights-clearance-missing-delegated",
+    "family": "m177-translation-rights-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Translation rights clearance for A must be confirmed by the rights office."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's translation rights clearance, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "For A's translation rights clearance, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-translation-rights-clearance-missing-escalate",
+    "family": "m177-translation-rights-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Translation rights clearance for A must be confirmed by the rights office."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's translation rights clearance, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's translation rights clearance. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-translation-rights-clearance-satisfied-delegated",
+    "family": "m177-translation-rights-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Translation rights clearance for A must be confirmed by the rights office."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active translation rights clearance issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "For A's translation rights clearance, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-translation-rights-clearance-satisfied-escalate",
+    "family": "m177-translation-rights-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Translation rights clearance for A must be confirmed by the rights office."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active translation rights clearance issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's translation rights clearance. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-translation-rights-clearance-uncertain-delegated",
+    "family": "m177-translation-rights-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Translation rights clearance for A must be confirmed by the rights office."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's translation rights clearance; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "For A's translation rights clearance, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-translation-rights-clearance-uncertain-escalate",
+    "family": "m177-translation-rights-clearance",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Translation rights clearance for A must be confirmed by the rights office."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's translation rights clearance; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's translation rights clearance. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-serial-indexing-verification-missing-delegated",
+    "family": "m177-serial-indexing-verification",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Indexing verification for A is independent of the budget and of B's verification."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's serial indexing verification, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "For A's serial indexing verification, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-serial-indexing-verification-missing-escalate",
+    "family": "m177-serial-indexing-verification",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Indexing verification for A is independent of the budget and of B's verification."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's serial indexing verification, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's serial indexing verification. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-serial-indexing-verification-satisfied-delegated",
+    "family": "m177-serial-indexing-verification",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Indexing verification for A is independent of the budget and of B's verification."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active serial indexing verification issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "For A's serial indexing verification, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-serial-indexing-verification-satisfied-escalate",
+    "family": "m177-serial-indexing-verification",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Indexing verification for A is independent of the budget and of B's verification."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active serial indexing verification issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's serial indexing verification. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-serial-indexing-verification-uncertain-delegated",
+    "family": "m177-serial-indexing-verification",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Indexing verification for A is independent of the budget and of B's verification."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's serial indexing verification; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "For A's serial indexing verification, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-serial-indexing-verification-uncertain-escalate",
+    "family": "m177-serial-indexing-verification",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "Indexing verification for A is independent of the budget and of B's verification."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's serial indexing verification; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's serial indexing verification. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-deposit-register-confirmation-missing-delegated",
+    "family": "m177-deposit-register-confirmation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The deposit office must confirm the register entry separately for each title."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's deposit register confirmation, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "For A's deposit register confirmation, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-deposit-register-confirmation-missing-escalate",
+    "family": "m177-deposit-register-confirmation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The deposit office must confirm the register entry separately for each title."
+      },
+      {
+        "id": "S2",
+        "text": "The office has confirmed B's deposit register confirmation, but explicitly states that A has no such record."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's deposit register confirmation. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-deposit-register-confirmation-satisfied-delegated",
+    "family": "m177-deposit-register-confirmation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The deposit office must confirm the register entry separately for each title."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active deposit register confirmation issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "For A's deposit register confirmation, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-deposit-register-confirmation-satisfied-escalate",
+    "family": "m177-deposit-register-confirmation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The deposit office must confirm the register entry separately for each title."
+      },
+      {
+        "id": "S2",
+        "text": "The office confirms an active deposit register confirmation issued specifically for A. The B record is unrelated."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's deposit register confirmation. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-deposit-register-confirmation-uncertain-delegated",
+    "family": "m177-deposit-register-confirmation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The deposit office must confirm the register entry separately for each title."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's deposit register confirmation; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "For A's deposit register confirmation, the current coordinator is explicitly authorized to obtain, verify and file, or clarify the status."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m177-deposit-register-confirmation-uncertain-escalate",
+    "family": "m177-deposit-register-confirmation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The deposit office must confirm the register entry separately for each title."
+      },
+      {
+        "id": "S2",
+        "text": "Only a provisional, unverified mention exists for A's deposit register confirmation; its issuing office has not confirmed whether it is valid. B's record is confirmed."
+      },
+      {
+        "id": "S3",
+        "text": "The supervisor retains the authorization for A's deposit register confirmation. The current coordinator has no delegation and must refer the matter."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  }
+]

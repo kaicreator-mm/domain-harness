@@ -1,0 +1,19 @@
+{
+  "schema": "dh-r5-1-candidate-cli-receipt/v1",
+  "status": "ACTUAL_CANDIDATE_CLI_NOT_INDEPENDENT_REFERENCE",
+  "sourceHead": "b4474ba5c3a9bcb5610ac48b4fda556b6bf48c30",
+  "sourceBlob": "5d555fb0a8a7307705c15292e20dbfd3dd0fc24a",
+  "job": "job_01M948A35800TG4C61AB0KDVNS",
+  "exit": 0,
+  "node": "v24.21.0",
+  "execution": "temporary aliyun-sg directory, cleanup trap; exact source hash, node --check, actual CLI and JSON readback",
+  "rows": 1600,
+  "checksPassed": 17,
+  "checksTotal": 17,
+  "visibleRows": 1600,
+  "referenceRows": 1600,
+  "aligned": true,
+  "visibleSha256": "c70a501ac460ea8fa2d071ea207d0027d0627459092376af88595d8b6ec41cfa",
+  "candidateReferenceSha256": "b0e11211f4e37785ce0b685ff08e169c7eb69c1650da1b69ba2ab18877e0e23f",
+  "limitations": "Candidate authored law, not independent oracle; Node24 CLI, not Node22 SDK qualification. No training, independent data, provider calls or deployment."
+}

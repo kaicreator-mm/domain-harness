@@ -1,0 +1,41 @@
+{
+  "identity": {
+    "architecture": "llama",
+    "ggufArchitecture": "llama",
+    "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+    "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "bytes": 1561318368,
+    "quantization": "Q4_K_M",
+    "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "device": "SM70"
+  },
+  "residency": {
+    "layers": [
+      [
+        "43",
+        "43"
+      ]
+    ],
+    "modelMiB": 1484.08,
+    "kv": [
+      [
+        "CUDA0",
+        168.0
+      ]
+    ],
+    "compute": [
+      [
+        "CUDA0",
+        157.01
+      ],
+      [
+        "CUDA_Host",
+        17.01
+      ]
+    ],
+    "hybridKV": []
+  },
+  "protocolSHA256": "b301de2b4fa28143e6e8788cfd59040e81e8b739fa745b3613d65eba59b7a5c3"
+}

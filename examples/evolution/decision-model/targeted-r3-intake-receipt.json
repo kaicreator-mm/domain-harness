@@ -1,0 +1,133 @@
+{
+  "priorities": {
+    "schema": "dh-domain-data-improvement-priorities/v1",
+    "status": "AUTHORING_GUIDANCE_ONLY",
+    "scope": "Development error pattern summaries, not supervised labels or proof of a unique root cause",
+    "results": {
+      "calibration": {
+        "catalog.preview-intent": {
+          "wrong": 7,
+          "requests": 24,
+          "distinctErrorFamilies": 3,
+          "highConfidence": 5,
+          "byType": {
+            "false_accept_ambiguous": 6,
+            "wrong_candidate": 1
+          },
+          "byCategory": {
+            "ambiguous-pair": 6,
+            "direct-pair": 1
+          },
+          "byLanguage": {
+            "en": 3,
+            "zh": 4
+          }
+        },
+        "workshop.schedule-goal": {
+          "wrong": 7,
+          "requests": 24,
+          "distinctErrorFamilies": 4,
+          "highConfidence": 6,
+          "byType": {
+            "false_abstain": 3,
+            "false_accept_ambiguous": 4
+          },
+          "byCategory": {
+            "ambiguous-pair": 4,
+            "context-pair": 1,
+            "direct-pair": 2
+          },
+          "byLanguage": {
+            "en": 3,
+            "zh": 4
+          }
+        }
+      },
+      "validation": {
+        "catalog.preview-intent": {
+          "wrong": 14,
+          "requests": 32,
+          "distinctErrorFamilies": 6,
+          "highConfidence": 10,
+          "byType": {
+            "false_abstain": 3,
+            "false_accept_ambiguous": 6,
+            "wrong_candidate": 5
+          },
+          "byCategory": {
+            "ambiguous-pair": 4,
+            "context-pair": 7,
+            "direct-pair": 3
+          },
+          "byLanguage": {
+            "en": 4,
+            "zh": 10
+          }
+        },
+        "workshop.schedule-goal": {
+          "wrong": 7,
+          "requests": 32,
+          "distinctErrorFamilies": 3,
+          "highConfidence": 4,
+          "byType": {
+            "false_abstain": 1,
+            "false_accept_ambiguous": 2,
+            "wrong_candidate": 4
+          },
+          "byCategory": {
+            "ambiguous-pair": 2,
+            "context-pair": 4,
+            "direct-pair": 1
+          },
+          "byLanguage": {
+            "en": 3,
+            "zh": 4
+          }
+        }
+      }
+    }
+  },
+  "intake": {
+    "schema": "dh-targeted-proposal-intake/v1",
+    "status": "AUTHOR_INPUTS_VALIDATED_UNLABELED",
+    "proposalSha256": "50dda48bcaba1ba09dee604f1843f35ef1171333412ee34d9d7ff474c9b94c5b",
+    "rows": 80,
+    "families": 32,
+    "sourceGroups": 32,
+    "supervisedLabels": 0,
+    "counts": {
+      "catalog.preview-intent": {
+        "rows": 40,
+        "byLanguage": {
+          "en": 20,
+          "zh": 20
+        },
+        "byFocus": {
+          "context-contrast": 24,
+          "direct-pair": 8,
+          "ambiguous-pair": 8
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 40,
+        "byLanguage": {
+          "en": 20,
+          "zh": 20
+        },
+        "byFocus": {
+          "context-contrast": 24,
+          "direct-pair": 8,
+          "ambiguous-pair": 8
+        }
+      }
+    },
+    "checkedPriorPartitions": [
+      "train",
+      "calibration",
+      "validation"
+    ],
+    "independentTestOverlap": "PENDING_INDEPENDENT_REVIEW",
+    "semanticNearDuplicateReview": "PENDING_INDEPENDENT_REVIEW",
+    "adjudication": "PENDING_INDEPENDENT_REVIEW"
+  }
+}

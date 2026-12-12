@@ -1,0 +1,24 @@
+{
+  "status": "READOUT_TECH_PASS_TRAIN_REPLAY_ONLY",
+  "heads": {
+    "block29": {
+      "rows": 96,
+      "scalarCosineMaxError": 2.220446049250313e-16,
+      "batchSingleParity": true,
+      "invalidFeatureRejects": 4,
+      "cpuHeadOnlyMeanBatchMs": 0.9101870900485665,
+      "cpuHeadOnlyMeanPerRowMs": 0.009481115521339234
+    },
+    "final": {
+      "rows": 96,
+      "scalarCosineMaxError": 2.220446049250313e-16,
+      "batchSingleParity": true,
+      "invalidFeatureRejects": 4,
+      "cpuHeadOnlyMeanBatchMs": 0.9357748500769958,
+      "cpuHeadOnlyMeanPerRowMs": 0.00974765468830204
+    }
+  },
+  "badWeightHashRejected": true,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "CPU timing only for precomputed features, no tokenization/base model/early-exit cost, train replay is not new evaluation."
+}

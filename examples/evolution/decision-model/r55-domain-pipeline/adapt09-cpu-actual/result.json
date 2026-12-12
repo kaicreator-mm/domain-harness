@@ -1,0 +1,398 @@
+{
+  "status": "CPU_PREFIX_TRAIN_ONLY_DIAGNOSTIC_COMPLETE_NOT_QUALIFIED",
+  "rows": 36,
+  "views": 72,
+  "pairs": 18,
+  "groups": 12,
+  "results": {
+    "block29": {
+      "direct": {
+        "groupOut": {
+          "correct": 21,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 7,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 5,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNRELATED": 5,
+            "RELATED->UNKNOWN": 1,
+            "UNRELATED->UNRELATED": 7,
+            "UNKNOWN->UNKNOWN": 5,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 4,
+            "RELATED->UNRELATED": 2,
+            "UNKNOWN->RELATED": 2,
+            "UNRELATED->UNKNOWN": 1
+          },
+          "exactPairs": 6,
+          "exactGroups": 4
+        },
+        "familyOut": {
+          "correct": 21,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 6,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 6,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 6,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 6,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 5,
+            "UNKNOWN->UNRELATED": 4,
+            "UNKNOWN->RELATED": 2,
+            "UNRELATED->UNKNOWN": 1
+          },
+          "exactPairs": 7,
+          "exactGroups": 5
+        }
+      },
+      "relation": {
+        "groupOut": {
+          "correct": 24,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 6,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 9,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 9,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 6,
+            "UNRELATED->UNKNOWN": 3,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 3,
+            "UNKNOWN->RELATED": 1,
+            "UNKNOWN->UNRELATED": 2
+          },
+          "exactPairs": 9,
+          "exactGroups": 4
+        },
+        "familyOut": {
+          "correct": 21,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 7,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 7,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 7,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 7,
+            "RELATED->UNRELATED": 5,
+            "UNRELATED->UNRELATED": 7,
+            "RELATED->RELATED": 7,
+            "UNRELATED->RELATED": 5,
+            "UNKNOWN->UNRELATED": 2,
+            "UNKNOWN->RELATED": 3
+          },
+          "exactPairs": 7,
+          "exactGroups": 3
+        }
+      },
+      "dual": {
+        "groupOut": {
+          "correct": 23,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 7,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 7,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 7,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 7,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 3,
+            "UNRELATED->UNKNOWN": 2,
+            "UNKNOWN->UNRELATED": 4,
+            "UNKNOWN->RELATED": 1
+          },
+          "exactPairs": 9,
+          "exactGroups": 5
+        },
+        "familyOut": {
+          "correct": 22,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 6,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 7,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 7,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 6,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 5,
+            "UNKNOWN->UNRELATED": 3,
+            "UNKNOWN->RELATED": 2,
+            "UNRELATED->UNKNOWN": 1
+          },
+          "exactPairs": 7,
+          "exactGroups": 5
+        }
+      }
+    },
+    "prefixNorm": {
+      "direct": {
+        "groupOut": {
+          "correct": 20,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 6,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 5,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNRELATED": 5,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 6,
+            "UNKNOWN->UNKNOWN": 5,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 4,
+            "UNRELATED->UNKNOWN": 2,
+            "UNKNOWN->RELATED": 2
+          },
+          "exactPairs": 6,
+          "exactGroups": 4
+        },
+        "familyOut": {
+          "correct": 21,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 6,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 6,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 6,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 6,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 5,
+            "UNKNOWN->UNRELATED": 4,
+            "UNKNOWN->RELATED": 2,
+            "UNRELATED->UNKNOWN": 1
+          },
+          "exactPairs": 7,
+          "exactGroups": 5
+        }
+      },
+      "relation": {
+        "groupOut": {
+          "correct": 24,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 6,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 9,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 9,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 6,
+            "UNRELATED->UNKNOWN": 3,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 3,
+            "UNKNOWN->RELATED": 1,
+            "UNKNOWN->UNRELATED": 2
+          },
+          "exactPairs": 9,
+          "exactGroups": 4
+        },
+        "familyOut": {
+          "correct": 22,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 7,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 7,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 8,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 8,
+            "RELATED->UNRELATED": 5,
+            "UNRELATED->UNRELATED": 7,
+            "RELATED->RELATED": 7,
+            "UNRELATED->RELATED": 5,
+            "UNKNOWN->UNRELATED": 2,
+            "UNKNOWN->RELATED": 2
+          },
+          "exactPairs": 8,
+          "exactGroups": 4
+        }
+      },
+      "dual": {
+        "groupOut": {
+          "correct": 23,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 7,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 7,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 7,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 7,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 3,
+            "UNRELATED->UNKNOWN": 2,
+            "UNKNOWN->UNRELATED": 4,
+            "UNKNOWN->RELATED": 1
+          },
+          "exactPairs": 9,
+          "exactGroups": 5
+        },
+        "familyOut": {
+          "correct": 22,
+          "total": 36,
+          "classes": {
+            "RELATED": {
+              "correct": 9,
+              "total": 12
+            },
+            "UNRELATED": {
+              "correct": 6,
+              "total": 12
+            },
+            "UNKNOWN": {
+              "correct": 7,
+              "total": 12
+            }
+          },
+          "confusion": {
+            "UNKNOWN->UNKNOWN": 7,
+            "RELATED->UNRELATED": 3,
+            "UNRELATED->UNRELATED": 6,
+            "RELATED->RELATED": 9,
+            "UNRELATED->RELATED": 5,
+            "UNKNOWN->UNRELATED": 3,
+            "UNKNOWN->RELATED": 2,
+            "UNRELATED->UNKNOWN": 1
+          },
+          "exactPairs": 7,
+          "exactGroups": 5
+        }
+      }
+    }
+  },
+  "capture": {
+    "id": "f9df23331383e2a7375d3133",
+    "group": "tristate09-fit-0-1",
+    "pair": "tristate09-fit-0-1-en-0",
+    "family": "MANDATORY",
+    "mechanism": "BOTH",
+    "language": "en",
+    "claimRole": "B",
+    "relevance": "RELATED"
+  },
+  "baseModelFitUpdates": 0,
+  "fullGPUCalls": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "CPU prefix30 LAST pooling, no vocabulary projection. PrefixNorm is not full-model final layer. Subset and shared templates, not prospective or independent. Dual view requires two forwards. No head promotion or GPU protocol fulfillment."
+}

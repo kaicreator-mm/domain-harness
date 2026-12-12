@@ -1,0 +1,60 @@
+{
+  "schema": "dh-r55-catalog-pilot-01-realization-receipt/v1",
+  "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED",
+  "parentHead": "1cd1fb296c6ad6e8c8f2df45e703b34041389b54",
+  "parentTree": "4efc50b98b79e7aa1a841d677d6a9e7be494d36d",
+  "claim": {
+    "issue": 1857,
+    "comment": 7523727072
+  },
+  "sourcePins": {
+    "examples/evolution/decision-model/r55-catalog/family-plan.json": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+    "examples/evolution/decision-model/r55-catalog/scope.json": "171e31a6c9df011004a6d2d55ddec81516a99087",
+    "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6"
+  },
+  "testedBlobs": {
+    "examples/evolution/decision-model/r55-catalog/pilot-01-specs.json": "d54a6af3a91f6f71abac78c8662aa6d2c79ae96a",
+    "examples/evolution/decision-model/r55-catalog/realize-pilot-01.mjs": "0723167e5f2913af702d40a75037411775000562"
+  },
+  "execution": {
+    "job": "job_01M9B89A6Z00N5AZM6MXGYQE2T",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "sourcePins": 3,
+    "observedOutputSHA256": {
+      "pilot-01-inputs.json": "b075ba84de78414dfb82b00035bac8e323ec19e460d06abb2132b9b16d52b7e0",
+      "pilot-01-candidate-references.json": "379b178ca700cf5fd29f232d2d4c294a54354966866c2d5fa8e289478b607c",
+      "pilot-01-summary.json": "90aebbea8d419cb882696b331cbf9ca3d858999a22ff407a69ff790b87cc0abf"
+    }
+  },
+  "actual": {
+    "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED",
+    "families": 20,
+    "cases": 40,
+    "split": "train",
+    "strata": 10,
+    "language": {
+      "en": 20,
+      "zh": 20
+    },
+    "expectedAsk": 4,
+    "expectedPreviewCalls": 64,
+    "expectedFacts": {
+      "complete": 43,
+      "reject": 21
+    },
+    "changedWorldFactsPairs": 18,
+    "newActualSDKCalls": 0,
+    "newModelCalls": 0,
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "limits": [
+    "20 manually specified scenario families, first train-only batch; paired worlds are not independent cases. EN/ZH families are distinct scenario specifications, not translation augmentation.",
+    "All data synthetic. Native input and binding checks actually executed; expected quote facts calculated from the frozen price rule, not actual SDK receipts, semantic audit, sealed training/independent truth or model outcome.",
+    "Questions and expected clauses require semantic review; full family novelty and split lineage validation pending before sealing. The high/low pair changes quote facts in 18 families; ASK stable in two.",
+    "Actual host execution and data compilation not run; keep source, reference and host world separated from model input. No GPU, model, fit, heldout or E67 rerun."
+  ],
+  "next": "Expand diverse pilot to 450 cases with split-specific actual lineage, mechanical checks and semantic audit; freeze same-information D0 and actual native execution contract; no model dispatch until exact R5.5 prerequisites."
+}

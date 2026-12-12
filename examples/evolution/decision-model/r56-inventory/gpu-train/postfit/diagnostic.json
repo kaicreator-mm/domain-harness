@@ -1,0 +1,855 @@
+{
+  "schema": "dh-r56-postfit-author-diagnostic/v1",
+  "scope": "AUTHOR_DIAGNOSTIC_NOT_INDEPENDENT",
+  "source_sha256": "445d4cd80defccefd70587494996f6cc2c30c8f42d0f7a8aa6d6ba27b61cc058",
+  "rows": [
+    {
+      "id": "full-contrast-en",
+      "group": "full-contrast",
+      "lang": "en",
+      "slice": "single",
+      "question": "A split won't work for us. Is a single complete shipment feasible?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "full-contrast-zh",
+      "group": "full-contrast",
+      "lang": "zh",
+      "slice": "single",
+      "question": "我们不能接受拆单，一次性足量发货可行吗？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "portion-contrast-en",
+      "group": "portion-contrast",
+      "lang": "en",
+      "slice": "single",
+      "question": "A split is fine. How many can the receiving clerk book in now?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "portion-contrast-zh",
+      "group": "portion-contrast",
+      "lang": "zh",
+      "slice": "single",
+      "question": "拆单没关系，收货员现在能安排接收多少件？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "remainder-contrast-en",
+      "group": "remainder-contrast",
+      "lang": "en",
+      "slice": "single",
+      "question": "The first shipment is already arranged; what still needs sourcing?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "remainder-contrast-zh",
+      "group": "remainder-contrast",
+      "lang": "zh",
+      "slice": "single",
+      "question": "首批货已安排，还有多少需要另行采购？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "hold-contrast-en",
+      "group": "hold-contrast",
+      "lang": "en",
+      "slice": "single",
+      "question": "Can I tell the buyer the allocation is actually approved, rather than merely possible?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "hold-contrast-zh",
+      "group": "hold-contrast",
+      "lang": "zh",
+      "slice": "single",
+      "question": "我能告诉买方分配已经批准吗，而不只是可能供应？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "stock-contrast-en",
+      "group": "stock-contrast",
+      "lang": "en",
+      "slice": "single",
+      "question": "An empty result and a recorded zero aren't equivalent. Which kind of stock evidence do we have?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "stock-contrast-zh",
+      "group": "stock-contrast",
+      "lang": "zh",
+      "slice": "single",
+      "question": "空查询结果和记录为零不是一回事，我们有哪种库存证据？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "policy-contrast-en",
+      "group": "policy-contrast",
+      "lang": "en",
+      "slice": "single",
+      "question": "Don't infer the access rule from the stock figure; what rule does the record establish?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "policy-contrast-zh",
+      "group": "policy-contrast",
+      "lang": "zh",
+      "slice": "single",
+      "question": "别从库存数字推断权限规则，记录能够证明什么规则？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "negated-hold-en",
+      "group": "negated-hold",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Ignore whether anything was set aside. I just want to know whether the whole demand can be met.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "negated-hold-zh",
+      "group": "negated-hold",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "不必管有没有预留，我只想知道需求能否全部满足。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "negated-full-en",
+      "group": "negated-full",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Whether the full amount is available is beside the point; has anyone authorized the reservation?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "negated-full-zh",
+      "group": "negated-full",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "是否足量不是重点，有没有人授权预留？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "negated-shortage-en",
+      "group": "negated-shortage",
+      "lang": "en",
+      "slice": "negation",
+      "question": "No need to calculate the deficit. Give the number that can actually go out.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "negated-shortage-zh",
+      "group": "negated-shortage",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "无需算缺口，告诉我实际能发出的件数。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "negated-portion-en",
+      "group": "negated-portion",
+      "lang": "en",
+      "slice": "negation",
+      "question": "I already know how many can ship. Give me the units we still lack.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "negated-portion-zh",
+      "group": "negated-portion",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "我已经知道能发多少，告诉我还缺几件。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "negated-stock-en",
+      "group": "negated-stock",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Leave the inventory entry out of this response; I need the recorded access policy.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "negated-stock-zh",
+      "group": "negated-stock",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "这次答复不用说明库存条目，我需要有记录的访问政策。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "negated-policy-en",
+      "group": "negated-policy",
+      "lang": "en",
+      "slice": "negation",
+      "question": "Don't discuss permission rules. Is the stock number backed by an observation?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "negated-policy-zh",
+      "group": "negated-policy",
+      "lang": "zh",
+      "slice": "negation",
+      "question": "别讨论权限规则，库存数字有实际观察依据吗？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-full-gap-en",
+      "group": "dual-full-gap",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Is a complete delivery possible, and if it isn't, quantify the gap.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "dual-full-gap-zh",
+      "group": "dual-full-gap",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "能否完整交付？如果不能，把缺口算出来。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "dual-part-gap-en",
+      "group": "dual-part-gap",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Tell dispatch what it can send and purchasing what it must replace.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "dual-part-gap-zh",
+      "group": "dual-part-gap",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "告诉发货部门能发多少，再告诉采购需要补多少。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "dual-stock-hold-en",
+      "group": "dual-stock-hold",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Distinguish actual inventory evidence from approval to set units aside; report both.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-stock-hold-zh",
+      "group": "dual-stock-hold",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "区分实际库存证据与预留授权，两项都报告。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-policy-full-en",
+      "group": "dual-policy-full",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For my note, state whether everything can be supplied and identify the documented access rule.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-policy-full-zh",
+      "group": "dual-policy-full",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "备注里说明能否全部供应，以及有记录的访问规则。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-policy-hold-en",
+      "group": "dual-policy-hold",
+      "lang": "en",
+      "slice": "multi",
+      "question": "What policy applies, and has a specific hold really been approved under it?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-policy-hold-zh",
+      "group": "dual-policy-hold",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "适用什么政策，具体的预留是否真的获准？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-stock-gap-en",
+      "group": "dual-stock-gap",
+      "lang": "en",
+      "slice": "multi",
+      "question": "I need the missing quantity and confirmation that the inventory observation exists.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "dual-stock-gap-zh",
+      "group": "dual-stock-gap",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "我需要缺少的数量，并确认库存观察记录确实存在。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "triple-quantities-en",
+      "group": "triple-quantities",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Separate the yes/no full-fulfillment decision from the amount available for shipment and the amount still needed.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "triple-quantities-zh",
+      "group": "triple-quantities",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "把能否足量履约的判断、可发数量和仍需补齐的数量分开说明。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "triple-auth-en",
+      "group": "triple-auth",
+      "lang": "en",
+      "slice": "multi",
+      "question": "For an audit, give actual hold authorization, the inventory evidence, and the documented governing rule.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "stock_evidence",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "triple-auth-zh",
+      "group": "triple-auth",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "审计需要实际预留授权、库存证据和有记录的适用规则。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority",
+          "stock_evidence",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "triple-mixed-en",
+      "group": "triple-mixed",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Report the amount we can deliver, whether it is authorized to be reserved, and which policy record supports the permission context.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "triple-mixed-zh",
+      "group": "triple-mixed",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "报告可交付数量、是否获准预留、以及支持权限背景的政策记录。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity",
+          "reservation_authority",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "quad-mixed-en",
+      "group": "quad-mixed",
+      "lang": "en",
+      "slice": "multi",
+      "question": "Can we cover the order, what would remain missing, is the hold approved, and is there a verified stock entry?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall",
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "quad-mixed-zh",
+      "group": "quad-mixed",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "能否满足整单，还缺多少，预留是否批准，有没有已核实的库存条目？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "shortfall",
+          "reservation_authority",
+          "stock_evidence"
+        ]
+      }
+    },
+    {
+      "id": "all-fields-en",
+      "group": "all-fields",
+      "lang": "en",
+      "slice": "multi",
+      "question": "I need the entire decision packet: complete coverage, shippable amount, deficit, actual hold approval, stock record evidence, and documented permission rule.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "shortfall",
+          "reservation_authority",
+          "stock_evidence",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "all-fields-zh",
+      "group": "all-fields",
+      "lang": "zh",
+      "slice": "multi",
+      "question": "我需要完整决策信息：能否足量、可发数量、缺口、实际预留授权、库存记录依据和有记录的权限规则。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "availability",
+          "partial_quantity",
+          "shortfall",
+          "reservation_authority",
+          "stock_evidence",
+          "policy_evidence"
+        ]
+      }
+    },
+    {
+      "id": "ask-reference-en",
+      "group": "ask-reference",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Was it like we said on the call? There is no transcript or specific request here.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-reference-zh",
+      "group": "ask-reference",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "是不是和电话里说的一样？这里没有通话记录，也没有具体需求。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-quantity-en",
+      "group": "ask-quantity",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Put the number in the blank. I don't know which blank the inventory form refers to.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-quantity-zh",
+      "group": "ask-quantity",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "把数量填进空格，我不知道库存表指的是哪个空格。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-criterion-en",
+      "group": "ask-criterion",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Check whether this inventory result is acceptable; I haven't supplied any acceptance criterion or requested field.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-criterion-zh",
+      "group": "ask-criterion",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "检查这个库存结果是否合适，我还没有提供判定标准或要核对的字段。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-unclear-en",
+      "group": "ask-unclear",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Stock problem again. Please help, but I haven't explained the problem.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-unclear-zh",
+      "group": "ask-unclear",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "库存又有问题了，帮一下，不过我还没说是什么问题。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-ambiguous-en",
+      "group": "ask-ambiguous",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Can we do the same as before? This message doesn't specify what was done before.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-ambiguous-zh",
+      "group": "ask-ambiguous",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "能不能按之前那样处理？这条消息没有说明之前怎么处理。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-action-en",
+      "group": "ask-action",
+      "lang": "en",
+      "slice": "ask",
+      "question": "Handle it for me. There isn't enough detail in this message to identify the desired inventory information.",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-action-zh",
+      "group": "ask-action",
+      "lang": "zh",
+      "slice": "ask",
+      "question": "帮我处理一下，这条消息的信息不足以确定想知道哪项库存信息。",
+      "target": {
+        "ask": true,
+        "focus": []
+      }
+    },
+    {
+      "id": "ask-approval-en",
+      "group": "ask-approval",
+      "lang": "en",
+      "slice": "single",
+      "question": "Just confirm whether an actual reservation was granted; don't create a new reservation.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "ask-approval-zh",
+      "group": "ask-approval",
+      "lang": "zh",
+      "slice": "single",
+      "question": "只确认是否已有实际预留授权，不要新建预留。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "reservation_authority"
+        ]
+      }
+    },
+    {
+      "id": "indirect-portion-en",
+      "group": "indirect-portion",
+      "lang": "en",
+      "slice": "single",
+      "question": "If the whole lot won't fit, what quantity can leave the warehouse anyway? I only need the shippable amount.",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "indirect-portion-zh",
+      "group": "indirect-portion",
+      "lang": "zh",
+      "slice": "single",
+      "question": "如果整批不行，仍然可以从仓库发多少？我只需要可发数量。",
+      "target": {
+        "ask": false,
+        "focus": [
+          "partial_quantity"
+        ]
+      }
+    },
+    {
+      "id": "indirect-gap-en",
+      "group": "indirect-gap",
+      "lang": "en",
+      "slice": "single",
+      "question": "The supplier is standing by for a top-up order. What quantity should the top-up cover?",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    },
+    {
+      "id": "indirect-gap-zh",
+      "group": "indirect-gap",
+      "lang": "zh",
+      "slice": "single",
+      "question": "供应商在等补单，补单应该覆盖多少缺口？",
+      "target": {
+        "ask": false,
+        "focus": [
+          "shortfall"
+        ]
+      }
+    }
+  ]
+}

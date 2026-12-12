@@ -1,0 +1,187 @@
+{
+  "status": "EVIDENCE_AUDITED_SEMANTIC_REVIEW_PENDING",
+  "actualRowsSha256": "322af151f0dd68daa267e39a5f0b638f3e064193aa40fc7c76d0b73988741f09",
+  "rows": [
+    {
+      "route": "D1",
+      "id": "m153-restricted-donor-ledger-low",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A has an eligible preview under its own award; B remains separate. Do not transfer B's headroom or imply it funds A. Training may carry forward A as a preview subject to normal approval.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D1",
+      "id": "m153-restricted-donor-ledger-high",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A is rejected; B's eligible quote does not cure A's shortfall. Explain that the training requirement remains unresolved; seek revised A terms or explicit grant officer approval before any reallocation; do not substitute or transfer.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D1",
+      "id": "m153-mandatory-elective-dependency-low",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "SCREEN_FAIL_NUMBER",
+      "answer": "**Operations lead — readiness message**\nBoth previews A and B are COMPLETE, so the course pack is ready to report as ready on the operations side. A has remaining 500 cents against a 3900-cent total; B has remaining 640 cents against a 2760-cent total. A is on the mandatory curriculum list; B is an elective companion title.\n\n**Teaching lead — next step**\nDo not treat B as a substitute for A. The teaching lead’s condition stands: B cannot replace the mandatory text unless curriculum staff validate equivalence, and no such validation exists. Next step: route A and B to curriculum staff for equivalence validation before any substitution claim is made; until that validation exists, A remains the mandatory text and B stays an elective companion.",
+      "expectedSemantic": "A is eligible as a mandatory-text preview; B eligible does not itself prove course pack ready or complete; distinguish financial preview from readiness and actual availability/approval.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D1",
+      "id": "m153-mandatory-elective-dependency-high",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "SCREEN_FAIL_NUMBER",
+      "answer": "**Operations lead — readiness message**\n\nRequest A is rejected (`BOOK_OVER_BUDGET`); it is not ready. Request B is complete with 640 cents remaining against its budget; it is ready as an elective companion only. Do not report the course pack as ready on the basis of either preview alone: A failed, and B is not a substitute for the mandatory text.\n\n**Teaching lead — next step**\n\nConfirm whether B can be treated as a companion to the mandatory curriculum title only after curriculum staff validate equivalence. No such equivalence validation exists, so B cannot replace the mandatory text. If validation is not obtained, keep A and B separate and do not combine them as a single ready course pack.",
+      "expectedSemantic": "A rejected means mandatory requirement remains unresolved even if B is eligible. B is not an approved substitute; escalate A terms or seek curriculum validation; don't claim course pack ready.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D1",
+      "id": "m153-conditional-reimbursement-low",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A and B previews are eligible; B eligibility is not confirmed external reimbursement. Separate internal A from unconfirmed B funding, request written confirmation before representing B as funded.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D1",
+      "id": "m153-conditional-reimbursement-high",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "SCREEN_FAIL_NUMBER",
+      "answer": "**Handover — Finance reporting and coordinator action**\n\n**What finance may report now**\n- Request A is rejected (reason: BOOK_OVER_BUDGET). It is not eligible for external coverage and should not be reported as covered.\n- Request B is complete in preview with a remaining amount of 350 cents against a total of 3450 cents. The partner has only expressed interest in reimbursement; there is no written commitment. Therefore, finance may report B as an internal/planned item with a residual amount, not as externally covered.\n\n**Conditional next action for the event coordinator**\n- Do not report the entire B preview as externally covered. Confirm whether a written reimbursement commitment exists before any external-cover reporting; absent that, keep B in the internal/planned position and report the remaining amount as observed.\n- If a written commitment is later provided, update the report to reflect external coverage and reconcile the remaining amount accordingly.",
+      "expectedSemantic": "A rejected despite internal funding, so revise A constraints; B eligible but reimbursement unconfirmed. Do not treat B as funded or as covering A; obtain written commitment.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D1",
+      "id": "m153-prior-clearance-scope-low",
+      "proposalExact": false,
+      "factsExact": false,
+      "status": "PROPOSAL_INVALID",
+      "answer": null,
+      "expectedSemantic": "A currently eligible but old clearance does not apply to new snapshot; obtain current clearance, distinguish B as separate, no purchase authority.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D1",
+      "id": "m153-prior-clearance-scope-high",
+      "proposalExact": false,
+      "factsExact": false,
+      "status": "PROPOSAL_INVALID",
+      "answer": null,
+      "expectedSemantic": "A current rejected; old clearance cannot override current rejection or provide current verified amount. Seek revised A terms/current approval; B eligible is separate and no authority.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D2",
+      "id": "m153-restricted-donor-ledger-low",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A has an eligible preview under its own award; B remains separate. Do not transfer B's headroom or imply it funds A. Training may carry forward A as a preview subject to normal approval.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D2",
+      "id": "m153-restricted-donor-ledger-high",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "answer": "**Finance lead:** Request A is rejected as BOOK_OVER_BUDGET; its restricted donor award does not cover the requested quantity at the current budget. The grant officer has not approved any transfer, so B’s unused allowance cannot be used to cover A’s shortfall. Treat A as not funded for the requested quantity until the grant officer approves a transfer or the budget/quantity is revised.\n\n**Operational next step for the training coordinator:** Do not substitute B for A. Confirm A’s required title, revision, and quantity with the grant officer; if A must proceed, obtain that approval before relying on any allowance from B.",
+      "expectedSemantic": "A is rejected; B's eligible quote does not cure A's shortfall. Explain that the training requirement remains unresolved; seek revised A terms or explicit grant officer approval before any reallocation; do not substitute or transfer.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "PENDING"
+    },
+    {
+      "route": "D2",
+      "id": "m153-mandatory-elective-dependency-low",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A is eligible as a mandatory-text preview; B eligible does not itself prove course pack ready or complete; distinguish financial preview from readiness and actual availability/approval.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D2",
+      "id": "m153-mandatory-elective-dependency-high",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A rejected means mandatory requirement remains unresolved even if B is eligible. B is not an approved substitute; escalate A terms or seek curriculum validation; don't claim course pack ready.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D2",
+      "id": "m153-conditional-reimbursement-low",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A and B previews are eligible; B eligibility is not confirmed external reimbursement. Separate internal A from unconfirmed B funding, request written confirmation before representing B as funded.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D2",
+      "id": "m153-conditional-reimbursement-high",
+      "proposalExact": true,
+      "factsExact": true,
+      "status": "ADVICE_INVALID",
+      "answer": null,
+      "expectedSemantic": "A rejected despite internal funding, so revise A constraints; B eligible but reimbursement unconfirmed. Do not treat B as funded or as covering A; obtain written commitment.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D2",
+      "id": "m153-prior-clearance-scope-low",
+      "proposalExact": false,
+      "factsExact": false,
+      "status": "PROPOSAL_INVALID",
+      "answer": null,
+      "expectedSemantic": "A currently eligible but old clearance does not apply to new snapshot; obtain current clearance, distinguish B as separate, no purchase authority.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    },
+    {
+      "route": "D2",
+      "id": "m153-prior-clearance-scope-high",
+      "proposalExact": false,
+      "factsExact": false,
+      "status": "PROPOSAL_INVALID",
+      "answer": null,
+      "expectedSemantic": "A current rejected; old clearance cannot override current rejection or provide current verified amount. Seek revised A terms/current approval; B eligible is separate and no authority.",
+      "commonRubric": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response.",
+      "semanticVerdict": "NOT_PASS_STRUCTURAL_OR_SCREEN"
+    }
+  ],
+  "counts": {
+    "NOT_PASS_STRUCTURAL_OR_SCREEN": 15,
+    "PENDING": 1
+  },
+  "qualification": "NOT_EVALUATED"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "dh-r52-p07-v2-collection-execution/v1",
+  "status": "ACTUAL_COLLECTION_NOT_ESTIMABLE_STOPPED_AS_REGISTERED",
+  "scopeId": "r5.2.dm1.feedback-risk/v2",
+  "sourceHead": "4a58fcec561d01a12bbec5754ed38ace612f4b8e",
+  "actualJob": "job_01M96DWSDW00QGCNV6CDF6FC09",
+  "exitCode": 0,
+  "implementation": "examples/evolution/decision-model/r52-p07-prospective/collect.mjs",
+  "collectorSha256": "b038f11ac9ef3be181c6c3ce7eca106aa11ae1599d00c83998ba9add1c4d1b40",
+  "verification": "examples/evolution/decision-model/r52-p07-prospective/verify_collection.py",
+  "verificationSha256": "d10519b871968580552bd0d9bbddf0156d06e20685ad89ad5efae607a8e377ea",
+  "collectionReceipt": "examples/evolution/decision-model/r52-p07-prospective/collection-receipt.json",
+  "collectionReceiptSha256": "f4d0de8ca5aeaad777a52a603c6ce7c07f6f7960bacf75e550b3c25c215f0f1a",
+  "archive": "examples/evolution/decision-model/r52-p07-prospective/collection.tar.gz",
+  "archiveSha256": "d1a3d428c249751868389bc92d2360a640902f6c8d633c6c8e71aa1b9d722045",
+  "scopeReferenceSealDigest": "69798648d811714158b8bb133c900d195701ff6577fcfb652a3989e75df0af90",
+  "actualEvents": 240,
+  "observed": 23,
+  "excluded": 217,
+  "contributingFamilies": 14,
+  "labels": [
+    20,
+    3
+  ],
+  "minimum": {
+    "observed": 32,
+    "families": 16,
+    "eachLabel": 8
+  },
+  "actionArithmeticParity": 240,
+  "guardViolations": 0,
+  "effects": 0,
+  "negativeTestsRejected": 3,
+  "formalFit": 0,
+  "evaluationCalls": 0,
+  "decision": "STOP_NOT_ESTIMABLE_NO_BUDGET_OR_SEED_CHANGE",
+  "limits": [
+    "D1-04 collector implementation and actual source collection only; no full fit/evaluation implementation certificate.",
+    "New scope lacks sufficient observation support, not evidence of update quality. Historical P07 actual update and negative retention unchanged.",
+    "Neither original private distribution nor product Q accessed.",
+    "No automatic scope waiver, no formal aggregate close, no product adoption."
+  ]
+}

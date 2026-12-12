@@ -1,0 +1,1 @@
+Technical follow-up: actual removal of layer references, CUDA allocated/peak and parameter bytes, 7 matched fixed-batch encode timings per depth, parity against same-depth all-weights-resident reference. 14 neutral technical inputs; no quality score or locked data. Retains LM head; no physical file export or production claim. Bounded 300s/14GiB/8GiB, no retry.

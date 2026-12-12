@@ -1,0 +1,34 @@
+{
+  "schema": "dh-r54-e59-lease-readmission/v1",
+  "status": "CONTROLLER_CURRENT_READMISSION",
+  "sourceHead": "e67c9f38e6bb95ada579b5bdd951323504a300dd",
+  "ownerActivation": 7509810406,
+  "priorCorrection": {
+    "blob": "916b13a21ac5fa49364773cbb8fcba8f0ec70ea1",
+    "denialBlob": "1cf763c8bd5fa5b56593e3692f8e84e273e1b476",
+    "consumedGPUAttempts": 0
+  },
+  "nativeWitness": "75ff4f76ffb25a1234269686c72cf4379c1159bc",
+  "snapshot": {
+    "job": "job_01M9AV9H0M003WH8QFJQ02V93S",
+    "bothLocksAvailable": true,
+    "usedMiB": 0,
+    "notReservation": true
+  },
+  "sourceBlob": "4f6a9e54015fdffb90a4da5a1c893e4ab21d6955",
+  "sourceChange": "Only new output directory attempt-03; exact previous correction code otherwise unchanged.",
+  "budget": {
+    "remainingGPUAttempts": 1,
+    "maxGPUWallSeconds": 120,
+    "cumulativeGPUAttempts": 2,
+    "cumulativeGPUWallCeiling": 240,
+    "builds": 0,
+    "serverLoads": 1,
+    "zeroCaptureLoads": 1,
+    "newGeneration": 0,
+    "newFitUpdates": 0,
+    "downloadBytes": 0
+  },
+  "scope": "E57 exact previously frozen corrective HTTP route and independent original M165 single-target adapter zero-scale; no business or full-mask training claim.",
+  "stop": "Nonblocking dual lease; no preemption; preserve both prior directories. No automatic retry."
+}

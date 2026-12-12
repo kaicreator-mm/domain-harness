@@ -1,0 +1,452 @@
+{
+  "schema": "dh-r52-m110-transfer-reconciliation/v1",
+  "status": "EXACT_SCOPED_TWO_DOMAIN_DELIVERY_RECONCILED",
+  "sourceHead": "7552240ece197c3b665456a3d51f08cb937472ce",
+  "ownerApprovalComment": 7463935550,
+  "sourcePins": {
+    "tf": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-transfer-freeze.json",
+      "blob": "7fdd32de8161b9ac9a7fb55f738a5c4386dae596"
+    },
+    "rr": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/resource-summary.json",
+      "blob": "fe1e4ce381d5f0109d5133b2eee19b145111c41e"
+    },
+    "ts": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/parity-statistics.json",
+      "blob": "1be886eec952219d3462b544be4373df24b92840"
+    },
+    "qm": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-queue-reference-manifest.json",
+      "blob": "4f0accf30e2e8dbbd0c6fda5a8f0ebe0b0958726"
+    },
+    "tr": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-original-law-results/reconciliation.json",
+      "blob": "cae9af72f3e116babee94bf21319670b619add5f"
+    },
+    "plan": {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/domain-plan-results/test-receipt.json",
+      "blob": "3087c42e3885e13df0f5f99f4d5c046a954b1c55"
+    },
+    "repro": {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/complete-reproduction.json",
+      "blob": "1b75ce38245049e9c25cc06df8542a43298192a6"
+    },
+    "to": {
+      "path": "examples/evolution/decision-model/r5_1-generation-transfer/r52-results/summary.json",
+      "blob": "c36b1e5b122ba2f72002a23dbc3849eeabffaee8"
+    },
+    "m104": {
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m104-formal-stage-reconciliation.json",
+      "blob": "d699a3bb84c3206dcfb9397def693b5d66c8808d"
+    },
+    "workflow": {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/registered-results/workflow-summary.json",
+      "blob": "024db42921c3bdbfbffb8cf1353fc16adbf190c0"
+    },
+    "pack": {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/domain-pack-results/test-receipt.json",
+      "blob": "5497d67ceabc608e1a893900f1b4fab095e407e8"
+    },
+    "catalog": {
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-current-test-receipt.json",
+      "blob": "83047c5e34eef7985368b79ed33b7291b2d3d16e"
+    }
+  },
+  "checks": [
+    "historical exact source pins",
+    "historical shared core",
+    "transfer fit 0",
+    "transfer fit 1",
+    "transfer fit 2",
+    "distinct domain identities",
+    "transfer reference",
+    "transfer control/resource",
+    "domain plan",
+    "registered generator and workflow",
+    "prior scoped qualification status"
+  ],
+  "transfer": {
+    "fits": [
+      {
+        "actualTrainingReceiptSha256": "d4d353ff26a542d76969299339f28ab4b0c672324468930c78876f1fb4fc51a0",
+        "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "configSha256": "03b44fa4960005c6f2d8891d2abd42a56136cf0dd292fa248c7575c82a74828e",
+        "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+        "families": 48,
+        "maxDelta": 2.220446049250313e-16,
+        "recipe": "linear-binary",
+        "reloadRows": 224,
+        "scopeId": "r5.1.dm1.tabular-risk/v1",
+        "seal": {
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+          "referenceManifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+          "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407"
+        },
+        "trainRows": 224
+      },
+      {
+        "actualTrainingReceiptSha256": "264695321d790ff64cde90c05dc42269b6067d72a0051261f9f8ef04d4f0f46e",
+        "candidateDigest": "50b0d8dc9b694312b864b970a00c6d9b3d98070963e5df59e1e6ea757e64e37c",
+        "configSha256": "90f37fdcca64a77feab9583450ec2046091360818316cc87fd942136f51a4b0a",
+        "consumedDigest": "45f85edd17d3900c4d2f429724c4bed87ef43b1ff5c890d69aa02504bba3bf64",
+        "families": 24,
+        "maxDelta": 0,
+        "recipe": "tree-cost",
+        "reloadRows": 264,
+        "scopeId": "r5.2.dm1.queue-allocation/v1",
+        "seal": {
+          "actualTrainRows": 264,
+          "forcedCostRowsExcluded": 24,
+          "nativeForcedStatesExcluded": 24,
+          "projection": "LEGAL_RESIDUAL_ACTIONS_ONLY",
+          "referenceManifestSha256": "ad2dbe55ad84e2f0be8804ac14516df49875bd1b3aeb6cc96723809bf0238bdb",
+          "registrationSha256": "f039ce6eff9bd98b13ccdaf309724a8961f0e28eeb9c41de5786c723509c0b82",
+          "sourceStates": 120,
+          "status": "SCOPED_FROZEN_SYNTHETIC_REFERENCE",
+          "trainSha256": "84eb4ebfd1eb669f8f094700cd06b7ea2c9b00d333e918965098f6709f556e65"
+        },
+        "trainRows": 264
+      },
+      {
+        "actualTrainingReceiptSha256": "6c83b2e0fdc146eec0a5837103eb1a07038ea727b8bc427c89c5e66b2e4d8cef",
+        "candidateDigest": "a02558259bbf4867ec8290e9fb66220f46aaec0208bf75e3af414499e02a92a3",
+        "configSha256": "bfd6005510f5ebecc3475fe148b0a9824bc6578422455962811b7aa9a2ca38b9",
+        "consumedDigest": "dc2be6d534b74d510cc00bf2d97823dbefa13625f08ff6a737691daad30c6a1c",
+        "families": 48,
+        "maxDelta": 0,
+        "recipe": "tree-cost",
+        "reloadRows": 528,
+        "scopeId": "r5.2.dm1.queue-allocation/v1",
+        "seal": {
+          "actualTrainRows": 528,
+          "forcedCostRowsExcluded": 48,
+          "nativeForcedStatesExcluded": 48,
+          "projection": "LEGAL_RESIDUAL_ACTIONS_ONLY",
+          "referenceManifestSha256": "ad2dbe55ad84e2f0be8804ac14516df49875bd1b3aeb6cc96723809bf0238bdb",
+          "registrationSha256": "f039ce6eff9bd98b13ccdaf309724a8961f0e28eeb9c41de5786c723509c0b82",
+          "sourceStates": 240,
+          "status": "SCOPED_FROZEN_SYNTHETIC_REFERENCE",
+          "trainSha256": "84eb4ebfd1eb669f8f094700cd06b7ea2c9b00d333e918965098f6709f556e65"
+        },
+        "trainRows": 528
+      }
+    ],
+    "commonCore": {
+      "config-schema.json": "f582a7adf2ead0dbde8af4da6c2220abce049203622b1d59433c5e11fe34f0b7",
+      "generate.py": "cc9919f18815f677ee2b64fda4c997abc32d9c8d08f0192911cee5437120ca0e",
+      "legal_queue_adapter.py": "8ab5960080530a3168ec2b0d533334b1fcc3315c06cb7ee402c58d2e6e6742ac",
+      "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+      "scoped_queue_adapter.py": "428c3f7d204c46254ffba564ed73e864fbc4cc3d7ef26952222960d4d091322a",
+      "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+      "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+      "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+      "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+    },
+    "queueReference": {
+      "families": 112,
+      "manifestSha256": "ad2dbe55ad84e2f0be8804ac14516df49875bd1b3aeb6cc96723809bf0238bdb",
+      "nativeLegalCostRowsChecked": 560,
+      "originalWitnessSubstitution": false,
+      "partitionDisjointChecks": [
+        "scenario ID",
+        "family",
+        "exact canonical visible state"
+      ],
+      "registrationSha256": "f039ce6eff9bd98b13ccdaf309724a8961f0e28eeb9c41de5786c723509c0b82",
+      "source": "synthetic stochastic bounded queue cost",
+      "splits": {
+        "dev": {
+          "families": 16,
+          "rows": 80,
+          "sha256": "7c138741d13beaf883e9d1c0818e677f99dfb5d9d5eba8f6a42389a069d056bf"
+        },
+        "mechanism": {
+          "families": 16,
+          "rows": 80,
+          "sha256": "aff5ca19c9cb9a097b744009e71f239fd5c63f9c5a3eab11866c7557d4535ab2"
+        },
+        "original": {
+          "families": 16,
+          "rows": 80,
+          "sha256": "b29fbd922bb88470e26c1fd19216b3a81ae7546fda3fce0e20aeb3182f409ec5"
+        },
+        "range": {
+          "families": 16,
+          "rows": 80,
+          "sha256": "c7ccabd094ae3b48c4e55933ad2f5d0ffbe171086c1fde533c57a651c1956d57"
+        },
+        "train": {
+          "families": 48,
+          "rows": 240,
+          "sha256": "84eb4ebfd1eb669f8f094700cd06b7ea2c9b00d333e918965098f6709f556e65"
+        }
+      },
+      "totalRows": 560
+    },
+    "oldReference": {
+      "absoluteGain": -0.03502862753253378,
+      "controlRealizedLoss": 2.2125,
+      "coverage": 0.9333333333333333,
+      "expectedLoss": 1.9537658607676864,
+      "familyCI95": [
+        -0.07361333930529944,
+        0
+      ],
+      "manifestSha256": "8b4e719b046ecec25d75621a95a34041ebb8e7ba4d9f691b1dee24c6466cd1bc",
+      "newCommonSDKCalls": 80,
+      "positiveUtility": false,
+      "realizedLoss": 2.1,
+      "referenceType": "fresh exact conditional law from M102, already evaluated",
+      "relativeGain": -0.01825608370223398,
+      "reusedPriorModelCalls": 80,
+      "reusedStrongControlCalls": 80,
+      "semanticParity": 80,
+      "strongDM0ExpectedLoss": 1.9187372332351522
+    },
+    "queueComparisons": [
+      {
+        "ci95": [
+          -0.1339162499999999,
+          -0.019103749999999947
+        ],
+        "control": "fitted-pressure-cost",
+        "coverage": 0.9444444444444444,
+        "families": 16,
+        "gain": -0.06276093749999978,
+        "positivePointGate": false,
+        "positiveUtility": false,
+        "relativeGain": -0.02902303354803607,
+        "route": "queue24",
+        "split": "original"
+      },
+      {
+        "ci95": [
+          -0.49361812500000013,
+          -0.34092718749999995
+        ],
+        "control": "fitted-pressure-cost",
+        "coverage": 0.9444444444444444,
+        "families": 16,
+        "gain": -0.4090824999999989,
+        "positivePointGate": false,
+        "positiveUtility": false,
+        "relativeGain": -0.18917523533510752,
+        "route": "queue48",
+        "split": "original"
+      },
+      {
+        "ci95": [
+          -0.20349874999999998,
+          -0.04156937499999999
+        ],
+        "control": "fitted-pressure-cost",
+        "coverage": 0.85,
+        "families": 16,
+        "gain": -0.11804374999999911,
+        "positivePointGate": false,
+        "positiveUtility": false,
+        "relativeGain": -0.05209981010938201,
+        "route": "queue24",
+        "split": "range"
+      },
+      {
+        "ci95": [
+          -0.3953790624999999,
+          -0.29999999999999993
+        ],
+        "control": "fitted-pressure-cost",
+        "coverage": 1,
+        "families": 16,
+        "gain": -0.3356718749999996,
+        "positivePointGate": false,
+        "positiveUtility": false,
+        "relativeGain": -0.14815219735530535,
+        "route": "queue48",
+        "split": "range"
+      },
+      {
+        "ci95": [
+          -0.19596250000000012,
+          -0.05049343750000006
+        ],
+        "control": "fitted-pressure-cost",
+        "coverage": 0.8974358974358975,
+        "families": 16,
+        "gain": -0.11857593749999973,
+        "positivePointGate": false,
+        "positiveUtility": false,
+        "relativeGain": -0.049859743205430615,
+        "route": "queue24",
+        "split": "mechanism"
+      },
+      {
+        "ci95": [
+          -0.4924509375,
+          -0.3496553125000001
+        ],
+        "control": "fitted-pressure-cost",
+        "coverage": 0.8974358974358975,
+        "families": 16,
+        "gain": -0.4177315624999993,
+        "positivePointGate": false,
+        "positiveUtility": false,
+        "relativeGain": -0.17565105428791825,
+        "route": "queue48",
+        "split": "mechanism"
+      }
+    ],
+    "resourceDiagnostic": [
+      {
+        "actionParity": 260,
+        "actualCalls": 260,
+        "configSha256": "bfd6005510f5ebecc3475fe148b0a9824bc6578422455962811b7aa9a2ca38b9",
+        "controlSha256": "78bdd81e39a8c84a2d492324b7d3ec43c0c65064a8f35cc783188b19614b1306",
+        "limitations": "Separate process per route, shared host, one sequential pass; includes ordinary SDK and model file reload per call; diagnostic not isolated hardware/production utility.",
+        "maxMs": 4.4445610000000215,
+        "measured": 240,
+        "modelBytes": 0,
+        "modelCandidate": null,
+        "node": "v22.12.0",
+        "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+        "p50Ms": 0.04603799999995317,
+        "p95Ms": 0.17956099999997832,
+        "peakRssKiB": 79596,
+        "route": "fitted-pressure-cost",
+        "schema": "r52-resource-process/v1",
+        "scope": "r5.2.dm1.queue-allocation/v1",
+        "split": "original",
+        "warmup": 20
+      },
+      {
+        "actionParity": 260,
+        "actualCalls": 260,
+        "configSha256": "bfd6005510f5ebecc3475fe148b0a9824bc6578422455962811b7aa9a2ca38b9",
+        "controlSha256": null,
+        "limitations": "Separate process per route, shared host, one sequential pass; includes ordinary SDK and model file reload per call; diagnostic not isolated hardware/production utility.",
+        "maxMs": 6.0417170000000056,
+        "measured": 240,
+        "modelBytes": 0,
+        "modelCandidate": null,
+        "node": "v22.12.0",
+        "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+        "p50Ms": 0.049575000000004366,
+        "p95Ms": 0.2375030000000038,
+        "peakRssKiB": 76320,
+        "route": "native-pressure",
+        "schema": "r52-resource-process/v1",
+        "scope": "r5.2.dm1.queue-allocation/v1",
+        "split": "original",
+        "warmup": 20
+      },
+      {
+        "actionParity": 260,
+        "actualCalls": 260,
+        "configSha256": "03b44fa4960005c6f2d8891d2abd42a56136cf0dd292fa248c7575c82a74828e",
+        "controlSha256": null,
+        "limitations": "Separate process per route, shared host, one sequential pass; includes ordinary SDK and model file reload per call; diagnostic not isolated hardware/production utility.",
+        "maxMs": 14.731385999999986,
+        "measured": 240,
+        "modelBytes": 0,
+        "modelCandidate": null,
+        "node": "v22.12.0",
+        "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+        "p50Ms": 0.06477100000000746,
+        "p95Ms": 0.2887630000000172,
+        "peakRssKiB": 75416,
+        "route": "native-risk-proxy",
+        "schema": "r52-resource-process/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "split": "proxy",
+        "warmup": 20
+      },
+      {
+        "actionParity": 260,
+        "actualCalls": 260,
+        "configSha256": "03b44fa4960005c6f2d8891d2abd42a56136cf0dd292fa248c7575c82a74828e",
+        "controlSha256": null,
+        "limitations": "Separate process per route, shared host, one sequential pass; includes ordinary SDK and model file reload per call; diagnostic not isolated hardware/production utility.",
+        "maxMs": 4.192618999999979,
+        "measured": 240,
+        "modelBytes": 278,
+        "modelCandidate": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+        "node": "v22.12.0",
+        "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+        "p50Ms": 0.9666209999999182,
+        "p95Ms": 1.7476560000000063,
+        "peakRssKiB": 80624,
+        "route": "old",
+        "schema": "r52-resource-process/v1",
+        "scope": "r5.1.dm1.tabular-risk/v1",
+        "split": "proxy",
+        "warmup": 20
+      },
+      {
+        "actionParity": 260,
+        "actualCalls": 260,
+        "configSha256": "90f37fdcca64a77feab9583450ec2046091360818316cc87fd942136f51a4b0a",
+        "controlSha256": null,
+        "limitations": "Separate process per route, shared host, one sequential pass; includes ordinary SDK and model file reload per call; diagnostic not isolated hardware/production utility.",
+        "maxMs": 5.236029999999971,
+        "measured": 240,
+        "modelBytes": 1105,
+        "modelCandidate": "50b0d8dc9b694312b864b970a00c6d9b3d98070963e5df59e1e6ea757e64e37c",
+        "node": "v22.12.0",
+        "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+        "p50Ms": 1.1273009999999886,
+        "p95Ms": 2.249475000000018,
+        "peakRssKiB": 84612,
+        "route": "queue24",
+        "schema": "r52-resource-process/v1",
+        "scope": "r5.2.dm1.queue-allocation/v1",
+        "split": "original",
+        "warmup": 20
+      },
+      {
+        "actionParity": 260,
+        "actualCalls": 260,
+        "configSha256": "bfd6005510f5ebecc3475fe148b0a9824bc6578422455962811b7aa9a2ca38b9",
+        "controlSha256": null,
+        "limitations": "Separate process per route, shared host, one sequential pass; includes ordinary SDK and model file reload per call; diagnostic not isolated hardware/production utility.",
+        "maxMs": 5.277063999999996,
+        "measured": 240,
+        "modelBytes": 958,
+        "modelCandidate": "a02558259bbf4867ec8290e9fb66220f46aaec0208bf75e3af414499e02a92a3",
+        "node": "v22.12.0",
+        "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+        "p50Ms": 1.0997169999999414,
+        "p95Ms": 2.25295600000004,
+        "peakRssKiB": 85140,
+        "route": "queue48",
+        "schema": "r52-resource-process/v1",
+        "scope": "r5.2.dm1.queue-allocation/v1",
+        "split": "original",
+        "warmup": 20
+      }
+    ],
+    "actualHistoricalSDKCalls": 1040,
+    "newComparatorCalls": 320,
+    "newCommonSDKCalls": 80,
+    "reloadRows": 1016
+  },
+  "plan": {
+    "profiles": 8,
+    "options": 25,
+    "recipes": 16,
+    "stopChecks": 56,
+    "invalidRejected": 8
+  },
+  "implementation": {
+    "exactReproductions": 32,
+    "registeredFixtureCalls": 128,
+    "genericFixtureCalls": 160
+  },
+  "limits": [
+    "Two distinct synthetic domains, no actual product business witness.",
+    "Historical common nine-file identity, later generalized core not relabeled as historical.",
+    "Current Owner-approved compatibility, not backdated D1-11 prefit formal receipt or new blind test.",
+    "No qualified utility or adoption. No new runs."
+  ]
+}

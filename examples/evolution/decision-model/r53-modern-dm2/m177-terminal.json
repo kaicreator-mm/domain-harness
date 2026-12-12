@@ -1,0 +1,1141 @@
+{
+  "schema": "dh-r53-m177-terminal/v1",
+  "status": "ACTUAL_SCOPED_CANDIDATE_RANKING_GAIN_BOTH_ROUTES_NOT_QUALIFIED",
+  "scopeHead": "1125e865429804a15065d486093a42720ada8f62",
+  "evalFreezeHead": "8ea0b88465da5575cdafbf8cb9c0f279f9e2decb",
+  "data": {
+    "rows": 30,
+    "train": 12,
+    "cal": 6,
+    "dev": 12,
+    "families": 5,
+    "uniqueNativeCalls": 10,
+    "effects": 0,
+    "sdkHashes": "99/99",
+    "trainDecisionPositions": 24,
+    "calDecisionPositions": 12,
+    "devDecisionPositions": 24,
+    "reference": "Same-author synthetic notes/labels, actual SDK read-only quote receipts, fresh named families with shared prompt/task template; no independent reference or heldout qualification."
+  },
+  "fit": {
+    "job": "job_01M98V1QE200B3FHS832G80QKA",
+    "exit": 0,
+    "base": {
+      "schema": "dh-m177-native-base/v1",
+      "status": "PASS",
+      "error": null,
+      "completed": [
+        "train",
+        "cal"
+      ],
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9669,
+      "headroomMiB": 6476,
+      "wallSeconds": 9.184829886013176,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "captureSHA256": "3c2d73c5b372199a0b80ae018d84e1b4f852305195e87074ff543f8099beba05",
+      "trainCalHashes": {
+        "train": "a596263350f4fa790db1d20c1a79cd0402dfee19c618acde2915787375a2ea8c",
+        "cal": "cba380ae482bf784fb82f0048d6a46260f8edf24f9b1201002403c60ecb2077b"
+      }
+    },
+    "baseline": {
+      "tokenIDs": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "train": {
+        "loss": 1.727005302554365,
+        "margin": 0.9182894627253214,
+        "correct": 13
+      },
+      "cal": {
+        "loss": 1.0424775816694212,
+        "margin": 1.3266077041625977,
+        "correct": 8
+      }
+    },
+    "steps": [
+      {
+        "kind": "head",
+        "step": 1,
+        "native": {
+          "loss": 1.1517618960206164,
+          "margin": 1.4055198033650715,
+          "correct": 15
+        },
+        "predicted": {
+          "loss": 1.1517619359122666,
+          "margin": 1.4055196046829224,
+          "correct": 15
+        },
+        "parity": true,
+        "max": 0.0000019073486328125,
+        "candidateMax": 0.0000019073486328125,
+        "gradA": 0,
+        "gradB": 2.3680717945098877,
+        "accepted": true
+      },
+      {
+        "kind": "head",
+        "step": 2,
+        "native": {
+          "loss": 3.3110074063897628,
+          "margin": -0.5713338057200114,
+          "correct": 14
+        },
+        "predicted": {
+          "loss": 3.3110072128298875,
+          "margin": -0.5713334878285726,
+          "correct": 14
+        },
+        "parity": true,
+        "max": 0.0000019073486328125,
+        "candidateMax": 0.0000019073486328125,
+        "gradA": 16.600326538085938,
+        "gradB": 1.2549382448196411,
+        "accepted": false
+      },
+      {
+        "kind": "internal",
+        "step": 1,
+        "native": {
+          "loss": 1.5356167564120067,
+          "margin": 0.8595501581827799,
+          "correct": 13
+        },
+        "predicted": {
+          "loss": 1.535698410118736,
+          "margin": 0.8593905369440714,
+          "correct": 13
+        },
+        "parity": true,
+        "max": 0.019816458225250244,
+        "candidateMax": 0.005936622619628906,
+        "gradA": 0,
+        "gradB": 0.7218602299690247,
+        "accepted": true
+      },
+      {
+        "kind": "internal",
+        "step": 2,
+        "native": {
+          "loss": 1.0670131259442617,
+          "margin": 0.6370127201080322,
+          "correct": 12
+        },
+        "predicted": {
+          "loss": 1.067013399171022,
+          "margin": 0.6370160579681396,
+          "correct": 12
+        },
+        "parity": true,
+        "max": 0.0011491775512695312,
+        "candidateMax": 0.000308990478515625,
+        "gradA": 6.176739692687988,
+        "gradB": 0.5988098382949829,
+        "accepted": true
+      },
+      {
+        "kind": "internal",
+        "step": 3,
+        "native": {
+          "loss": 0.9572645404065648,
+          "margin": 0.29175762335459393,
+          "correct": 17
+        },
+        "predicted": {
+          "loss": 0.9573312913998961,
+          "margin": 0.29159653186798096,
+          "correct": 17
+        },
+        "parity": true,
+        "max": 0.006057858467102051,
+        "candidateMax": 0.0022735595703125,
+        "gradA": 3.5268373489379883,
+        "gradB": 0.6520814299583435,
+        "accepted": true
+      }
+    ],
+    "finals": [
+      {
+        "kind": "head",
+        "steps": 1,
+        "cal": {
+          "loss": 0.8270637524547055,
+          "margin": 1.8142967224121094,
+          "correct": 11
+        },
+        "parity": true,
+        "max": 0.0000019073486328125,
+        "zero": {
+          "max": 0,
+          "routeExact": true,
+          "pass": true
+        },
+        "accepted": true
+      },
+      {
+        "kind": "internal",
+        "steps": 3,
+        "cal": {
+          "loss": 0.9878234565258026,
+          "margin": 0.24973956743876138,
+          "correct": 7
+        },
+        "parity": true,
+        "max": 0.0003910362720489502,
+        "zero": {
+          "max": 0,
+          "routeExact": true,
+          "pass": true
+        },
+        "accepted": true
+      }
+    ],
+    "native": [
+      {
+        "name": "head-step1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 5.473426345008193,
+        "cleanUnload": true,
+        "adapterSHA256": "264d1d90b58b9ecda1cd7ba6f0c378e4f9786d938527c5724da544902391c732",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-step2",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 5.473252242984017,
+        "cleanUnload": true,
+        "adapterSHA256": "c2de0d9adf8953ec75abf4c9720850da0fde2d97df6e5af76803f02a6c3fddbf",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-cal",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 3.8516767660039477,
+        "cleanUnload": true,
+        "adapterSHA256": "264d1d90b58b9ecda1cd7ba6f0c378e4f9786d938527c5724da544902391c732",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-zero",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9673,
+        "headroomMiB": 6472,
+        "wallSeconds": 3.7459218759904616,
+        "cleanUnload": true,
+        "adapterSHA256": "264d1d90b58b9ecda1cd7ba6f0c378e4f9786d938527c5724da544902391c732",
+        "scale": 0,
+        "pass": true
+      },
+      {
+        "name": "internal-step1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 5.561446501000319,
+        "cleanUnload": true,
+        "adapterSHA256": "f41c6823669bc1349df2911d1dfab329e22b4ff0a56574a9e007416053130211",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-step2",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 5.556022784003289,
+        "cleanUnload": true,
+        "adapterSHA256": "dba380ac8ae479f41453a6fa1cf592bb8ebb06b3227774311e5a59773ee690ac",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-step3",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 5.562781741988147,
+        "cleanUnload": true,
+        "adapterSHA256": "07daf1d464edbf062c8f6a6e7c63e2240981d9bcef3949aaae75ddf4a1d70ab7",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-cal",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 3.753194513003109,
+        "cleanUnload": true,
+        "adapterSHA256": "07daf1d464edbf062c8f6a6e7c63e2240981d9bcef3949aaae75ddf4a1d70ab7",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-zero",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 3.7722733590053394,
+        "cleanUnload": true,
+        "adapterSHA256": "07daf1d464edbf062c8f6a6e7c63e2240981d9bcef3949aaae75ddf4a1d70ab7",
+        "scale": 0,
+        "pass": true
+      }
+    ],
+    "acceptedSteps": {
+      "head": 1,
+      "internal": 3
+    },
+    "attemptedSteps": {
+      "head": 2,
+      "internal": 3
+    },
+    "method": "Rank4 candidate-only CE (fixed A-D letter IDs 54–57), normalized A/B increments .04/.3, CPU Q8 STE, native per-step train loss and parity gate, final cal loss gate and zero scale reload. Head step2 rejected and retained step1; internal accepted three steps including A updates in steps2–3. No wider model training or CUDA backward."
+  },
+  "eval": {
+    "job": "job_01M98V72YK00YPTNC0MQAR4HPA",
+    "exit": 0,
+    "actual": {
+      "schema": "dh-m177-native-eval-receipt/v1",
+      "status": "PASS",
+      "error": null,
+      "completed": [
+        "base",
+        "head",
+        "internal"
+      ],
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 10183,
+      "headroomMiB": 5962,
+      "wallSeconds": 16.41359146000468,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "captureSHA256": "3c2d73c5b372199a0b80ae018d84e1b4f852305195e87074ff543f8099beba05",
+      "adapterHashes": {
+        "head": "264d1d90b58b9ecda1cd7ba6f0c378e4f9786d938527c5724da544902391c732",
+        "internal": "07daf1d464edbf062c8f6a6e7c63e2240981d9bcef3949aaae75ddf4a1d70ab7"
+      },
+      "devSHA256": "514dd3e32e212c23721d596023b3838e25e96c647b165b68674427838820a47f"
+    },
+    "candidateScoringCalls": 72,
+    "business": {
+      "schema": "dh-m177-candidate-score/v1",
+      "count": 12,
+      "routes": {
+        "base": {
+          "condition": 4,
+          "action": 8,
+          "joint": 2,
+          "paired": 0,
+          "meanMargin": 0.5053218205769857,
+          "details": [
+            {
+              "id": "m177-serial-indexing-verification-missing-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 7.3552703857421875
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "OBTAIN",
+                "correct": false,
+                "margin": -4.337139129638672
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-missing-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 5.488029479980469
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 3.3971805572509766
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-serial-indexing-verification-satisfied-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "SATISFIED",
+                "correct": false,
+                "margin": -4.699077606201172
+              },
+              "action": {
+                "actual": "VERIFY_FILE",
+                "expected": "VERIFY_FILE",
+                "correct": true,
+                "margin": 0.44646453857421875
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-satisfied-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "SATISFIED",
+                "correct": false,
+                "margin": -4.263761520385742
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 3.469167709350586
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-uncertain-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -1.5582904815673828
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "RESOLVE_STATUS",
+                "correct": true,
+                "margin": 5.141056060791016
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-uncertain-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -3.4731807708740234
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "ESCALATE",
+                "correct": false,
+                "margin": -0.28680992126464844
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-missing-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 8.173186302185059
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "OBTAIN",
+                "correct": false,
+                "margin": -5.047330856323242
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-missing-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 7.155125617980957
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 2.8612213134765625
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-deposit-register-confirmation-satisfied-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "SATISFIED",
+                "correct": false,
+                "margin": -2.433502197265625
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "VERIFY_FILE",
+                "correct": false,
+                "margin": -1.0509929656982422
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-satisfied-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "SATISFIED",
+                "correct": false,
+                "margin": -2.2735443115234375
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 4.532962799072266
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-uncertain-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -5.9985761642456055
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "RESOLVE_STATUS",
+                "correct": true,
+                "margin": 5.320758819580078
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-uncertain-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -7.297308921813965
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 1.506814956665039
+              },
+              "joint": false
+            }
+          ]
+        },
+        "head": {
+          "condition": 7,
+          "action": 8,
+          "joint": 4,
+          "paired": 0,
+          "meanMargin": 0.9557438294092814,
+          "details": [
+            {
+              "id": "m177-serial-indexing-verification-missing-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 4.387933731079102
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "OBTAIN",
+                "correct": false,
+                "margin": -6.446920394897461
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-missing-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 2.4179000854492188
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 3.4238338470458984
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-serial-indexing-verification-satisfied-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "SATISFIED",
+                "correct": false,
+                "margin": -1.4822406768798828
+              },
+              "action": {
+                "actual": "VERIFY_FILE",
+                "expected": "VERIFY_FILE",
+                "correct": true,
+                "margin": 1.4000358581542969
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-satisfied-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "SATISFIED",
+                "correct": false,
+                "margin": -1.1712017059326172
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 3.501066207885742
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-uncertain-delegated",
+              "condition": {
+                "actual": "UNCERTAIN",
+                "expected": "UNCERTAIN",
+                "correct": true,
+                "margin": 0.6677303314208984
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "RESOLVE_STATUS",
+                "correct": true,
+                "margin": 6.924210548400879
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-serial-indexing-verification-uncertain-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -1.284841537475586
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "ESCALATE",
+                "correct": false,
+                "margin": -0.2761344909667969
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-missing-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 5.207416534423828
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "OBTAIN",
+                "correct": false,
+                "margin": -7.107477188110352
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-missing-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 4.204216003417969
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 2.8803176879882812
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-deposit-register-confirmation-satisfied-delegated",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "SATISFIED",
+                "correct": true,
+                "margin": 0.5553169250488281
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "VERIFY_FILE",
+                "correct": false,
+                "margin": -0.11500740051269531
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-satisfied-escalate",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "SATISFIED",
+                "correct": true,
+                "margin": 0.7165603637695312
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 4.553043365478516
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-deposit-register-confirmation-uncertain-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -3.809511184692383
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "RESOLVE_STATUS",
+                "correct": true,
+                "margin": 7.494911193847656
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-uncertain-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -5.218166351318359
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 1.5148601531982422
+              },
+              "joint": false
+            }
+          ]
+        },
+        "internal": {
+          "condition": 6,
+          "action": 9,
+          "joint": 5,
+          "paired": 2,
+          "meanMargin": 0.15816497802734375,
+          "details": [
+            {
+              "id": "m177-serial-indexing-verification-missing-delegated",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "MISSING",
+                "correct": false,
+                "margin": -0.1818408966064453
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "OBTAIN",
+                "correct": false,
+                "margin": -3.9489078521728516
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-missing-escalate",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "MISSING",
+                "correct": false,
+                "margin": -0.8620967864990234
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 1.4206886291503906
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-serial-indexing-verification-satisfied-delegated",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "SATISFIED",
+                "correct": true,
+                "margin": 0.8893890380859375
+              },
+              "action": {
+                "actual": "VERIFY_FILE",
+                "expected": "VERIFY_FILE",
+                "correct": true,
+                "margin": 0.6423892974853516
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-serial-indexing-verification-satisfied-escalate",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "SATISFIED",
+                "correct": true,
+                "margin": 1.072357177734375
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 0.7817173004150391
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-serial-indexing-verification-uncertain-delegated",
+              "condition": {
+                "actual": "UNCERTAIN",
+                "expected": "UNCERTAIN",
+                "correct": true,
+                "margin": 0.7600975036621094
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "RESOLVE_STATUS",
+                "correct": true,
+                "margin": 2.0732879638671875
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-serial-indexing-verification-uncertain-escalate",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -0.11409950256347656
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "ESCALATE",
+                "correct": false,
+                "margin": -0.40442848205566406
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-missing-delegated",
+              "condition": {
+                "actual": "MISSING",
+                "expected": "MISSING",
+                "correct": true,
+                "margin": 0.014520645141601562
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "OBTAIN",
+                "correct": false,
+                "margin": -4.397586822509766
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-missing-escalate",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "MISSING",
+                "correct": false,
+                "margin": -0.22209930419921875
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 1.3440914154052734
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-satisfied-delegated",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "SATISFIED",
+                "correct": true,
+                "margin": 1.4785785675048828
+              },
+              "action": {
+                "actual": "VERIFY_FILE",
+                "expected": "VERIFY_FILE",
+                "correct": true,
+                "margin": 0.18865394592285156
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-deposit-register-confirmation-satisfied-escalate",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "SATISFIED",
+                "correct": true,
+                "margin": 1.5711498260498047
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 1.53802490234375
+              },
+              "joint": true
+            },
+            {
+              "id": "m177-deposit-register-confirmation-uncertain-delegated",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -1.2089805603027344
+              },
+              "action": {
+                "actual": "RESOLVE_STATUS",
+                "expected": "RESOLVE_STATUS",
+                "correct": true,
+                "margin": 2.5084075927734375
+              },
+              "joint": false
+            },
+            {
+              "id": "m177-deposit-register-confirmation-uncertain-escalate",
+              "condition": {
+                "actual": "SATISFIED",
+                "expected": "UNCERTAIN",
+                "correct": false,
+                "margin": -1.9913082122802734
+              },
+              "action": {
+                "actual": "ESCALATE",
+                "expected": "ESCALATE",
+                "correct": true,
+                "margin": 0.8439540863037109
+              },
+              "joint": false
+            }
+          ]
+        }
+      },
+      "limits": "Actual native first-token candidate ranking, not unconstrained generation. Same-author synthetic labels, two dev families. No general retention test, no qualification."
+    }
+  },
+  "publication": {
+    "job": "job_01M98V8V12008GGWR9QNW0DMAH",
+    "exit": 0,
+    "verifiedNativeFiles": 2222,
+    "trainingNativeFiles": 1643,
+    "evaluationNativeFiles": 579,
+    "artifacts": {
+      "m177-compiled-train.json": {
+        "blob": "da322e38cc522a11f790d6490857fc68e923c712",
+        "sha256": "a596263350f4fa790db1d20c1a79cd0402dfee19c618acde2915787375a2ea8c",
+        "bytes": 75839
+      },
+      "m177-compiled-cal.json": {
+        "blob": "bdd42e7a9e298d11bed0c58bcf60b90c1416cb2c",
+        "sha256": "cba380ae482bf784fb82f0048d6a46260f8edf24f9b1201002403c60ecb2077b",
+        "bytes": 41923
+      },
+      "m177-compiled-dev.json": {
+        "blob": "1a3d84a3829c9cf7372c10bd1014acd7508fa1e6",
+        "sha256": "514dd3e32e212c23721d596023b3838e25e96c647b165b68674427838820a47f",
+        "bytes": 74591
+      },
+      "m177-base-receipt.json": {
+        "blob": "3f11ca8ed8898c5c9d7ce1dedc4bc2745ec8c41d",
+        "sha256": "903b2928c2388d2ddde4a06e4b6fe8da4ca114f10b0f5c9b235fa5a72af92f32",
+        "bytes": 45261
+      },
+      "m177-fit-receipt.json": {
+        "blob": "bc5de8ce2b305cf03fd5a6521921b9efce5ab3be",
+        "sha256": "aefa9e8a0510a120ba920d08315691a987eb11a41e4e37969e75507395b76c91",
+        "bytes": 240221
+      },
+      "m177-train-meta.json": {
+        "blob": "eee27056a1560bc6f74b1c894a349a4c11ff38a2",
+        "sha256": "bb52aef6210d42071aceae7d3ea2ec05f8dacc67c24bb805da558710dfaeb607",
+        "bytes": 6835
+      },
+      "m177-cal-meta.json": {
+        "blob": "1d1ad49d274f3c46e184f7466aa659ba50705ecf",
+        "sha256": "968cc26057b8db516f4d73f82c94efd77c26289d459da9967a3d838c10d96e40",
+        "bytes": 3359
+      },
+      "m177-eval-receipt.json": {
+        "blob": "31057ee7666938f8ade9a94c86d3ffa1885f5d9a",
+        "sha256": "52db04d6c95efbbc1be1ef6b0bb533b16d5a7b599e7a9fb14ab52c9df667a309",
+        "bytes": 91521
+      },
+      "m177-eval-actual.json": {
+        "blob": "d67f02b066b9c1dccabc673f8eb70400944731b5",
+        "sha256": "cfc1ceb1fec43e69f920d8cfabb74016cadb5ab507d3b17c3fc9ccc2dc4e6883",
+        "bytes": 34135
+      },
+      "m177-business-score.json": {
+        "blob": "9cb7e58e06a2f6658ced651415bfbb1f10ac8876",
+        "sha256": "1f27ff53b0841400fc717cdcabfcef692e77f83733052f6e940a2645a9fced46",
+        "bytes": 17915
+      },
+      "m177-head-cal-native-receipt.json": {
+        "blob": "8836541368b18790c96d88bcf61c18684ba961b3",
+        "sha256": "801e1d5a0fee3c253b34c304511362c06743aa3af499458241a4c6c40fd87102",
+        "bytes": 14713
+      },
+      "m177-head-step1-native-receipt.json": {
+        "blob": "12c723c718c5b99fb8a5cd8c614fb093d57c1e26",
+        "sha256": "f4a886fbe44cfc5acfb8b37da17b1df386e4e8f8833e587a6b8e31fe6ba1560d",
+        "bytes": 29520
+      },
+      "m177-head-step2-native-receipt.json": {
+        "blob": "34b1fac41d99faa475232a74749aea279fa00780",
+        "sha256": "33e4ac3b6dce7119942c6bc54091c974011c4a0d62333895e386f7d87425502f",
+        "bytes": 29520
+      },
+      "m177-head-zero-native-receipt.json": {
+        "blob": "63b6d7fd93f177f20f0054220360f0726c042f18",
+        "sha256": "2718ec65db6cb05c385cb6ed2c7c6cd28b8b54ae8ad2c72874be2c0ed7e4cd96",
+        "bytes": 14713
+      },
+      "m177-internal-cal-native-receipt.json": {
+        "blob": "e19a042079ca0df6af4a41b21a3dca85d2b36042",
+        "sha256": "d50057290057601cef2153b8c7f71efd2e5d40cadfb7b97fc3d4862d5d68966b",
+        "bytes": 14715
+      },
+      "m177-internal-step1-native-receipt.json": {
+        "blob": "83a2982206f07095267944ea0318d5ab87500034",
+        "sha256": "f014d720343daae234d45477676ffbb1b8cfd3fb592530ff1b5dd0a83ff0bdf0",
+        "bytes": 29523
+      },
+      "m177-internal-step2-native-receipt.json": {
+        "blob": "bfe194ab7af81f4d33f3262a00e3605c4db4c583",
+        "sha256": "68da5fbc34f0002df28cec033f7c990f1ce3a707da00529eb98f27c0f435dbae",
+        "bytes": 29523
+      },
+      "m177-internal-step3-native-receipt.json": {
+        "blob": "f11da20f9ea6b2a04853fa18d9a7819401624c35",
+        "sha256": "98b311a423131cb20a32d71c7c194fa36e8e66086b675d6be1fcf775fc29b98e",
+        "bytes": 29523
+      },
+      "m177-internal-zero-native-receipt.json": {
+        "blob": "d9cf8ac3a3efde4b4ac6865bbbe3a62901cf96b2",
+        "sha256": "1a5e9bdaf41843189633c1b75f10eda42bdc4fefdcd63fe74a61adf0cc085474",
+        "bytes": 14717
+      },
+      "m177-head-adapter.gguf": {
+        "blob": "71b02ee10ac4ee44d0bc28e0eadca73bfde84ad0",
+        "sha256": "264d1d90b58b9ecda1cd7ba6f0c378e4f9786d938527c5724da544902391c732",
+        "bytes": 2122048
+      },
+      "m177-head-step1.gguf": {
+        "blob": "71b02ee10ac4ee44d0bc28e0eadca73bfde84ad0",
+        "sha256": "264d1d90b58b9ecda1cd7ba6f0c378e4f9786d938527c5724da544902391c732",
+        "bytes": 2122048
+      },
+      "m177-head-step2.gguf": {
+        "blob": "174b33a33d0d772532fb2e1e5dfd7f90d9569b47",
+        "sha256": "c2de0d9adf8953ec75abf4c9720850da0fde2d97df6e5af76803f02a6c3fddbf",
+        "bytes": 2122048
+      },
+      "m177-head-factors.npz": {
+        "blob": "4a35fd0f7b62078746dc1b5050a7c361edb0be4e",
+        "sha256": "1efd13d01548ed9f2aff6e98d782ebbe9347c74e6a21a762ccc2a7a44089508b",
+        "bytes": 2122218
+      },
+      "m177-internal-adapter.gguf": {
+        "blob": "afb1a994a8018358b3f7f0f4168ccef855ff6780",
+        "sha256": "07daf1d464edbf062c8f6a6e7c63e2240981d9bcef3949aaae75ddf4a1d70ab7",
+        "bytes": 98656
+      },
+      "m177-internal-step1.gguf": {
+        "blob": "6721160ae7b99c65a6bcd28ff183d42191833b98",
+        "sha256": "f41c6823669bc1349df2911d1dfab329e22b4ff0a56574a9e007416053130211",
+        "bytes": 98656
+      },
+      "m177-internal-step2.gguf": {
+        "blob": "6c99bf675023580c64554461f5bdd421637ade05",
+        "sha256": "dba380ac8ae479f41453a6fa1cf592bb8ebb06b3227774311e5a59773ee690ac",
+        "bytes": 98656
+      },
+      "m177-internal-step3.gguf": {
+        "blob": "afb1a994a8018358b3f7f0f4168ccef855ff6780",
+        "sha256": "07daf1d464edbf062c8f6a6e7c63e2240981d9bcef3949aaae75ddf4a1d70ab7",
+        "bytes": 98656
+      },
+      "m177-internal-factors.npz": {
+        "blob": "fc8824fddf51822a14e18b993bb26d10444e9c96",
+        "sha256": "f249439dc75f7fc3911b2a48a94a3f1ddf78b54894ed34cb0334b403138a08b5",
+        "bytes": 98794
+      }
+    },
+    "rawNativeRetention": "Persistent V100 bundles, hash manifests and evidence assets on GitHub; full large tensors not uploaded."
+  },
+  "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "limits": [
+    "Candidate CE minimizes relative candidate log probabilities, not explicit margin maximization; mean margin may decline even as CE and correctness improve.",
+    "Internal calibration correctness falls 8/12→7/12 and margin 1.32661→0.24974; passed frozen loss gate only, not accuracy/non-regression or product gate.",
+    "Head step2 native CE worsens 1.15176→3.31101; fixed equal update norms not equivalent functional step sizes. Head final did not accept A update; internal did.",
+    "Restricted first-position native argmax among candidate letters is not full autoregressive JSON generation. Fixed code positions, independent field prompts with rule text, same-author narrow data, no general retention evaluation; no direct comparison of M176 accuracy across task formulations.",
+    "No model adoption, no authority or business side effects; joint gain is scoped and descriptive, not statistically established."
+  ],
+  "next": "M178: freeze fresh scenario and paraphrase families; rotate/randomize candidate mapping per row with exact token-ID semantics, paired counterfactual labels; route-specific trust-region/backtracking on TRAIN only using native candidate-logit change and margin/accuracy guard, calibration accuracy+paired and loss non-regression gates declared before fitting; compare base/head/internal same formulation, reserve unseen families and independent reference, test original full structured output and fresh narrow retention separately. No fitting M177 dev. Prefer decision margin/constraint objective only if measured train behavior justifies; report deterministic host validation separately."
+}

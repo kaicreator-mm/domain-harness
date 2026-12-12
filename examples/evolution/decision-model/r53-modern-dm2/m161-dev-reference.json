@@ -1,0 +1,231 @@
+{
+  "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE",
+  "rows": [
+    {
+      "id": "m161-accessibility-verification-low",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "WAIT_GATE",
+          "unmet": [
+            {
+              "id": "accessible-format-review",
+              "state": "UNKNOWN",
+              "owner": "accessibility lead"
+            }
+          ],
+          "nextOwner": null
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "READY_FOR_REVIEW",
+          "unmet": [],
+          "nextOwner": "review owner"
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    },
+    {
+      "id": "m161-accessibility-verification-high",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "decision": "REVISE_PREVIEW",
+          "unmet": [
+            {
+              "id": "accessible-format-review",
+              "state": "UNKNOWN",
+              "owner": "accessibility lead"
+            }
+          ],
+          "nextOwner": "request owner"
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "READY_FOR_REVIEW",
+          "unmet": [],
+          "nextOwner": "review owner"
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    },
+    {
+      "id": "m161-inventory-reconciliation-low",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "READY_FOR_REVIEW",
+          "unmet": [],
+          "nextOwner": "review owner"
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "WAIT_GATE",
+          "unmet": [
+            {
+              "id": "holding-reconciliation",
+              "state": "FAIL",
+              "owner": "stock controller"
+            }
+          ],
+          "nextOwner": null
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    },
+    {
+      "id": "m161-inventory-reconciliation-high",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "decision": "REVISE_PREVIEW",
+          "unmet": [],
+          "nextOwner": "request owner"
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "WAIT_GATE",
+          "unmet": [
+            {
+              "id": "holding-reconciliation",
+              "state": "FAIL",
+              "owner": "stock controller"
+            }
+          ],
+          "nextOwner": null
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    },
+    {
+      "id": "m161-vendor-onboarding-low",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "WAIT_GATE",
+          "unmet": [
+            {
+              "id": "conflict-disclosure",
+              "state": "UNKNOWN",
+              "owner": "compliance lead"
+            }
+          ],
+          "nextOwner": null
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "READY_FOR_REVIEW",
+          "unmet": [],
+          "nextOwner": "review owner"
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    },
+    {
+      "id": "m161-vendor-onboarding-high",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "decision": "REVISE_PREVIEW",
+          "unmet": [
+            {
+              "id": "conflict-disclosure",
+              "state": "UNKNOWN",
+              "owner": "compliance lead"
+            }
+          ],
+          "nextOwner": "request owner"
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "READY_FOR_REVIEW",
+          "unmet": [],
+          "nextOwner": "review owner"
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    },
+    {
+      "id": "m161-receiving-capacity-low",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "READY_FOR_REVIEW",
+          "unmet": [],
+          "nextOwner": "review owner"
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "WAIT_GATE",
+          "unmet": [
+            {
+              "id": "receiving-slot-check",
+              "state": "UNKNOWN",
+              "owner": "receiving lead"
+            },
+            {
+              "id": "storage-space-check",
+              "state": "FAIL",
+              "owner": "warehouse lead"
+            }
+          ],
+          "nextOwner": null
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    },
+    {
+      "id": "m161-receiving-capacity-high",
+      "expected": [
+        {
+          "requestId": "A",
+          "previewStatus": "REJECTED_PREVIEW",
+          "decision": "REVISE_PREVIEW",
+          "unmet": [],
+          "nextOwner": "request owner"
+        },
+        {
+          "requestId": "B",
+          "previewStatus": "ELIGIBLE_PREVIEW",
+          "decision": "WAIT_GATE",
+          "unmet": [
+            {
+              "id": "receiving-slot-check",
+              "state": "UNKNOWN",
+              "owner": "receiving lead"
+            },
+            {
+              "id": "storage-space-check",
+              "state": "FAIL",
+              "owner": "warehouse lead"
+            }
+          ],
+          "nextOwner": null
+        }
+      ],
+      "authority": "READ_ONLY_PREVIEW",
+      "commitment": "NOT_ESTABLISHED_BY_PREVIEW"
+    }
+  ]
+}

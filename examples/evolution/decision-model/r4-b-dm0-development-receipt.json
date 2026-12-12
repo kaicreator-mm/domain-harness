@@ -1,0 +1,2275 @@
+{
+  "schema": "dh-r4-b-development-dm0/v1",
+  "status": "DEVELOPMENT_COMPARISON_ONLY",
+  "oracleManifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+  "solverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+  "runnerSha256": "7dfe866596501aa932192bd0ae6778b540588ed60d2f374750be997bb6abe5d7",
+  "calibration": {
+    "totals": {
+      "read-first": {
+        "worlds": 26,
+        "complete": 14,
+        "ask": 12,
+        "reject": 0,
+        "errorSum": 0,
+        "costAll": 57,
+        "meanLossCompleted": 2.642857142857143,
+        "withinTolerance": 14,
+        "hypotheticalSolves": 0,
+        "replayMs": 4.867019000000003,
+        "familyTotalMs": 4.931441999999993
+      },
+      "empirical": {
+        "worlds": 26,
+        "complete": 16,
+        "ask": 10,
+        "reject": 0,
+        "errorSum": 8,
+        "costAll": 6,
+        "meanLossCompleted": 0.75,
+        "withinTolerance": 16,
+        "hypotheticalSolves": 0,
+        "replayMs": 3.497124999999997,
+        "familyTotalMs": 3.5345869999999877
+      },
+      "belief-no-failure": {
+        "worlds": 26,
+        "complete": 22,
+        "ask": 4,
+        "reject": 0,
+        "errorSum": 12,
+        "costAll": 24,
+        "meanLossCompleted": 1.5454545454545454,
+        "withinTolerance": 22,
+        "hypotheticalSolves": 24,
+        "replayMs": 11.71502699999997,
+        "familyTotalMs": 15.32086399999999
+      },
+      "belief-half-failure": {
+        "worlds": 26,
+        "complete": 22,
+        "ask": 4,
+        "reject": 0,
+        "errorSum": 12,
+        "costAll": 24,
+        "meanLossCompleted": 1.5454545454545454,
+        "withinTolerance": 22,
+        "hypotheticalSolves": 24,
+        "replayMs": 5.852588000000004,
+        "familyTotalMs": 8.332695000000001
+      }
+    },
+    "rows": [
+      {
+        "family": "B-calibration-1-1",
+        "world": "B-calibration-1-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 1.276408,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 1.3064119999999981
+        }
+      },
+      {
+        "family": "B-calibration-1-1",
+        "world": "B-calibration-1-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.3065390000000008,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.31584900000000005
+        }
+      },
+      {
+        "family": "B-calibration-1-1",
+        "world": "B-calibration-1-1-w1",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.18660099999999602,
+        "familyCompute": {
+          "hypotheticalSolves": 1,
+          "states": 0,
+          "totalMs": 1.3383050000000019
+        }
+      },
+      {
+        "family": "B-calibration-1-1",
+        "world": "B-calibration-1-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.13216400000000306,
+        "familyCompute": {
+          "hypotheticalSolves": 1,
+          "states": 0,
+          "totalMs": 0.34374699999999336
+        }
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.4211469999999977
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w2",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.1676209999999969
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w3",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.27507599999999854,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.8715460000000022
+        }
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.24705400000000566
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.19493899999999798
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w3",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.13376399999999933,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.5838040000000007
+        }
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w1",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 5.818894
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w2",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.18083599999999933
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w3",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.5195009999999982,
+        "familyCompute": {
+          "hypotheticalSolves": 3,
+          "states": 5,
+          "totalMs": 6.877613000000004
+        }
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.3552230000000023
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.13712999999999909
+      },
+      {
+        "family": "B-calibration-2-1",
+        "world": "B-calibration-2-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.11923699999999826,
+        "familyCompute": {
+          "hypotheticalSolves": 3,
+          "states": 7,
+          "totalMs": 0.8896050000000031
+        }
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.15066399999999902
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w2",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.18899199999999894,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.3448489999999964
+        }
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.1368659999999977
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.26037900000000036,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.40153499999999553
+        }
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w1",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.2183999999999955
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w2",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.8240559999999988,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 3,
+          "totalMs": 1.6383389999999949
+        }
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.35584699999999714
+      },
+      {
+        "family": "B-calibration-3-1",
+        "world": "B-calibration-3-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.17191300000000354,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 4,
+          "totalMs": 1.0001120000000014
+        }
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w1",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.07785200000000003
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.045546999999999116,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.1259939999999986
+        }
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.16548100000000687
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.1912009999999995,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.3604619999999983
+        }
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w1",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.1977979999999988
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w2",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.15625299999999953,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 2,
+          "totalMs": 0.5955549999999974
+        }
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.25478100000000126
+      },
+      {
+        "family": "B-calibration-4-1",
+        "world": "B-calibration-4-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.2221360000000061,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 2,
+          "totalMs": 0.7026480000000035
+        }
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w1",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.057204999999996176
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.03889999999999816,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.10147399999999607
+        }
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w1",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.039464000000002386
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w2",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.0391130000000004,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.08085200000000015
+        }
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w1",
+        "mode": "belief-no-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.047710999999999615
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w2",
+        "mode": "belief-no-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.03788500000000283,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 0,
+          "totalMs": 0.29144099999999895
+        }
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w1",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.058405000000000484
+      },
+      {
+        "family": "B-calibration-5-1",
+        "world": "B-calibration-5-1-w2",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.036265000000000214,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 0,
+          "totalMs": 0.2770970000000048
+        }
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.20523099999999772
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w2",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.17196099999999603
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w3",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.20307999999999993
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w4",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.14317800000000602
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w5",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.16324900000000042
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w6",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.28676800000000213,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 1.178922
+        }
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.20945599999999587
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.31233100000000036
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w3",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.1792960000000008
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w4",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.15279499999999757
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w5",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.12937299999999397
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w6",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 2,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.12126299999999901,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 1.108520999999996
+        }
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w1",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.790231999999996
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w2",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.15286599999999595
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w3",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.14589600000000047
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w4",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.14674600000000027
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w5",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.1918229999999994
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w6",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 2,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.14389099999999644,
+        "familyCompute": {
+          "hypotheticalSolves": 6,
+          "states": 20,
+          "totalMs": 1.891995999999999
+        }
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 1.5759410000000003
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.13816200000000123
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.12979899999999844
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w4",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.14790899999999851
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w5",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.14261700000000133
+      },
+      {
+        "family": "B-calibration-6-1",
+        "world": "B-calibration-6-1-w6",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 2,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.12483100000000036,
+        "familyCompute": {
+          "hypotheticalSolves": 6,
+          "states": 32,
+          "totalMs": 2.7190109999999947
+        }
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w1",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.0897550000000038
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.06109700000000373
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w3",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.05918100000000237
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w4",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.1331689999999952
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w5",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.17513999999999896
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w6",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.14312800000000436,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.6670840000000027
+        }
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w1",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.07241599999999693
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w2",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.063836000000002
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w3",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.060653000000002066
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w4",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.059950000000000614
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w5",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.05971599999999455
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w6",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.08171099999999853,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.4018480000000011
+        }
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w1",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.3895959999999974
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w2",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.15593799999999902
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w3",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.30168199999999956
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w4",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.15799899999999667
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w5",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.1567579999999964
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w6",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.16298499999999905,
+        "familyCompute": {
+          "hypotheticalSolves": 6,
+          "states": 7,
+          "totalMs": 1.931398999999999
+        }
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.48772800000000416
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.18389099999999559
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.20880300000000318
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w4",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.17689800000000133
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w5",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.16468900000000275
+      },
+      {
+        "family": "B-calibration-7-1",
+        "world": "B-calibration-7-1-w6",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.15742199999999684,
+        "familyCompute": {
+          "hypotheticalSolves": 6,
+          "states": 10,
+          "totalMs": 1.8932780000000022
+        }
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.11415600000000126
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.06976600000000133
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w3",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.09303500000000042
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w4",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.05571300000000434,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.3351609999999994
+        }
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.09285100000000313
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w2",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.05380699999999905
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w3",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.08014299999999963
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w4",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.052728000000001884,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.28171599999999586
+        }
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w1",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.3665140000000022
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w2",
+        "mode": "belief-no-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.09930200000000156
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w3",
+        "mode": "belief-no-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.10291199999999634
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w4",
+        "mode": "belief-no-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.061952000000005114,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 3,
+          "totalMs": 0.7562159999999949
+        }
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.171481
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w2",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.05833899999999659
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.084502999999998
+      },
+      {
+        "family": "B-calibration-8-1",
+        "world": "B-calibration-8-1-w4",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.05647399999999436,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 4,
+          "totalMs": 0.5071969999999979
+        }
+      }
+    ]
+  },
+  "selectedOnCalibration": "belief-half-failure",
+  "validation": {
+    "totals": {
+      "belief-half-failure": {
+        "worlds": 28,
+        "complete": 23,
+        "ask": 5,
+        "reject": 0,
+        "errorSum": 9,
+        "costAll": 27,
+        "meanLossCompleted": 1.434782608695652,
+        "withinTolerance": 23,
+        "hypotheticalSolves": 25,
+        "replayMs": 5.373889999999982,
+        "familyTotalMs": 7.297639999999987
+      },
+      "read-first": {
+        "worlds": 28,
+        "complete": 15,
+        "ask": 13,
+        "reject": 0,
+        "errorSum": 0,
+        "costAll": 57,
+        "meanLossCompleted": 2.4,
+        "withinTolerance": 15,
+        "hypotheticalSolves": 0,
+        "replayMs": 2.2336640000000045,
+        "familyTotalMs": 2.249145999999996
+      },
+      "empirical": {
+        "worlds": 28,
+        "complete": 17,
+        "ask": 11,
+        "reject": 0,
+        "errorSum": 7,
+        "costAll": 9,
+        "meanLossCompleted": 0.7647058823529411,
+        "withinTolerance": 17,
+        "hypotheticalSolves": 0,
+        "replayMs": 2.492728999999983,
+        "familyTotalMs": 2.5067439999999976
+      }
+    },
+    "rows": [
+      {
+        "family": "B-validation-1-1",
+        "world": "B-validation-1-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.08786800000000028,
+        "familyCompute": {
+          "hypotheticalSolves": 1,
+          "states": 0,
+          "totalMs": 0.19759799999999927
+        }
+      },
+      {
+        "family": "B-validation-1-1",
+        "world": "B-validation-1-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.07443299999999908,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.0759739999999951
+        }
+      },
+      {
+        "family": "B-validation-1-1",
+        "world": "B-validation-1-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.06682899999999847,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.06773300000000404
+        }
+      },
+      {
+        "family": "B-validation-2-1",
+        "world": "B-validation-2-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.23011100000000084
+      },
+      {
+        "family": "B-validation-2-1",
+        "world": "B-validation-2-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.10012199999999893,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 6,
+          "totalMs": 0.4634360000000015
+        }
+      },
+      {
+        "family": "B-validation-2-1",
+        "world": "B-validation-2-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.09898199999999946
+      },
+      {
+        "family": "B-validation-2-1",
+        "world": "B-validation-2-1-w2",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.08853500000000025,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.18888100000000208
+        }
+      },
+      {
+        "family": "B-validation-2-1",
+        "world": "B-validation-2-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.08866700000000094
+      },
+      {
+        "family": "B-validation-2-1",
+        "world": "B-validation-2-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.08757699999999602,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.17777399999999943
+        }
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.1741269999999986
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.08790999999999372
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.11414899999999761,
+        "familyCompute": {
+          "hypotheticalSolves": 3,
+          "states": 5,
+          "totalMs": 0.5399359999999973
+        }
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.08159999999999457
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w2",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.07942500000000052
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w3",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.09546400000000688,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.2581729999999993
+        }
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.09878700000000151
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.09095099999998979
+      },
+      {
+        "family": "B-validation-3-1",
+        "world": "B-validation-3-1-w3",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.09641799999999989,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.28812999999999533
+        }
+      },
+      {
+        "family": "B-validation-4-1",
+        "world": "B-validation-4-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.1713320000000067
+      },
+      {
+        "family": "B-validation-4-1",
+        "world": "B-validation-4-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.10607999999999151,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 2,
+          "totalMs": 0.7289349999999928
+        }
+      },
+      {
+        "family": "B-validation-4-1",
+        "world": "B-validation-4-1-w1",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.04578500000000929
+      },
+      {
+        "family": "B-validation-4-1",
+        "world": "B-validation-4-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.061610999999999194,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.1094319999999982
+        }
+      },
+      {
+        "family": "B-validation-4-1",
+        "world": "B-validation-4-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.1058840000000032
+      },
+      {
+        "family": "B-validation-4-1",
+        "world": "B-validation-4-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.09573799999999721,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.2030460000000005
+        }
+      },
+      {
+        "family": "B-validation-5-1",
+        "world": "B-validation-5-1-w1",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.03796799999999223
+      },
+      {
+        "family": "B-validation-5-1",
+        "world": "B-validation-5-1-w2",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.03357899999998892,
+        "familyCompute": {
+          "hypotheticalSolves": 2,
+          "states": 0,
+          "totalMs": 0.1881050000000073
+        }
+      },
+      {
+        "family": "B-validation-5-1",
+        "world": "B-validation-5-1-w1",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.031834999999986735
+      },
+      {
+        "family": "B-validation-5-1",
+        "world": "B-validation-5-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.030908000000010816,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.06373899999999821
+        }
+      },
+      {
+        "family": "B-validation-5-1",
+        "world": "B-validation-5-1-w1",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.030980000000013774
+      },
+      {
+        "family": "B-validation-5-1",
+        "world": "B-validation-5-1-w2",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "ms": 0.032582000000004996,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.06417899999999577
+        }
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 1.4413430000000034
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.1534730000000053
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.1474709999999959
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w4",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.4280509999999964
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w5",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.16030100000000402
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w6",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 2,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.12777499999999975,
+        "familyCompute": {
+          "hypotheticalSolves": 6,
+          "states": 32,
+          "totalMs": 2.8948189999999983
+        }
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.1274179999999916
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w2",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.13351300000000776
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w3",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.13870000000000005
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w4",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.12599999999999056
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w5",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.11806500000000142
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w6",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 4,
+        "tolerance": 3,
+        "ms": 0.1451809999999938,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.791955999999999
+        }
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.2607140000000072
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w2",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.2190779999999961
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w3",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.12420400000000598
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w4",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.1241979999999927
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w5",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.11776500000000567
+      },
+      {
+        "family": "B-validation-6-1",
+        "world": "B-validation-6-1-w6",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 2,
+        "cost": 0,
+        "tolerance": 3,
+        "ms": 0.1192530000000005,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.9686990000000009
+        }
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.43638999999998873
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w2",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.1174259999999947
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.11138100000000861
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w4",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.11713999999999203
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w5",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.11570600000000297
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w6",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.3662130000000019,
+        "familyCompute": {
+          "hypotheticalSolves": 6,
+          "states": 10,
+          "totalMs": 1.6004679999999922
+        }
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w1",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.07870899999998926
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.06192000000000064
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w3",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.05989600000000905
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w4",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.057635000000004766
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w5",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.06014000000000408
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w6",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 3,
+        "tolerance": 2,
+        "ms": 0.05897600000000125,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.37998199999999827
+        }
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w1",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.05883099999999786
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w2",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.056252000000000635
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w3",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.05691999999999098
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w4",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.05634799999999984
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w5",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.05647399999999436
+      },
+      {
+        "family": "B-validation-7-1",
+        "world": "B-validation-7-1-w6",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 2,
+        "ms": 0.0577819999999889,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.3444819999999993
+        }
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w1",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.17416400000000465
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w2",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.061941000000004465
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w3",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.08183400000000063
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w4",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.05548900000000856
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w5",
+        "mode": "belief-half-failure",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.07896700000000578
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w6",
+        "mode": "belief-half-failure",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.055578999999994494,
+        "familyCompute": {
+          "hypotheticalSolves": 3,
+          "states": 5,
+          "totalMs": 0.6843429999999984
+        }
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w1",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.07526700000001085
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w2",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.050991000000010445
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w3",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.07294499999999005
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w4",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.0522409999999951
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w5",
+        "mode": "read-first",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.07622899999999788
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w6",
+        "mode": "read-first",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.051259999999999195,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.3810090000000059
+        }
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w1",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.08615499999999088
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w2",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.051601000000005115
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w3",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.07329900000000578
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w4",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.05197099999999466
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w5",
+        "mode": "empirical",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.07434000000000651
+      },
+      {
+        "family": "B-validation-8-1",
+        "world": "B-validation-8-1-w6",
+        "mode": "empirical",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "ms": 0.05313099999999338,
+        "familyCompute": {
+          "hypotheticalSolves": 0,
+          "states": 0,
+          "totalMs": 0.3927010000000024
+        }
+      }
+    ]
+  },
+  "assumption": "Two explicit failure sensitivity models; no cohort ID or future facts supplied to chooser. Actual simulated world used only to replay observed read and score development outcomes.",
+  "training": "NOT_RUN",
+  "independentTest": "NOT_READ_NOT_RUN",
+  "quality": "NOT_QUALIFIED"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "dh-m181-residual-disposition/v1",
+  "nativeRenderer": "evidence_report.mjs",
+  "actualReportReceipt": {
+    "blob": "44fdcf83d158f095f5659350029ca4a0ae563adc",
+    "sha256": "7da7e4eae2c9c243881ebe01f42c34aa2bad2f5ee8e47a6f76b95efd601fe405"
+  },
+  "scopes": [
+    {
+      "id": "repair-handoff-evidence-synthesis",
+      "nativeBaseline": "IMPLEMENTED_ACTUAL_ARCHIVED_RECEIPT_REPLAY_PASS",
+      "nativeReports": 11,
+      "notes": "Three same-author synthetic fixture notes, no genuine distinct technician notes verified.",
+      "disposition": "RESIDUAL_UNPROVEN_NO_FIT"
+    },
+    {
+      "id": "water-network-evidence-report",
+      "nativeBaseline": "IMPLEMENTED_ACTUAL_ARCHIVED_RECEIPT_REPLAY_PASS",
+      "nativeReports": 8,
+      "notes": "Three same-author synthetic fixture notes, no genuine distinct analyst notes verified.",
+      "disposition": "RESIDUAL_UNPROVEN_NO_FIT"
+    }
+  ],
+  "requiredEvidence": "Actual source-linked distinct nonstructured notes, independent acceptable report/claims/ambiguity rubric, demonstrate native comparator leaves measurable required synthesis. Source note provenance and receipt scope must be authenticated by host, not a hash alone. No artificial promotion of synthetic cases; no need to add a new review node.",
+  "scopeStatus": "NO_NEW_MODEL_SCOPE_ADMITTED",
+  "next": "Return priority to original M04-L2 and remaining DM2/DM3 task frontier rather than expanding unproven report scopes."
+}

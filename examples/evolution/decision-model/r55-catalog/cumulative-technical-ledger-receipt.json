@@ -1,0 +1,8 @@
+{
+  "status": "TECHNICAL_LEDGER_AND_MOCK_TEMPLATE_ONLY",
+  "checks": 3,
+  "guards": 13,
+  "restartReservationPreserved": true,
+  "liveTokenizerVerified": false,
+  "dispatch": false
+}

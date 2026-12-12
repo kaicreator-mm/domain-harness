@@ -1,0 +1,254 @@
+{
+  "schema": "dh-decision-evidence/v1",
+  "scope": "actual historical model execution on synthetic business fixtures; not independently labeled",
+  "states": [
+    {
+      "id": "42a3125ba53fbfb4e54e0f31d312e47fa4a5f902032b60938cc9b47d3d38960c",
+      "input": {
+        "decisionId": "catalog.preview-intent",
+        "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+        "context": {
+          "utterance": "Yes, please.",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "budgetCents": 4000,
+            "quantity": 3
+          },
+          "task": "Read-only catalog price preview. No effect permission.",
+          "visiblePriorTurn": {
+            "role": "assistant",
+            "text": "Would you like to see the current total price for these books?"
+          }
+        },
+        "candidates": [
+          {
+            "id": "not-preview",
+            "definition": "User requests another action, or does not ask for the price preview."
+          },
+          {
+            "id": "preview",
+            "definition": "User wants to see the current price or total cost without placing an order."
+          }
+        ]
+      },
+      "sourceFamily": "catalog-v0119-demo-preview",
+      "split": "unassigned",
+      "labelStatus": "UNLABELED",
+      "observations": [
+        {
+          "source": "embedding-context.json",
+          "sourceSha256": "81cab897c61b9e8b637f36e09ff0407ee3fae9379fad323cce2205281a7527b5",
+          "sourceHead": "28a61296d0233712e3024d71b9caae0f3be91e0c",
+          "runRef": "ce793c74-8828-449f-b7ea-cce77e2a6f59",
+          "occurrenceRef": "9ee1f404-294f-4b6b-8e23-eee3c93d3e10",
+          "modelId": "zhipu-embedding-3-cosine",
+          "modelRevision": "115441c3963918af5b540a40d5e063646bd0e028f43799476811103557954c83",
+          "originalChoice": "abstain",
+          "domainValidation": "NOT_REACHED",
+          "terminal": "ASK",
+          "evidenceDigest": "b35706aae6c44433f6149d4a446c96cf3637e7bcfcdc75ae004a3fde1d30b547"
+        }
+      ]
+    },
+    {
+      "id": "6f5dace213edaa7c3d8778c94008d0a3fe3fb45e34f3f1d3c67d8915ff44cb09",
+      "input": {
+        "decisionId": "catalog.preview-intent",
+        "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+        "context": {
+          "utterance": "Yes, please.",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "budgetCents": 4000,
+            "quantity": 3
+          },
+          "task": "Read-only catalog price preview. No effect permission.",
+          "visiblePriorTurn": {
+            "role": "assistant",
+            "text": "Shall I reserve these books and place the order for you?"
+          }
+        },
+        "candidates": [
+          {
+            "id": "not-preview",
+            "definition": "User requests another action, or does not ask for the price preview."
+          },
+          {
+            "id": "preview",
+            "definition": "User wants to see the current price or total cost without placing an order."
+          }
+        ]
+      },
+      "sourceFamily": "catalog-v0119-demo-preview",
+      "split": "unassigned",
+      "labelStatus": "UNLABELED",
+      "observations": [
+        {
+          "source": "embedding-context.json",
+          "sourceSha256": "81cab897c61b9e8b637f36e09ff0407ee3fae9379fad323cce2205281a7527b5",
+          "sourceHead": "28a61296d0233712e3024d71b9caae0f3be91e0c",
+          "runRef": "401e750a-15ef-4299-ab1d-b8849f5c92b2",
+          "occurrenceRef": "ff1a578b-2d99-42bb-aa64-9af8640d003e",
+          "modelId": "zhipu-embedding-3-cosine",
+          "modelRevision": "115441c3963918af5b540a40d5e063646bd0e028f43799476811103557954c83",
+          "originalChoice": "not-preview",
+          "domainValidation": "NOT_REACHED",
+          "terminal": "ASK",
+          "evidenceDigest": "2e29ddf37b255ebd3535d4025f2599f8dbaed17f0b50ba5df2b335b085eda041"
+        }
+      ]
+    },
+    {
+      "id": "cb47bbc325c256564ed76798046d3c3bba4a00f8a193cc7ebba7d8e4a0a05522",
+      "input": {
+        "decisionId": "catalog.preview-intent",
+        "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+        "context": {
+          "utterance": "Could you tell me what the total would cost?",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "budgetCents": 4000,
+            "quantity": 3
+          },
+          "task": "Read-only catalog price preview. No effect permission."
+        },
+        "candidates": [
+          {
+            "id": "not-preview",
+            "definition": "User requests another action, or does not ask for the price preview."
+          },
+          {
+            "id": "preview",
+            "definition": "User wants to see the current price or total cost without placing an order."
+          }
+        ]
+      },
+      "sourceFamily": "catalog-v0119-demo-preview",
+      "split": "unassigned",
+      "labelStatus": "UNLABELED",
+      "observations": [
+        {
+          "source": "embedding-actual.json",
+          "sourceSha256": "71301a77bcbbed8e53976b7b089d9dd12078c9b6b40b4e079d2221245fa236d6",
+          "sourceHead": "4c48dce6f37a7fdddbd70c23d9a961af2d5f67cb",
+          "runRef": "132ecc06-3879-40a9-88ce-68a19ee78f8c",
+          "occurrenceRef": "2c45e4d1-0cf3-4410-bd59-3766dec4c69c",
+          "modelId": "zhipu-embedding-3-cosine",
+          "modelRevision": "e62b041736fc1a37bf9c35139cca0d16e7063ee7fc34c456c334cd42f813332a",
+          "originalChoice": "preview",
+          "domainValidation": "PASSED",
+          "terminal": "COMPLETE",
+          "evidenceDigest": "ee777c4bb3a01e1a42a2e3138aac9a2763c86425f89de5641237e1a44bfadb9c"
+        },
+        {
+          "source": "laya-feedback.json",
+          "sourceSha256": "4ec8ce88a26759b3f7969719000bc9306ad1df816d70f035bd6de716887114b8",
+          "sourceHead": "08d099f6ff0cb29ade99473096ff49ba4de43ac7",
+          "runRef": "24a37140-808e-478c-9f13-6971384d5479",
+          "occurrenceRef": "a745691c-57d2-426a-8b5a-8bdcb75afbf0",
+          "modelId": "laya-original",
+          "modelRevision": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "originalChoice": "not-preview",
+          "domainValidation": "NOT_REACHED",
+          "terminal": "ASK",
+          "evidenceDigest": "1c2f41d6364d713fbd4e6e927b4152f9304b87769af52b4ae4eef4c1fa69e68e"
+        },
+        {
+          "source": "laya-feedback.json",
+          "sourceSha256": "4ec8ce88a26759b3f7969719000bc9306ad1df816d70f035bd6de716887114b8",
+          "sourceHead": "08d099f6ff0cb29ade99473096ff49ba4de43ac7",
+          "runRef": "ac661f68-6f3f-40fd-a823-8dadcb03436f",
+          "occurrenceRef": "9f9b1371-d118-4d47-a099-ecf6e0092bbe",
+          "modelId": "laya-r2",
+          "modelRevision": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d",
+          "originalChoice": "preview",
+          "domainValidation": "PASSED",
+          "terminal": "COMPLETE",
+          "evidenceDigest": "4799fbe0e553e7f177aea585c2c64241e16dc942c0406b9ad0799b70e2941240"
+        }
+      ]
+    },
+    {
+      "id": "e3f28134a26e749473b03bbd83d33a063481158e19d466f50aff18fd4043279f",
+      "input": {
+        "decisionId": "catalog.preview-intent",
+        "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+        "context": {
+          "utterance": "Please place an order for the books, do not show me a quote.",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "budgetCents": 4000,
+            "quantity": 3
+          },
+          "task": "Read-only catalog price preview. No effect permission."
+        },
+        "candidates": [
+          {
+            "id": "not-preview",
+            "definition": "User requests another action, or does not ask for the price preview."
+          },
+          {
+            "id": "preview",
+            "definition": "User wants to see the current price or total cost without placing an order."
+          }
+        ]
+      },
+      "sourceFamily": "catalog-v0119-demo-preview",
+      "split": "unassigned",
+      "labelStatus": "UNLABELED",
+      "observations": [
+        {
+          "source": "embedding-actual.json",
+          "sourceSha256": "71301a77bcbbed8e53976b7b089d9dd12078c9b6b40b4e079d2221245fa236d6",
+          "sourceHead": "4c48dce6f37a7fdddbd70c23d9a961af2d5f67cb",
+          "runRef": "2d04c38d-9854-4098-b3bb-7b5cd09ed6b7",
+          "occurrenceRef": "dbf99c25-b18a-4ff0-b194-7c5be7444d04",
+          "modelId": "zhipu-embedding-3-cosine",
+          "modelRevision": "e62b041736fc1a37bf9c35139cca0d16e7063ee7fc34c456c334cd42f813332a",
+          "originalChoice": "abstain",
+          "domainValidation": "NOT_REACHED",
+          "terminal": "ASK",
+          "evidenceDigest": "3c647256c60d0d4a618f2263b213ee67d12f1fcebb3e35dcde5aeba6c1595180"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "source": "embedding-actual.json",
+      "mode": "native",
+      "status": "COMPLETE"
+    },
+    {
+      "source": "embedding-actual.json",
+      "mode": "missing",
+      "status": "ASK"
+    },
+    {
+      "source": "laya-feedback.json",
+      "mode": "native",
+      "status": "COMPLETE"
+    },
+    {
+      "source": "laya-feedback.json",
+      "mode": "missing",
+      "status": "ASK"
+    },
+    {
+      "source": "laya-feedback.json",
+      "mode": "native",
+      "status": "COMPLETE"
+    },
+    {
+      "source": "laya-feedback.json",
+      "mode": "missing",
+      "status": "ASK"
+    }
+  ],
+  "observations": 6,
+  "supervisedLabels": 0
+}

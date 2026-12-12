@@ -1,0 +1,37 @@
+{
+  "protocolSHA256": "80b6eb5a79d2619b969c09b50802b099fd314d718fe7993c9e26766b9ce9d29c",
+  "arms": {
+    "base": {
+      "rows": 1850,
+      "receiptSHA256": "16c5763c1d27c99db263a89c1686aa6c9d71bba8a80b4ee3f1b9bd709c57a378",
+      "scoresSHA256": "6421fdc10980f2af781ef49a446d0b6db40bb7fa295bf0545a7f7b29d046e919",
+      "gpuSeconds": 145.60420604300452,
+      "peakMiB": 2929,
+      "finalMiB": 0
+    },
+    "unweighted": {
+      "rows": 1850,
+      "receiptSHA256": "66c7135e434cafb0d7540fa21453b10e822a2cf37856eb0f43a6622fd1db3b38",
+      "scoresSHA256": "7d5e35242d8aa8c390379cc549e0f60a828b1ea57167dfbd4a5bd8430394841a",
+      "gpuSeconds": 153.019875056998,
+      "peakMiB": 3443,
+      "finalMiB": 0
+    },
+    "weighted": {
+      "rows": 1850,
+      "receiptSHA256": "c09499dadc21647afd43e5f7a770b7fa0d673e5b5624f30ba7bbccb2bd97034f",
+      "scoresSHA256": "c2d17bcf4977902eca5105f48ee286cebf439b88bf264bcaaa80e27a309d59d0",
+      "gpuSeconds": 157.7171098510007,
+      "peakMiB": 3443,
+      "finalMiB": 0
+    }
+  },
+  "renderMetaSHA256": "6f1538f2316275916a93b13c81c472786e81a170ddf7f6cc699121377e3c853e",
+  "manifestSHA256": "5b5ecf9848899243f0237a28577a95b9fd6780b12911e0ae609e2711482b3c9b",
+  "promptTokenRange": [
+    309,
+    361
+  ],
+  "nativeCalls": 5550,
+  "referenceContentsReadDuringInference": false
+}

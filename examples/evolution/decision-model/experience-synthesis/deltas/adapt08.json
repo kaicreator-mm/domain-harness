@@ -1,0 +1,64 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification. Each evidence ref retains exact source revision.",
+  "records": [
+    {
+      "id": "R55-17",
+      "version": "R5.5",
+      "topic": "ADAPT08 分解提示词与子能力诊断",
+      "trigger": "四分类混淆反对、无关与未确定",
+      "observedEvidenceSummary": "96新坐标384次实际原生判断；direct43/96、factor42/96，U17→28，O8→0、I3→0；相关性全部判相关，authority43/96，polarity44/96；单因素参考替换58/61/56仅用于反事实诊断。",
+      "method": "先实际验证各子能力再组合，报告错误传递；模型输出不可靠时拆提示词不能自动解决语义。",
+      "applicability": "相同冻结模型、可见信息、独立子能力提示的限定研究",
+      "contraindications": "三次因子调用比直接多两次；参考替换不是可部署能力；不得据此否定经训练的分解架构或在已评分面板训练。",
+      "action": "为子能力创建新的条件监督和困难负样本；共享表示优先，保留直接基线。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "ea4797fc26e375da12aa36b3f2fe69d9dcfc94a8",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-factor-no-fit-disposition.json",
+          "sha256": "ffe72cfe3190f50f81664352b2aae1e73ba734ca1b964455ebefff62c7a9d668"
+        },
+        {
+          "sourceHead": "ea4797fc26e375da12aa36b3f2fe69d9dcfc94a8",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-factor-actual/result.json",
+          "sha256": "43400d638b3d727f16dce4e4b7a48dedcdd457200d4be2bb68ba338bd188bb83"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "claim semantics, supervision masks, prompt, model/runtime/backend or group distribution changed"
+      ]
+    },
+    {
+      "id": "R55-18",
+      "version": "R5.5",
+      "topic": "ADAPT08 条件监督与共享语义表示",
+      "trigger": "需要隔离不适用标签，减少重复完整模型调用",
+      "observedEvidenceSummary": "192新训练坐标，相关96/无关96；authority有效96，polarity有效48；Block29 family-out relevance128/192 authority84/96 polarity47/48；flat124/192 macro76.37%，composed139/192 macro63.28%；最终层flat120/192 macro72.46%，composed140/192 macro68.16%；所有完整组0/8。",
+      "method": "使用同一共享特征，条件掩码仅在因子定义域内学习；同时评估平面与分解、宏召回、完整组、错误传递以及多数基线。",
+      "applicability": "训练池内按声明家族完整隔离、已知合成标签、固定中心探针",
+      "contraindications": "I占128/192；原始准确率不证明收益，高极性分数可能来自共享模板；未形成部署头或独立泛化证据。",
+      "action": "优先新相关性角色交换/词汇匹配监督，保留flat/factor两条路线，再冻结新机制评价。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "1588e8fffdcd7ea52f2e61594458ce4c32ff32a2",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-shared-train-probe-disposition.json",
+          "sha256": "b38d63adf778ebb0ebedda9265498513f3c958e81f01353587e576df4c7795d3"
+        },
+        {
+          "sourceHead": "1588e8fffdcd7ea52f2e61594458ce4c32ff32a2",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-shared-actual/result.json",
+          "sha256": "d3e12849fe7647d1ee8aef1f21d1e0271ec08a811fdec88cfd690d3f95f42c98"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "claim semantics, supervision masks, prompt, model/runtime/backend or group distribution changed"
+      ]
+    }
+  ]
+}

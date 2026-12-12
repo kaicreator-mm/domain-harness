@@ -1,0 +1,38 @@
+[
+  {
+    "id": "m125-general-dev-0",
+    "family": "m125-general-dev-0",
+    "language": "my",
+    "question": "လမ်းပိတ်နေသောကြောင့် အခြားလမ်းမှ သွားရမည်။ အခြားလမ်းသုံးရသည့် အကြောင်းရင်းက ဘာလဲ။"
+  },
+  {
+    "id": "m125-general-dev-1",
+    "family": "m125-general-dev-1",
+    "language": "my",
+    "question": "ပန်းသီးငါးလုံးထဲက နှစ်လုံးစားလိုက်တယ်။ ဘယ်နှလုံးကျန်လဲ။"
+  },
+  {
+    "id": "m125-general-dev-2",
+    "family": "m125-general-dev-2",
+    "language": "my",
+    "question": "အစည်းအဝေးက နံနက်ကိုးနာရီမှာ စမယ်။ ရှစ်နာရီခွဲဆို အစည်းအဝေးစပြီးပြီလား။"
+  },
+  {
+    "id": "m125-general-dev-3",
+    "family": "m125-general-dev-3",
+    "language": "my",
+    "question": "ယနေ့ ငွေစာရင်းစစ်ပြီး နောက်တစ်နေ့မှ အစီရင်ခံစာ ပို့မယ်။ ဘယ်အချိန် ပို့မလဲ။"
+  },
+  {
+    "id": "m125-general-dev-4",
+    "family": "m125-general-dev-4",
+    "language": "my",
+    "question": "ယဉ်ကျေးသော တောင်းဆိုချက်အဖြစ် ပြောင်းရေးပါ — ဒီစာကို ဖတ်။"
+  },
+  {
+    "id": "m125-general-dev-5",
+    "family": "m125-general-dev-5",
+    "language": "my",
+    "question": "မောင်လှက ဆန်ဝယ်ပြီး မသီတာက ဆီဝယ်တယ်။ ဆီဝယ်သူက ဘယ်သူလဲ။"
+  }
+]

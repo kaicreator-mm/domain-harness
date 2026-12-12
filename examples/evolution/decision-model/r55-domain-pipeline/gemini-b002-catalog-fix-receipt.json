@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r55-gemini-b002-catalog-fix/v1",
+  "status": "EXACT_METADATA_CORRECTION_REMAINING_SCHEMA_BLOCKER",
+  "rootSHA256": "b4eb1752c7e5e77ebd4dc1c676f289b0fc7f12a89b36b8a1037b40d6fb6ff6fd",
+  "sourceRootSHA256": "7f4d54b85387d321b71660f4919a59996365505ec9feece126cf8e3f3366f86c",
+  "manifestSHA256": "3213454a868c00d10a3515cc5330321d7105e24497bed7a3ce54d1d80bcd7774",
+  "zipSHA256": "f23362b60999bdb7afe00448713da2c6fede13db68b711c915c0776cb9d20df2",
+  "referenceStatusChanges": 500,
+  "otherFilesUnchanged": 8,
+  "authorOracleClaim": "NOT_INDEPENDENTLY_CERTIFIED",
+  "structural": {
+    "status": "BLOCKED_INTAKE",
+    "cases": 0,
+    "error": "CATALOG_AUTHORITY",
+    "effectsTypeMismatchCases": 500,
+    "actualEffectsField": "NONE",
+    "requiredEffectsField": 0,
+    "diagnostic": {
+      "status": "PASS_WITH_DIAGNOSTIC_EFFECTS_TYPE_PROJECTION",
+      "cases": 500,
+      "notAdmitted": true
+    },
+    "proposalBindCheck": {
+      "cases": 500,
+      "failed": []
+    }
+  },
+  "newCases": 0,
+  "nativeExecuted": 0,
+  "admitted": 0,
+  "semanticSealed": false,
+  "heldout": "NOT_READ"
+}

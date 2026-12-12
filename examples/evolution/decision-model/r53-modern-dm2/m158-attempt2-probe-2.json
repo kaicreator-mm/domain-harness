@@ -1,0 +1,41 @@
+{
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Confirmed. This is a technical text-generation test using repeated neutral sentences with no external actions."
+        }
+      }
+    ],
+    "created": 1796653477,
+    "model": "m154-minicpm5-q4",
+    "system_fingerprint": "b0-unknown",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 19,
+      "prompt_tokens": 2495,
+      "total_tokens": 2514,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-6XV0jZTOXB5lL0lvLDfwqN5vfvq7bwQe",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 2495,
+      "prompt_ms": 873.129,
+      "prompt_per_token_ms": 0.349951503006012,
+      "prompt_per_second": 2857.5388058351054,
+      "predicted_n": 19,
+      "predicted_ms": 128.794,
+      "predicted_per_token_ms": 7.155222222222223,
+      "predicted_per_second": 139.75806326381664
+    }
+  },
+  "responseSha256": "920f0f89b42833c1165bc64a107e11fda874fd009d4161bfaa718339d32d0d74",
+  "requestSha256": "8747ccc0e5d5cebcd8d0000d157c780ed9704a755df00138480985f9cf71ac39",
+  "seconds": 1.0225870290014427
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r52-m127-lr04b-recipe/v1",
+  "status": "FROZEN_FIRST_BOUNDED_DOMAIN_FIT_NOT_RUN",
+  "prerequisiteReceipt": "examples/evolution/decision-model/r52-dm2-compact/m127-development-reconciliation.json",
+  "prerequisiteBlob": "b94ff467cd0a4706c91d0110402b43a9ed3a7242",
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "base": {
+    "model": "allenai/olmicro-2.7b-base",
+    "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+    "pins": {
+      "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+      "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+      "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+      "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+      "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+      "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+    }
+  },
+  "train": {
+    "path": "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json",
+    "sha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "rows": 120,
+    "families": 32,
+    "stages": {
+      "PROPOSE": 64,
+      "ADVISE": 56
+    },
+    "forbidCalDevLabels": true
+  },
+  "recipe": {
+    "id": "COMPACT_STAGE_FOCUS_BALANCED_FROZEN_RESIDUAL_R8",
+    "architecture": "frozen backbone final hidden residual rank 8 (24576 parameters); compact target representation differs from old full-output rank16 negative",
+    "prompt": "exact integrated_technical.prompt_for(input, []) per stage; no retrieval for fitted route",
+    "objective": "causal output-only token CE; stage/focus inverse-frequency weighting normalized across training rows; no prompt or padding supervision",
+    "rank": 8,
+    "batch": 4,
+    "epochs": 2,
+    "updates": 60,
+    "lr": 0.001,
+    "optimizer": "AdamW weight_decay=0, clip global norm 1",
+    "seed": 127,
+    "maxTokens": 256,
+    "sampling": "fixed deterministic shuffled order per epoch, each row once per epoch; no sampling from cal/dev",
+    "memory": "cache target hidden activations; compute LM head and loss in bounded microbatches, never concatenate full-corpus vocabulary logits",
+    "stop": "fixed 60 updates or fail closed on nonfinite/invalid/pin mismatch; no dev-based early stopping or hyperparameter adjustment",
+    "export": "exact base/recipe/manifest/tokenizer binding, adapter safetensors, finite gradient and reload generation parity"
+  },
+  "evaluation": {
+    "route": "adapted compact zero-context same prompt/decode/limits and actual tool chain",
+    "calDev": "exact M125 frozen, paired world and actual native receipt; separate developer semantic assessment",
+    "comparators": [
+      "M126 native",
+      "M127 zero",
+      "M127 balanced context"
+    ],
+    "mandatoryMetrics": "unchanged M125; stop/negative allowed; not qualification",
+    "nextAlternative": "If still inadequate, test pinned alternate suitable base (Qwen3 1.7B instruct/base) or internal layer adaptation; no repeated fit of same recipe merely for higher dev result."
+  },
+  "authorization": "Owner-approved research, LR04A closed scoped by actual evidence; formal fit only exact pinned recipe after implementation checks, no protected test",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}

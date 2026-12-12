@@ -1,0 +1,1 @@
+{"status":"PASS_DOMAIN_PLAN","node":"v22.12.0","profiles":8,"registeredRecipes":16,"options":25,"stopChecks":56,"invalidRejected":8,"positiveEvidence":[{"recipe":"temporal-risk-01","families":24,"stratum":"shape"}],"exampleSha256":"8bcb5a86f633c2a53b55d7d0ed3c9df9150f3b1cdacbaed2f0d4553db0dd5f3d","sourcePins":17,"newFits":0,"newWorkflows":0}

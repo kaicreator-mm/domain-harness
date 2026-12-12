@@ -1,0 +1,437 @@
+{
+  "schema": "dh-r4-b0-technical-receipt/v1",
+  "scope": "AUTHOR_TECHNICAL_FIXTURE_ONLY",
+  "status": "MECHANISM_PASS_NOT_QUALIFIED",
+  "node": "v22.12.0",
+  "model": {
+    "weights": [
+      0.3713839540976787,
+      0.8490573287695488,
+      2.3301563466633373,
+      -3.5505976295305643,
+      7.0165227794572e-16,
+      2.508084885610719e-16,
+      3.7648920439559705e-18,
+      3.5595712575414576e-17,
+      0,
+      -0.8819253735079378,
+      0.10170344023893542,
+      0.3661323848601682,
+      0.7430312550521889,
+      1.2204412828672244,
+      1.5540953940407165e-16
+    ],
+    "loss0": 0.6547937339562907,
+    "loss": 0.3465570859984837,
+    "updates": 1920,
+    "parameters": 15
+  },
+  "artifactSha256": "176f493b05b8d4e3f6256a6c546fdcf5a1fdce18f4a3e7b47e0c3b97615c19a8",
+  "nativeSolverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+  "trainTechnicalExamples": 24,
+  "technicalProbeCases": 12,
+  "orderParity": 12,
+  "maskTests": 12,
+  "changedReturn": {
+    "makespans": [
+      8,
+      10
+    ],
+    "failedRead": "ASK"
+  },
+  "totals": {
+    "read-first": {
+      "rows": 12,
+      "complete": 11,
+      "ask": 1,
+      "absoluteErrorSum": 0,
+      "costSum": 26,
+      "evidenceCalls": 10,
+      "solverCalls": 11
+    },
+    "empirical": {
+      "rows": 12,
+      "complete": 11,
+      "ask": 1,
+      "absoluteErrorSum": 3,
+      "costSum": 8,
+      "evidenceCalls": 10,
+      "solverCalls": 11
+    },
+    "linear": {
+      "rows": 12,
+      "complete": 12,
+      "ask": 0,
+      "absoluteErrorSum": 5,
+      "costSum": 6,
+      "evidenceCalls": 12,
+      "solverCalls": 12
+    }
+  },
+  "rows": [
+    {
+      "technicalCase": 12,
+      "truthMakespan": 6,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 13,
+      "truthMakespan": 8,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 14,
+      "truthMakespan": 8,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 6,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 6,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 6,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 15,
+      "truthMakespan": 7,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 16,
+      "truthMakespan": 7,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 17,
+      "truthMakespan": 9,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 9,
+          "absoluteError": 0,
+          "cost": 6,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 18,
+      "truthMakespan": 6,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 19,
+      "truthMakespan": 8,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 20,
+      "truthMakespan": 8,
+      "modes": {
+        "read-first": {
+          "status": "ASK",
+          "forecast": null,
+          "absoluteError": null,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 0
+        },
+        "empirical": {
+          "status": "ASK",
+          "forecast": null,
+          "absoluteError": null,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 0
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 21,
+      "truthMakespan": 7,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 22,
+      "truthMakespan": 7,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 7,
+          "absoluteError": 0,
+          "cost": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 6,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        }
+      }
+    },
+    {
+      "technicalCase": 23,
+      "truthMakespan": 9,
+      "modes": {
+        "read-first": {
+          "status": "COMPLETE",
+          "forecast": 9,
+          "absoluteError": 0,
+          "cost": 6,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        "empirical": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        "linear": {
+          "status": "COMPLETE",
+          "forecast": 8,
+          "absoluteError": 1,
+          "cost": 0,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        }
+      }
+    }
+  ],
+  "elapsedMs": 9.040199999999999,
+  "independentReference": "NOT_RUN",
+  "formalTraining": "NOT_RUN",
+  "quality": "NOT_QUALIFIED"
+}

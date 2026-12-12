@@ -1,0 +1,28 @@
+{
+  "schema": "dh-r55-adapt06-contrast-diagnostic/v1",
+  "scope": "AUTHOR_CONTROL_DIAGNOSTIC",
+  "sourceHead": "fccda96f7464b9f5f08d3221cd102825130ab675",
+  "pins": {
+    "adapt06-contrast-native.cpp": "6aa51070dd883abad2862fd89e2ff9e395e901d4aa7a5f0c862d7768c057b5e1",
+    "adapt06-contrast-render.py": "ea857fcf071be54ee6a1f5ebdf73389e3664ce2cd1b99ecd296e409b8fd3206f",
+    "adapt06-contrast-run.py": "8225e94eaafdf503712e6890d22fe271b5429f2e8f6be672ff5f15bd3f8cfcb4",
+    "adapt06-visible.json": "f249937ff73164420814dcad910022885c164484cccb9e0ac8b8959efe7b41f6"
+  },
+  "referenceSHA256": "866d89aae0ffb9a527e279a7fa6d547b87d76fbbefefd335da18598a63a58f0d",
+  "lineageSHA256": "ac6070ace5cbcc41048e47af05fae3cd55c8c5a55ef40e464c779e671df9a49b",
+  "arms": [
+    "base",
+    "weighted"
+  ],
+  "adapters": {
+    "weighted": "30d0e130b7ee27bec1673878e47a11764c8cf7f54e0ef0b32cbc3a982bf2ce3c"
+  },
+  "rowsPerArm": 256,
+  "coordinates": 128,
+  "gpuSecondsCapPerArm": 120,
+  "loadsPerArm": 1,
+  "retry": 0,
+  "fitAuthorized": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Author constructed explicit balanced controls, 96 candidate and 32 separate diagnostic coordinates. Both raw and described claim formats. No fit, independent reference, scored ADAPT05 rows or qualification."
+}

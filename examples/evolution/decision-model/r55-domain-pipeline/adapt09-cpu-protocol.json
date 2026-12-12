@@ -1,0 +1,21 @@
+{
+  "schema": "dh-r55-adapt09-cpu-prefix-diagnostic/v1",
+  "sourceHead": "1ebe619594833101f2b1c7be2e779dee17b1e310",
+  "pins": {
+    "adapt09-cpu-subset.py": "b6d5e36ce3497d9093efc18825c69db2811dad0440c8a7887a4a8d9232809019",
+    "adapt09-cpu-native.cpp": "8714a6cb8383ecda29caa0946e5a6eb9679d344378fccb5e3351a3a518011fa7",
+    "adapt09-cpu-render.py": "851d985640c006713d4af23812d1a78e4e6e6dc5eeb36678bdc7fa376b03590e",
+    "adapt09-cpu-visible.json": "79b084c7afa6e5f5e6f513c935a8cf4a13b53d48b84e400dbc4a5978617537e3",
+    "adapt09-cpu-assess.py": "033222cb88a800dab887f758cb53c8d8c734ec91efbbba62c885567258624cf1"
+  },
+  "referenceSHA256": "8687b2e41b221a8d5dadb9ba11e388d08bc71b695adc4d5acac615dd55ae0480",
+  "modelSHA256": "937255a2d9c452e6afcf5865016dd704a1036ae42ec0669b24bf3df98f28bd95",
+  "runtimeSHA256": "618425e7619c33d12e6f6f694000e50c5f5b6187fde8d0d202208d592e8305ca",
+  "coordinates": 36,
+  "views": 72,
+  "threads": 4,
+  "timeoutSeconds": 300,
+  "scope": "TRAIN_ONLY_CPU_PREFIX_DIAGNOSTIC",
+  "qualification": "NOT_QUALIFIED",
+  "originalGPUProtocolUnchanged": true
+}

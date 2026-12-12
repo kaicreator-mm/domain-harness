@@ -1,0 +1,78 @@
+{
+  "schema": "dh-r55-residual01-portfolio/v1",
+  "status": "FROZEN_LOCAL_PORTFOLIO_NO_RETRY",
+  "sourceHead": "4c03b515dbeccdfc3b510bd1d1ad4626199ad4aa",
+  "previousJournalSHA256": "2e80349fe99ff78d61957783b073475f419fa0f923258f20beb821c1d34fbd9e",
+  "caps": {
+    "exposures": 48,
+    "modelCalls": 48,
+    "endpointCalls": 192,
+    "promptTokens": 196608,
+    "completionTokens": 7680,
+    "gpuSeconds": 300,
+    "serverLoads": 1,
+    "nativeCalls": 0,
+    "retries": 0
+  },
+  "portfolioCaps": {
+    "exposures": 96,
+    "modelCalls": 96,
+    "endpointCalls": 384,
+    "gpuSeconds": 600,
+    "serverLoads": 2
+  },
+  "scope": "Each MiniCPM model once on identical frozen 48 visible rows, equal request JSON and scoring. Reproduced all 47 Gemma request objects. Model-specific tokenizer parity; no new labels, retries, fit or Dev/heldout. Prior Gemma missing row preserved. Separate model budgets, no comparative qualification.",
+  "models": [
+    {
+      "id": "minicpm5-2b",
+      "identity": {
+        "architecture": "llama",
+        "ggufArchitecture": "llama",
+        "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "bytes": 1561318368,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "bos": 0,
+      "autoBos": false,
+      "layers": 43
+    },
+    {
+      "id": "minicpm5-15b-a2.5b",
+      "identity": {
+        "architecture": "minicpm5_moe",
+        "ggufArchitecture": "minicpm5_moe",
+        "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "bytes": 9115883936,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "bos": 0,
+      "autoBos": true,
+      "layers": 29
+    }
+  ],
+  "pins": {
+    "residual01-portfolio-inputs.json": "de70dc0c89fb708dfff1d0a305289759a2790da5744f2d44ee94ded3039726dd",
+    "residual01-portfolio-controller.py": "4afac5f9162a168fe2a41d6ae91be11e1ce9c41f3544c4d55f6f5c5bc79590d0",
+    "residual01-portfolio-gpu-lease.py": "79455272fcca304eb6e63c91fd42db815666cf0fca52eab0f309291ca0bbf60f",
+    "residual01-portfolio-local-run.py": "f2910ec54dbd78751a8c4731d18a7c2aa93491d8f91e68012e309cd199fc675f",
+    "native_execution.py": "3ad2cca90fc37b1b17ad61e2dbd903e752efc1011dfc523111a52bcf2e820f8e",
+    "native-execution-profiles.json": "5c7d8bfe6a34070bce3dd5a6edabeb855c4c7b3eab259005fbd64bab0ddd18c9",
+    "model-profiles.json": "0d09e552967ad327cd9f604abb02b8dd833c8cc9dd5b4c663cdcc30f158c69d4",
+    "m154_runtime.py": "f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19",
+    "m154_mc03.py": "d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f"
+  },
+  "admissionWaitSeconds": 30,
+  "heldout": "NOT_READ",
+  "dev": "NOT_READ",
+  "fit": false
+}

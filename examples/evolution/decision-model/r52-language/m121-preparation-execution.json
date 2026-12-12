@@ -1,0 +1,76 @@
+{
+  "schema": "dh-r52-m121-language-preparation-execution/v1",
+  "status": "ACTUAL_LANGUAGE_PREPARATION_CANDIDATES_READY_NATIVE_REFERENCE_PENDING",
+  "sourceHead": "5af6fafec6e6db9cb29c10011aa89be890c01c79",
+  "implementationBlob": "808665bb0daa99b4c71489334ccfe67aa49c60d5",
+  "actualJob": "job_01M97BBAAD00WD8HDCA6YFVZT4",
+  "exitCode": 0,
+  "sourceReceipt": "examples/evolution/decision-model/r52-language/m121-preparation-receipt.json",
+  "sourceReceiptSha256": "c1784c5334bf8a2e038d6053ad8431b8db20db993ad8385d44babcae9ed92ec0",
+  "sourcePins": {
+    "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "domain": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "tokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300"
+  },
+  "detectorSource": {
+    "repo": "https://github.com/google/myanmar-tools",
+    "package": "https://pypi.org/project/myanmartools/1.2.1/",
+    "wheelSha256": "49ba5572a6d12fb3e182658eb9709e867393946cb96cbec3fee867cac2aeafa7",
+    "licenseDeclared": "Apache-2.0",
+    "installedIsolated": true
+  },
+  "artifacts": {
+    "quality.json": {
+      "path": "examples/evolution/decision-model/r52-language/m121-quality.json",
+      "sha256": "34b30a7630d9df555e6fd4adf5ce6f07c4ac5f04cfb9c08f07b5dbeaab8bad6f"
+    },
+    "vocab-candidates.json": {
+      "path": "examples/evolution/decision-model/r52-language/m121-vocab-candidates.json",
+      "sha256": "8bbc055f03eb1f15f156dc58a0c9e59ab32ea7449e660a70651ed6c583343b0a"
+    },
+    "my-domain-drafts.json": {
+      "path": "examples/evolution/decision-model/r52-language/m121-my-domain-drafts.json",
+      "sha256": "c008a56bf91d41c3506a700f3a5246f93ad7f5190274530130e1827dd7588d86"
+    },
+    "retention-source.json": {
+      "path": "examples/evolution/decision-model/r52-language/m121-retention-source.json",
+      "sha256": "50ebeef79af548417dcbf9ce72b184ea6712e5a7b80feb25466ee7eb0190d9af"
+    }
+  },
+  "durableAssets": {
+    "host": "V100",
+    "relativeHomeDirectory": ".cache/domain-harness/v01110/r52-m121-language/run.0vhHQh/out",
+    "screenedTrainSha256": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "extendedTokenizerSha256": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+  },
+  "summary": {
+    "screened": 186,
+    "quarantined": 0,
+    "addedTokens": 128,
+    "oldIdsPreserved": 100278,
+    "originalTokens": 101347,
+    "extendedTokens": 54495,
+    "tokenReduction": 0.46229291444246,
+    "originalTrainReplayRows": 120,
+    "sourceTrainEncodingUnchanged": 120,
+    "myDraftRows": 60,
+    "myDraftFamilies": 16,
+    "myDraftStages": {
+      "PROPOSE": 32,
+      "ADVISE": 28
+    },
+    "newToolCalls": 0,
+    "formalFit": 0
+  },
+  "next": {
+    "M02-LA": "Independent native review of candidate train corpus and my domain drafts, separately authored language/domain/retention reference and frozen thresholds; no reuse of these train families as independent test.",
+    "M03-LA": "After M02-LA, compare original-tokenizer task/CPT routes and conditional 128-token extension with actual embedding/head initialization/update/reload and matched original-text budgets; no selected recipe yet.",
+    "LR03D": "Pending separately; no change to compact en/zh scope."
+  },
+  "limits": [
+    "Zawgyi model is probabilistic; controls and threshold do not certify Burmese semantic quality. No silent conversion.",
+    "Vocabulary test on its training text only; no generalization or model embedding update. Added tokens may alter mixed-script segmentation.",
+    "Burmese questions and factual templates are authored drafts, source semantics and language require native review. Reused facts only, no new native calls. Not formal compact scope expansion.",
+    "Source language replay is original train material, not independent retention evaluation. No formal fit or qualification."
+  ]
+}

@@ -1,0 +1,59 @@
+examples/evolution/decision-model/r53-modern-dm2/m168-scope.json 129dc72555c5a260e6695039d800e8725e70d8ba 579841f67f1d0ed15e7f6b1ae5bb41574241718a7ab29b58e2f775115e20cb2e
+examples/evolution/decision-model/r53-modern-dm2/m168-inputs.json 90010588bbd5bbbe6a7c98c9d3e95d0a2c75d2ce 0566469937e73cb340160056f1e05dad86ffcfcbfe299a31436a092d016af797
+examples/evolution/decision-model/r53-modern-dm2/m168-proposal.mjs 689656943a6fdc7018a5d6aad098a8ed4a6a3a70 ccefbe0fb40edd4b0ee951cbc06e372c8e4131e5090ade4725d5749d4cac97ed
+examples/evolution/decision-model/r53-modern-dm2/m168-host.mjs 610fa8cbafc8ca9f703c875b2b94e172710e7a0a 28ca3c59abd5b9ec3dccda1792286857a2f3b7f511c60c9286d722f0e686026a
+examples/evolution/decision-model/r53-modern-dm2/m168-proposal.test.mjs fe6ca1a9129c84ca1d83db56fa6d477741b8cc67 70511df820de8e90b44d2d7ff262a3284945eed880531a2ba131d6caa6014fcb
+examples/evolution/decision-model/r53-modern-dm2/m168_run.py b02a646f8d3af4171d1f1fa7f8b0bf387e482561 95d0cfa761efb0dfd19bf2744d57920670c1734188d40aa8317636e3d7d230ca
+examples/evolution/decision-model/r53-modern-dm2/m164_model_run.py 4ecd48d86894a4912cfe182d15a43030737388b1 ab82ac81f3a53fe977da88ad3ecc83b876ad74f304fe774a68995ebc84b0b0e6
+examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2 d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f
+examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056 f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19
+examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json dd7ad9c891559bbc02442e1bacebd8f23acb95cf 0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed
+examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json 8e80fe09ef2526b68f77c647bfd153f0cfef0d11 cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3
+examples/evolution/decision-model/r52-dm2-compact/compact.mjs 6466d606418c4b54daa55cdea97ac0a8519b16b6 0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7
+examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs c75bc9bd604241512130af62213a993261f11fc1 20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e
+examples/native-domain-app/combined/book-catalog.ts db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7 3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865
+ARTIFACT_DIR=/home/cc/.cache/domain-harness/v01110/m168-eval/bundle.EOFg7x
+v22.12.0
+SDK_HASHES=99/99
+TAP version 13
+# Subtest: all menu items bind, no invalid action combinations
+ok 1 - all menu items bind, no invalid action combinations
+  ---
+  duration_ms: 7.196045
+  ...
+# Subtest: reject malformed/unknown/extra choices
+ok 2 - reject malformed/unknown/extra choices
+  ---
+  duration_ms: 1.367106
+  ...
+# Subtest: single scope cannot expose absent request
+ok 3 - single scope cannot expose absent request
+  ---
+  duration_ms: 0.603118
+  ...
+# Subtest: native authority fail closed
+ok 4 - native authority fail closed
+  ---
+  duration_ms: 0.476374
+  ...
+# Subtest: ask no binding
+ok 5 - ask no binding
+  ---
+  duration_ms: 0.419528
+  ...
+# Subtest: actual receipt projection and status tamper rejection
+ok 6 - actual receipt projection and status tamper rejection
+  ---
+  duration_ms: 1.904313
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.842793
+{"schema": "dh-m168-actual/v1", "status": "ACTUAL_COMPLETE_PENDING_SEMANTIC_REVIEW", "attempt": 1, "gpuWallSeconds": 7.975926703977166, "initial": {"name": "Tesla V100-SXM2-16GB", "totalMiB": 16384, "usedMiB": 0, "freeMiB": 16145}, "peakMiB": 9513, "headroomMiB": 6632, "gpuSamples": 79, "cleanUnload": true, "residency": {"offloadedLayers": [["29", "29"]], "modelBuffersMiB": [["CUDA0", 8688.67]], "kvBuffersMiB": [["CUDA0", 112.0]], "gpuModelMiB": 8688.67, "fullGpuWeights": true}, "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523", "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1", "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147", "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b", "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47", "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b", "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b", "actualModelCalls": 10, "actualNativeCalls": 8, "effects": 0, "rowsSha256": "804f7100de423b7e9c4d292a495c67f0f74766ede84c83fec262eafadaaeedfd", "error": null, "heldout": "NOT_READ", "qualification": "NOT_EVALUATED"}
+804f7100de423b7e9c4d292a495c67f0f74766ede84c83fec262eafadaaeedfd  /home/cc/.cache/domain-harness/v01110/m168-eval/attempt-1/actual-rows.json

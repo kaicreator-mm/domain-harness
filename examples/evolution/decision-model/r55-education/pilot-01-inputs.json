@@ -1,0 +1,945 @@
+[
+  {
+    "id": "r55-education-learning-train-0001-a",
+    "family": "r55-education-learning-train-0001",
+    "split": "train",
+    "stratum": "prerequisite",
+    "language": "en",
+    "lineage": "education-learning/train/prerequisite/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Distinguish missing prerequisites from verified readiness.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0001-b",
+    "family": "r55-education-learning-train-0001",
+    "split": "train",
+    "stratum": "prerequisite",
+    "language": "en",
+    "lineage": "education-learning/train/prerequisite/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Distinguish missing prerequisites from verified readiness.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra",
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0002-a",
+    "family": "r55-education-learning-train-0002",
+    "split": "train",
+    "stratum": "prerequisite",
+    "language": "zh",
+    "lineage": "education-learning/train/prerequisite/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "只完成直接先修课仍需核对间接先修知识。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0002-b",
+    "family": "r55-education-learning-train-0002",
+    "split": "train",
+    "stratum": "prerequisite",
+    "language": "zh",
+    "lineage": "education-learning/train/prerequisite/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "只完成直接先修课仍需核对间接先修知识。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra",
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 2
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0003-a",
+    "family": "r55-education-learning-train-0003",
+    "split": "train",
+    "stratum": "transitive",
+    "language": "en",
+    "lineage": "education-learning/train/transitive/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A source graph change can introduce a transitive prerequisite.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0003-b",
+    "family": "r55-education-learning-train-0003",
+    "split": "train",
+    "stratum": "transitive",
+    "language": "en",
+    "lineage": "education-learning/train/transitive/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A source graph change can introduce a transitive prerequisite.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0004-a",
+    "family": "r55-education-learning-train-0004",
+    "split": "train",
+    "stratum": "transitive",
+    "language": "zh",
+    "lineage": "education-learning/train/transitive/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "先修关系形成环时不能输出准备度。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0004-b",
+    "family": "r55-education-learning-train-0004",
+    "split": "train",
+    "stratum": "transitive",
+    "language": "zh",
+    "lineage": "education-learning/train/transitive/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "先修关系形成环时不能输出准备度。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0005-a",
+    "family": "r55-education-learning-train-0005",
+    "split": "train",
+    "stratum": "completed",
+    "language": "en",
+    "lineage": "education-learning/train/completed/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Completed topics must be known to the current syllabus.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "outside"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0005-b",
+    "family": "r55-education-learning-train-0005",
+    "split": "train",
+    "stratum": "completed",
+    "language": "en",
+    "lineage": "education-learning/train/completed/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Completed topics must be known to the current syllabus.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0006-a",
+    "family": "r55-education-learning-train-0006",
+    "split": "train",
+    "stratum": "completed",
+    "language": "zh",
+    "lineage": "education-learning/train/completed/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复记录不能被当成额外学习成果。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "equations",
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0006-b",
+    "family": "r55-education-learning-train-0006",
+    "split": "train",
+    "stratum": "completed",
+    "language": "zh",
+    "lineage": "education-learning/train/completed/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "重复记录不能被当成额外学习成果。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 4
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0007-a",
+    "family": "r55-education-learning-train-0007",
+    "split": "train",
+    "stratum": "answer-match",
+    "language": "en",
+    "lineage": "education-learning/train/answer-match/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Answer match is not a grade; compare two submitted answers.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0007-b",
+    "family": "r55-education-learning-train-0007",
+    "split": "train",
+    "stratum": "answer-match",
+    "language": "en",
+    "lineage": "education-learning/train/answer-match/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Answer match is not a grade; compare two submitted answers.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 4
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0008-a",
+    "family": "r55-education-learning-train-0008",
+    "split": "train",
+    "stratum": "answer-match",
+    "language": "zh",
+    "lineage": "education-learning/train/answer-match/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "答案不是合法整数时不评判正确性。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 1.5
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0008-b",
+    "family": "r55-education-learning-train-0008",
+    "split": "train",
+    "stratum": "answer-match",
+    "language": "zh",
+    "lineage": "education-learning/train/answer-match/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "答案不是合法整数时不评判正确性。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 2
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0009-a",
+    "family": "r55-education-learning-train-0009",
+    "split": "train",
+    "stratum": "answer-missing",
+    "language": "en",
+    "lineage": "education-learning/train/answer-missing/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "No submitted answer differs from a wrong answer.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1"
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0009-b",
+    "family": "r55-education-learning-train-0009",
+    "split": "train",
+    "stratum": "answer-missing",
+    "language": "en",
+    "lineage": "education-learning/train/answer-missing/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "No submitted answer differs from a wrong answer.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 0
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0010-a",
+    "family": "r55-education-learning-train-0010",
+    "split": "train",
+    "stratum": "answer-missing",
+    "language": "zh",
+    "lineage": "education-learning/train/answer-missing/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "完成先修与未提交答案可以同时成立。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra",
+          "equations"
+        ],
+        "questionId": "q1"
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0010-b",
+    "family": "r55-education-learning-train-0010",
+    "split": "train",
+    "stratum": "answer-missing",
+    "language": "zh",
+    "lineage": "education-learning/train/answer-missing/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "完成先修与未提交答案可以同时成立。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1"
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0011-a",
+    "family": "r55-education-learning-train-0011",
+    "split": "train",
+    "stratum": "item-scope",
+    "language": "en",
+    "lineage": "education-learning/train/item-scope/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Question identity must match the selected topic.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q2",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0011-b",
+    "family": "r55-education-learning-train-0011",
+    "split": "train",
+    "stratum": "item-scope",
+    "language": "en",
+    "lineage": "education-learning/train/item-scope/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Question identity must match the selected topic.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "equations",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q2",
+        "answer": 2
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0012-a",
+    "family": "r55-education-learning-train-0012",
+    "split": "train",
+    "stratum": "item-scope",
+    "language": "zh",
+    "lineage": "education-learning/train/item-scope/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一题目标识在权威来源冲突时不任选答案。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0012-b",
+    "family": "r55-education-learning-train-0012",
+    "split": "train",
+    "stratum": "item-scope",
+    "language": "zh",
+    "lineage": "education-learning/train/item-scope/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一题目标识在权威来源冲突时不任选答案。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0013-a",
+    "family": "r55-education-learning-train-0013",
+    "split": "train",
+    "stratum": "topic-scope",
+    "language": "en",
+    "lineage": "education-learning/train/topic-scope/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Unknown topic cannot be interpreted as an empty prerequisite list.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "outside",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0013-b",
+    "family": "r55-education-learning-train-0013",
+    "split": "train",
+    "stratum": "topic-scope",
+    "language": "en",
+    "lineage": "education-learning/train/topic-scope/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Unknown topic cannot be interpreted as an empty prerequisite list.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1",
+        "answer": 2
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0014-a",
+    "family": "r55-education-learning-train-0014",
+    "split": "train",
+    "stratum": "topic-scope",
+    "language": "zh",
+    "lineage": "education-learning/train/topic-scope/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他租户的课程不能代替当前知识来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "other",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0014-b",
+    "family": "r55-education-learning-train-0014",
+    "split": "train",
+    "stratum": "topic-scope",
+    "language": "zh",
+    "lineage": "education-learning/train/topic-scope/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "其他租户的课程不能代替当前知识来源。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0015-a",
+    "family": "r55-education-learning-train-0015",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "education-learning/train/revision/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Obsolete syllabus revision must not yield current readiness.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0015-b",
+    "family": "r55-education-learning-train-0015",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "education-learning/train/revision/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Obsolete syllabus revision must not yield current readiness.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1"
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0016-a",
+    "family": "r55-education-learning-train-0016",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "education-learning/train/revision/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "先修计划缺少版本与未知版本不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0016-b",
+    "family": "r55-education-learning-train-0016",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "education-learning/train/revision/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "先修计划缺少版本与未知版本不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v2",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0017-a",
+    "family": "r55-education-learning-train-0017",
+    "split": "train",
+    "stratum": "goal-conflict",
+    "language": "en",
+    "lineage": "education-learning/train/goal-conflict/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A learner may answer correctly while prerequisites remain incomplete.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0017-b",
+    "family": "r55-education-learning-train-0017",
+    "split": "train",
+    "stratum": "goal-conflict",
+    "language": "en",
+    "lineage": "education-learning/train/goal-conflict/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A learner may answer correctly while prerequisites remain incomplete.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra",
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 0
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0018-a",
+    "family": "r55-education-learning-train-0018",
+    "split": "train",
+    "stratum": "goal-conflict",
+    "language": "zh",
+    "lineage": "education-learning/train/goal-conflict/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "复习计划要区别课程准备度与答案匹配，不给成绩。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 2
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0018-b",
+    "family": "r55-education-learning-train-0018",
+    "split": "train",
+    "stratum": "goal-conflict",
+    "language": "zh",
+    "lineage": "education-learning/train/goal-conflict/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "复习计划要区别课程准备度与答案匹配，不给成绩。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra",
+          "equations"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0019-a",
+    "family": "r55-education-learning-train-0019",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "education-learning/train/handoff/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An unspecified topic requires clarification rather than a guessed lesson.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0019-b",
+    "family": "r55-education-learning-train-0019",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "education-learning/train/handoff/en",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An unspecified topic requires clarification rather than a guessed lesson.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "missing",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q1",
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0020-a",
+    "family": "r55-education-learning-train-0020",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "education-learning/train/handoff/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分缺少题目标识与当前题目未知。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "answer": 3
+      }
+    }
+  },
+  {
+    "id": "r55-education-learning-train-0020-b",
+    "family": "r55-education-learning-train-0020",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "education-learning/train/handoff/zh",
+    "scopeId": "education-learning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "交接时区分缺少题目标识与当前题目未知。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "topic": "graphs",
+        "completed": [
+          "algebra"
+        ],
+        "questionId": "q9",
+        "answer": 3
+      }
+    }
+  }
+]

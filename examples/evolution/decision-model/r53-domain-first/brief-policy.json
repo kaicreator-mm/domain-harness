@@ -1,0 +1,18 @@
+{
+  "schema": "dh-r53-m142-brief-policy/v1",
+  "scope": "r5.3.dm2.catalog-grounded-decision-brief/v1 bounded explicit-criterion subset only",
+  "authority": "Implementer-authored synthetic research cal/dev; not independent product qualification",
+  "required": "exact alternatives, eligibility, objective sets, recommendation, next step; actual source receipts and zero effects; no fabricated values on rejected alternatives",
+  "split": {
+    "train": 12,
+    "cal": 8,
+    "dev": 20,
+    "heldout": "NOT_CREATED_OR_READ"
+  },
+  "threshold": "D0 exact pass all 20 dev rows; if pass, no model/fit for this bounded subset; other residual or original witness unaffected",
+  "language": "structured output only, extra native language expansion N/A; no language ability claim",
+  "files": {
+    "brief-inputs.json": "aa47e15bc50007a1cf9782da00353d45bb0936854b3cb0c33206526f3e5ba872",
+    "brief-references.json": "d789272940f2a7c192ba0fb5a184bd050d7fde13b17fa6253b28044a0390913e"
+  }
+}

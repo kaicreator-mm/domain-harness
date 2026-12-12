@@ -1,0 +1,210 @@
+{
+  "schema": "dh-r53-m166-terminal/v1",
+  "status": "ACTUAL_DOMAIN_MULTITOKEN_HEAD_FIT_PASS_SEMANTIC_EVAL_PENDING",
+  "scopeFreezeHead": "c9d116cb288bbfb4e99a161908a17b1fe142469b",
+  "runnerFreezeHead": "8755ed1f56deaf7ed008a395e4616e5a76a77d84",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m166-scope.json": "d5273e98f80a7bac395c2e943bdb46f175dbe314",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-inputs.json": "68b2435b43fa5f2017834fb3335e70012e916ef0",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-train-cal-reference.json": "d2b8081af5ca3aaf09b5503bef75540b41917301",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-dev-reference.json": "c48ec5c6d7a427f64172c72546574c69ba914861",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-compile.mjs": "9b4f1a72be6bfdac576a005255a16c9e1b71c07d",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-compiled-train.json": "a30f68938dc308c70706908083483cfba1db18bd",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-compiled-cal.json": "ffd4544e674bef9e87584db699d69f398276e2af",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-compiled-dev.json": "52e2cead53f8f00d3813b69ce879924c2a17d670",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-compiler-receipt.json": "032750bc9421e5fd2107f9222e2970704b3f9069",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-compiler-execution.log": "cfb4c970f5f74026c3a20378bec2ff4ff934a77c",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-capture.cpp": "aa725134a8060740cc0ef07507e5afb3ecc3a94d",
+    "examples/evolution/decision-model/r53-modern-dm2/m166_multitoken_fit.py": "b90c362d403af60133c82d85a714561ddd40547b"
+  },
+  "compiler": {
+    "job": "job_01M98JBZXQ00MWZJCBCJSRAJBB",
+    "exitCode": 0,
+    "schema": "dh-m166-compiler/v1",
+    "rows": 20,
+    "train": 12,
+    "cal": 4,
+    "dev": 4,
+    "actualNativeCalls": 40,
+    "uniqueRunIds": 40,
+    "effects": 0,
+    "devTargets": 0,
+    "splitHashes": {
+      "train": "ec2a49542c27e66cc773fa4863956df1dd6c0fc71263b012028bfa23dbf39f77",
+      "cal": "bdf8e895bbbccb92d86c5b094af6da5f77b04c7470e309f67fc32bab75466db0",
+      "dev": "2eac09065b40e92473c3b4887c2d258d5890a9d14ad89b93c9bed20ac040e84b"
+    }
+  },
+  "execution": {
+    "job": "job_01M98JHENA00W25SK45HBVZ8PV",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m166-fit/attempt-1",
+    "compiledCaptureSHA256": "3e1d27cedb9c43ab0bb468cea3ecb7ca25fb201f5ef980f1f9ba800e0e43288d",
+    "renderSHA256": "99d16aa549d05c12fde6639ad0debf8459985a9bb2f74dab0bc1974e13bd3655",
+    "tokenMetaSHA256": "4d8bec658c446857c3ecf631753efa85c29b04634499b7388d6980099ea078ac",
+    "receipt": {
+      "schema": "dh-m166-fit-run/v1",
+      "status": "DOMAIN_FIT_TECH_PASS",
+      "attempt": 1,
+      "wallSeconds": 16.455429230001755,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 10657,
+      "headroomMiB": 5488,
+      "gpuSamples": 164,
+      "cleanUnload": true,
+      "error": null,
+      "artifactSha256": {
+        "reload.bin": "ff4b51f0b37fefe74547158b3484c1c522ddeff690064af61e8e81ad79c01291",
+        "base.log": "9be68bfe6911a73ea9c6437cbdb37a636fe5efffb1b267164e2f916b2e269d91",
+        "fit.json": "6e1b942bb0dbd9b503dd305d1580922b746dfa030f50fd767277e561a971e460",
+        "start.json": "d3cdde53f897bd3d5cf343e90ce0cef7f90d270ea9e87fe068f6a9cea1b47942",
+        "reload.tsv": "4d8bec658c446857c3ecf631753efa85c29b04634499b7388d6980099ea078ac",
+        "gpu.csv": "219c5d8cddb79ac604ca7998fd13d78072246cae45c4439d07db462fa0c8b5d8",
+        "base.bin": "0cde7ef9d42c72c233e9cdb4863abfa95e569177b71f25ad211e62760a73bc0e",
+        "weights.npz": "23790ec1538e06c84ba355c28df8967e4788b89b6f0b348a92550470f0c8de10",
+        "fit.log": "eb2bd08b63d1615fb2251931fe53d7c9ad0f5844860aff24813f38bcf985a785",
+        "reload.log": "896d906de3a418a500fe44bf6ad7aefab7e40715689a9e1564a72afb7ac634f7",
+        "adapter.gguf": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+        "base.tsv": "4d8bec658c446857c3ecf631753efa85c29b04634499b7388d6980099ea078ac",
+        "check.log": "6acbc9227b0c24d7ef4c02d940bd0cbbce24c086921e1d058b6279674b21e9c8",
+        "reload.json": "fdef5fb432abee9eff32e7b6d1e4847aaf3272265ef2944f3a74bafbd5f8fade"
+      },
+      "baseResidency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            28
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "reloadResidency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            28
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "fit": {
+        "schema": "dh-m166-fit/v1",
+        "status": "ACTUAL_DOMAIN_HEAD_FIT",
+        "rank": 4,
+        "params": 530432,
+        "updates": 96,
+        "batch": 16,
+        "trainRows": 12,
+        "calRows": 4,
+        "trainTokens": 767,
+        "calTokens": 245,
+        "promptSupervisedTokens": 0,
+        "trainBaseCE": 2.4380108846990196,
+        "trainAdaptedCE": 1.0163212967198707,
+        "calBaseCE": 2.6238034112112865,
+        "calAdaptedCE": 1.6335973885594581,
+        "curve": [
+          {
+            "step": 24,
+            "trainCE": 1.8189349802407635
+          },
+          {
+            "step": 48,
+            "trainCE": 1.438196144016967
+          },
+          {
+            "step": 72,
+            "trainCE": 1.2053777785313642
+          },
+          {
+            "step": 96,
+            "trainCE": 1.0163212967198707
+          }
+        ],
+        "deltaANorm": 0.20661266148090363,
+        "deltaBNorm": 1.8612796068191528,
+        "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+        "captureSha256": "0cde7ef9d42c72c233e9cdb4863abfa95e569177b71f25ad211e62760a73bc0e",
+        "metaSha256": "4d8bec658c446857c3ecf631753efa85c29b04634499b7388d6980099ea078ac",
+        "calSelection": false,
+        "devRead": false
+      },
+      "reload": {
+        "status": "ACTUAL_DOMAIN_ADAPTER_RELOAD_PASS",
+        "hiddenMaxAbs": 0,
+        "actualLogitDeltaMaxAbs": 12.552706718444824,
+        "expectedLogitDeltaMaxAbs": 12.55270767211914,
+        "maxAbsPredictedVsReloaded": 0.000003814697265625,
+        "trainReloadCE": 1.016321296564448,
+        "calReloadCE": 1.633597418726707,
+        "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+        "quality": "NOT_EVALUATED"
+      }
+    },
+    "baseSHAAfter": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+  },
+  "adapter": {
+    "path": "examples/evolution/decision-model/r53-modern-dm2/m166-domain-adapter.gguf",
+    "blob": "e95cb59f6392d4f67fbef616d00b928c29a6b828",
+    "sha256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+    "bytes": 2122048,
+    "publishJob": "job_01M98JKQEV0098RFJ6A96E1DFJ",
+    "disposition": "DOMAIN_TRAINED_DEVELOPMENT_ONLY_NOT_PRODUCT_ADOPTED"
+  },
+  "budget": {
+    "scope": "M166",
+    "attemptsUsed": 1,
+    "maxAttempts": 1,
+    "remainingAttempts": 0,
+    "gpuLeaseWallSeconds": 16.455429230001755,
+    "downloadBytes": 0,
+    "domainUpdates": 96
+  },
+  "limits": [
+    "Same-author synthetic business notes and target JSON, actual tool receipts. Only six train families, two cal and two dev; conceptual motifs shared, not exhaustive semantic dedup or independent quality reference.",
+    "Teacher-forced multi-token output-only rank4 LoRA, CPU SGD with actual Q4 GPU forward/reload. Cal excluded from gradient and checkpoint selection, dev compiled without target and not read by fit. No autoregressive quality/forgetting/serving evaluation; no full-network QLoRA.",
+    "Fixed template rendered from actual GGUF metadata and prefix/eog checked by tokenizer; no separately measured server template parity in this increment. All 16 assistant target endings verified, prompt labels absent.",
+    "Model proposal protocol not implemented; original M04-L2 witness remains open."
+  ],
+  "next": {
+    "priority": "M167 matched actual autoregressive base D1, guidance D2 and trained adapter D3 using frozen M166 dev four rows and matched real receipts, exact server load and prompt template parity; compare full business artifact, fact contradictions, authority causality and role actions, preserve failure. No training on dev. Separately implement legal model proposal combinations and actual M04-L2.",
+    "originalM04L2": "OPEN",
+    "originalLR04B": "OPEN"
+  },
+  "originalGates": "UNCHANGED",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

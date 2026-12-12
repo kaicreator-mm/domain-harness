@@ -1,0 +1,50 @@
+{
+  "schema": "dh-r52-lr03i-compact-technical/v1",
+  "status": "ACTUAL_MODEL_NATIVE_HOST_AND_LITERAL_ADAPTER_MECHANISM_PASS_NOT_QUALIFIED",
+  "base": "allenai/olmicro-2.7b-base",
+  "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+  "basePins": {
+    "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "torch": "2.5.1+cu121",
+  "gpu": "Tesla V100-SXM2-16GB",
+  "runnerSha256": "55468d8c8b91566d1535d0e4ca02790d713d1649da5e3fa0d95260d9c0d61682",
+  "hostSha256": "20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e",
+  "actualRowsSha256": "b0513465adf2014c40374d573040aa79214b76b0fb5d9bf7ed15808f0303d93c",
+  "literalAdapterSha256": "82647ef139df822f95ec23ef70679899555bb03255a10a2d3b86ef500164ba27",
+  "modelProposalCases": 4,
+  "modelProposalObserved": 0,
+  "modelProposalNativeCalls": 0,
+  "teacherForcedDiagnosticCalls": 2,
+  "actualNativeCalls": 2,
+  "postGenerations": 2,
+  "negativeRejected": [
+    "invented",
+    "rawArgs",
+    "askWithCall"
+  ],
+  "effects": 0,
+  "literalMechanism": {
+    "actualUpdates": 1,
+    "parameters": 6144,
+    "lossBefore": 5.855475902557373,
+    "lossAfter": 5.542008876800537,
+    "reloadLoss": 5.542008876800537,
+    "reloadMaxAbs": 0.0
+  },
+  "peakAllocatedBytes": 10862341120,
+  "seconds": 15.549029000016162,
+  "formalDomainFits": 0,
+  "referenceAccess": "NONE",
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Synthetic technical fixtures only; no reference, cal/dev/test or formal fit.",
+    "Teacher-forced post generations are not successful autonomous proposals or semantic evaluation.",
+    "Literal rank-2 update is mechanism only, not a domain adapter candidate. No selection or adoption."
+  ]
+}

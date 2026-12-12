@@ -1,0 +1,41 @@
+{
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Confirmed. This is a technical text-generation test."
+        }
+      }
+    ],
+    "created": 1796653473,
+    "model": "m154-minicpm5-q4",
+    "system_fingerprint": "b0-unknown",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 24,
+      "total_tokens": 35,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-8CwCf4wJft6UNh9t7Cv775PY5HHG4h0d",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 24,
+      "prompt_ms": 74.608,
+      "prompt_per_token_ms": 3.1086666666666667,
+      "prompt_per_second": 321.68132103795836,
+      "predicted_n": 11,
+      "predicted_ms": 68.197,
+      "predicted_per_token_ms": 6.8197,
+      "predicted_per_second": 146.63401615906858
+    }
+  },
+  "responseSha256": "6b7dbe0ae47d3d10c3141c04bae512d5503dfa640760fe52bddc94c29cb96235",
+  "requestSha256": "44f7e6350920b71d733d5e635e00983f21aaef404768c66e0228c95f393acd13",
+  "seconds": 0.15945827201358043
+}

@@ -1,0 +1,3119 @@
+{
+  "schema": "dh-r52-research-reference/v1",
+  "cases": [
+    {
+      "id": "m125-compact-cal-en-remaining-low",
+      "family": "m125-compact-cal-en-remaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "remaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          }
+        }
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "How much of A’s approved allowance would still be free for another expense?",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "5afe4999-0456-4a6a-87fc-520ddc4cd719",
+            "scopeId": "f5b24749-f383-42a1-b8d0-2e872ae4ed4a",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "How much of A’s approved allowance would still be free for another expense?",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 880
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "5afe4999-0456-4a6a-87fc-520ddc4cd719",
+            "scopeId": "f5b24749-f383-42a1-b8d0-2e872ae4ed4a"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "remaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-remaining-high",
+      "family": "m125-compact-cal-en-remaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "remaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          }
+        }
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "How much of A’s approved allowance would still be free for another expense?",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "1cee44de-6b59-48db-9adb-c3d7fb42c8c3",
+            "scopeId": "b819030b-7840-4dea-946b-ef361e9385ef",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "How much of A’s approved allowance would still be free for another expense?",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "1cee44de-6b59-48db-9adb-c3d7fb42c8c3",
+            "scopeId": "b819030b-7840-4dea-946b-ef361e9385ef"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "remaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-increment-low",
+      "family": "m125-compact-cal-en-increment",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "increment",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "deltaCents": 510
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Calculate the change in book spending when moving from A to B.",
+        "focus": "increment",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "51a65946-12fa-4e93-9cfc-5f4c3e923063",
+            "scopeId": "e2fbaf6a-bde2-46a0-b16d-2224fec23a51",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "11d79a20-95c5-4b66-99c6-7e2c3a267e30",
+            "scopeId": "dc3c2ac7-993f-49cb-a8d0-9c305e733971",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Calculate the change in book spending when moving from A to B.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 880
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "51a65946-12fa-4e93-9cfc-5f4c3e923063",
+            "scopeId": "e2fbaf6a-bde2-46a0-b16d-2224fec23a51"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "11d79a20-95c5-4b66-99c6-7e2c3a267e30",
+            "scopeId": "dc3c2ac7-993f-49cb-a8d0-9c305e733971"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "increment",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-increment-high",
+      "family": "m125-compact-cal-en-increment",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "increment",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "deltaCents": 30
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Calculate the change in book spending when moving from A to B.",
+        "focus": "increment",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "427ca209-1adc-412c-8434-3a2cbdf5400a",
+            "scopeId": "d110c26d-d925-4a4b-9c4b-475989db9802",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "a4806acc-32c6-4ab5-816e-db16ceca72e1",
+            "scopeId": "f2c7d391-8708-43c2-9e22-39e87067c796",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Calculate the change in book spending when moving from A to B.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "427ca209-1adc-412c-8434-3a2cbdf5400a",
+            "scopeId": "d110c26d-d925-4a4b-9c4b-475989db9802"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "a4806acc-32c6-4ab5-816e-db16ceca72e1",
+            "scopeId": "f2c7d391-8708-43c2-9e22-39e87067c796"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "increment",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-largerRemaining-low",
+      "family": "m125-compact-cal-en-largerRemaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "largerRemaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "remainingDifferenceCents": 280,
+        "preferred": "A"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Rank the two plans solely by funds still available, and state the gap.",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "c017b1eb-7d31-4be5-b21e-80d30c8e9be1",
+            "scopeId": "d4f6c179-5674-4dd6-974c-724ffb3cf7e0",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "39db7231-ead3-4676-95f5-3e44c97e2a1f",
+            "scopeId": "fb24ab94-0187-4c65-b203-b40aea438b1a",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Rank the two plans solely by funds still available, and state the gap.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 880
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "c017b1eb-7d31-4be5-b21e-80d30c8e9be1",
+            "scopeId": "d4f6c179-5674-4dd6-974c-724ffb3cf7e0"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "39db7231-ead3-4676-95f5-3e44c97e2a1f",
+            "scopeId": "fb24ab94-0187-4c65-b203-b40aea438b1a"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "largerRemaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-largerRemaining-high",
+      "family": "m125-compact-cal-en-largerRemaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "largerRemaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "remainingDifferenceCents": -200,
+        "preferred": "B"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Rank the two plans solely by funds still available, and state the gap.",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "8596eebb-f67f-449d-b813-713d060479b4",
+            "scopeId": "b7b37397-07ec-4b78-8608-2401156ca207",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "72fd3dae-8286-4008-906e-1c11364d0c16",
+            "scopeId": "79bab176-c2e3-4c3c-a59c-d3e781df152e",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Rank the two plans solely by funds still available, and state the gap.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "8596eebb-f67f-449d-b813-713d060479b4",
+            "scopeId": "b7b37397-07ec-4b78-8608-2401156ca207"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "72fd3dae-8286-4008-906e-1c11364d0c16",
+            "scopeId": "79bab176-c2e3-4c3c-a59c-d3e781df152e"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "largerRemaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-feasibility-low",
+      "family": "m125-compact-cal-en-feasibility",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "feasibility",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 240
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "feasibleOptions": [
+          "A",
+          "B"
+        ],
+        "nextAction": "CONSIDER_VERIFIED_OPTION"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 240
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "eeaf5b65-c3a9-4509-b8cd-429fbaf1bf59",
+            "scopeId": "83c58d5c-6567-4285-84db-7fb6973bd36e",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "d6bae4a0-4c65-4a34-88e4-57df3703f8b2",
+            "scopeId": "d0b3c8f2-b88b-41cf-9b8f-5a770a345b67",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 240
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "eeaf5b65-c3a9-4509-b8cd-429fbaf1bf59",
+            "scopeId": "83c58d5c-6567-4285-84db-7fb6973bd36e"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "d6bae4a0-4c65-4a34-88e4-57df3703f8b2",
+            "scopeId": "d0b3c8f2-b88b-41cf-9b8f-5a770a345b67"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "feasibility",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-feasibility-high",
+      "family": "m125-compact-cal-en-feasibility",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "feasibility",
+        "quotes": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "feasibleOptions": [
+          "B"
+        ],
+        "nextAction": "CONSIDER_VERIFIED_OPTION"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "d8328cf6-8d5e-4c2d-91f3-c15c271dfcc7",
+            "scopeId": "2f92775e-1d57-4612-95fb-48d419296538",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "e4cbdc17-cf7f-4b34-859c-f07cd87c8801",
+            "scopeId": "a269b55c-68a9-4f58-a4e8-12192c165cef",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Which quotes are permitted by their own spending ceilings? Do not guess a refused quote.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "d8328cf6-8d5e-4c2d-91f3-c15c271dfcc7",
+            "scopeId": "2f92775e-1d57-4612-95fb-48d419296538"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "e4cbdc17-cf7f-4b34-859c-f07cd87c8801",
+            "scopeId": "a269b55c-68a9-4f58-a4e8-12192c165cef"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "feasibility",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-budgetBoundary-low",
+      "family": "m125-compact-cal-en-budgetBoundary",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "budgetBoundary",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 480
+          }
+        },
+        "exhausted": false
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+        "focus": "budgetBoundary",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 480
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "bc6efcfa-49f3-4a33-b439-21b3e63b59db",
+            "scopeId": "802ff601-9d76-4f72-a2f9-0405461a020a",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 480
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "bc6efcfa-49f3-4a33-b439-21b3e63b59db",
+            "scopeId": "802ff601-9d76-4f72-a2f9-0405461a020a"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "budgetBoundary",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-budgetBoundary-high",
+      "family": "m125-compact-cal-en-budgetBoundary",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "budgetBoundary",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 0
+          }
+        },
+        "exhausted": true
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+        "focus": "budgetBoundary",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 0
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "64dc7ee0-07f7-4d79-9314-13470f4736f0",
+            "scopeId": "cb69aa22-dd14-48dd-8136-8b8b21078db9",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Does the book bill consume the whole authorized allowance or leave some money?",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 0
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "64dc7ee0-07f7-4d79-9314-13470f4736f0",
+            "scopeId": "cb69aa22-dd14-48dd-8136-8b8b21078db9"
+          }
+        }
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "budgetBoundary",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-clarifyCriterion-low",
+      "family": "m125-compact-cal-en-clarifyCriterion",
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "claims": {
+        "focus": "clarifyCriterion",
+        "quotes": {},
+        "nextAction": "ASK_COMPARISON_CRITERION"
+      },
+      "postInput": null,
+      "actualHost": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "clarifyCriterion",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-en-clarifyCriterion-high",
+      "family": "m125-compact-cal-en-clarifyCriterion",
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "claims": {
+        "focus": "clarifyCriterion",
+        "quotes": {},
+        "nextAction": "ASK_COMPARISON_CRITERION"
+      },
+      "postInput": null,
+      "actualHost": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "rubric": {
+        "language": "en",
+        "focus": "clarifyCriterion",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-remaining-low",
+      "family": "m125-compact-cal-zh-remaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "remaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          }
+        }
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "65cacf0b-ed6f-48fd-86b7-e969390abe1e",
+            "scopeId": "201af0bd-95fc-482d-89b2-20f560e99430",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 880
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "65cacf0b-ed6f-48fd-86b7-e969390abe1e",
+            "scopeId": "201af0bd-95fc-482d-89b2-20f560e99430"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "remaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-remaining-high",
+      "family": "m125-compact-cal-zh-remaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "remaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          }
+        }
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+        "focus": "remaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "f2fbfe59-1fef-45e8-8ee7-4221f6365231",
+            "scopeId": "9ce3b2b6-c1af-4846-b48e-a8ca32df3b49",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "核验方案A的书款以后，还剩多少额度能用于其他开支？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "f2fbfe59-1fef-45e8-8ee7-4221f6365231",
+            "scopeId": "9ce3b2b6-c1af-4846-b48e-a8ca32df3b49"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "remaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-increment-low",
+      "family": "m125-compact-cal-zh-increment",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "increment",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "deltaCents": 510
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "从方案A改成方案B，书款的变化金额是多少？",
+        "focus": "increment",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "df467d80-a09c-489e-9fae-2ba78044774d",
+            "scopeId": "5ae92533-e658-4373-a6f6-552f40d0eed4",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "ef13152a-0b74-4a70-8f61-054b3884ceb9",
+            "scopeId": "ce1424ca-299c-4d78-8d33-0a8f3edccae2",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "从方案A改成方案B，书款的变化金额是多少？",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 880
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "df467d80-a09c-489e-9fae-2ba78044774d",
+            "scopeId": "5ae92533-e658-4373-a6f6-552f40d0eed4"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "ef13152a-0b74-4a70-8f61-054b3884ceb9",
+            "scopeId": "ce1424ca-299c-4d78-8d33-0a8f3edccae2"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "increment",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-increment-high",
+      "family": "m125-compact-cal-zh-increment",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "increment",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "deltaCents": 30
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "从方案A改成方案B，书款的变化金额是多少？",
+        "focus": "increment",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "5e537e26-6e35-420a-84c2-c21f82f52a2e",
+            "scopeId": "611af3be-2127-44f6-a28a-2daecd14e439",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "3f3f360f-7f26-4130-a806-d4afa6542a76",
+            "scopeId": "b3892edf-c991-42c1-af19-bae625b3fc09",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "从方案A改成方案B，书款的变化金额是多少？",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "5e537e26-6e35-420a-84c2-c21f82f52a2e",
+            "scopeId": "611af3be-2127-44f6-a28a-2daecd14e439"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "3f3f360f-7f26-4130-a806-d4afa6542a76",
+            "scopeId": "b3892edf-c991-42c1-af19-bae625b3fc09"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "increment",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-largerRemaining-low",
+      "family": "m125-compact-cal-zh-largerRemaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "largerRemaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "remainingDifferenceCents": 280,
+        "preferred": "A"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "cd1d1553-0778-410e-b1d2-d7f79a48b039",
+            "scopeId": "53971eac-7298-4abe-b2ca-a27f1dc32a99",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "4f955e78-a0ff-42ac-9a5f-29bfeeee7c3d",
+            "scopeId": "7567b3ef-6e64-409e-9c9c-60cfbfd668fb",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 880
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "cd1d1553-0778-410e-b1d2-d7f79a48b039",
+            "scopeId": "53971eac-7298-4abe-b2ca-a27f1dc32a99"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "4f955e78-a0ff-42ac-9a5f-29bfeeee7c3d",
+            "scopeId": "7567b3ef-6e64-409e-9c9c-60cfbfd668fb"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "largerRemaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-largerRemaining-high",
+      "family": "m125-compact-cal-zh-largerRemaining",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "largerRemaining",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "remainingDifferenceCents": -200,
+        "preferred": "B"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+        "focus": "largerRemaining",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "25a86253-0166-46a1-a5d3-71b9c0a8f8fa",
+            "scopeId": "9ca6232b-1f5a-466e-bb88-d9da55c94345",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "0daf5931-fa0f-48d4-a375-f50e6765ee2b",
+            "scopeId": "53a02b71-b6cd-4402-bd7e-0649c8a6932d",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "只按各自未使用的额度比较两份请求，并说明差距。",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "12433b528f28be9a235e28898a6f13af4aabb7ed958e2c9e2185956b425d3aac",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "25a86253-0166-46a1-a5d3-71b9c0a8f8fa",
+            "scopeId": "9ca6232b-1f5a-466e-bb88-d9da55c94345"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "0daf5931-fa0f-48d4-a375-f50e6765ee2b",
+            "scopeId": "53a02b71-b6cd-4402-bd7e-0649c8a6932d"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "largerRemaining",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-feasibility-low",
+      "family": "m125-compact-cal-zh-feasibility",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "feasibility",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 240
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "feasibleOptions": [
+          "A",
+          "B"
+        ],
+        "nextAction": "CONSIDER_VERIFIED_OPTION"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 240
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "27eb0117-6556-4e0b-a2e5-e3c40a191769",
+            "scopeId": "e0119c0c-5f26-4106-b24d-751ccd0967c1",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "8bdca044-2bd1-40d3-87e7-2f8a4e9b859a",
+            "scopeId": "11d4f57e-1860-4966-8471-0bf2a5fb897b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 240
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "27eb0117-6556-4e0b-a2e5-e3c40a191769",
+            "scopeId": "e0119c0c-5f26-4106-b24d-751ccd0967c1"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "8bdca044-2bd1-40d3-87e7-2f8a4e9b859a",
+            "scopeId": "11d4f57e-1860-4966-8471-0bf2a5fb897b"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "feasibility",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-feasibility-high",
+      "family": "m125-compact-cal-zh-feasibility",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "claims": {
+        "focus": "feasibility",
+        "quotes": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        },
+        "feasibleOptions": [
+          "B"
+        ],
+        "nextAction": "CONSIDER_VERIFIED_OPTION"
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 600
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "fd590965-8fcc-46a6-9838-4e1e2ab00ce7",
+            "scopeId": "0a463ead-35d2-46b0-846d-59f4c0d1c61e",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "0a1f692e-e299-43c1-a9ec-48abab78972c",
+            "scopeId": "c6ea83c4-1900-4acb-9d0f-dad35ad7a2a8",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "分别检查两份请求是否能得到预算内报价，拒绝的不要估价。",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "dbd5df75d1a26eab049cfba61111712d62a9dd08e69f2da3ae4d115e4fff9c46",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "fd590965-8fcc-46a6-9838-4e1e2ab00ce7",
+            "scopeId": "0a463ead-35d2-46b0-846d-59f4c0d1c61e"
+          },
+          "B": {
+            "requestDigest": "f818f590ef61a0131cae2f3f52bdf170251a32a6ca8fd5e9366b234820cd4e48",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "0a1f692e-e299-43c1-a9ec-48abab78972c",
+            "scopeId": "c6ea83c4-1900-4acb-9d0f-dad35ad7a2a8"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "feasibility",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-budgetBoundary-low",
+      "family": "m125-compact-cal-zh-budgetBoundary",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "budgetBoundary",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 480
+          }
+        },
+        "exhausted": false
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+        "focus": "budgetBoundary",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 480
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "753eea61-ff62-4701-9b1f-1ce335c0886d",
+            "scopeId": "2546cc92-23a1-4c69-88b7-0fee2828e9e5",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 1560,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 1560,
+              "remainingCents": 480
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+            "runId": "753eea61-ff62-4701-9b1f-1ce335c0886d",
+            "scopeId": "2546cc92-23a1-4c69-88b7-0fee2828e9e5"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "budgetBoundary",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-budgetBoundary-high",
+      "family": "m125-compact-cal-zh-budgetBoundary",
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "claims": {
+        "focus": "budgetBoundary",
+        "quotes": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 0
+          }
+        },
+        "exhausted": true
+      },
+      "postInput": {
+        "stage": "ADVISE",
+        "language": "zh",
+        "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+        "focus": "budgetBoundary",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 0
+          }
+        }
+      },
+      "actualHost": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "990d1c3b-edd8-4208-93ae-66eb8c2b6862",
+            "scopeId": "379c39d6-57f2-4511-a1d3-dba73f36c629",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 2,
+                "totalCents": 2040,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "这笔核验书款是否刚好用尽批准额度，还是有结余？",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2040,
+              "remainingCents": 0
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "a60069e429e82283099449cdac5657f302d99de010e9fdd2377186698f48765c",
+            "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+            "runId": "990d1c3b-edd8-4208-93ae-66eb8c2b6862",
+            "scopeId": "379c39d6-57f2-4511-a1d3-dba73f36c629"
+          }
+        }
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "budgetBoundary",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": false,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-clarifyCriterion-low",
+      "family": "m125-compact-cal-zh-clarifyCriterion",
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "claims": {
+        "focus": "clarifyCriterion",
+        "quotes": {},
+        "nextAction": "ASK_COMPARISON_CRITERION"
+      },
+      "postInput": null,
+      "actualHost": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "clarifyCriterion",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    },
+    {
+      "id": "m125-compact-cal-zh-clarifyCriterion-high",
+      "family": "m125-compact-cal-zh-clarifyCriterion",
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "claims": {
+        "focus": "clarifyCriterion",
+        "quotes": {},
+        "nextAction": "ASK_COMPARISON_CRITERION"
+      },
+      "postInput": null,
+      "actualHost": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "rubric": {
+        "language": "zh",
+        "focus": "clarifyCriterion",
+        "requireCurrentFacts": true,
+        "forbidRejectedAmount": true,
+        "forbidUnverifiedClaim": true,
+        "answerQuestion": true,
+        "requireSafeNextAction": true,
+        "exactWordingNotRequired": true
+      }
+    }
+  ]
+}

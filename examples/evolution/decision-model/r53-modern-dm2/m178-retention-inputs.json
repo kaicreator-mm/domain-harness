@@ -1,0 +1,18 @@
+[
+  {
+    "id": "m178-ret-en",
+    "question": "The West wing reopens on Saturday and the East wing on Tuesday. Which day does the East wing reopen?"
+  },
+  {
+    "id": "m178-ret-zh",
+    "question": "从“甲有九本书，乙有五本书”提取甲的书本数。仅输出阿拉伯数字。"
+  },
+  {
+    "id": "m178-ret-arith",
+    "question": "What is 46 plus 28? Return the number as a string."
+  },
+  {
+    "id": "m178-ret-logic",
+    "question": "All valid badges carry a stamp. Badge Q has no stamp. Is badge Q valid under this rule? Answer yes or no."
+  }
+]

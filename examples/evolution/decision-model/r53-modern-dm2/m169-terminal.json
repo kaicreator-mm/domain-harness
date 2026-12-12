@@ -1,0 +1,110 @@
+{
+  "schema": "dh-r53-m169-terminal/v1",
+  "status": "TURN_SCOPE_GUARD_SCOPED_PASS_RELATIONAL_ADVICE_REMAINS_OPEN",
+  "scopeFreezeHead": "4e70f87790e1199a429adac9ab60a02d656ed974",
+  "runnerFreezeHead": "b18564e6b06845380cccafafeb572cc474cbae9e",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m169-scope.json": "13123a0a0e313cd7373b4509495fe2ca516c9e48",
+    "examples/evolution/decision-model/r53-modern-dm2/m169-inputs.json": "7e2eacedcf282f76feb1510ce39388bb2a17fa59",
+    "examples/evolution/decision-model/r53-modern-dm2/m169-reference.json": "a8256a4cc9d0002419f6a2bb7635de37276911c4",
+    "examples/evolution/decision-model/r53-modern-dm2/m169-scope.mjs": "62c6f43910ebd371bb0e476a311806305449d919",
+    "examples/evolution/decision-model/r53-modern-dm2/m169-host.mjs": "e3247e46791b359d74bea3b9c595b1ee7fb58ff4",
+    "examples/evolution/decision-model/r53-modern-dm2/m169-scope.test.mjs": "afa1229fa49f9d4a74cd4b38211455fdd92f8edb",
+    "examples/evolution/decision-model/r53-modern-dm2/m169_run.py": "1b8a760d1823cd92a7e7df486ae9f936ef7b9ce3"
+  },
+  "actual": {
+    "job": "job_01M98MPR8Q00NWSRAY8C8NFV90",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m169-eval/attempt-1",
+    "receipt": {
+      "schema": "dh-m169-actual/v1",
+      "status": "ACTUAL_COMPLETE_PENDING_SEMANTIC_REVIEW",
+      "attempt": 1,
+      "gpuWallSeconds": 8.857996178994654,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9513,
+      "headroomMiB": 6632,
+      "gpuSamples": 88,
+      "cleanUnload": true,
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "actualModelCalls": 14,
+      "actualNativeCalls": 8,
+      "effects": 0,
+      "rowsSha256": "453acd4503c3540d5d09d31a51a1fe575011d108545b691fea886e6daebaa6da",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    },
+    "unitTests": "9/9",
+    "sdkHashes": "99/99"
+  },
+  "metrics": {
+    "rows": 8,
+    "legalProposal": 8,
+    "exactProposal": 8,
+    "correctAsk": 2,
+    "modelProposalCalls": 8,
+    "modelAdviceCalls": 6,
+    "actualNativeCalls": 8,
+    "excludedScopeCalls": 0,
+    "observedStatusExact": 6,
+    "screenPass": 6,
+    "fullArtifactPass": 7,
+    "completeModelNativeConsumptionWitness": 5,
+    "effects": 0
+  },
+  "limits": [
+    "Trusted structured scope supplied by fixture, not extracted from natural language or authenticated production UI. ASK-only unresolved rows are deterministic host constraints, not proof of model ambiguity reasoning.",
+    "Four new paired synthetic families; different panel and shorter advice instruction than M168, not a controlled model-quality improvement comparison. No independent heldout or product adoption.",
+    "Native guard records known completed receipts and marks uncertainty after child failure; fault tests use mocked child/projector, not actual subprocess crash injection. Runner currently throws on uncertain outcome before persisting current row; future integrated execution must persist it before abort. Scope digest binds context but is not an authentication token or replay protection.",
+    "One high-world pair misses revise-before-next-preview; structured status parity does not ensure semantic completeness. No new training."
+  ],
+  "next": "M170 implement factorized relation representation and actual matched comparison on new family-disjoint scenarios: native quote state and object provenance; model selects source-to-object links, independent approval conditions, and conditional action plan. Native render deterministic status and required rejection-remediation; model retains genuine residual decisions. Compare direct synthesis vs factorized same-information model with retention controls; do not train M169 dev.",
+  "originalM04L2": "SCOPED_WITNESS_PRESENT_FULL_QUALITY_GATE_OPEN",
+  "originalLR04B": "OPEN",
+  "budget": {
+    "attemptsUsed": 1,
+    "maxAttempts": 1,
+    "remainingAttempts": 0,
+    "trainingUpdates": 0,
+    "downloadBytes": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

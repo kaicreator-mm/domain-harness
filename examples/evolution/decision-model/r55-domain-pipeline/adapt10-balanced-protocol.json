@@ -1,0 +1,26 @@
+{
+  "schema": "dh-r55-adapt10-balanced-control/v1",
+  "sourceHead": "cd31819943f4cdbb0c3914bd5f256877fb6f0c65",
+  "pins": {
+    "adapt10-balanced-control.py": "35c9b878104bbe8c565d83a55debbbd695a9d76dfbba6cc893582baecf89bbae",
+    "adapt10-factor-visible.json": "cf64a68fc0bfb1f9ba6276251c8ea6da4ece0b56b7ed5b848276ed4707e156ec",
+    "adapt10-factor-reference.json": "3bfcb38bf3db14aec13884aab97aaca84b5fdb1ad0a5254dcc2d8d693f42787b",
+    "adapt09-context-binding.py": "02986a59ef5d04968d93249c837b62232981c1448d2f6c0b516c4fc92dbd0c08",
+    "adapt10-factor-result.json": "990eed3cc1e2da5360518a3f66f33e4667145992e4bc712b02b8ad8701d8acd7"
+  },
+  "featureSHA256": "9172023a2f2c43f63e0bc2cb54677569a106f8eeccffa3e9fde3ca9385bbf6f7",
+  "scope": "TRAIN_ONLY_FIXED_CLASS_BALANCED_CONTROL",
+  "arms": [
+    "block29",
+    "final",
+    "lightRaw",
+    "lightContext"
+  ],
+  "lambda": 0.1,
+  "fitTasks": [
+    "flat",
+    "proposition",
+    "binding"
+  ],
+  "qualification": "NOT_QUALIFIED"
+}

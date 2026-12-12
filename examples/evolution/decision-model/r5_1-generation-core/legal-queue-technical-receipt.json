@@ -1,0 +1,203 @@
+{
+  "schema": "dm1-legal-queue-technical-execution/v1",
+  "status": "ACTUAL_TECHNICAL_PASS_FORMAL_SCOPE_NOT_ADMITTED",
+  "sourceHead": "7c7bea8630a0db5341005cec11dc3e8bbdde903a",
+  "sourceTree": "1952b4a003e92ebb6d7930365cad16966045b02d",
+  "jobId": "job_01M956T79Y00V2MBDHFT1VMZJ0",
+  "exitCode": 0,
+  "fitCount": 4,
+  "reloadCount": 912,
+  "maxDelta": 2.220446049250313e-16,
+  "priorExact": "2/2",
+  "fits": [
+    {
+      "candidateDigest": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+      "commonIdentity": {
+        "config-schema.json": "29d78ac0f43367eb0883f2548ec8306b6b09b3cb46c6d723db94ce35351882ef",
+        "generate.py": "ca87b0db575b21d42925bd5b67bb766ec77dd5ab9ed604019c380da38f5e4d8a",
+        "legal_queue_adapter.py": "8ab5960080530a3168ec2b0d533334b1fcc3315c06cb7ee402c58d2e6e6742ac",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "42581986b11052ab769f378428a46ada0b48bd2ada6931cbe9a5d1d64bfa6885",
+      "consumedDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+      "dataSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 24,
+      "fitSeconds": 0.002765153010841459,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 2.220446049250313e-16,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "linear-binary",
+      "recipeDigest": "e9d93bd6a8d0643360957d6e24faaadd61716faaa91f561f9c2dcab7d5d71ed4",
+      "reloadCount": 112,
+      "rows": 112,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "seal": {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+        "referenceManifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+        "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+        "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407"
+      },
+      "source": "EXISTING_SEALED_TABULAR",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    },
+    {
+      "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+      "commonIdentity": {
+        "config-schema.json": "29d78ac0f43367eb0883f2548ec8306b6b09b3cb46c6d723db94ce35351882ef",
+        "generate.py": "ca87b0db575b21d42925bd5b67bb766ec77dd5ab9ed604019c380da38f5e4d8a",
+        "legal_queue_adapter.py": "8ab5960080530a3168ec2b0d533334b1fcc3315c06cb7ee402c58d2e6e6742ac",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "03b44fa4960005c6f2d8891d2abd42a56136cf0dd292fa248c7575c82a74828e",
+      "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+      "dataSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 48,
+      "fitSeconds": 0.0027197360032005236,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 2.220446049250313e-16,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "linear-binary",
+      "recipeDigest": "e9d93bd6a8d0643360957d6e24faaadd61716faaa91f561f9c2dcab7d5d71ed4",
+      "reloadCount": 224,
+      "rows": 224,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "seal": {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+        "referenceManifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+        "registrationDigest": "7e44df1d11d0d8af7d6bb1f867de68aa65a321144c04a55cf4c3f033819bae42",
+        "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407"
+      },
+      "source": "EXISTING_SEALED_TABULAR",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    },
+    {
+      "candidateDigest": "d25a99c8a93bd1329c0983158c759ec285d5f8fb107810eeae19d951461c94d0",
+      "commonIdentity": {
+        "config-schema.json": "29d78ac0f43367eb0883f2548ec8306b6b09b3cb46c6d723db94ce35351882ef",
+        "generate.py": "ca87b0db575b21d42925bd5b67bb766ec77dd5ab9ed604019c380da38f5e4d8a",
+        "legal_queue_adapter.py": "8ab5960080530a3168ec2b0d533334b1fcc3315c06cb7ee402c58d2e6e6742ac",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "0f6a937260cbea051895dd48fece596c80538cc3ac2c43a60ff77a94c4c8dc24",
+      "consumedDigest": "689b3a8d59fee95260e3a2b6a089470e86f8c4171f9faac2b824b9d7afe33290",
+      "dataSha256": "cad104f39552939ad901ae0e69d109272cf7e01d14b53853037d18d072417817",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 24,
+      "fitSeconds": 0.001302353004575707,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 0,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "tree-cost",
+      "recipeDigest": "f2799d5b6ef82a286d194ed66c69e45616014f89cd809c155914c9f6d8a6568d",
+      "reloadCount": 192,
+      "rows": 192,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "dm1.technical.queue-legal-allocation/v1",
+      "seal": {
+        "actualTrainRows": 192,
+        "forcedCostRowsExcluded": 48,
+        "nativeForcedStatesExcluded": 48,
+        "projection": "LEGAL_RESIDUAL_ACTIONS_ONLY",
+        "sourceStates": 120,
+        "status": "TECHNICAL_ONLY_NOT_SEALED"
+      },
+      "source": "TECHNICAL_LEGAL_QUEUE_FIXTURE",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    },
+    {
+      "candidateDigest": "5b19b63331f09063dcbd3c1575b2180fd6f6eb62796ef31ff9e74d471062080f",
+      "commonIdentity": {
+        "config-schema.json": "29d78ac0f43367eb0883f2548ec8306b6b09b3cb46c6d723db94ce35351882ef",
+        "generate.py": "ca87b0db575b21d42925bd5b67bb766ec77dd5ab9ed604019c380da38f5e4d8a",
+        "legal_queue_adapter.py": "8ab5960080530a3168ec2b0d533334b1fcc3315c06cb7ee402c58d2e6e6742ac",
+        "registry.json": "4e4ef41ee8a68ea8f415d4fc934472dd2d6bc4765c8cc13e00b87ee6e504a24c",
+        "sealed_tabular.py": "cd8159e67272a2038b8285f92d62d38e1672d7e82ebef8329c102615f6ae6e28",
+        "tabular_runtime.mjs": "d42ed9cf1a85a75600e2a56aadc9a93ecf2940897cdd2a123f68e3d15b749070",
+        "tabular_train.py": "07dd0bb734dedc8dd4c411139500eb045d6ea090a965af136de131efb317d312",
+        "workflow.mjs": "9386255ec53ea7dde356890a3612405f618e75bf63cf76068091f2fdfe510579"
+      },
+      "configSha256": "9b426a04255024b1a22296e5843a5a179a15e069293c8b7ae429cea0e10080fd",
+      "consumedDigest": "3e52f978663c5d65c14b014bdc43644edfbf53b52d47ac9f98bd8f17ddcc844c",
+      "dataSha256": "cad104f39552939ad901ae0e69d109272cf7e01d14b53853037d18d072417817",
+      "environment": {
+        "node": "v22.12.0",
+        "python": "3.13.18"
+      },
+      "families": 48,
+      "fitSeconds": 0.0017524440045235679,
+      "independentResearch": "NOT_RUN",
+      "maxDelta": 0,
+      "qualification": "NOT_QUALIFIED",
+      "recipe": "tree-cost",
+      "recipeDigest": "f2799d5b6ef82a286d194ed66c69e45616014f89cd809c155914c9f6d8a6568d",
+      "reloadCount": 384,
+      "rows": 384,
+      "schema": "dm1-generation-core-receipt/v1",
+      "scopeId": "dm1.technical.queue-legal-allocation/v1",
+      "seal": {
+        "actualTrainRows": 384,
+        "forcedCostRowsExcluded": 96,
+        "nativeForcedStatesExcluded": 96,
+        "projection": "LEGAL_RESIDUAL_ACTIONS_ONLY",
+        "sourceStates": 240,
+        "status": "TECHNICAL_ONLY_NOT_SEALED"
+      },
+      "source": "TECHNICAL_LEGAL_QUEUE_FIXTURE",
+      "status": "ACTUAL_TECHNICAL_ONLY"
+    }
+  ],
+  "projectionTests": {
+    "legalProjectionRows": 384,
+    "forcedExcluded": 96,
+    "negativeTests": 9,
+    "formalGate": "CLOSED"
+  },
+  "workflow": {
+    "runs": 16,
+    "native": 16,
+    "forced": 8,
+    "rejected": 12,
+    "sameCore": true,
+    "pass": true
+  },
+  "sdk": {
+    "version": "0.11.9",
+    "node": "22.12.0",
+    "entrySha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+    "packageSha256": "a1d4ac4be49d12d165e14d51f2bb1177aafe73e526365990aefe78ab2d9d286f",
+    "provenance": "existing cache"
+  },
+  "limits": [
+    "technical fixture, no independent formal scope registration or seal",
+    "native forced states excluded by technical contract; formal independent author must confirm coverage and projection",
+    "no formal new domain fit or independent quality evaluation",
+    "temporary outputs cleaned, exact artifact and consumed digests retained"
+  ]
+}

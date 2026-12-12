@@ -1,0 +1,24 @@
+{
+  "schema": "dh-r55-adapt07-head-prospective/v1",
+  "scope": "AUTHOR_CONTEXT_CONTROL",
+  "sourceHead": "ccb3fbdfd463328b7c89aaa540108c43bc94daf1",
+  "pins": {
+    "adapt07-head-native.cpp": "3dbd7a4e7027e5e654b76aa4cab7b64e3be2278e61dde3e89799db569638c918",
+    "adapt07-head-render.py": "765f045c92d161cb49d3865ab3864563df5e7bb26a7b16f1eff225171a14ec2e",
+    "adapt07-head-run.py": "30e1eb3271515d605a30b3c85c93a4855dd2aa9fc41d9ef4cb0801d439a259f9",
+    "adapt07-head-visible.json": "caf1accc54257f6b4f223cf213b8c1966e243b3c9d041dc26bbccd0e77f7418c"
+  },
+  "referenceSHA256": "ecd1e25c754bedf171fe60b806360fb413efd810711179bac60b8e3b4c207d90",
+  "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+  "arms": [
+    "base"
+  ],
+  "rows": 64,
+  "fitAuthorized": false,
+  "classificationHeads": [
+    "block29",
+    "final"
+  ],
+  "referenceStagedOnGPU": false,
+  "limits": "Full graph capture, not early exit. Author labels and eight contrast groups; no independent qualification."
+}

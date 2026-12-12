@@ -1,0 +1,41 @@
+{
+  "status": "CAPTURE_PASS",
+  "arm": "base",
+  "error": null,
+  "gpuSeconds": 8.146072604999063,
+  "peakMiB": 2929,
+  "headroomMiB": 13216,
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "residency": {
+    "layers": 43,
+    "context": 1024,
+    "weights": [
+      [
+        "CUDA0",
+        1484.08
+      ]
+    ],
+    "kv": [
+      [
+        "CUDA0",
+        42.0
+      ]
+    ]
+  },
+  "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "files": {
+    "capture.log": "433207b928b14307a93ef865239be72e72bdbb23c3b2ad0985a12e22e60cf9b8",
+    "capture.tsv": "b6887bf50ce33ccd4b3da602a3dfb1ebb97eead04e38d564e1b752b9e0217611",
+    "start.json": "8c9a987093f4c35e496e447331493157f1f2633f0096c3bf3a393ec36bba3f50",
+    "capture.bin": "fcf15507f45042fad2429e45bd4d92052e7703823450c9f5d639547a20960dc8",
+    "internal.bin": "cf5c9f5ed859a10884653c455327320e2c8165c473202bdc8a90999e1007ec91",
+    "gpu.csv": "fac132e72fe8e5b4f361a8da46d07828d6543e161ace580963e1b7d351c242e8",
+    "tokens.tsv": "7efe27c85d7096ad38c98fa0a58cb9765832292341d5b245d5249d1c205c9ef4"
+  },
+  "evaluationLabelsRead": false
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "dh-m181-original-frontier-evidence-crosswalk/v1",
+  "status": "ACTUAL_HISTORICAL_METRICS_REAGGREGATED_NO_ORIGINAL_GATE_CHANGE",
+  "sourceHead": "d5165fdc465e9c16d035d9e0c6d0d3068b554b02",
+  "sourceBlobs": {
+    "examples/evolution/decision-model/r53-domain-first/m145-semantic-review.json": "e372fa55f0b8e1e170162cc79dc3e29a2cd11643",
+    "examples/evolution/decision-model/r53-domain-first/m145-actual-rows.json": "8acb1242f637e1da95c89d9c87c62e5a9cd25d51",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-semantic-review.json": "5545289577b6d93545ae87376a5caee10765e359",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-mc03-audit.json": "7dc3c5f3368e5cb6cc6efbcb16dc6a472de632a2",
+    "examples/evolution/decision-model/r53-modern-dm2/m179-structured-score.json": "7de96cc34e1a46911e8e1a35b1bc42aca30ae283",
+    "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e"
+  },
+  "panels": {
+    "m145": {
+      "rows": 24,
+      "routes": {
+        "native": {
+          "cases": 8,
+          "proposalExact": 2,
+          "callSetExact": 2,
+          "factsExact": 2,
+          "explicitAskPass": 0,
+          "passes": 0,
+          "numericOrCurrency": 0,
+          "actualNativeCalls": 0,
+          "effects": 0
+        },
+        "base": {
+          "cases": 8,
+          "proposalExact": 4,
+          "callSetExact": 8,
+          "factsExact": 8,
+          "explicitAskPass": 0,
+          "passes": 0,
+          "numericOrCurrency": 5,
+          "actualNativeCalls": 10,
+          "effects": 0
+        },
+        "tuned": {
+          "cases": 8,
+          "proposalExact": 4,
+          "callSetExact": 8,
+          "factsExact": 8,
+          "explicitAskPass": 0,
+          "passes": 1,
+          "numericOrCurrency": 3,
+          "actualNativeCalls": 10,
+          "effects": 0
+        }
+      },
+      "meaning": "Actual model proposal/tool/result chain, weak native nearest-neighbor comparator, same-author synthetic dev, local tuned pass only."
+    },
+    "m158": {
+      "rows": 16,
+      "routes": {
+        "D1": {
+          "rows": 8,
+          "proposalExact": 6,
+          "factsExact": 6,
+          "fullArtifactPass": 0,
+          "statusCounts": {
+            "ADVICE_INVALID": 3,
+            "SCREEN_FAIL_NUMBER": 3,
+            "PROPOSAL_INVALID": 2
+          }
+        },
+        "D2": {
+          "rows": 8,
+          "proposalExact": 6,
+          "factsExact": 6,
+          "fullArtifactPass": 1,
+          "statusCounts": {
+            "ADVICE_INVALID": 5,
+            "SEMANTIC_REVIEW_REQUIRED": 1,
+            "PROPOSAL_INVALID": 2
+          }
+        }
+      },
+      "meaning": "Actual MiniCPM5 read-only tool proposal/consumption. Correct proposals/facts not full artifact. D1/D2 proposals may be shared, no independence assumption."
+    },
+    "m179": {
+      "rows": 64,
+      "routes": {
+        "base": {
+          "condition": 9,
+          "action": 10,
+          "joint": 9,
+          "retention": 4,
+          "paired": 3
+        },
+        "head": {
+          "condition": 10,
+          "action": 10,
+          "joint": 10,
+          "retention": 4,
+          "paired": 4
+        },
+        "head-ce": {
+          "condition": 10,
+          "action": 10,
+          "joint": 10,
+          "retention": 4,
+          "paired": 4
+        },
+        "internal": {
+          "condition": 10,
+          "action": 10,
+          "joint": 10,
+          "retention": 4,
+          "paired": 4
+        }
+      },
+      "meaning": "Actual matched generated JSON condition/action and narrow retention; same corrected row in all adapted routes, NOT original model proposal→tool→consumption witness."
+    },
+    "m180": {
+      "nativeCases": 33,
+      "core": 8,
+      "contract": 11,
+      "rawReplay": {
+        "panels": 5,
+        "branches": 216,
+        "positions": 1296,
+        "maxScoreError": 0
+      },
+      "meaning": "Reusable model processing evidence, not product quality."
+    }
+  },
+  "decision": {
+    "LR04B": "Remain open; retain negative and scoped positive boundaries.",
+    "LR05": "Partial executable recipe/native baseline evidence; not aggregate complete.",
+    "M04_L2": "Remain open; next prioritize original actual model-proposed read-only tool witness with explicit ASK handling, field-level source-bound residual and deterministic fact rendering; fresh scope/reference and actual matched native/base/tuned only after necessity/admission. No regrading or training on these historical dev rows.",
+    "M05_B": "Exact target bridge recorded already; no product Q promotion.",
+    "ER01": "Existing historical metadata only; current public/provider comparison may proceed under original role policy and no provider calls, after current DM2 scope disposition; no new review."
+  },
+  "limits": "Reaggregated stored development rows and exact blob IDs; not fresh inference, independent semantic review, pooled accuracy, or cross-panel statistical comparison. No heldout access or new qualification."
+}

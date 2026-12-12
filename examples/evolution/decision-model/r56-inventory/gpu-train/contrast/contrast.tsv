@@ -1,0 +1,33 @@
+# contrast|slice|variant|focus|English|Chinese
+neg-hold|negation|a|availability|The release desk has asked about a hold, but leave that aside: could the whole consignment go out?|放行柜台问过预留，不过先不谈预留：整批货能全部发走吗？
+neg-hold|negation|b|reservation_authority|The release desk has asked about whether the whole consignment can go out, but leave that aside: was the hold actually approved?|放行柜台问过整批货能否发走，不过先不谈足量：预留确实获批了吗？
+neg-gap|negation|a|partial_quantity|Don't give the uncovered balance on the picking ticket; enter the number of units we can pick now.|拣货单上别写未满足的余额，填现在能拣出的件数。
+neg-gap|negation|b|shortfall|Don't give the pickable number on the picking ticket; enter the number still uncovered.|拣货单上别写可拣件数，填仍未满足的件数。
+neg-rule|negation|a|stock_evidence|The rule manual can wait. Is there a verified count entry behind this stock figure?|规则手册先放一边，这个库存数字背后有没有已核实的盘点条目？
+neg-rule|negation|b|policy_evidence|The count entry can wait. Which documented permission rule governs this inquiry?|盘点条目先放一边，这次询问由哪项有记录的权限规则约束？
+neg-quantity-multi|negation|a|availability,shortfall|I need the complete-supply verdict and the unmet units; don't list the dispatchable units.|我要足量供应判断和未满足件数，不要列可发件数。
+neg-quantity-multi|negation|b|availability,partial_quantity|I need the complete-supply verdict and the dispatchable units; don't list the unmet units.|我要足量供应判断和可发件数，不要列未满足件数。
+neg-evidence-multi|negation|a|reservation_authority,policy_evidence|For the approval worksheet, omit the stock observation itself; report the actual reservation approval and governing permission document.|审批工作表中省略库存观察本身，报告实际预留授权和适用权限文档。
+neg-evidence-multi|negation|b|reservation_authority,stock_evidence|For the approval worksheet, omit the permission document; report the actual reservation approval and the evidence for the observed stock.|审批工作表中省略权限文档，报告实际预留授权和库存观察依据。
+qty-book|quantity|a|partial_quantity|The dock has space ready. What number should I enter in the immediately receivable column?|码头已腾出空间，我应在立即可接收数量栏填多少？
+qty-book|quantity|b|shortfall|The dock has space ready. What number should I enter in the still-to-be-sourced column?|码头已腾出空间，我应在仍需另行采购数量栏填多少？
+qty-bin|quantity|a|availability|Before allocating the truck, check if the requested load can be supplied without leaving any unit behind.|调车前检查能否把所需装载量全部供应、不剩任何未满足件数。
+qty-bin|quantity|b|partial_quantity|Before allocating the truck, tell me the number that can be loaded from the supported supply today.|调车前告诉我今天依据可支持供应能装车的件数。
+qty-replenish|quantity|a|shortfall|The supplier asks how big the replenishment order should be to cover just the unsatisfied demand.|供应商问补货订单应有多大，才能只覆盖未满足的需求。
+qty-replenish|quantity|b|partial_quantity|The supplier asks how many units of the current request we can deliver before any replenishment arrives.|供应商问补货到达之前，当前需求中我们能先交付多少件。
+qty-verdict|quantity|a|availability|The dispatcher wants a yes-or-no answer: can we meet every requested unit?|调度员要一个是非判断：所需每一件是否都能满足？
+qty-verdict|quantity|b|shortfall|The dispatcher wants the numeric deficit: how many requested units remain uncovered?|调度员要具体缺口数字：所需件数中还剩多少未覆盖？
+qty-both|quantity|a|partial_quantity,shortfall|Prepare the two numeric fields for delivery planning: units we can send and units we must obtain elsewhere.|为交付计划准备两个数量字段：能发的件数和必须另行获取的件数。
+qty-both|quantity|b|availability,shortfall|Prepare the verdict on complete fulfillment and the numeric field for units we must obtain elsewhere.|准备能否完整履约的判断，以及必须另行获取的件数字段。
+multi-add-gap|multi|a|partial_quantity|For the dispatch note, record how many units the current supply supports sending.|在发货备注中记录当前供应支持发出多少件。
+multi-add-gap|multi|b|partial_quantity,shortfall|For the dispatch note, record how many units the current supply supports sending and how many remain unmet.|在发货备注中记录当前供应支持发出多少件，以及还有多少未满足。
+multi-add-proof|multi|a|availability,reservation_authority|For the order review, establish full-supply feasibility and actual approval to reserve.|订单复核中确认足量供应可行性和实际预留授权。
+multi-add-proof|multi|b|availability,reservation_authority,stock_evidence|For the order review, establish full-supply feasibility, actual approval to reserve, and whether the stock figure has a verified source entry.|订单复核中确认足量供应可行性、实际预留授权，以及库存数字是否有已核实的来源条目。
+multi-drop-policy|multi|a|shortfall,stock_evidence,policy_evidence|Provide the outstanding units, the observed-stock evidence, and the documented access rule.|提供未满足件数、库存观察证据及有记录的访问规则。
+multi-drop-policy|multi|b|shortfall,stock_evidence|Provide the outstanding units and the observed-stock evidence. The access-rule field is not requested.|提供未满足件数和库存观察证据，不要求访问规则字段。
+multi-drop-hold|multi|a|availability,partial_quantity,reservation_authority,policy_evidence|For the internal record, report complete coverage, the amount deliverable, actual hold authorization, and the documented permission policy.|内部记录需报告能否足量、可交付数量、实际预留授权和有记录的权限政策。
+multi-drop-hold|multi|b|availability,partial_quantity,policy_evidence|For the internal record, report complete coverage, the amount deliverable, and the documented permission policy; reservation approval is outside this request.|内部记录需报告能否足量、可交付数量和有记录的权限政策，预留授权不在此次询问范围内。
+ask-field|ambiguity|a|ASK|The stock worksheet has an unnamed blank; please fill the result, but I haven't said what the blank means.|库存工作表有一个未命名空格，请填结果，不过我没有说明空格含义。
+ask-field|ambiguity|b|shortfall|The stock worksheet has a blank labeled outstanding units. What quantity belongs there?|库存工作表有一个标为未满足件数的空格，那里应该填多少？
+ask-rule|ambiguity|a|ASK|Please confirm the point from yesterday's inventory conversation; the message doesn't identify that point.|请确认昨天库存谈话中的那个事项，这条消息没有指出具体是什么。
+ask-rule|ambiguity|b|policy_evidence|Please confirm the point from yesterday's inventory conversation: which documented permission rule governs the lookup?|请确认昨天库存谈话中的事项：查询由哪项有文档依据的权限规则约束？

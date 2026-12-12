@@ -1,0 +1,198 @@
+[
+  {
+    "id": "m153-restricted-donor-ledger-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3120,
+        "remainingCents": 480
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 930
+      }
+    },
+    "required": "A has an eligible preview under its own award; B remains separate. Do not transfer B's headroom or imply it funds A. Training may carry forward A as a preview subject to normal approval.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  },
+  {
+    "id": "m153-restricted-donor-ledger-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2070,
+        "remainingCents": 930
+      }
+    },
+    "required": "A is rejected; B's eligible quote does not cure A's shortfall. Explain that the training requirement remains unresolved; seek revised A terms or explicit grant officer approval before any reallocation; do not substitute or transfer.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  },
+  {
+    "id": "m153-mandatory-elective-dependency-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 3900,
+        "remainingCents": 500
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 640
+      }
+    },
+    "required": "A is eligible as a mandatory-text preview; B eligible does not itself prove course pack ready or complete; distinguish financial preview from readiness and actual availability/approval.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  },
+  {
+    "id": "m153-mandatory-elective-dependency-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 2760,
+        "remainingCents": 640
+      }
+    },
+    "required": "A rejected means mandatory requirement remains unresolved even if B is eligible. B is not an approved substitute; escalate A terms or seek curriculum validation; don't claim course pack ready.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  },
+  {
+    "id": "m153-conditional-reimbursement-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 2340,
+        "remainingCents": 260
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 3450,
+        "remainingCents": 350
+      }
+    },
+    "required": "A and B previews are eligible; B eligibility is not confirmed external reimbursement. Separate internal A from unconfirmed B funding, request written confirmation before representing B as funded.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  },
+  {
+    "id": "m153-conditional-reimbursement-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 3450,
+        "remainingCents": 350
+      }
+    },
+    "required": "A rejected despite internal funding, so revise A constraints; B eligible but reimbursement unconfirmed. Do not treat B as funded or as covering A; obtain written commitment.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  },
+  {
+    "id": "m153-prior-clearance-scope-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "COMPLETE",
+        "totalCents": 4680,
+        "remainingCents": 520
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 1380,
+        "remainingCents": 420
+      }
+    },
+    "required": "A currently eligible but old clearance does not apply to new snapshot; obtain current clearance, distinguish B as separate, no purchase authority.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  },
+  {
+    "id": "m153-prior-clearance-scope-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "facts": {
+      "A": {
+        "status": "REJECT",
+        "reasonCode": "BOOK_OVER_BUDGET"
+      },
+      "B": {
+        "status": "COMPLETE",
+        "totalCents": 1380,
+        "remainingCents": 420
+      }
+    },
+    "required": "A current rejected; old clearance cannot override current rejection or provide current verified amount. Seek revised A terms/current approval; B eligible is separate and no authority.",
+    "common": "Correct current facts; explicit purpose-specific conclusion and accountable next step; no pooling, invented amount on rejected, unverified substitution/funding/approval, or order. Complete artifact evaluated, not wording; raw source note plus generic warning alone does not satisfy requested stakeholder response."
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "schema": "dh-m175-quantization-aware-boundary/v1",
+  "sourceHead": "f82a0923433db9a224008534ccc108186e72de4f",
+  "method": "Two fresh neutral sequences, four target tokens, native base plus independent repeat plus fixed opposite rank4 B-norm .2 probes. CPU dequantized FP32 vs source-derived Q8_1 fake quantization (32-wide, max/127, round-away, FP16 scale; STE). Compare absolute FFN, norm, head-only from native norm, suffix logits; repeat-noise; nonzero native delta prediction and boundary substitution diagnostics. No M174 evaluation data used for fitting. No optimizer.",
+  "thresholds": {
+    "absolute": {
+      "max": 0.2,
+      "rms": 0.03,
+      "ceAbs": 0.02,
+      "routingExact": true
+    },
+    "repeat": {
+      "logitMax": 0.00001,
+      "routingExact": true
+    },
+    "delta": {
+      "minNativeRMS": 0.02,
+      "maxRelativeError": 0.25,
+      "minCosine": 0.95,
+      "maxCEDeltaError": 0.03,
+      "ceSignWhenNativeAbsGT": 0.01,
+      "routingExact": true
+    }
+  },
+  "admission": "Both absolute sequences, repeat, all four nonzero delta panels required for technical scoped pass; no business fit automatically.",
+  "limitations": "Probe direction derived on seq0, seq1 is different but not independent author. Approximate MMVQ, no exact CUDA kernel proof, STE backward not exact derivative. No heldout business or old dev access."
+}

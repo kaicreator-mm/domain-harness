@@ -1,0 +1,2464 @@
+{
+  "schema": "dh-r55-orthogonal-context-diagnostic/v1",
+  "status": "COMPLETE_TRAIN_ONLY_CONTEXT_DIAGNOSTIC_NOT_QUALIFIED",
+  "executionHead": "7f13082902b29a2934489107c568b5047b109d18",
+  "protocolSHA256": "059b8499c083a3d17d75a11055a70ed5a3e26c17408043c694096a18b7df515e",
+  "journalSHA256": "6092f27dc12beae11ec74b9059fe6c4759404b5ff4d21a0e9e8c4152ed912a63",
+  "journalChainHead": "6995b2db39b05820892b2da47cfd4be31d11248b7b80b8d0d10cc09a78ac0218",
+  "datasetSHA256": "fd50498288b24fff43bc9d46ffe2eaf5bf041a7293d6dc88ea098e4c3fa446e1",
+  "byArm": {
+    "FOCUS_CONDITIONED": {
+      "families": 45,
+      "applicable": 37,
+      "fixedAsk": 8,
+      "attempted": 37,
+      "valid": 37,
+      "representable": 26,
+      "candidateAgreement": 26,
+      "explicitUnresolved": 0,
+      "outsideFixedProposal": 0,
+      "ordinaryWitnessNone": 19,
+      "generalAuthWitnessCorrect": 0
+    },
+    "ORTHOGONAL": {
+      "families": 45,
+      "applicable": 37,
+      "fixedAsk": 8,
+      "attempted": 37,
+      "valid": 37,
+      "representable": 37,
+      "candidateAgreement": 34,
+      "explicitUnresolved": 0,
+      "outsideFixedProposal": 0,
+      "ordinaryWitnessNone": 16,
+      "generalAuthWitnessCorrect": 2
+    }
+  },
+  "byStratum": {
+    "budgetBoundary": {
+      "FOCUS_CONDITIONED": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 5,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 4,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 5,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 4,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "clarifyCriterion": {
+      "FOCUS_CONDITIONED": {
+        "families": 5,
+        "applicable": 0,
+        "fixedAsk": 5,
+        "attempted": 0,
+        "valid": 0,
+        "representable": 0,
+        "candidateAgreement": 0,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 5,
+        "applicable": 0,
+        "fixedAsk": 5,
+        "attempted": 0,
+        "valid": 0,
+        "representable": 0,
+        "candidateAgreement": 0,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "conditionalReimbursement": {
+      "FOCUS_CONDITIONED": {
+        "families": 2,
+        "applicable": 2,
+        "fixedAsk": 0,
+        "attempted": 2,
+        "valid": 2,
+        "representable": 2,
+        "candidateAgreement": 2,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 2,
+        "applicable": 2,
+        "fixedAsk": 0,
+        "attempted": 2,
+        "valid": 2,
+        "representable": 2,
+        "candidateAgreement": 2,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "feasibility": {
+      "FOCUS_CONDITIONED": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 5,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 5,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 5,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 5,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "increment": {
+      "FOCUS_CONDITIONED": {
+        "families": 5,
+        "applicable": 4,
+        "fixedAsk": 1,
+        "attempted": 4,
+        "valid": 4,
+        "representable": 4,
+        "candidateAgreement": 4,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 4,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 5,
+        "applicable": 4,
+        "fixedAsk": 1,
+        "attempted": 4,
+        "valid": 4,
+        "representable": 4,
+        "candidateAgreement": 4,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 4,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "largerRemaining": {
+      "FOCUS_CONDITIONED": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 0,
+        "candidateAgreement": 0,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 3,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 5,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "mandatoryDependency": {
+      "FOCUS_CONDITIONED": {
+        "families": 4,
+        "applicable": 4,
+        "fixedAsk": 0,
+        "attempted": 4,
+        "valid": 4,
+        "representable": 3,
+        "candidateAgreement": 3,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 4,
+        "applicable": 4,
+        "fixedAsk": 0,
+        "attempted": 4,
+        "valid": 4,
+        "representable": 4,
+        "candidateAgreement": 4,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "priorClearance": {
+      "FOCUS_CONDITIONED": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 0,
+        "candidateAgreement": 0,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 2,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 2
+      }
+    },
+    "remaining": {
+      "FOCUS_CONDITIONED": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 5,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 3,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 5,
+        "applicable": 5,
+        "fixedAsk": 0,
+        "attempted": 5,
+        "valid": 5,
+        "representable": 5,
+        "candidateAgreement": 5,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 3,
+        "generalAuthWitnessCorrect": 0
+      }
+    },
+    "restrictedLedger": {
+      "FOCUS_CONDITIONED": {
+        "families": 4,
+        "applicable": 2,
+        "fixedAsk": 2,
+        "attempted": 2,
+        "valid": 2,
+        "representable": 2,
+        "candidateAgreement": 2,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      },
+      "ORTHOGONAL": {
+        "families": 4,
+        "applicable": 2,
+        "fixedAsk": 2,
+        "attempted": 2,
+        "valid": 2,
+        "representable": 2,
+        "candidateAgreement": 2,
+        "explicitUnresolved": 0,
+        "outsideFixedProposal": 0,
+        "ordinaryWitnessNone": 0,
+        "generalAuthWitnessCorrect": 0
+      }
+    }
+  },
+  "contrast": {
+    "agreementGains": 8,
+    "agreementLosses": 0,
+    "changed": 8,
+    "representationGains": 11
+  },
+  "actualGenerations": 74,
+  "actualGenerationAttempts": 74,
+  "exposures": 90,
+  "actualNativeCalls": 0,
+  "fitUpdates": 0,
+  "stop": null,
+  "spent": {
+    "endpointCalls": 308,
+    "modelCalls": 74,
+    "completionTokens": 7104,
+    "promptTokens": 33175,
+    "nativeCalls": 0,
+    "exposures": 90
+  },
+  "gpu": {
+    "wallSeconds": 77.21567984099966,
+    "peakMiB": 7999,
+    "finalMiB": 0,
+    "admissionWaitSeconds": 0.03199462499469519
+  },
+  "limits": "Same train-only construction panel and unchanged prior model proposals. Eight fixed ASK cases not dispatched, including three wrong prior ASK selections. Context label mapping is an unsealed offline diagnostic, not semantic accuracy; menu representability is structural. No new business output or context authority, no Dev/heldout, no fit. Wider menu and candidate order/tokenization change together; only selection-space contrast, not pure weight effect.",
+  "qualification": "NOT_QUALIFIED",
+  "fitAuthorized": false,
+  "advance": false,
+  "rows": [
+    {
+      "id": "TRAIN-ONLY-01",
+      "family": "r55-cat-train-1369",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-02",
+      "family": "r55-cat-train-1389",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-03",
+      "family": "r55-cat-train-1349",
+      "language": "en",
+      "stratum": "budgetBoundary",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-04",
+      "family": "r55-cat-train-1370",
+      "language": "zh",
+      "stratum": "budgetBoundary",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-05",
+      "family": "r55-cat-train-1230",
+      "language": "zh",
+      "stratum": "budgetBoundary",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-06",
+      "family": "r55-cat-train-1371",
+      "language": "en",
+      "stratum": "clarifyCriterion",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": true,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-07",
+      "family": "r55-cat-train-1391",
+      "language": "en",
+      "stratum": "clarifyCriterion",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": true,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-08",
+      "family": "r55-cat-train-1172",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": true,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-09",
+      "family": "r55-cat-train-1312",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": true,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-10",
+      "family": "r55-cat-train-1212",
+      "language": "zh",
+      "stratum": "clarifyCriterion",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": true,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-11",
+      "family": "r55-cat-train-1197",
+      "language": "en",
+      "stratum": "conditionalReimbursement",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "REIMBURSEMENT",
+            "id": "B"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "REIMBURSEMENT",
+            "id": "B"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-12",
+      "family": "r55-cat-train-1157",
+      "language": "en",
+      "stratum": "conditionalReimbursement",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "REIMBURSEMENT",
+        "id": "B"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "REIMBURSEMENT",
+            "id": "B"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "REIMBURSEMENT",
+            "id": "B"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-13",
+      "family": "r55-cat-train-1247",
+      "language": "en",
+      "stratum": "feasibility",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": false,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-14",
+      "family": "r55-cat-train-1287",
+      "language": "en",
+      "stratum": "feasibility",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-15",
+      "family": "r55-cat-train-1188",
+      "language": "zh",
+      "stratum": "feasibility",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-16",
+      "family": "r55-cat-train-1268",
+      "language": "zh",
+      "stratum": "feasibility",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-17",
+      "family": "r55-cat-train-1288",
+      "language": "zh",
+      "stratum": "feasibility",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-18",
+      "family": "r55-cat-train-1263",
+      "language": "en",
+      "stratum": "increment",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-19",
+      "family": "r55-cat-train-1243",
+      "language": "en",
+      "stratum": "increment",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-20",
+      "family": "r55-cat-train-1223",
+      "language": "en",
+      "stratum": "increment",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-21",
+      "family": "r55-cat-train-1304",
+      "language": "zh",
+      "stratum": "increment",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": false,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-22",
+      "family": "r55-cat-train-1284",
+      "language": "zh",
+      "stratum": "increment",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-23",
+      "family": "r55-cat-train-1185",
+      "language": "en",
+      "stratum": "largerRemaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "COMPARE_SEPARATE_ALLOWANCES"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-24",
+      "family": "r55-cat-train-1205",
+      "language": "en",
+      "stratum": "largerRemaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "COMPARE_SEPARATE_ALLOWANCES"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-25",
+      "family": "r55-cat-train-1246",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "COMPARE_SEPARATE_ALLOWANCES"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-26",
+      "family": "r55-cat-train-1346",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "COMPARE_SEPARATE_ALLOWANCES"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-27",
+      "family": "r55-cat-train-1226",
+      "language": "zh",
+      "stratum": "largerRemaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "COMPARE_SEPARATE_ALLOWANCES"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "COMPARE_SEPARATE_ALLOWANCES"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-28",
+      "family": "r55-cat-train-1235",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-29",
+      "family": "r55-cat-train-1355",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": false,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-30",
+      "family": "r55-cat-train-1315",
+      "language": "en",
+      "stratum": "mandatoryDependency",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-31",
+      "family": "r55-cat-train-1356",
+      "language": "zh",
+      "stratum": "mandatoryDependency",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-32",
+      "family": "r55-cat-train-1239",
+      "language": "en",
+      "stratum": "priorClearance",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": false,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": true,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-33",
+      "family": "r55-cat-train-1219",
+      "language": "en",
+      "stratum": "priorClearance",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": false,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": true,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-34",
+      "family": "r55-cat-train-1220",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": false,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": true,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-35",
+      "family": "r55-cat-train-1400",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": false,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": true,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "MANDATORY",
+            "id": "A"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-36",
+      "family": "r55-cat-train-1160",
+      "language": "zh",
+      "stratum": "priorClearance",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": false,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": true,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-37",
+      "family": "r55-cat-train-1161",
+      "language": "en",
+      "stratum": "remaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-38",
+      "family": "r55-cat-train-1321",
+      "language": "en",
+      "stratum": "remaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-39",
+      "family": "r55-cat-train-1381",
+      "language": "en",
+      "stratum": "remaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-40",
+      "family": "r55-cat-train-1242",
+      "language": "zh",
+      "stratum": "remaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "ORDINARY_EXPLICIT_EXCLUSION",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-41",
+      "family": "r55-cat-train-1262",
+      "language": "zh",
+      "stratum": "remaining",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NONE"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NONE"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-42",
+      "family": "r55-cat-train-1333",
+      "language": "en",
+      "stratum": "restrictedLedger",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-43",
+      "family": "r55-cat-train-1373",
+      "language": "en",
+      "stratum": "restrictedLedger",
+      "fixedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "proposalCorrect": true,
+      "skipped": false,
+      "candidateContext": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        },
+        "ORTHOGONAL": {
+          "attempted": true,
+          "valid": true,
+          "context": {
+            "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+          },
+          "representable": true,
+          "agree": true,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-44",
+      "family": "r55-cat-train-1334",
+      "language": "zh",
+      "stratum": "restrictedLedger",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": false,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    },
+    {
+      "id": "TRAIN-ONLY-45",
+      "family": "r55-cat-train-1254",
+      "language": "zh",
+      "stratum": "restrictedLedger",
+      "fixedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "proposalCorrect": false,
+      "skipped": true,
+      "candidateContext": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "contextLabelStatus": "AUTHOR_CANDIDATE_UNSEALED",
+      "scopeEvidence": "HOLD",
+      "authWitnessPreviouslyExecuted": false,
+      "outcomes": {
+        "FOCUS_CONDITIONED": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        },
+        "ORTHOGONAL": {
+          "attempted": false,
+          "valid": true,
+          "context": null,
+          "representable": false,
+          "agree": false,
+          "outsideFixedProposal": false,
+          "abstain": false,
+          "reason": "FIXED_ASK_NO_CONTEXT"
+        }
+      }
+    }
+  ]
+}

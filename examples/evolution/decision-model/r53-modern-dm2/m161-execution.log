@@ -1,0 +1,110 @@
+examples/evolution/decision-model/r53-modern-dm2/m161-scope.json 86d222ae6bf5ba291280805199edb996c058ea4d 256db629ca075452fa0a9f4366543f65d474ad397ee50356147e2ce2d7adb6d0
+examples/evolution/decision-model/r53-modern-dm2/m161-dev-inputs.json 6d6a96e489f96d76307eb133c7467c19c9765171 66ece7ecbd359f9cf9d5555f339decd26540990202d56d4d10b26c20062e6351
+examples/evolution/decision-model/r53-modern-dm2/m161-native.mjs 18ea24765d6b7dd8bfe0b7c0cae7360bfda9baaa 9d920f9621236bfb9b7c2c7a0fdbbd305874ef7acf151a375a138348f37045ab
+examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs f53b1fd34c8b1466a13ddda07f4f2ba725832e4b a92c144dafc440a10c9b45bc0ee26119cbf3439a66f719e8b7f5dcb31b7dbc3e
+examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.test.mjs bc516b2f8bbef137a2cc97ab86280a5ee1d089f4 b76426c9a2c1ae82068e4b584532b7cf9e1a3c99e98e03137b86cac5fa65b246
+examples/evolution/decision-model/r53-modern-dm2/m160-historical-inputs.json 262c091d3f0c83aacb4fc5e5bd053e9f55a4de1f c22ca0345d5cfcc0b8123de9dbd0ff1ee9ac9c13152bed5fe39b3b8f667c1cf3
+examples/evolution/decision-model/r53-modern-dm2/m160-historical-receipts.json b1eb756802826fb38077111738cc5843a3b176d3 cdc2e0e9564a84429405869f362311a1b876e1671cd3ef9ebbee76f77907272c
+examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json dd7ad9c891559bbc02442e1bacebd8f23acb95cf 0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed
+examples/evolution/decision-model/r53-modern-dm2/m159-replay-audit.mjs bd06de2aed94d70580a9de0817142712bfcf9421 01d6a7e476473356260233d5a6a6079946705268f51f2ef0d216674feaa12cac
+examples/evolution/decision-model/r53-modern-dm2/m158-mc03-actual-rows.json ccee19a7974cd98a24cffa13774864f786b7160e 322af151f0dd68daa267e39a5f0b638f3e064193aa40fc7c76d0b73988741f09
+examples/evolution/decision-model/r53-modern-dm2/m158-mc03-semantic-review.json 5545289577b6d93545ae87376a5caee10765e359 4e4d84830bc2d780b28a846bc3b32fa18ca9bbc1175234fca074479c05947b98
+examples/evolution/decision-model/r53-modern-dm2/m158-terminal.json a021e94683db4b30272b37b06c2f2cd14058de6f 8bbaa5d39e6b595a39f5dfa7f6d19ffa2797f8734eed01602dbd447f1ddb0f6d
+examples/evolution/decision-model/r52-dm2-compact/compact.mjs 6466d606418c4b54daa55cdea97ac0a8519b16b6 0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7
+examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs c75bc9bd604241512130af62213a993261f11fc1 20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e
+examples/native-domain-app/combined/book-catalog.ts db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7 3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865
+ARTIFACT_DIR=/home/cc/.cache/domain-harness/v01110/m161-mc02/run.AnHxOr
+v22.12.0
+177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9  /home/cc/.cache/domain-harness/v01110/product-05d86775/tools/package/bin/node
+SDK_HASHES=99/99
+TAP version 13
+# Subtest: confirmed intent deterministic exact binding
+ok 1 - confirmed intent deterministic exact binding
+  ---
+  duration_ms: 1.950651
+  ...
+# Subtest: reject unconfirmed/stale/mutable host task
+ok 2 - reject unconfirmed/stale/mutable host task
+  ---
+  duration_ms: 0.732365
+  ...
+# Subtest: reject unknown or incomplete request selection
+ok 3 - reject unknown or incomplete request selection
+  ---
+  duration_ms: 1.314279
+  ...
+# Subtest: reject authority injected into intent
+ok 4 - reject authority injected into intent
+  ---
+  duration_ms: 0.256195
+  ...
+# Subtest: eligible and rejected previews distinct from commitment
+ok 5 - eligible and rejected previews distinct from commitment
+  ---
+  duration_ms: 0.65332
+  ...
+# Subtest: ledger preserves amount and rejection has no amount
+ok 6 - ledger preserves amount and rejection has no amount
+  ---
+  duration_ms: 0.391097
+  ...
+# Subtest: model evidence omits monetary fields and source handles
+ok 7 - model evidence omits monetary fields and source handles
+  ---
+  duration_ms: 0.308894
+  ...
+# Subtest: tampered receipt digest rejected
+ok 8 - tampered receipt digest rejected
+  ---
+  duration_ms: 0.332889
+  ...
+# Subtest: wrong request receipt and duplicate run rejected
+ok 9 - wrong request receipt and duplicate run rejected
+  ---
+  duration_ms: 0.709593
+  ...
+# Subtest: reject omitted receipt
+ok 10 - reject omitted receipt
+  ---
+  duration_ms: 0.511141
+  ...
+# Subtest: valid draft remains unpublishable and no action authority
+ok 11 - valid draft remains unpublishable and no action authority
+  ---
+  duration_ms: 1.219947
+  ...
+# Subtest: wrong evidence IDs and injected authority rejected
+ok 12 - wrong evidence IDs and injected authority rejected
+  ---
+  duration_ms: 0.584544
+  ...
+# Subtest: number currency and oversized text rejected
+ok 13 - number currency and oversized text rejected
+  ---
+  duration_ms: 0.682304
+  ...
+# Subtest: semantic errors are not considered a pass
+ok 14 - semantic errors are not considered a pass
+  ---
+  duration_ms: 0.267787
+  ...
+# Subtest: historical real receipt replay through new projection only
+ok 15 - historical real receipt replay through new projection only
+  ---
+  duration_ms: 2.021887
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.24718
+M159_REPLAY_EXIT0
+{"schema":"dh-m161-d0-actual/v1","rows":8,"actualNativeCalls":16,"uniqueRunIds":16,"effects":0,"modelCalls":0,"node":"v22.12.0","inputSha256":"66ece7ecbd359f9cf9d5555f339decd26540990202d56d4d10b26c20062e6351","rowsSha256":"345100b0413dd6ad9367d0c05c3233eed66bdb5c30e122d1abfa4edc6791636d"}
+345100b0413dd6ad9367d0c05c3233eed66bdb5c30e122d1abfa4edc6791636d  actual-rows.json
+05c3555fb01a962b3793fd090562a6fc31a18355ac2fda7535dcf51f9dd620e7  receipt.json
+41e02a985293c94c6c6cfa116a6996849656702cbdf1c6289b1763a2866ad069  m160-node22.log
+7fac1c6e7ae0562431014192637bc0a19c4d60514e2f806b9a89f334d9b31495  m159-node22-replay.json

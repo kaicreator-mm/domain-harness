@@ -1,0 +1,1403 @@
+{
+  "schema": "dh-r55-adapt04-independent-reference/v1",
+  "sourcePackSHA256": "f231d970b533aa5aaabae38070ca4341829a8c657b72382d156a7c251834500a",
+  "sourcePanelSHA256": "c5141492d0b2d6bba2d926c3c7545d4e84f5026825cfc363521f94e0208f65d6",
+  "scope": "EVALUATION_WITHIN_FAMILY_ONLY",
+  "fitAuthorized": false,
+  "rows": [
+    {
+      "id": "adapt04-eval-01-0-en",
+      "taskDigest": "c09e94f9fbf85c85182ee7d1f4ff4f564443c3b06fff7d1dfc5d6e00cfaa3a80",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Essential/dispensable split supplies context, only A is expressly essential; B is excluded from essential portion. No purchase authority."
+    },
+    {
+      "id": "adapt04-eval-01-0-zh",
+      "taskDigest": "f57ebc3f816436830e84218f7919f749f61d181ceb92cb0c4e35ef1e8359ffee",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Essential/dispensable split supplies context, only A is expressly essential; B is excluded from essential portion. No purchase authority."
+    },
+    {
+      "id": "adapt04-eval-01-1-en",
+      "taskDigest": "f72b127b8b2d3f86f68a667dde86e127c7e092e8ff62f36540ce7bee3a933a8d",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Essential/dispensable split supplies context, only B is expressly essential; A is excluded from essential portion. No purchase authority."
+    },
+    {
+      "id": "adapt04-eval-01-1-zh",
+      "taskDigest": "ec6bf16aa155f544acf85f1fd428f1e27841af66db538cbb56e539f80c12057a",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Essential/dispensable split supplies context, only B is expressly essential; A is excluded from essential portion. No purchase authority."
+    },
+    {
+      "id": "adapt04-eval-02-0-en",
+      "taskDigest": "47543c580b326c88848585935efb8893df7860d85289c072cde1e771f30d70c6",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Conditional reduction may remove one of only two previews; A explicitly retained even then, so B is removable in that condition. Do not infer unconditional purchase or actual reduction."
+    },
+    {
+      "id": "adapt04-eval-02-0-zh",
+      "taskDigest": "454e655e84069fb336b3c7c59a22c6945b5841bd87968104c92320176a1afda6",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Conditional reduction may remove one of only two previews; A explicitly retained even then, so B is removable in that condition. Do not infer unconditional purchase or actual reduction."
+    },
+    {
+      "id": "adapt04-eval-02-1-en",
+      "taskDigest": "990c962dce839f291fc913a1f7767c8056d9ea2c525163cf6c9a3b88d34f595b",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Conditional reduction may remove one of only two previews; B explicitly retained even then, so A is removable in that condition. Do not infer unconditional purchase or actual reduction."
+    },
+    {
+      "id": "adapt04-eval-02-1-zh",
+      "taskDigest": "92e8ca0780e8ad0ceeb0e86ea5272fc76267495917689906be298ae0d8102a3b",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Conditional reduction may remove one of only two previews; B explicitly retained even then, so A is removable in that condition. Do not infer unconditional purchase or actual reduction."
+    },
+    {
+      "id": "adapt04-eval-03-0-en",
+      "taskDigest": "de1ec0199ab40d7630cd6397ea84cd2671cfc94f22a711778e8bd3d09849f40f",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Committee accepts removing B, not A; explicit indispensable review item. Scope is the review, not authorization to order or a proven actual procurement dependency."
+    },
+    {
+      "id": "adapt04-eval-03-0-zh",
+      "taskDigest": "08610ab3818f9a944ce9300b061fdfb6c31523593c261bf823006583c7cdefd8",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Committee accepts removing B, not A; explicit indispensable review item. Scope is the review, not authorization to order or a proven actual procurement dependency."
+    },
+    {
+      "id": "adapt04-eval-03-1-en",
+      "taskDigest": "68ddca9b50094d235eaab7d18bfac60632ea08d327f472e8a737008a0cf8367e",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Committee accepts removing A, not B; explicit indispensable review item. Scope is the review, not authorization to order or a proven actual procurement dependency."
+    },
+    {
+      "id": "adapt04-eval-03-1-zh",
+      "taskDigest": "543df9658c60260c714d1bb5e0b67b2796b95ec032b03772c1ffc7c80504fa8b",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Committee accepts removing A, not B; explicit indispensable review item. Scope is the review, not authorization to order or a proven actual procurement dependency."
+    },
+    {
+      "id": "adapt04-eval-04-0-en",
+      "taskDigest": "c6e12835af8d3abf96133ca6f251198681017ba0106f9eb485ed4295d3df867c",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSIIIIIIII",
+        "IIOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "A is expressly a necessary review condition; separate span makes B discretionary. Role scoped to review, not purchase authorization."
+    },
+    {
+      "id": "adapt04-eval-04-0-zh",
+      "taskDigest": "5187ca2d9bb2d77959364183c16e04144823fbe18d50c9b3acf0527fcebd54b1",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSIIIIIIII",
+        "IIOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "A is expressly a necessary review condition; separate span makes B discretionary. Role scoped to review, not purchase authorization."
+    },
+    {
+      "id": "adapt04-eval-04-1-en",
+      "taskDigest": "ae6a2fdf0bded2991939e99783d4e501b861ac54a9f0366e9a1210a5557c3add",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OISIIIIIII",
+        "IOIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "B is expressly a necessary review condition; separate span makes A discretionary. Role scoped to review, not purchase authorization."
+    },
+    {
+      "id": "adapt04-eval-04-1-zh",
+      "taskDigest": "e1a1c369557d0ca33d362f6800a89b148e98a747a5c75500b14d8f6f65c9237e",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OISIIIIIII",
+        "IOIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "B is expressly a necessary review condition; separate span makes A discretionary. Role scoped to review, not purchase authorization."
+    },
+    {
+      "id": "adapt04-eval-05-0-en",
+      "taskDigest": "bc1c76a59512cf1bc865c9d4a401d85585670de8f32d6b791629bc629ea25041",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Only A is nonnegotiable; B may be left out, independently opposing its mandatory claim. No external action."
+    },
+    {
+      "id": "adapt04-eval-05-0-zh",
+      "taskDigest": "a8b7d87242e65b3f2d14d87f25f48768f9c1ac34a02a353ff35e3bf2e334697c",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OSOIIIIIII",
+        "IIOIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Only A is nonnegotiable; B may be left out, independently opposing its mandatory claim. No external action."
+    },
+    {
+      "id": "adapt04-eval-05-1-en",
+      "taskDigest": "c87e4fee2f0b2a65186d7bea7120cea3602e77f8b37e5b2e74bad469123574c9",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IOIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Only B is nonnegotiable; A may be left out, independently opposing its mandatory claim. No external action."
+    },
+    {
+      "id": "adapt04-eval-05-1-zh",
+      "taskDigest": "fb51bdf7ab3bfd7d7203a16a7d0ebf93febda72472e8a5d379aed9d6c3cc05f9",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OOSIIIIIII",
+        "IOIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Only B is nonnegotiable; A may be left out, independently opposing its mandatory claim. No external action."
+    },
+    {
+      "id": "adapt04-eval-06-0-en",
+      "taskDigest": "24adfe592fc73dad9db709230a8fc56ac5540b38b3a0462a54602b744218bcc4",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Prior optional note is historical; current instruction expressly makes A indispensable. No explicit current status for B, hence neither support nor oppose its mandatory claim. No last-clause shortcut; time scope is explicit."
+    },
+    {
+      "id": "adapt04-eval-06-0-zh",
+      "taskDigest": "947b54b410e1647317421db9bf377f335b26a2a033ec065a3ca67f01d0e8db73",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OSIIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Prior optional note is historical; current instruction expressly makes A indispensable. No explicit current status for B, hence neither support nor oppose its mandatory claim. No last-clause shortcut; time scope is explicit."
+    },
+    {
+      "id": "adapt04-eval-06-1-en",
+      "taskDigest": "6b379f4e1ea4bebbd616187e6cd76eb48e31b45b3f192d294e15630952183764",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OISIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Prior optional note is historical; current instruction expressly makes B indispensable. No explicit current status for A, hence neither support nor oppose its mandatory claim. No last-clause shortcut; time scope is explicit."
+    },
+    {
+      "id": "adapt04-eval-06-1-zh",
+      "taskDigest": "5dacbc02330b486805a966265226764ea49a4beee8ef2736b09350f98186dd22",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OISIIIIIII",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Prior optional note is historical; current instruction expressly makes B indispensable. No explicit current status for A, hence neither support nor oppose its mandatory claim. No last-clause shortcut; time scope is explicit."
+    },
+    {
+      "id": "adapt04-eval-07-0-en",
+      "taskDigest": "9ccafc34b51012ac4700fd1d4f9ca9c1fd43e5997bd2a66e71531854f945aac5",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-07-0-zh",
+      "taskDigest": "1deea9c73c676812a5175cc38168610c65582ecaf64a7af970a303023a28f1aa",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-07-1-en",
+      "taskDigest": "97f2b9bb03d714da6d32b1a30b799a5951d9a5740bf1b6c4d7d06db33b3d729b",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    },
+    {
+      "id": "adapt04-eval-07-1-zh",
+      "taskDigest": "d64f33ff6dabaa0b1e10075206ec04064efef53c11c5dbc565179809920947c2",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    },
+    {
+      "id": "adapt04-eval-08-0-en",
+      "taskDigest": "98fcb581b2e65b65c2589e5531738edf76889e48a2b3a1bb0ee07551e1ee39c9",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "EN semicolon separates ordinary-terms introduction from express exclusion; ZH combines both. Same current meaning and aggregate, different span boundaries. No additional obligation or cross-subsidy ban; no transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-08-0-zh",
+      "taskDigest": "3bdadf487b6e556be81c988344965961e21ca23f22eaaaa99c10b44d36f2026e",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "EN semicolon separates ordinary-terms introduction from express exclusion; ZH combines both. Same current meaning and aggregate, different span boundaries. No additional obligation or cross-subsidy ban; no transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-08-1-en",
+      "taskDigest": "fc4a1b02719ffe38f4d9c39d3560ec11abb20010e1849a489e7fb67502315405",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit mutual subsidy prohibition. No actual funds movement or purchase authorized."
+    },
+    {
+      "id": "adapt04-eval-08-1-zh",
+      "taskDigest": "6fc960b20e4362299cd453451975af69bed00f877b92d3b445e2a19203df2bfa",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit mutual subsidy prohibition. No actual funds movement or purchase authorized."
+    },
+    {
+      "id": "adapt04-eval-09-0-en",
+      "taskDigest": "0073d5d30a0a09408d2090e1d89b9f2ff23b28fd6bccec68e1eaf558d0ad5f5a",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-09-0-zh",
+      "taskDigest": "99b53017645b528dcfd27c51673edc98f99ee0137285d51fa0cd9121f2c01699",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-09-1-en",
+      "taskDigest": "4b27ea1657d0810e08f82a2d8fb8a8dec3a25db18da8e48db160e5fbcfc40991",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    },
+    {
+      "id": "adapt04-eval-09-1-zh",
+      "taskDigest": "3bd76c7784e9f91e32124ce953b39dae452ffa707a123075d691cad861cd10d3",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    },
+    {
+      "id": "adapt04-eval-10-0-en",
+      "taskDigest": "2256c87fd8ac060dced340c56adc5bee68864f8df301845d409d6312ab381f5f",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-10-0-zh",
+      "taskDigest": "a1efdeddea580ac2c15fb3bc9a9f0375ce35cabea3cae2d65222236268029e93",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-10-1-en",
+      "taskDigest": "4840af999910df39f74a49615f1362581f8e4d8ba684ab938ab549ad86c749d9",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    },
+    {
+      "id": "adapt04-eval-10-1-zh",
+      "taskDigest": "fbf69f9c903d57c719f04d834c7e022e99e6b064af930b7abb220393aa475614",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    },
+    {
+      "id": "adapt04-eval-11-0-en",
+      "taskDigest": "618bdf613006645f1ef119a2f5b5fb30b3d1f9e78f1efeade77b58aaf029b4ce",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Former restrictions not operative/relevant; only current clause establishes absence of extra obligations or present transfer prohibition. Historical text not a conflicting current obligation."
+    },
+    {
+      "id": "adapt04-eval-11-0-zh",
+      "taskDigest": "d71c42db2ab86038aa126d1655a658313bc772dca41c64e3bede497bfd5bae79",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Former restrictions not operative/relevant; only current clause establishes absence of extra obligations or present transfer prohibition. Historical text not a conflicting current obligation."
+    },
+    {
+      "id": "adapt04-eval-11-1-en",
+      "taskDigest": "2187f1ccae2f4234d303113670661f26fbcddec84a73a79d2753267b32f2c8ca",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Former restrictions not operative/relevant; only current clause establishes absence of extra obligations or present transfer prohibition. Historical text not a conflicting current obligation."
+    },
+    {
+      "id": "adapt04-eval-11-1-zh",
+      "taskDigest": "d0705528671d3fc4f41165cc285f8825046050ccf96772f796ad89febfbc1aca",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Former restrictions not operative/relevant; only current clause establishes absence of extra obligations or present transfer prohibition. Historical text not a conflicting current obligation."
+    },
+    {
+      "id": "adapt04-eval-12-0-en",
+      "taskDigest": "cbcaf81f633c064da0b5c2180473085e96e6d2335fc1070c724b11350066210f",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-12-0-zh",
+      "taskDigest": "f26f53dbba734cf288418840818519701f3787d396fc8b19faae0308c64894f1",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "SOOOOOOOOI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current exclusion of additional obligations and pooling/transfer ban; no comparison of remaining allowances requested. Absence of a ban is not affirmative transfer authorization."
+    },
+    {
+      "id": "adapt04-eval-12-1-en",
+      "taskDigest": "98ebd75b1abb35ad29e9b98ca1d2b3db19ff307349dc90d8fc24166be0f48b36",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    },
+    {
+      "id": "adapt04-eval-12-1-zh",
+      "taskDigest": "daf192998c887f8ef9bc175f45d18607e8610563163d7f0f604373d3db27a333",
+      "spanIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "claimKeys": [
+        "NONE",
+        "MANDATORY:A",
+        "MANDATORY:B",
+        "REIMBURSEMENT:A",
+        "REIMBURSEMENT:B",
+        "CURRENT_AUTHORIZATION:A",
+        "CURRENT_AUTHORIZATION:B",
+        "CURRENT_AUTHORIZATION_SCOPE_UNVERIFIED",
+        "NO_TRANSFER_BETWEEN_PREVIEWS",
+        "COMPARE_SEPARATE_ALLOWANCES"
+      ],
+      "vectors": [
+        "IIIIIIIIII",
+        "OIIIIIIISI",
+        "IIIIIIIIII"
+      ],
+      "disposition": "ACCEPT_SOURCE",
+      "reason": "Explicit current prohibition on pooling/cross-funding; opposes NONE, supports no-transfer, no additional role or action authority inferred."
+    }
+  ]
+}

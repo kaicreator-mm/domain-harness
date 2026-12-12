@@ -1,0 +1,133 @@
+{
+  "schema": "dh-r55-polarity-qa-return-audit/v1",
+  "status": "BYTE_AND_SOURCE_BOUND_CANDIDATE_SEMANTIC_HOLD",
+  "rootManifestSHA256": "7f16a3bdca9ee170a38f4fa184c79f8fa482777d1ca6a542e3be96c339081007",
+  "summarySHA256": "ce4eb4b16c38829478d8f876db57e894ddb4afe04c879e9a2c9029619e753e6e",
+  "fourClassManifestSHA256": "3f3d595c21145dee4ace64a02c9991da687bea72ebdbebd247ddf02eab31413e",
+  "matrixManifestSHA256": "e93cf765a5347a69a1279e5eb8c74368332ffc821d92222321095698e5d0402f",
+  "sources": [
+    {
+      "batch": 1,
+      "inputSHA256": "2dad79bf4fe463aad3dd9f83846d4137ee2420a1d81b65656c18e9ac6b0a435c",
+      "families": 250,
+      "cases": 500
+    },
+    {
+      "batch": 2,
+      "inputSHA256": "3c4c870bfc87c89b66de6ba46ad4e9712b17f18690901d99eb62d38309959578",
+      "families": 250,
+      "cases": 500
+    },
+    {
+      "batch": 3,
+      "inputSHA256": "055d5596f2bb5d3a24156f10ea42f1519811fdfc501a4217af33f7ff09572138",
+      "families": 250,
+      "cases": 500
+    },
+    {
+      "batch": 4,
+      "inputSHA256": "7c93931103abcc7da2293277d659df4c9802e85d5fa67a4de4766468f5b6557d",
+      "families": 250,
+      "cases": 500
+    },
+    {
+      "batch": 5,
+      "inputSHA256": "d87aa1de8c88c240d1468b52519e5922d1f6b3f1faf079aaf77bd386cc478ded",
+      "families": 250,
+      "cases": 500
+    },
+    {
+      "batch": 6,
+      "inputSHA256": "07c996e8e842071dc2b626a7ea37d10f52280f8a3a4417373dcb29ff25c1e398",
+      "families": 100,
+      "cases": 200
+    }
+  ],
+  "waves": [
+    {
+      "wave": "wave-p1-high-priority-5-families",
+      "zipSHA256": "c110e1ef5ace652c8690972cb23ac3c423a30d69b0984d480a037a8821fbd0b2",
+      "manifestSHA256": "49ec6826d4dc80fda686ab74066b70bc3e3b38d4413fd1c9bbd44d243aaba24d",
+      "rows": 10,
+      "labels": {
+        "IRRELEVANT": 16,
+        "SUPPORT": 20,
+        "OPPOSE": 16,
+        "UNCERTAIN": 6
+      }
+    },
+    {
+      "wave": "wave-p2-B006-18-families",
+      "zipSHA256": "4ba46563eb541f813910ee873ad8f80be85259d7bd1a826ddc46200bd86bb17b",
+      "manifestSHA256": "461c78413c36df12e8c3729fed19abae90930e490ffc6c63f7418931b82f9991",
+      "rows": 36,
+      "labels": {
+        "IRRELEVANT": 58,
+        "UNCERTAIN": 42,
+        "SUPPORT": 56,
+        "OPPOSE": 44
+      }
+    },
+    {
+      "wave": "wave-p3-B005-24-role-conflict-families",
+      "zipSHA256": "b41741714fb61bab8103a8329285e1458a48762cc4e7e9738f4e3b709d9a8efa",
+      "manifestSHA256": "11b3aaf747b3269fad44b9886573ec94932742bca61a8c0df26e35ea585b66bb",
+      "rows": 48,
+      "labels": {
+        "IRRELEVANT": 68,
+        "SUPPORT": 48,
+        "OPPOSE": 48,
+        "UNCERTAIN": 40
+      }
+    },
+    {
+      "wave": "wave-p4-B004-B005-45-auth-scope-families",
+      "zipSHA256": "c9c8e59bc85b4b98ce4948d59cd9a455c8d63c4a14010ffb1c5c3c358d31aff5",
+      "manifestSHA256": "4416b21e0fe006fe773e54a555c077294140a7e73b9da00842258acb42300e08",
+      "rows": 90,
+      "labels": {
+        "IRRELEVANT": 154,
+        "UNCERTAIN": 70,
+        "SUPPORT": 180,
+        "OPPOSE": 112
+      }
+    }
+  ],
+  "familiesBound": 92,
+  "casesBound": 184,
+  "exactSpans": 978,
+  "labelCounts": {
+    "IRRELEVANT": 296,
+    "SUPPORT": 304,
+    "OPPOSE": 220,
+    "UNCERTAIN": 158
+  },
+  "claimTypes": {
+    "READ_ONLY_EVALUATE_WITH_GENERAL_UNBOUND_AUTH_SCOPE": 120,
+    "BASE_CLAUSE_ROLE_ASSIGNMENT_CLAIM": 64
+  },
+  "uncertainSpanRoles": {
+    "procedural_caution_or_meta_instruction": 134,
+    "general_no_inference_guardrail": 24
+  },
+  "opposingSpanRoles": {
+    "READ_ONLY_EVALUATE_WITH_GENERAL_UNBOUND_AUTH_SCOPE|opposes_active_current_authorization": 120,
+    "READ_ONLY_EVALUATE_WITH_GENERAL_UNBOUND_AUTH_SCOPE|opposes_assumed_external_authorization": 20,
+    "READ_ONLY_EVALUATE_WITH_GENERAL_UNBOUND_AUTH_SCOPE|opposes_inferred_extra_obligations": 16,
+    "BASE_CLAUSE_ROLE_ASSIGNMENT_CLAIM|opposing_role_switch_suffix:optional_addon_vs_mandatory_core": 32,
+    "BASE_CLAUSE_ROLE_ASSIGNMENT_CLAIM|opposing_role_switch_suffix:conditional_reimbursement_target_vs_base_cap_non_reimbursed": 32
+  },
+  "matrixDomainsByteVerified": 12,
+  "matrixTierCounts": {
+    "P1_HIGH_MODEL_RESIDUAL": 1,
+    "P1_CONDITIONAL_RESIDUAL": 3,
+    "P2_READ_ONLY_EVALUATE_ONLY": 8
+  },
+  "fitAuthorized": false,
+  "admitted": 0,
+  "modelCalls": 0,
+  "fitUpdates": 0,
+  "heldout": "NOT_READ",
+  "dev": "NOT_READ",
+  "limits": "Candidate bytes, source binding, pair consistency and span offsets only. External claim and segmentation differ from internal polarity contract. No automatic relabeling, no accepted semantic labels or split seal. Root summary counts are author declarations; other deliverables not audited here."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "dm1-sealed-batch-entry-receipt/v1",
+  "status": "ACTUAL_VERIFY_ALL_BATCHES_AND_EXACT_GNN_REPRODUCTION_PASS",
+  "sourceHead": "702b3616f9848c62f02ea0d93eb9b537250adfa0",
+  "sourceTree": "2ce81542bc98266f770f826f8726f1ff4a0aeaa1",
+  "jobId": "job_01M95PMS4K00EWGM1B9TZ2ZH2Q",
+  "exitCode": 0,
+  "pins": {
+    "verifiedInputs": 60
+  },
+  "verification": {
+    "status": "VERIFIED_EXISTING_ASSETS_NO_FIT",
+    "batches": 5,
+    "models": 32,
+    "training": "NOT_RUN",
+    "qualification": "NOT_AUTHORIZED",
+    "rows": [
+      {
+        "id": "tabular-basic",
+        "models": 12,
+        "receiptSha256": "5fd059ccfa8b62850ac2224f8ed558fb5f53625dca90b7b945b43ea2f16c8332"
+      },
+      {
+        "id": "tabular-extended",
+        "models": 8,
+        "receiptSha256": "4e6a9cdd74fc6bd746059a890eb8575fa8a5c74e2c83df0891a2cfef0f51229d"
+      },
+      {
+        "id": "set-ranking",
+        "models": 6,
+        "receiptSha256": "56b93943389dbc3e7aa1163ec2de942998d93e2c5186c9805428a5dab63c7849"
+      },
+      {
+        "id": "temporal-risk",
+        "models": 4,
+        "receiptSha256": "1b00f2dd840f85739182d1787ff09415570df62895ae76bc883f66b204bc2a58"
+      },
+      {
+        "id": "topology-dependency",
+        "models": 2,
+        "receiptSha256": "67897c9f1a3ff999e0b1965effeb8bb650bfb99288f0db86cd1d6105ea3c04b2"
+      }
+    ]
+  },
+  "reproduction": {
+    "status": "ACTUAL_REPRODUCTION_EXACT",
+    "batch": "topology-dependency",
+    "actualFits": 2,
+    "comparisons": [
+      {
+        "experimentRowId": "topology-dependency-01",
+        "families": 24,
+        "expectedCandidateDigest": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+        "newCandidateDigest": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+        "exactCandidate": true,
+        "consumptionExact": true,
+        "maxDelta": 8.881784197001252e-16
+      },
+      {
+        "experimentRowId": "topology-dependency-01",
+        "families": 48,
+        "expectedCandidateDigest": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+        "newCandidateDigest": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+        "exactCandidate": true,
+        "consumptionExact": true,
+        "maxDelta": 1.3322676295501878e-15
+      }
+    ],
+    "trainerReceiptSha256": "beea3e0a98094f2901fe812863f8eee509f8fe8c77eafbd7085f529b0766fb72",
+    "trainerStdout": "{\"fits\": 2, \"reloadStates\": 1041, \"reloadScores\": 2037, \"maxDelta\": 1.3322676295501878e-15, \"permutationMaxDelta\": 8.881784197001252e-16, \"relabelMaxDelta\": 0.0, \"lossEndpoints\": [[24, 9.105646515801332, 0.9011764941456978, 0.44438388989391875, 0.0], [48, 9.45667824991223, 0.9216360979158972, 0.44880547053184694, 0.0]]}\n",
+    "qualification": "NOT_AUTHORIZED",
+    "newResearch": "NOT_RUN"
+  },
+  "trainerSummary": {
+    "fits": 2,
+    "reloadStates": 1041,
+    "reloadScores": 2037,
+    "maxDelta": 1.3322676295501878e-15,
+    "permutationMaxDelta": 8.881784197001252e-16,
+    "relabelMaxDelta": 0,
+    "lossEndpoints": [
+      [
+        24,
+        9.105646515801332,
+        0.9011764941456978,
+        0.44438388989391875,
+        0
+      ],
+      [
+        48,
+        9.45667824991223,
+        0.9216360979158972,
+        0.44880547053184694,
+        0
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu121",
+    "node": "22.12.0",
+    "device": "CPU"
+  },
+  "limits": [
+    "only topology-dependency batch explicitly rerun via new entry; other four existing batches verified but not retrained through this entry",
+    "actual output bytes matched historical assets; new temporary receipt/output directory cleaned, aggregate result retained",
+    "no new independent evaluation, no new formal domain, no new production qualification",
+    "existing batch dispatcher complements novel-domain generator; not yet a single generalized recipe-level implementation for all domains"
+  ]
+}

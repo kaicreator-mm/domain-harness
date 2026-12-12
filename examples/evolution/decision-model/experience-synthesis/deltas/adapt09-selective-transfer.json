@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-28",
+      "version": "R5.5",
+      "topic": "ADAPT09 分布变化下的高置信误判与适用性门控",
+      "trigger": "训练池风险覆盖表现良好但新机制预测失败，需要复核固定置信度的迁移边界",
+      "observedEvidenceSummary": "原120条已评分前瞻控制、四个冻结预测器，480条预测完全复现。组合核margin .1训练家族留一接受100/108且0错，历史前瞻接受120/120且84错；.4接受93且60错，.6接受49且28错。",
+      "method": "以冻结模型重放历史分数，原阈值序列全部报告，分离输入适用性门控与模型置信度门控；记录高置信失败机制，不使用已评分集优化。",
+      "applicability": "同一冻结模型、原训练池及已评分前瞻的事后风险诊断",
+      "contraindications": "非新前瞻、非独立校准；原始分数差不等于概率，不能选择部署阈值；未完成完整GPU训练及上下文前瞻。",
+      "action": "独立新控制先验证输入适用性，之后再校准拒答；保留原GPU协议和失败证据。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "db1fe9a97f04bb0cac7fbf6c08fa2d3c45e1d1dd",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-selective-transfer-receipt.json",
+          "sha256": "2cd4a9e0b632b4f2c21bc6230f2211fa45241d65e41c5d4945fd8375b5a815e2"
+        },
+        {
+          "sourceHead": "db1fe9a97f04bb0cac7fbf6c08fa2d3c45e1d1dd",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-selective-transfer-result.json",
+          "sha256": "f8f91a13967f96385a1138877a3723eb04ab13b6fe969dd14fc846322585d18d"
+        },
+        {
+          "sourceHead": "db1fe9a97f04bb0cac7fbf6c08fa2d3c45e1d1dd",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-selective-transfer.py",
+          "sha256": "e82965367d5f3b762556934faed851f0aa7afa0ba610e907584199515982b5fb"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "score scale, input scope, feature contract, model or calibration distribution changed"
+      ]
+    }
+  ]
+}

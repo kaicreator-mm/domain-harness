@@ -1,0 +1,18 @@
+[
+  {
+    "id": "m176-ret-extract-en",
+    "question": "From 'The reading room is closed on Wednesday and opens on Thursday', extract the reopening weekday."
+  },
+  {
+    "id": "m176-ret-extract-zh",
+    "question": "从“甲订了三册，乙订了七册”提取乙订购的册数。只填阿拉伯数字。"
+  },
+  {
+    "id": "m176-ret-arithmetic",
+    "question": "What is 38 plus 47? Return the number as a string."
+  },
+  {
+    "id": "m176-ret-logic",
+    "question": "All released files have a signature. File P has no signature. Can P be released under this rule? Answer yes or no."
+  }
+]

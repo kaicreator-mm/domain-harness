@@ -1,0 +1,271 @@
+{
+  "schema": "dh-r55-gemini-b005-reservation/v1",
+  "status": "RESERVED_CONDITIONAL_B004_DELIVERY_REQUIRED",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSHA256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "priorAssignmentSHA256": "78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e",
+  "batch": "BATCH-005",
+  "assignedCases": 6000,
+  "assignedFamilies": 3000,
+  "priorTrainCandidateCasesAvailable": 21600,
+  "b004RequiredCases": 6000,
+  "b004DeliverySHA256": "NOT_RECEIVED_DO_NOT_INVENT",
+  "domains": [
+    {
+      "domain": "catalog",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-cat-train-1151",
+      "last": "r55-cat-train-1400",
+      "sourcePlanBlob": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "repair-quote",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-repair-quote-train-1151",
+      "last": "r55-repair-quote-train-1400",
+      "sourcePlanBlob": "32c393689f0b3b7c1f49baeea49898a52b5e6bf4",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "air-quality",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-air-quality-train-1151",
+      "last": "r55-air-quality-train-1400",
+      "sourcePlanBlob": "46b70508581cd4823084e852afbabb98d50f0b63",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "water-hardness",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-water-hardness-train-1151",
+      "last": "r55-water-hardness-train-1400",
+      "sourcePlanBlob": "7c7cec0f4c966fa495b0c20930cd3027e693e10b",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "workshop-planning",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-workshop-planning-train-1151",
+      "last": "r55-workshop-planning-train-1400",
+      "sourcePlanBlob": "b4b22b7ce29c7937ee20610486af2930dfbef74d",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "inventory-fulfillment",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-inventory-fulfillment-train-1151",
+      "last": "r55-inventory-fulfillment-train-1400",
+      "sourcePlanBlob": "6cba92410a27c65d3704c7f43203ac4a4f47231d",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "commercial-order",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-commercial-order-train-1151",
+      "last": "r55-commercial-order-train-1400",
+      "sourcePlanBlob": "3e89b2c044ec2ee1b6c2def73a6740ff1d4e0e08",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "transport-logistics",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-transport-logistics-train-1151",
+      "last": "r55-transport-logistics-train-1400",
+      "sourcePlanBlob": "c91cd4c1c91301e0894ac19ee2654a0998e3ba9c",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "education-learning",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-education-learning-train-1151",
+      "last": "r55-education-learning-train-1400",
+      "sourcePlanBlob": "b5fad497e0bc5ee13949b3c31b0e703556109941",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "customer-support",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-customer-support-train-1151",
+      "last": "r55-customer-support-train-1400",
+      "sourcePlanBlob": "0f376e3ac1efa27f431ec68f0bef8565d12c6bd6",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "energy-monitoring",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-energy-monitoring-train-1151",
+      "last": "r55-energy-monitoring-train-1400",
+      "sourcePlanBlob": "b437459e8160a5d5de787ead0b9abfe86c3d5c6a",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    },
+    {
+      "domain": "document-compliance",
+      "cases": 500,
+      "families": 250,
+      "first": "r55-document-compliance-train-1151",
+      "last": "r55-document-compliance-train-1400",
+      "sourcePlanBlob": "b85b400fb93185eccc664d3281a286a6fec40990",
+      "priorTrainCandidateCasesAvailable": 1800,
+      "b004RequiredCases": 500,
+      "remainingUnassignedTrainFamilies": 100
+    }
+  ],
+  "files": [
+    {
+      "path": "domains/catalog/family-plan-authoring.json",
+      "bytes": 44448,
+      "sha256": "e9f25ef0a9b534b652afcb1dfc9a8137d7dd2b33a9e622c7be373301b68bae3f"
+    },
+    {
+      "path": "domains/catalog/b004-required-families.json",
+      "bytes": 5313,
+      "sha256": "850225c44c7dbf172fca7e2c6c5546eff446a57ad03bad87dd61ee1dd3158d6c"
+    },
+    {
+      "path": "domains/repair-quote/family-plan-authoring.json",
+      "bytes": 43690,
+      "sha256": "343c22ecc19e327f2d5929280483943bdcea243e0e1b0460a39efdf17f424668"
+    },
+    {
+      "path": "domains/repair-quote/b004-required-families.json",
+      "bytes": 7563,
+      "sha256": "7cfbc8a5547a24ca8b2bf23c7258fee6e44c2305c7750fd1ef260b1b2541b8b5"
+    },
+    {
+      "path": "domains/air-quality/family-plan-authoring.json",
+      "bytes": 43928,
+      "sha256": "07adbd50ea79e56c72b6cebb8b42d96bad8c75038cb46e80ff822283f7fe77f5"
+    },
+    {
+      "path": "domains/air-quality/b004-required-families.json",
+      "bytes": 7313,
+      "sha256": "6b7fca8fc6b9befd032cb7878868547299903b8cb905cad2e658518247bbe94a"
+    },
+    {
+      "path": "domains/water-hardness/family-plan-authoring.json",
+      "bytes": 45145,
+      "sha256": "4c1b4f8a736f52947c646882f72c5d8d1debed134bf3aceb6c0c36fda8c0385c"
+    },
+    {
+      "path": "domains/water-hardness/b004-required-families.json",
+      "bytes": 8063,
+      "sha256": "a0a5f3d02721c43eb955b0dcf0640998990a8d292e72557fac4b3e7d992a3127"
+    },
+    {
+      "path": "domains/workshop-planning/family-plan-authoring.json",
+      "bytes": 44679,
+      "sha256": "54172620f0a23bd11f6742533993c6fb24167fbb19034f17e2681c98d6fdcc9b"
+    },
+    {
+      "path": "domains/workshop-planning/b004-required-families.json",
+      "bytes": 8813,
+      "sha256": "5ee3a37c6c475fee40e5168e5e86754de8ea5dc6f0577021ca67d957d02d2a67"
+    },
+    {
+      "path": "domains/inventory-fulfillment/family-plan-authoring.json",
+      "bytes": 48440,
+      "sha256": "f2e9d8741b0e74680022f19a885c555206fb591e279fa229fca2e81216a68402"
+    },
+    {
+      "path": "domains/inventory-fulfillment/b004-required-families.json",
+      "bytes": 9813,
+      "sha256": "f9a36a906ea81c01764187370753e37056c5da9daaf07ee937e735c79553a889"
+    },
+    {
+      "path": "domains/commercial-order/family-plan-authoring.json",
+      "bytes": 46299,
+      "sha256": "3bd7aef3e090351e25e0fc654f6c6e7f7e90296735b9309e7fb774c91d4d67ff"
+    },
+    {
+      "path": "domains/commercial-order/b004-required-families.json",
+      "bytes": 8563,
+      "sha256": "f2fb100376cced2d1990bb071eee108e614fbe8d95f7e6e761ed691e2b4e3dd7"
+    },
+    {
+      "path": "domains/transport-logistics/family-plan-authoring.json",
+      "bytes": 45183,
+      "sha256": "c3b5991b8507a8ec3a5872c6624192d293a002fa1e49b660044ac46ebc14a017"
+    },
+    {
+      "path": "domains/transport-logistics/b004-required-families.json",
+      "bytes": 9313,
+      "sha256": "7af3b12f063a54c11def97caafd1959138f9b11ca3bac2917a5c4757b4dcdd03"
+    },
+    {
+      "path": "domains/education-learning/family-plan-authoring.json",
+      "bytes": 45065,
+      "sha256": "232cd6436c0ae673074643799ab8f56569358cfcdb025aded9e4dd9d31d32f80"
+    },
+    {
+      "path": "domains/education-learning/b004-required-families.json",
+      "bytes": 9063,
+      "sha256": "b0fafb52ae0a775ef6a5bb58ae239961148b1ac1adaca99ff40c4a6b244a1962"
+    },
+    {
+      "path": "domains/customer-support/family-plan-authoring.json",
+      "bytes": 43802,
+      "sha256": "987fdcc52fe8c427183f53059daee54c443d7ea05a11c14a20e8905074f9a12a"
+    },
+    {
+      "path": "domains/customer-support/b004-required-families.json",
+      "bytes": 8563,
+      "sha256": "2fe1c0df6eaa44deb0f0feb6841e66b8d079fb9409144640c5cf9e87ad904292"
+    },
+    {
+      "path": "domains/energy-monitoring/family-plan-authoring.json",
+      "bytes": 43968,
+      "sha256": "6c1b9c979b86e724139986a95886e6e26706267323354566a22b881b0f84542d"
+    },
+    {
+      "path": "domains/energy-monitoring/b004-required-families.json",
+      "bytes": 8813,
+      "sha256": "7372e32a99ab67ea9b88770ce5321260e99a1c5120b2e20d3eeec260be59c3ef"
+    },
+    {
+      "path": "domains/document-compliance/family-plan-authoring.json",
+      "bytes": 45252,
+      "sha256": "ab3a7ab806fbc80d501e802e1be16140c3ea6c45314c51cb2defb486d12225ad"
+    },
+    {
+      "path": "domains/document-compliance/b004-required-families.json",
+      "bytes": 9313,
+      "sha256": "f0a2ded1482d2970fdafe350972dab2f1ca45dfb13dd62784de33b73769e8ffb"
+    }
+  ],
+  "heldout": "EXCLUDED",
+  "calDev": "EXCLUDED"
+}

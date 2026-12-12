@@ -1,0 +1,202 @@
+{
+  "schema": "dh-r52-m129-fit-evaluation-execution/v1",
+  "status": "ACTUAL_FROZEN_FIRST_FIT_AND_CAL_DEV_COMPLETE_NEGATIVE_QUALITY_LR04B_OPEN",
+  "sourceHead": "c9e75d4fccabedfb7e1ff8c65f9c8e69049f8d5a",
+  "actualJob": "job_01M97EKESW00MQD08X7WJ6PNME",
+  "exitCode": 0,
+  "recoveredPreflight": {
+    "job": "job_01M97ENPQP00WKXAH26FDQND4A",
+    "path": "examples/evolution/decision-model/r52-dm2-compact/m128-preflight-receipt.json",
+    "sha256": "caac1661b1bddfbcc1980d960a028b76a19f3b966a78b722f3dd86c769d96821",
+    "bytes": 38802,
+    "exactScheduleAndEncodingMatchActualFit": true
+  },
+  "fit": {
+    "schema": "dh-r52-m128-domain-fit/v1",
+    "status": "ACTUAL_FROZEN_RECIPE_FIT_RELOAD_PASS_NOT_QUALIFIED",
+    "recipeSha256": "66a81fabe3935d1a6034a506a73c3e3ee9ea702bf5aed3fb3d6d3cd7005eddd8",
+    "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+    "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+    "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "basePins": {
+      "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+      "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+      "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+      "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+      "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+      "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+    },
+    "runnerSha256": "242afd77638ea2c6672a2471644a74a872634f2a004496f3283b02f7c603829c",
+    "adapterSha256": "36ee3231feaa516a20a9fe56e0db4995d2c98f5286f6cb10f3aedda97bd90b4f",
+    "actualUpdates": 60,
+    "trainableParameters": 24576,
+    "rows": 120,
+    "epochs": 2,
+    "rowExposures": 240,
+    "groups": 11,
+    "weightSum": 120.00000000000011,
+    "lossBefore": 1.352973275902596,
+    "lossAfter": 0.49312001305886266,
+    "reloadMaxAbs": 0.0,
+    "generationReloadParity": true,
+    "baseUnchanged": true,
+    "peakAllocatedBytes": 10968436224,
+    "seconds": 100.6265010460047,
+    "gpu": "Tesla V100-SXM2-16GB",
+    "heldout": "NOT_READ",
+    "calDevTraining": 0,
+    "qualification": "NOT_QUALIFIED"
+  },
+  "fitReceipt": "examples/evolution/decision-model/r52-dm2-compact/m129-fit-receipt.json",
+  "fitReceiptSha256": "6b72cb6dbec5c679c0d2cf602501eb0e3326c12542be12ecdbf11320e8264e7d",
+  "adapter": {
+    "path": "examples/evolution/decision-model/r52-dm2-compact/m129-adapter.safetensors",
+    "sha256": "36ee3231feaa516a20a9fe56e0db4995d2c98f5286f6cb10f3aedda97bd90b4f",
+    "status": "NEGATIVE_RESEARCH_ARTIFACT_NOT_FOR_ADOPTION"
+  },
+  "semanticReview": "examples/evolution/decision-model/r52-dm2-compact/m129-semantic-review.json",
+  "semanticReviewSha256": "8694ea192bf859495a7c7a653c392743e8d2d3468bc86db4fef2d8dd3675fc5d",
+  "evaluation": {
+    "cal": {
+      "counts": {
+        "action": 20,
+        "focus": 4,
+        "callSet": 20,
+        "facts": 20,
+        "structural": 4,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 40,
+        "effects": 0,
+        "postGenerations": 24,
+        "screenRejected": 22,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "semanticPass": 0,
+      "reasonCounts": {
+        "SCREEN_REJECT_UNBOUND_NUMBER_OR_CURRENCY": 3,
+        "SCREEN_REJECT_SCHEMA_OR_FOCUS": 1,
+        "NECESSARY_STRUCTURE_FAILED": 20
+      },
+      "byLanguage": {
+        "en": {
+          "action": 10,
+          "focus": 2,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 2,
+          "abstain": 0
+        },
+        "zh": {
+          "action": 10,
+          "focus": 2,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 2,
+          "abstain": 0
+        }
+      },
+      "focusDistributionUniqueInputs": {
+        "remaining": 10,
+        "budgetBoundary": 2
+      },
+      "screenRejectReasons": {
+        "UNBOUND_NUMBER_OR_CURRENCY": 7,
+        "SCHEMA_OR_FOCUS": 15
+      },
+      "seconds": 142.3542157940101
+    },
+    "dev": {
+      "counts": {
+        "action": 18,
+        "focus": 10,
+        "callSet": 18,
+        "facts": 18,
+        "structural": 10,
+        "expectedAsk": 4,
+        "explicitCorrectAsk": 0,
+        "abstain": 0,
+        "cases": 24,
+        "families": 12,
+        "actualModelProposals": 12,
+        "nativeCalls": 30,
+        "effects": 0,
+        "postGenerations": 18,
+        "screenRejected": 17,
+        "semanticGate": "NOT_ESTIMABLE"
+      },
+      "semanticPass": 1,
+      "reasonCounts": {
+        "SCREEN_REJECT_SCHEMA_OR_FOCUS": 9,
+        "NECESSARY_STRUCTURE_FAILED": 14,
+        "PASS_IMPLEMENTER_SEMANTIC_REVIEW": 1
+      },
+      "byLanguage": {
+        "en": {
+          "action": 8,
+          "focus": 4,
+          "callSet": 8,
+          "facts": 8,
+          "structural": 4,
+          "abstain": 0
+        },
+        "zh": {
+          "action": 10,
+          "focus": 6,
+          "callSet": 10,
+          "facts": 10,
+          "structural": 6,
+          "abstain": 0
+        }
+      },
+      "focusDistributionUniqueInputs": {
+        "remaining": 6,
+        "feasibility": 2,
+        "clarifyCriterion": 3,
+        "largerRemaining": 1
+      },
+      "screenRejectReasons": {
+        "SCHEMA_OR_FOCUS": 15,
+        "UNBOUND_NUMBER_OR_CURRENCY": 2
+      },
+      "seconds": 114.67717489102506
+    }
+  },
+  "actualUniqueNativeCalls": 70,
+  "actualModelProposals": 24,
+  "actualModelPostGenerations": 42,
+  "effects": 0,
+  "matchedDevComparison": {
+    "native": {
+      "structural": 8,
+      "semantic": 4
+    },
+    "zero": {
+      "structural": 8,
+      "semantic": 0
+    },
+    "context": {
+      "structural": 8,
+      "semantic": 6
+    },
+    "adapted": {
+      "structural": 10,
+      "semantic": 1
+    }
+  },
+  "causalFindings": [
+    "Train weighted loss drops 63.55%, but 48 cal/dev scenarios yield 1 complete task; no valid ASK, remaining focus dominance persists.",
+    "Actual adapted dev structure improves 8 to 10 vs same-base zero; full semantic 1 vs 0, below context 6. Negative result against unchanged quality floor.",
+    "Final hidden residual adapter did not demonstrate adequate semantic decision or grounded explanation ability; do not infer all adaptation methods fail."
+  ],
+  "next": "Keep LR04B open; use already pinned suitable alternative Qwen3 1.7B base/instruct route with matched frozen data and actual native tool chain; inspect exact weights/runtime before fit, do not repeat same M127 recipe. M03-LA separately ready.",
+  "limits": [
+    "Self-authored known cal/dev, paired price worlds; no independent test or product qualification.",
+    "Single fitted route on Olmicro; does not establish cross-foundation suitability.",
+    "Torch fallback due to missing FLA acceleration; runtime timing not production qualification."
+  ]
+}

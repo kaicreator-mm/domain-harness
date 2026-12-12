@@ -1,0 +1,21 @@
+{
+  "schema": "dh-m177-candidate-margin/v1",
+  "prior": "4f7757da9dcc1f5746b05d9d6898ce213f829888",
+  "rows": {
+    "train": 12,
+    "cal": 6,
+    "dev": 12,
+    "families": 5,
+    "uniqueNativeCalls": 10
+  },
+  "method": "Fresh 2 train/1 cal/2 dev named families, synthetic evidence labels+actual SDK read-only receipts. Split condition and action, fixed candidate A-D code; native tokenizer must confirm single letter + EOG. Candidate-only cross entropy (relative scores, logit margins), not full JSON CE. Native actual first-position ranking among declared candidates; no free text generation claim. Rank4 head/internal A/B normalized increments .04/.3, three maximum train-only updates; native actual full logits and candidate parity gate per step and strict candidate CE decrease >1e-5. Stop route on rejection; cal only final gate; zero-scale independent actual reload. Same candidate space for base/head/internal. No old dev fit; dev label absent from fit and inference. Candidate choice mapping deterministic, no model credit for host mapping or authorization rule.",
+  "thresholds": {
+    "max": 0.2,
+    "rms": 0.03,
+    "candidateMax": 0.08,
+    "routeExact": true,
+    "zeroMax": 0.00001,
+    "calMaxLossIncrease": 0.02
+  },
+  "limits": "Fixed letter choices can introduce positional priors, distinct task formulation from M176, not directly compare previous dev results. One-token decisions only; no claim broader autoregressive retention or product qualification. CPU STE not GPU backward. No new downloads."
+}

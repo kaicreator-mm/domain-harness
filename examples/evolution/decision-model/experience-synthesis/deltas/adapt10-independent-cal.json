@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-36",
+      "version": "R5.5",
+      "topic": "ADAPT10 独立源标注隔离与无标签校准捕获",
+      "trigger": "停止同一训练池调参，需要独立Cal和新前瞻评价",
+      "observedEvidenceSummary": "两个源包各36证据/216坐标/12组，分别封存且Drive字节回读一致；初次GPU准入未执行，后续Cal216/216真实捕获19.023秒峰值2929MiB最终0。独立标签0，前瞻捕获0，校准未开始。",
+      "method": "先冻结源数据与候选权重，按split隔离源-only ZIP与回传目录；独立审核不见模型结果，允许无标签Cal捕获；保留资源准入失败并只消耗一次实际推理预算。",
+      "applicability": "当前合成Catalog已知三声明家族及固定候选头",
+      "contraindications": "作者构造源不等于独立来源；独立标注仍未返回，不能宣称校准或部署资格；不允许前瞻标签用于阈值选择。",
+      "action": "独立完成Cal参考封存并核验后评价及冻结路由/拒答，之后执行前瞻捕获和独立标签核定。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "4b5f941689644884edc8fdbd8d4443bc597e9b9a",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-independent-source-delivery.json",
+          "sha256": "50479199c39adfdbbf042f4de167fa4f558341690a3c0af732fadb24d57e6f7d"
+        },
+        {
+          "sourceHead": "4b5f941689644884edc8fdbd8d4443bc597e9b9a",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-cal-protocol.json",
+          "sha256": "a720c154a245f5af1454bc159ba7aea528deff067d0a39cbc84a78be9031b9e9"
+        },
+        {
+          "sourceHead": "4b5f941689644884edc8fdbd8d4443bc597e9b9a",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt10-cal-actual/base/receipt.json",
+          "sha256": "1c7273e84dbc4994a0a32c1c2b69627755d2bf6b22012459fcc9cc356c07f50d"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "split, annotation contract, model, head, calibration or source scope changed"
+      ]
+    }
+  ]
+}

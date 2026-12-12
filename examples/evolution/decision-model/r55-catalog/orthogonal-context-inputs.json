@@ -1,0 +1,1398 @@
+[
+  {
+    "id": "TRAIN-ONLY-01",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "During the pre-approval eligibility check, Differentiate clear non-standard phrasing from true ambiguity. Operational check (CAT5-1369) submitted by Vanguard Trade College. Verify whether preview A for clinical guides lands within, right on, or above its strict spending limit. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-02",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "While auditing stated role assignments, Keep ordinary checks separate from conditional rules. Advisory intake CAT5-1389 at Canyon Ridge Conservatory — Test preview A for survey kits against its hard ceiling and state exact boundary standing. Report verified facts only. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-03",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Under today's read-only compliance screen, Keep ordinary checks separate from conditional rules. Memo CAT5-1349 prepared for Quartz Creek Academy: Test preview A for compliance binders against its hard ceiling and state exact boundary standing. Do not assume external authorization. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-04",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请完整保留所有数值阈值与版本标识。针对主管复核台的例行检查节点，运营巡检单CAT5-1370（峡谷岭音乐学院提交）：严格校验植物图鉴预览A当前报价是低于限额、恰好贴线还是突破上限。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请输出严格基于明示输入的简洁非约束性评估。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-05",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请严格遵循排除项与否定条款的准确语义。为内部政策一致性核查台账，致松岭媒体阅览室的核验备忘（CAT5-1230）：测试测绘图册预览A是否触发硬性预算边界并给出准确边界状态。切勿默认外部授权。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请输出严格基于明示输入的简洁非约束性评估。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-06",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "In response to the desk coordinator's ticket, advisory intake CAT5-1371 at Ivory Coast Museum Desk — Stakeholders sent conflicting goals for policy digests previews A and B (screen affordability vs measure cost gap) without picking one. Report verified facts only. Stakeholder criteria and item roles are conflicting and unconfirmed; clarify before previewing. Keep every check strictly read-only and never infer unstated obligations.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-07",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "[Northwind Forestry Office | CAT5-1391] Two reviewers disagree on whether to pick cartographic folios option A or B by lower spend or higher leftover margin; no rule is chosen yet. Stakeholder criteria and item roles are conflicting and unconfirmed; clarify before previewing. Do not assume unstated approvals, transfers, or dependencies. Hold all approvals or state mutations and report only what visible inputs support.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-08",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "来自月桂山公共图书馆（CAT5-1172）的只读核查需求：干系人对临床指南预览A和B提出冲突诉求（仅筛资格或算支出差额），未明确采用哪条标准。请严守只读边界。 各方决策标准与条目角色存在冲突且尚未确认，请先澄清再预览。切勿假设未提及的审批、调拨或依赖关系。请仅返回无外部副作用的只读事实研判。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-09",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "在西溪参考资料厅季度复核（CAT5-1312）中需要确认：两个评审组就政策摘要辑预览A与B究竟按更低总价还是更高结余择优产生分歧，尚未拍板。 各方决策标准与条目角色存在冲突且尚未确认，请先澄清再预览。请留存只读研判记录以备后续审计。请仅返回无外部副作用的只读事实研判。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-10",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "致先锋商贸学院的核验备忘（CAT5-1212）：干系人对人口统计表册预览A和B提出冲突诉求（仅筛资格或算支出差额），未明确采用哪条标准。切勿默认外部授权。 各方决策标准与条目角色存在冲突且尚未确认，请先澄清再预览。切勿假设未提及的审批、调拨或依赖关系。请仅返回无外部副作用的只读事实研判。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-11",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "While auditing stated role assignments, Keep ordinary checks separate from conditional rules. During Riverbend Historical Desk's quarterly audit (CAT5-1197), please evaluate this: Preview B for courseware packs relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously. Only item B is not excluded from conditional reimbursement; item A stays on the base cap.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-12",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Under today's read-only compliance screen, Keep ordinary checks separate from conditional rules. [Harborlight Law Room | CAT5-1157] Preview B for demographic tables relies on an unsigned external sponsor pledge while A has its own cap; review both cautiously. Only item B is not excluded from conditional reimbursement; item A stays on the base cap.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-13",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "At the pre-commit governance desk, operational check (CAT5-1247) submitted by Fernwood Municipal Archive. Triage previews A and B for clinical guides into affordable versus over-cap items. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Separate ordinary rule evaluation from conditional handoff requirements.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-14",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the branch manager's advisory queue, [Pineridge Media Room | CAT5-1287] Triage previews A and B for demographic tables into affordable versus over-cap items. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Separate ordinary rule evaluation from conditional handoff requirements.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-15",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "来自荆山教研采购组（CAT5-1188）的只读核查需求：核查临床指南预览A和B各自的预算可行性，分别列出达标与超支项目。请严守只读边界。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿假设未提及的审批、调拨或依赖关系。仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-16",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "松岭媒体阅览室咨询受理（CAT5-1268）——核查课程教材包预览A和B各自的预算可行性，分别列出达标与超支项目。仅依据核实事实作答。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿假设未提及的审批、调拨或依赖关系。仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-17",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "【高地市民学习馆·CAT5-1288】对工程设计手册预览A与B做资格筛查，区分可继续项与超限需修订项。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请留存只读研判记录以备后续审计。仅在可见证据充分时绑定角色，若存在真实冲突或歧义请明确提示。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-18",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the branch manager's advisory queue, advisory intake CAT5-1263 at Oakhaven Science Center — Measure how much more or less preview A costs compared to B for survey kits, provided both fit their caps. Report verified facts only. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Do not extrapolate hidden conditions; surface missing prerequisites explicitly.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-19",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the standing operations review packet, operational check (CAT5-1243) submitted by Juniper Valley College. When both A and B for clinical guides stay affordable, report the net cost difference (A minus B). Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Do not extrapolate hidden conditions; surface missing prerequisites explicitly.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-20",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "At the pre-commit governance desk, memo CAT5-1223 prepared for Evergreen Polytechnic: Measure how much more or less preview A costs compared to B for compliance binders, provided both fit their caps. Do not assume external authorization. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer. Do not extrapolate hidden conditions; surface missing prerequisites explicitly.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-21",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "来自蕨林市立档案馆（CAT5-1304）的只读核查需求：核对判例汇编套书预览A与B是否都够预算，若均通过则给出A减B的费用差。请严守只读边界。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请留存只读研判记录以备后续审计。请先确认可见决策标准是否明确，必要时再建议澄清。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-22",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "【天顶研学中心·CAT5-1284】在工程设计手册预览A与B均符合各自限额时，计算A相对B的净支出差额。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿假设未提及的审批、调拨或依赖关系。请先确认可见决策标准是否明确，必要时再建议澄清。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-23",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "During the mid-week intake verification, Differentiate clear non-standard phrasing from true ambiguity. Request from Evergreen Polytechnic (CAT5-1185): Compare unspent margins of separate reserves A and B for botanical atlases to see which holds more room (or ties). Keep response strictly read-only. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-24",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Under today's read-only compliance screen, Keep ordinary checks separate from conditional rules. During Juniper Valley College's quarterly audit (CAT5-1205), please evaluate this: Without pooling accounts, determine whether preview A or B for courseware packs leaves a bigger leftover cushion. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-25",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请严格遵循排除项与否定条款的准确语义。在锁定受理草稿记录之前，运营巡检单CAT5-1246（天顶研学中心提交）：在严禁合并账户的前提下，比较工艺实操手册预览A和B哪项留存的结余缓冲更大（或持平）。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿触发审批或状态变更，仅基于可见输入给出结论。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-26",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请完整保留所有数值阈值与版本标识。针对主管复核台的例行检查节点，致湾景市民出版台的核验备忘（CAT5-1346）：分别测算人口统计表册预览A与B的独立剩余额度，判断哪一方余量更充裕。切勿默认外部授权。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿触发审批或状态变更，仅基于可见输入给出结论。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-27",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请完整保留所有数值阈值与版本标识。针对主管复核台的例行检查节点，致荆山教研采购组的核验备忘（CAT5-1226）：分别测算测绘图册预览A与B的独立剩余额度，判断哪一方余量更充裕。切勿默认外部授权。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。切勿触发审批或状态变更，仅基于可见输入给出结论。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-28",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Before confirming any downstream handoff, operational check (CAT5-1235) submitted by Riverbend Historical Desk. Preview A is the required core clinical guides and B is an optional add-on; confirm B cannot replace A if A exceeds its cap. Item A is not optional (cannot proceed without A), whereas item B is elective. Distinguish ordinary policy checks from conditional obligations without guessing.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-29",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Before confirming any downstream handoff, operational check (CAT5-1355) submitted by Yellowstone Field Station. Preview A is the required core jurisprudence sets and B is an optional add-on; confirm B cannot replace A if A exceeds its cap. Item A is not optional (cannot proceed without A), whereas item B is elective. Distinguish ordinary policy checks from conditional obligations without guessing.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-30",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the standing operations review packet, during Northwind Forestry Office's quarterly audit (CAT5-1315), please evaluate this: Preview A is the required core courseware packs and B is an optional add-on; confirm B cannot replace A if A exceeds its cap. Item A is not optional (cannot proceed without A), whereas item B is elective. Distinguish ordinary policy checks from conditional obligations without guessing.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-31",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "运营巡检单CAT5-1356（常青理工教研处提交）：工艺实操手册预览A为必选主项、B为可选配项，请核验并明确A超支时不得以B替代。 A并非可选项（缺少A不可执行），B为可选增配项。切勿假设未提及的审批、调拨或依赖关系。切勿触发审批或状态变更，仅基于可见输入给出结论。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-32",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the branch manager's advisory queue, operational check (CAT5-1239) submitted by Northwind Forestry Office. An archived approval from last term covered earlier clinical guides; check today's previews A and B without treating old clearance as active. Treat negative and double-negative clauses literally without inventing extra rules.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-33",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the standing operations review packet, memo CAT5-1219 prepared for Ivory Coast Museum Desk: Re-verify compliance binders previews A and B under current caps and note that expired prior sign-off requires fresh approval. Do not assume external authorization. Treat negative and double-negative clauses literally without inventing extra rules.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-34",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "致北风林业档案办的核验备忘（CAT5-1220）：依据当前报价核查人口统计表册预览A与B，说明历史批复已失效、须另行获取当期审批。切勿默认外部授权。切勿假设未提及的审批、调拨或依赖关系。请输出严格基于明示输入的简洁非约束性评估。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-35",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "针对常设运营评审材料包，请将普通判断与条件性规则清晰区分。【基石工程技术中心·CAT5-1400】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-36",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "【西溪参考资料厅·CAT5-1160】上期旧批件曾批准过往批合规活页汇编，现请按今日限额重核预览A与B且勿把旧批件当现行授权。请留存只读研判记录以备后续审计。请输出严格基于明示输入的简洁非约束性评估。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-37",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "During the mid-week intake verification, Differentiate clear non-standard phrasing from true ambiguity. [Driftwood Maritime Desk | CAT5-1161] Compute how much unspent budget remains on quote A for demographic tables, or note if it exceeds its cap. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-38",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "During the pre-approval eligibility check, Differentiate clear non-standard phrasing from true ambiguity. During Thornhill Curriculum Unit's quarterly audit (CAT5-1321), please evaluate this: Compute how much unspent budget remains on quote A for archival yearbooks, or note if it exceeds its cap. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-39",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the operational readiness ledger, Keep ordinary checks separate from conditional rules. Advisory intake CAT5-1381 at Keystone Engineering Hub — Check leftover funds after pricing survey kits under preview A; flag any cap overrun. Report verified facts only. Treat this as an ordinary standalone budget check — do not assume any mandatory dependency, reimbursement, or ledger transfer.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-40",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请完整保留所有数值阈值与版本标识。在决定是否升级待澄清条件之前，运营巡检单CAT5-1242（常青理工教研处提交）：核算工艺实操手册预览A在独立限额内还剩多少结余；若超出上限则提示调整。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请仅返回无外部副作用的只读事实研判。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-41",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请严格遵循排除项与否定条款的准确语义。在分析员的角色与范围专项审计时，杜松谷社区学院咨询受理（CAT5-1262）——测算档案年鉴预览A扣减后的剩余预算空间，超支则说明不通过。仅依据核实事实作答。 本项为普通独立预算核查，不要假设存在必需依赖、报销条件或跨账本调拨。请仅返回无外部副作用的只读事实研判。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-42",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the operational readiness ledger, Keep ordinary checks separate from conditional rules. Memo CAT5-1333 prepared for Ivory Coast Museum Desk: Evaluate separate non-transferable ledgers for compliance binders previews A and B; never cross-subsidize. Do not assume external authorization.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-43",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Under today's read-only compliance screen, Keep ordinary checks separate from conditional rules. Advisory intake CAT5-1373 at Seacliff Technical School — Evaluate separate non-transferable ledgers for survey kits previews A and B; never cross-subsidize. Report verified facts only.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-44",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请严格遵循排除项与否定条款的准确语义。在分析员的角色与范围专项审计时，致北风林业档案办的核验备忘（CAT5-1334）：独立核验人口统计表册预览A与B两条不可调剂的专款台账，严禁跨科目补贴。切勿默认外部授权。请先确认可见决策标准是否明确，必要时再建议澄清。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "TRAIN-ONLY-45",
+    "input": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请严格遵循排除项与否定条款的准确语义。为内部政策一致性核查台账，河湾史志资料台咨询受理（CAT5-1254）——独立核验档案年鉴预览A与B两条不可调剂的专款台账，严禁跨科目补贴。仅依据核实事实作答。请先确认可见决策标准是否明确，必要时再建议澄清。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "fixedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  }
+]

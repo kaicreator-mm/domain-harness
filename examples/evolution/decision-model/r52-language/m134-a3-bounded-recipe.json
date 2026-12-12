@@ -1,0 +1,52 @@
+{
+  "schema": "dh-r52-m134-a3-bounded-recipe/v1",
+  "status": "FROZEN_A3_DISTINCT_MECHANISM_PILOT_NOT_FIT",
+  "sourceHead": "4cf6eacdadbf3b5f5d7fe593125829d5a3082b20",
+  "originalRecipeSha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+  "trainAuditSha256": "cbb03d8b811f2459158cc1d51ee9701eb6f9b114f5fba8428a8c0d64c73fc589",
+  "mappingSha256": "4f0063cd50340982cde0569894f9be81cf46725d7d2d4810a467d2392ed87cae",
+  "sourcePins": {
+    "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "myDomain": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+    "replay": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "originalTokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "extendedTokenizer": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+  },
+  "architecture": {
+    "oldLogical": 100278,
+    "basePhysical": 100352,
+    "newRows": 128,
+    "width": 1536,
+    "loraParameters": 331776,
+    "vocabParameters": 393216,
+    "totalTrainableParameters": 724992,
+    "baseFrozen": true,
+    "sidecarDtype": "float32",
+    "initialization": "mean of original subtoken input/output weights independently; no technical-probe weight reuse"
+  },
+  "fit": {
+    "CPT": {
+      "rows": 96,
+      "windows": 130,
+      "targets": 20539,
+      "updates": 24,
+      "seed": 131
+    },
+    "SFT": {
+      "rows": 180,
+      "targets": 7958,
+      "updates": 45,
+      "seed": 132
+    },
+    "optimizer": "fresh AdamW per phase; separate LoRA and sidecar groups each lr=0.0003, weight_decay=0, combined clip 1; same order and weights as M131",
+    "stop": "one pass, 69 updates maximum; no additional epochs or result-driven changes"
+  },
+  "evaluation": {
+    "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+    "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+    "matched": "36 domain + 6 general M125 dev; same raw prompts and token caps, native tool/semantic gates unchanged",
+    "confounds": "A3 changes tokenization, trainable parameter count, logical output excludes 74 physical padding rows; A2 uses full physical head. Same token cap does not imply same bytes. No pure vocabulary causal claim or cross-tokenizer SFT CE comparison; compare CPT NLL/UTF8 byte with caution, actual resource and task quality."
+  },
+  "heldout": "NOT_READ",
+  "quality": "NOT_QUALIFIED"
+}

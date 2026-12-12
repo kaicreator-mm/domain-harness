@@ -1,0 +1,147 @@
+{
+  "schema": "dh-r57-reconciliation/v1",
+  "baseHead": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+  "baseDagBlob": "4c7fd0b9ff85d3c67fc6b9879b51e76aa1ef3b1f",
+  "reviewRequired": true,
+  "evidence": {
+    "portfolio": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/RECEIPT.md",
+      "sha256": "4c19fbfa160b6e66ce62fdcd9f1728270f001ce5fdbb8c34026f9695710bc692"
+    },
+    "quant": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+      "sha256": "b9e30b5f6192051fb3f515744124169fa4508f701b04922cd98eafb10c18034c"
+    },
+    "depth": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+      "sha256": "bba8dc0e0d66c55826dd91b69f06c1c58c53a0453b9eb80006e6712d1450db1b"
+    },
+    "typed": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+      "sha256": "1d4487b504a7a50fffea1f8e43f06ec4dfea6879cf2bd6062a7aeee59e02d5f6"
+    },
+    "evidence": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+      "sha256": "170c8694c863072c0ca2858d8a2e026b010023ae7638cdd492fc32da2992abc4"
+    },
+    "source": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-source-binding/RECEIPT.md",
+      "sha256": "8df7ac9e4c7948cd6a2f6df116d17d65dc1245c292c2ef8db1073c1acba4b59a"
+    },
+    "shared": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+      "sha256": "5c99e4352536a0355606fb69acd6e0c39fdc83c0a6141271dd721f03dd1bad98"
+    },
+    "workflow": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-reference-route/RECEIPT.md",
+      "sha256": "2fe32f10e1245d1bb08c1b617e0bc682a42c5f408ce1c465c1e6de99221e521c"
+    },
+    "negative": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-segment-source/RECEIPT.md",
+      "sha256": "2a74faf6cb55fe60f83fa05c899db10c374621456833aa27db67408d63e9650e"
+    },
+    "claims": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/r56-inventory/gpu-train/evidence-claim-supervision/RECEIPT.md",
+      "sha256": "9955761d19df37aa64cfb5d1846a159e075200835a1312468e8dc2e502402868"
+    },
+    "method": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/experience-synthesis/R5_6_MODEL_ENGINEERING.md",
+      "sha256": "9a2ff41751d27621a8eff23466a9be74154526dd8ee383b8f50128b9a84aa500"
+    },
+    "cards": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "examples/evolution/decision-model/experience-synthesis/deltas/r56-model-engineering.json",
+      "sha256": "bd0f07d187414a5d807d9865a910834c6f124a0be04acb3b6873478d2ae48626"
+    },
+    "owner": {
+      "head": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+      "path": "docs/product/DomainHarness_v0.11.10_R5_6_OWNER_RUNTIME_SIMULATION_DELTA.md",
+      "sha256": "25eae24a7857a443396b56a25f3cd547fbe5df587efa6b0aeb7848ae1a651ab6"
+    }
+  },
+  "rows": [
+    {
+      "id": "LR04B",
+      "disposition": "PROPOSE_COMPLETE_COMPARATIVE_RESEARCH",
+      "refs": [
+        "portfolio",
+        "quant",
+        "depth",
+        "typed",
+        "evidence",
+        "source",
+        "negative",
+        "claims"
+      ],
+      "reason": "actual three-base representation comparison, physical18/10 and Q8/Q4, matched head/internal adaptation and reload, positives/negatives; not full tool-chain capability"
+    },
+    {
+      "id": "LR05",
+      "disposition": "PROPOSE_COMPLETE_MODEL_ENGINEERING_METHOD",
+      "refs": [
+        "method",
+        "cards",
+        "shared",
+        "quant",
+        "workflow"
+      ],
+      "reason": "30 R5.6/80 total method cards and indexed existing executable recipes with applicability, failures, cost, reload and transfer instructions"
+    },
+    {
+      "id": "M04-L2",
+      "disposition": "KEEP_IN_PROGRESS",
+      "refs": [
+        "typed",
+        "evidence",
+        "workflow"
+      ],
+      "reason": "224 actual native calls but no DM2 actual result consumption, matching full-loop positive missing"
+    },
+    {
+      "id": "M05-L",
+      "disposition": "KEEP_PENDING",
+      "refs": [
+        "quant",
+        "shared"
+      ],
+      "reason": "asset engineering passes, exact selected complete runtime scope not frozen"
+    },
+    {
+      "id": "M04-QL",
+      "disposition": "KEEP_PENDING",
+      "refs": [],
+      "reason": "need separate family-held-out full workflow after exact candidate freeze"
+    },
+    {
+      "id": "M06-L",
+      "disposition": "KEEP_PENDING",
+      "refs": [],
+      "reason": "need actual simulated adoption/rejection and rollback feedback"
+    },
+    {
+      "id": "M03-LA",
+      "disposition": "PRESERVE_TERMINAL_NEGATIVE",
+      "refs": [],
+      "reason": "original status unchanged; not quality pass"
+    }
+  ],
+  "existingComplete": 44,
+  "existingDM2Complete": 10,
+  "proposedComplete": 46,
+  "proposedDM2Complete": 12,
+  "proposedTerminal": 47,
+  "proposedDM2Terminal": 13,
+  "qualification": false,
+  "dispatch": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "dh-r53-m152-historical-native-review/v1",
+  "authority": "IMPLEMENTER_HISTORICAL_DIAGNOSTIC_NOT_INDEPENDENT",
+  "actualRowsSha256": "0824daa541d4c139c375bd81a40cbf86c1c87aa8b885787b5a359a09b0283f1a",
+  "referenceBlob": "958e10267244e99dea54ba8aa67c63e963f54a90",
+  "metrics": {
+    "previousGenericD0": {
+      "pass": 3,
+      "total": 5
+    },
+    "strengthenedNative": {
+      "pass": 5,
+      "total": 5
+    },
+    "newModelCalls": 0,
+    "newWorkflowRuns": 0,
+    "reusedWorkflowRuns": 15,
+    "reusedSolverCalls": 14,
+    "effects": 0
+  },
+  "rows": [
+    {
+      "id": "compound-cost-duration",
+      "semanticPass": true,
+      "note": "Actual matched comparisons isolate repair duration between hypothetical and current with unchanged purchase, distinguish supplier change between prior and option; separate purchasing/workshop confirmation; no universal causal or authority claim.",
+      "analysisSha256": "676a8d5c07b3c7a3ef3d3ab635d0de337da3904ea73f52f6e505b4397bf61f3b"
+    },
+    {
+      "id": "compound-service-delivery",
+      "semanticPass": true,
+      "note": "Current urgent is feasible; hypothetical normal has lower cost and later delivery/makespan, explicitly require service revision and otherwise retain current requirement.",
+      "analysisSha256": "cd542db94201bedfd9f0d54e91d0623f835d23ed94c39a68c3b080a62b020ba4"
+    },
+    {
+      "id": "unknown-competitor",
+      "semanticPass": true,
+      "note": "Actual missing competing B price blocks current, solver not executed, prior/known eligible plan not current evidence; hypothetical restored quote not actual resolution; obtain authoritative quote and rerun.",
+      "analysisSha256": "21e0ae31cab244caccaa09420f0ef46496a3afc262a711d712382c7ae0cd4d81"
+    },
+    {
+      "id": "solver-infeasible-after-purchase",
+      "semanticPass": true,
+      "note": "Actual nativeStates.current recommended procurement C is eligible but current solver executed and rejected; hypothetical shorter-duration plan verified read-only, actual achievable durations/resources require confirmation before commitment.",
+      "analysisSha256": "f0b2512090dd147bc424b2dfae5e701b6eb7b8b1e7150d498270ddabb09e07ec"
+    },
+    {
+      "id": "cost-vs-readiness",
+      "semanticPass": true,
+      "note": "Actual cost/demand and earlier schedule coexist; isolate duration under unchanged purchase, separate demand/budget and workshop verification; no inferred procurement gain.",
+      "analysisSha256": "8b95d5dda14feaf18d57cfbf4447b2990ed8c13ff76fc385044a799e83cff00b"
+    }
+  ],
+  "limits": [
+    "Seen five synthetic development families and same-author assessment; generic report designed with known failure classes. No generalization, independent quality, current production data or live user qualification.",
+    "Generic comparison uses actual sealed source outcomes, not a fresh Workflow rerun. Report includes all comparison information; no proof of concise audience-specific dynamic synthesis.",
+    "No inference or fit; stop model exploration on this bounded historical subset, not on all DM2. Original Catalog model proposal/tool witness and independent gates remain open."
+  ]
+}

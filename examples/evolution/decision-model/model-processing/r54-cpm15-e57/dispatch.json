@@ -1,0 +1,54 @@
+{
+  "schema": "dh-r54-e57-cpm15-targeted-technical/v1",
+  "status": "CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH",
+  "sourceHead": "ad5deea21f7780b14854bc950a257fe80a8ad18d",
+  "ownerActivationComment": 7509810406,
+  "scope": [
+    "CPM15-A04-server-template-parity",
+    "CPM15-A06-A08-M165-neutral-single-target-zero-scale"
+  ],
+  "question": "Does exact native server template and tokenization agree with E52 and historical M158 short/long counts, and does exact M165 fitted adapter at scale zero reproduce historical base capture bytes?",
+  "model": {
+    "id": "minicpm5-15b-a2.5b",
+    "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+    "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "bytes": 9115883936,
+    "license": "Apache-2.0 (inherited portfolio/source acquisition scope)",
+    "runtime": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "server": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+  },
+  "pins": {
+    "run.py": "6632125652b33fe562cd61ef6af7677530b84575",
+    "m165-head-zero.cpp": "e02d208221ab74ec5d7baca35da263fa212c9153",
+    "m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+    "m165-head-technical.tsv": "e62247251e8ec15e258b1c64235855069f333877",
+    "m165-terminal.json": "5f4f14921839921949a75bd8067394510fddc213",
+    "m158-attempt2-technical-receipt.json": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+  },
+  "prior": {
+    "M158": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+    "M165": "5f4f14921839921949a75bd8067394510fddc213",
+    "E52": "54d4531906db7fcbdf3f3a3cd70889ecc85f31f9",
+    "E49": "2ce1293d806449ed6bf895e67a65613a78ed45bc"
+  },
+  "budget": {
+    "builds": 1,
+    "gpuAttempts": 1,
+    "maxGPUWallSeconds": 120,
+    "serverLoads": 1,
+    "zeroCaptureLoads": 1,
+    "serverNeutralRows": 6,
+    "performanceTokenCountChecks": 2,
+    "zeroRows": 6,
+    "maxContext": 4096,
+    "minimumHeadroomMiB": 1024,
+    "newGeneration": 0,
+    "newFitUpdates": 0,
+    "newDownloadBytes": 0,
+    "heldout": "NOT_READ"
+  },
+  "pass": "All exact inputs and prior file hashes verified. Actual server byte and HTTP/C++ token equality six neutral rows plus exact 24/2495 historical short/long counts. Full GPU weights and KV, fresh zero-scale capture byte equality with historical M165 base and metadata; historical actual scale1 and fit unchanged. Clean unload; base full SHA unchanged; no retry without distinct current dispatch.",
+  "limits": "M165 single-target neutral scope only, not E52 full-assistant-mask SFT, not domain or product qualification. Historical M158 generation metrics reused without rerun; counts do not independently prove previous prompt bytes. Acquire shared and local GPU lease nonblocking; no preemption. Stop on any failure, preserve raw evidence. No new generation."
+}

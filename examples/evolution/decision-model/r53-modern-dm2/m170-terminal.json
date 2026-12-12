@@ -1,0 +1,114 @@
+{
+  "schema": "dh-r53-m170-terminal/v1",
+  "status": "FACTORIZED_RELATION_LOCAL_GAIN_CONDITION_REASONING_NEGATIVE",
+  "scopeFreezeHead": "47ca182a2fb331f96bf5cb736adc8b078d2c880c",
+  "runnerFreezeHead": "8b02a2e7eb49058b9a5508377e111a27a9a66f42",
+  "scopeBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m170-scope.json": "6a684b34f490c84e77f7dbedf197324be4bba49e",
+    "examples/evolution/decision-model/r53-modern-dm2/m170-inputs.json": "6e5f7e743aba89725b17bdf228ada456122c04b7",
+    "examples/evolution/decision-model/r53-modern-dm2/m170-reference.json": "4f8a6ffac355dc5405f9408ebd3c3f8540ec3435",
+    "examples/evolution/decision-model/r53-modern-dm2/m170-relation.mjs": "058b6d1740d376cf932c8a37067f566df7b43b0f",
+    "examples/evolution/decision-model/r53-modern-dm2/m170-host.mjs": "589dab12124553460909ce95ad457231e59f2bce",
+    "examples/evolution/decision-model/r53-modern-dm2/m170-relation.test.mjs": "d0d1eb515cb9268e21bf5f3aac91cc8cb345f359",
+    "examples/evolution/decision-model/r53-modern-dm2/m170_run.py": "c2fd9d0e5b0f37fd51a28a157ee72025e6f8a4ce",
+    "examples/evolution/decision-model/r53-modern-dm2/m169_run.py": "cae1dd6d49795e301091c084439795be376f701f"
+  },
+  "actual": {
+    "job": "job_01M98N5E5700YHTJXJJVXBSY22",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m170-eval/attempt-1",
+    "receipt": {
+      "schema": "dh-m170-actual/v1",
+      "status": "ACTUAL_COMPLETE_PENDING_SEMANTIC_REVIEW",
+      "gpuWallSeconds": 20.668522757012397,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9509,
+      "headroomMiB": 6636,
+      "gpuSamples": 206,
+      "cleanUnload": true,
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "actualModelCalls": 16,
+      "actualNativeCalls": 16,
+      "effects": 0,
+      "nativeSha256": "8452c472cbd99ce2eaa3fcef8e35a8615c7d93308aad9fd7017287c1ec0560ac",
+      "rowsSha256": "8c6e9ca71e6e8b7831aca1c4326a7a7fc9fda85e38a28bce1f6854599b157e34",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    },
+    "unitTests": "6/6",
+    "sdkHashes": "99/99"
+  },
+  "metrics": {
+    "D": {
+      "rows": 8,
+      "screenPass": 5,
+      "fullPass": 0,
+      "sourcePairCorrect": 2
+    },
+    "F": {
+      "rows": 8,
+      "screenPass": 2,
+      "fullPass": 2,
+      "targetCorrect": 8,
+      "ownerCorrect": 8,
+      "sourcePairCorrect": 4,
+      "conditionCorrect": 4,
+      "missingCorrect": 4,
+      "satisfiedCorrect": 0,
+      "relationSlotsExact": 2,
+      "nativeBudgetRemediationRendered": 1
+    }
+  },
+  "limits": [
+    "Eight paired synthetic development rows, four new named families; not independent heldout or statistical proof. Source roles and conditions authored; only native quote execution is real. Different output schema/renderer is a system-level comparison, not intrinsic model improvement.",
+    "Native renderer supplies budget states and revise-rejected action; credit host, not model. Two full F outputs only in invoice-tax-exemption family. Four satisfied-condition rows all predicted MISSING by F. No parameter training or general-retention test this increment.",
+    "M169 runner uncertain outcome row now persisted before abort; syntax verified, no actual uncertain child crash exercised. Earlier pinned evidence unchanged."
+  ],
+  "next": "M171 use new family-disjoint training and calibration, balance SATISFIED/MISSING/UNCERTAIN, counterfactual record swaps independent of budget, strict source-pair and role targets, short action without source labels/numbers. Compare factorized supervision to existing output-head baseline using same actual model, then actual held-out development and retention controls. Prioritize actual targeted training; if relationship errors persist, study internal-layer adaptation within V100 resource constraints.",
+  "budget": {
+    "attemptsUsed": 1,
+    "maxAttempts": 1,
+    "remainingAttempts": 0,
+    "trainingUpdates": 0,
+    "downloadBytes": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "progress": "44/68"
+}

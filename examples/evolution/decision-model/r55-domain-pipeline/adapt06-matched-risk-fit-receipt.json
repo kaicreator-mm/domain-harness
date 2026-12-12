@@ -1,0 +1,363 @@
+{
+  "schema": "dh-r55-adapt06-matched-risk-technical-fit/v1",
+  "status": "ACTUAL_FOUR_CLASS_MATCHED_FIT_RELOAD_TECH_PASS_FRESH_EVALUATION_PENDING",
+  "sourceHead": "b196cd2034737d65e31cf2d9659cea624cbe40d2",
+  "protocolHead": "5d5c4de73c53d4c052b78ce14f46dca0ab59c249",
+  "optimizerHead": "53107f8ed427e785f323969e889dbfb37774cd4c",
+  "reloadAssessorCommit": "a4fdef82",
+  "protocolSHA256": "098481ab2b18658b971b93939a18a0ef0d1915e510555f24dda915c33a35fe39",
+  "jobs": {
+    "compile": "job_01M9DK98KF00JHXEH3EK753SE6",
+    "capture": "job_01M9DK9YRF00FGNBBFD42QPAM0",
+    "fit": "job_01M9DKC05H006C0ZAS3HKBRG51",
+    "reload": "job_01M9DKDGC600Q6W1CC8B043R5N",
+    "archive": "job_01M9DKFST300DMKFT3Q2AD8PT7"
+  },
+  "scope": {
+    "groups": 12,
+    "coordinates": 96,
+    "labelCounts": {
+      "S": 24,
+      "O": 24,
+      "I": 24,
+      "U": 24
+    },
+    "provenance": "New explicit author-constructed synthetic controls, technical fit only; no independent semantic qualification. Exact and masked questions and typed payload collision checks cover ADAPT04 train, ADAPT05 scored source and ADAPT06 prior control panel; not formal dataset isolation. Prior scored controls excluded from fit.",
+    "canonicalClaimContract": true,
+    "rank": 4,
+    "updatesPerArm": 12,
+    "storedParametersPerAdapter": 530432,
+    "activeParametersPerAdapter": 8208,
+    "costMatrix": [
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        0,
+        1
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ]
+    ],
+    "riskLambda": 0.5,
+    "costMeaning": "Illustrative synthetic risk penalty, rows and columns SOIU; not measured or approved business costs. Equal class counts, no frequency weighting.",
+    "objectiveGradientCheck": "Central finite difference passed before fit."
+  },
+  "native": {
+    "schema": "dh-r55-adapt06-native-matched-fit/v1",
+    "scope": "TRAIN_ONLY_TECHNICAL",
+    "base": {
+      "riskObjective": 1.8621264179973422,
+      "expectedSyntheticCost": 0.9292350508407076,
+      "conditionalCE": 1.3975088925769885,
+      "weightedConditionalCE": 1.3975088925769885,
+      "correct": 45,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 19
+        },
+        "O": {
+          "total": 24,
+          "correct": 3
+        },
+        "I": {
+          "total": 24,
+          "correct": 7
+        },
+        "U": {
+          "total": 24,
+          "correct": 16
+        }
+      },
+      "confusion": {
+        "S->S": 19,
+        "O->S": 5,
+        "O->U": 11,
+        "U->U": 16,
+        "I->U": 8,
+        "I->S": 9,
+        "S->U": 2,
+        "I->I": 7,
+        "O->I": 5,
+        "U->S": 2,
+        "O->O": 3,
+        "U->I": 6,
+        "S->I": 3
+      }
+    },
+    "baseCaptureReceiptSHA256": "5ce327b6579ffcc1225f2c76d4bbc598b9e2ccc03f31c8c7c9348608ff9e5470",
+    "arms": {
+      "zero": {
+        "captureReceiptSHA256": "d6f82bdbd763b739f28b84c3bb5722a2fce4c797bf74cfa510ff111874498519",
+        "fitReceiptSHA256": "2710e63042d823ad9296544a1c23dccef662b9aa7ea50c2b8c4a2bd0ee366861",
+        "adapterSHA256": "23973128ec9e484f1415df472f9a466de9af0fe9728bd386ea26969b8604aff7",
+        "metrics": {
+          "riskObjective": 1.8621264179973422,
+          "expectedSyntheticCost": 0.9292350508407076,
+          "conditionalCE": 1.3975088925769885,
+          "weightedConditionalCE": 1.3975088925769885,
+          "correct": 45,
+          "classes": {
+            "S": {
+              "total": 24,
+              "correct": 19
+            },
+            "O": {
+              "total": 24,
+              "correct": 3
+            },
+            "I": {
+              "total": 24,
+              "correct": 7
+            },
+            "U": {
+              "total": 24,
+              "correct": 16
+            }
+          },
+          "confusion": {
+            "S->S": 19,
+            "O->S": 5,
+            "O->U": 11,
+            "U->U": 16,
+            "I->U": 8,
+            "I->S": 9,
+            "S->U": 2,
+            "I->I": 7,
+            "O->I": 5,
+            "U->S": 2,
+            "O->O": 3,
+            "U->I": 6,
+            "S->I": 3
+          }
+        },
+        "fullVocabularyCE": 1.4014341216495678,
+        "hiddenExact": true,
+        "zeroExact": true,
+        "deltaMaxAbs": 0.0,
+        "predictedDeltaMaxAbs": 0.0,
+        "deltaErrorRMS": 0.0,
+        "deltaErrorMaxAbs": 0.0,
+        "deltaCosine": null,
+        "nonLabelDeltaMaxAbs": 0.0,
+        "gpuSeconds": 8.045752592995996,
+        "peakMiB": 2933,
+        "finalMiB": 0
+      },
+      "ordinary": {
+        "captureReceiptSHA256": "d05f7f67704b327ad78066424cab92e0eec3fab5be84da7fedea6453f54c835a",
+        "fitReceiptSHA256": "2710e63042d823ad9296544a1c23dccef662b9aa7ea50c2b8c4a2bd0ee366861",
+        "adapterSHA256": "23973128ec9e484f1415df472f9a466de9af0fe9728bd386ea26969b8604aff7",
+        "metrics": {
+          "riskObjective": 1.5893858998653883,
+          "expectedSyntheticCost": 0.8683919394666347,
+          "conditionalCE": 1.155189930132071,
+          "weightedConditionalCE": 1.1551899301320712,
+          "correct": 45,
+          "classes": {
+            "S": {
+              "total": 24,
+              "correct": 16
+            },
+            "O": {
+              "total": 24,
+              "correct": 9
+            },
+            "I": {
+              "total": 24,
+              "correct": 7
+            },
+            "U": {
+              "total": 24,
+              "correct": 13
+            }
+          },
+          "confusion": {
+            "S->S": 16,
+            "O->O": 9,
+            "O->U": 9,
+            "U->U": 13,
+            "U->O": 8,
+            "I->U": 11,
+            "S->U": 4,
+            "I->S": 6,
+            "O->I": 6,
+            "S->O": 1,
+            "I->I": 7,
+            "S->I": 3,
+            "U->I": 3
+          }
+        },
+        "fullVocabularyCE": 1.1598984917451793,
+        "hiddenExact": true,
+        "zeroExact": null,
+        "deltaMaxAbs": 1.3935356140136719,
+        "predictedDeltaMaxAbs": 1.393536925315857,
+        "deltaErrorRMS": 5.461510232890452e-07,
+        "deltaErrorMaxAbs": 1.5497207641601562e-06,
+        "deltaCosine": 0.9999999999996596,
+        "nonLabelDeltaMaxAbs": 0.0,
+        "gpuSeconds": 8.246015822995105,
+        "peakMiB": 3443,
+        "finalMiB": 0
+      },
+      "cost": {
+        "captureReceiptSHA256": "0dc9dd175d94e720e2e9a11bf611846b1f0c444f4d5d08f7288c98d177d35f45",
+        "fitReceiptSHA256": "11b309222dc73d30248418553c60539f9e8c1a47b97d202d5bbd29487efb3f16",
+        "adapterSHA256": "dc60d1116096505ce474b81abcf00afa4762d9a9ce27cec82cfe8ceed4b2545c",
+        "metrics": {
+          "riskObjective": 1.5723221087145316,
+          "expectedSyntheticCost": 0.8331413195304052,
+          "conditionalCE": 1.155751448949329,
+          "weightedConditionalCE": 1.155751448949329,
+          "correct": 50,
+          "classes": {
+            "S": {
+              "total": 24,
+              "correct": 15
+            },
+            "O": {
+              "total": 24,
+              "correct": 9
+            },
+            "I": {
+              "total": 24,
+              "correct": 10
+            },
+            "U": {
+              "total": 24,
+              "correct": 16
+            }
+          },
+          "confusion": {
+            "S->S": 15,
+            "O->O": 9,
+            "O->U": 8,
+            "U->U": 16,
+            "I->U": 10,
+            "S->U": 4,
+            "U->O": 5,
+            "I->S": 4,
+            "O->I": 7,
+            "S->O": 1,
+            "I->I": 10,
+            "S->I": 4,
+            "U->I": 3
+          }
+        },
+        "fullVocabularyCE": 1.1603112670261249,
+        "hiddenExact": true,
+        "zeroExact": null,
+        "deltaMaxAbs": 1.3527107238769531,
+        "predictedDeltaMaxAbs": 1.3527103662490845,
+        "deltaErrorRMS": 5.677778229949039e-07,
+        "deltaErrorMaxAbs": 1.4901161193847656e-06,
+        "deltaCosine": 0.9999999999995913,
+        "nonLabelDeltaMaxAbs": 0.0,
+        "gpuSeconds": 8.292634862998966,
+        "peakMiB": 3443,
+        "finalMiB": 0
+      }
+    },
+    "evaluationLabelsRead": false,
+    "qualification": "NOT_QUALIFIED",
+    "status": "TECH_PASS_SCOPED_TRAIN_ONLY",
+    "limits": "Identical 96 new author-constructed training coordinates, balanced four labels, same seed/rank/updates. Conditional CE versus conditional CE plus illustrative expected cost. No independent evaluation or business qualification. Only output-head A and four rows of B updated."
+  },
+  "capture": {
+    "status": "CAPTURE_PASS",
+    "arm": "base",
+    "error": null,
+    "gpuSeconds": 8.04562536800222,
+    "peakMiB": 2929,
+    "headroomMiB": 13216,
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "residency": {
+      "layers": 43,
+      "context": 1024,
+      "weights": [
+        [
+          "CUDA0",
+          1484.08
+        ]
+      ],
+      "kv": [
+        [
+          "CUDA0",
+          42.0
+        ]
+      ]
+    },
+    "baseAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "files": {
+      "capture.log": "12ce29b73e10d22501c847ba48c60c00f2f478c1498845bb22baddbcb35ebfd3",
+      "capture.tsv": "b6887bf50ce33ccd4b3da602a3dfb1ebb97eead04e38d564e1b752b9e0217611",
+      "start.json": "9aadbddff69a2afb9960d8d82db71f529b2ca974d3450c0cc251c7b1f844e8fb",
+      "capture.bin": "fcf15507f45042fad2429e45bd4d92052e7703823450c9f5d639547a20960dc8",
+      "gpu.csv": "35f2b8899a8da031fb3bb3c635843c571d0fa86d69e7b8cb9ca758f23804c706",
+      "tokens.tsv": "7efe27c85d7096ad38c98fa0a58cb9765832292341d5b245d5249d1c205c9ef4"
+    },
+    "evaluationLabelsRead": false
+  },
+  "files": {
+    "adapt06-fit-actual/archive-manifest.json": "cff5505ab6231e9d19d6826e0f8bf8a78e202cda1d319e92ffc3a9c72de9fa13",
+    "adapt06-fit-actual/base/capture.tsv": "b6887bf50ce33ccd4b3da602a3dfb1ebb97eead04e38d564e1b752b9e0217611",
+    "adapt06-fit-actual/base/gpu.csv": "35f2b8899a8da031fb3bb3c635843c571d0fa86d69e7b8cb9ca758f23804c706",
+    "adapt06-fit-actual/base/receipt.json": "5ce327b6579ffcc1225f2c76d4bbc598b9e2ccc03f31c8c7c9348608ff9e5470",
+    "adapt06-fit-actual/base/start.json": "9aadbddff69a2afb9960d8d82db71f529b2ca974d3450c0cc251c7b1f844e8fb",
+    "adapt06-fit-actual/cost/capture.tsv": "b6887bf50ce33ccd4b3da602a3dfb1ebb97eead04e38d564e1b752b9e0217611",
+    "adapt06-fit-actual/cost/fit.json": "11b309222dc73d30248418553c60539f9e8c1a47b97d202d5bbd29487efb3f16",
+    "adapt06-fit-actual/cost/gpu.csv": "d0c8dc2aba3bc92b2623aabfb65fb56f9a7757a0c5beebb83fdd50a4e4e18689",
+    "adapt06-fit-actual/cost/receipt.json": "0dc9dd175d94e720e2e9a11bf611846b1f0c444f4d5d08f7288c98d177d35f45",
+    "adapt06-fit-actual/cost/start.json": "091d2ed9228f30eb3674996ce978717d136d9c988ec6bb34f4f0f5341474c77f",
+    "adapt06-fit-actual/native-reload-assessment.json": "aff89b2fb2bcf097590ef34ac3e3b12b25ccdcfd0198643554d1efda2ee77e20",
+    "adapt06-fit-actual/ordinary/capture.tsv": "b6887bf50ce33ccd4b3da602a3dfb1ebb97eead04e38d564e1b752b9e0217611",
+    "adapt06-fit-actual/ordinary/fit.json": "2710e63042d823ad9296544a1c23dccef662b9aa7ea50c2b8c4a2bd0ee366861",
+    "adapt06-fit-actual/ordinary/gpu.csv": "749c7f1b8238091805c9d468d6f540688eeb7802369bc1db23fb5c42a6346cbc",
+    "adapt06-fit-actual/ordinary/receipt.json": "d05f7f67704b327ad78066424cab92e0eec3fab5be84da7fedea6453f54c835a",
+    "adapt06-fit-actual/ordinary/start.json": "598906016d08de51f6be66a20a2fbbb383b7588bf18781430181b8e6da45c8d1",
+    "adapt06-fit-actual/render-meta.json": "0bc58821fecdf40b2061b2e546e8c2b61641479f4ec71caf23cc9067c8b24bb7",
+    "adapt06-fit-actual/zero/capture.tsv": "b6887bf50ce33ccd4b3da602a3dfb1ebb97eead04e38d564e1b752b9e0217611",
+    "adapt06-fit-actual/zero/gpu.csv": "f7a9d525985ad54c02d66559869a5df927e71d8536688bb484909cfdb6df1c43",
+    "adapt06-fit-actual/zero/receipt.json": "d6f82bdbd763b739f28b84c3bb5722a2fce4c797bf74cfa510ff111874498519",
+    "adapt06-fit-actual/zero/start.json": "6ffba996c1cd2c8ebf7a12dbcca3c45b7a6f7a4d4b7a1b631a6aa9a6050fc474"
+  },
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt06-native-balanced-risk-fit-01",
+    "manifestSHA256": "cff5505ab6231e9d19d6826e0f8bf8a78e202cda1d319e92ffc3a9c72de9fa13",
+    "fileCount": 34,
+    "readbackVerified": true,
+    "ordinaryAdapterDriveId": "1G2QTNWU4E8_YIoWzTtUQw1ZdsVLQsBoq",
+    "costAdapterDriveId": "1X0FGz5y0eGms4wQHDmRiIYmFJOdocyeY",
+    "rawCaptureBinaries": "Retained on V100, hash-bound, not uploaded."
+  },
+  "fitUpdates": 24,
+  "newEvaluationInference": 0,
+  "evaluationLabelsRead": false,
+  "qualification": "NOT_QUALIFIED",
+  "admitted": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "next": "Freeze newly authored source-only prospective comparison using canonical claim contract, complete group/lexical mechanism separation and S/O/I/U coverage. Compare original, ordinary and cost adapters without tuning on scored ADAPT05 or ADAPT06 diagnostics. Keep synthetic risk distinct from measured business costs; evaluate full end-to-end business and retention only if warranted."
+}

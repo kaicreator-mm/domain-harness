@@ -1,0 +1,67 @@
+{
+  "status": "TECH_PASS_SCOPED",
+  "error": null,
+  "metrics": {
+    "zeroExact": true,
+    "frozenGEGLUExact": true,
+    "frozenAttentionExact": true,
+    "actualDeltaRMS": 1.2264506480327921,
+    "relativeRMS": 3.6059271629123106e-05,
+    "cosine": 0.9999999993498013,
+    "ffnPredictionRMS": 2.7734158385876423e-09,
+    "layerPredictionRMS": 1.3919393610615444e-08,
+    "trainCE": [
+      2.5834858511548098,
+      2.294495501712539
+    ]
+  },
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 10391,
+  "headroomMiB": 5754,
+  "gpuWallSeconds": 17.503606405996834,
+  "samples": 174,
+  "pins": {
+    "modelSha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "modelBytes": 6975879296,
+    "directorySha256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+    "directorySource": "E26 actual inventory; whole file rehash matches",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "libraries": 22
+  },
+  "baseUnchanged": true,
+  "fitReceiptSHA256": "563aff55112ed25aebb70bba121d977a1ad04f0760229690a018911f28514cd7",
+  "adapterSHA256": "94a33e6d92b29bc664ce3623c894b607d4f0a9e0dce449c04b4d93edac038380",
+  "predictionSHA256": "df0a46183ff338473e1dbc1c8123f2526ccb1bf122194577cbf39ddc32a91061",
+  "sourceSHA256": "d1fe8c49fa1753d27b0133f46114845988fd96f33e89cbb744f3a62409edc3e5",
+  "files": {
+    "gpu.csv": "1134a492c0cc027cea8124a16a0e961870113ad5cd2b24745bc378f8bd558d0e",
+    "fitted/capture.log": "da2349ac9ebec33e1c09559ba9eaac282faf8fa7afa21b134f606c2299c7fa71",
+    "fitted/capture.tsv": "86ec586c6ed49a871845ce5cb8777a53397f95bc29473e611b97d57a28085e6b",
+    "fitted/capture.bin": "3142e3e159529d336600ebb1f0e3798000589a4488e26e4de8161b8f661d152d",
+    "fitted/internal.bin": "e3ee03266f124cda4c7da9673b3214f28e22b1967a041c53a1a04e8dbc8bfa65",
+    "fitted/tokens.tsv": "ef6ae0b656cdfe7b74390097b3de1b6a2ffbf9ca23e28acef70ca127fa110025",
+    "zero/capture.log": "1a7cde2b8ee8d010b08c7067c5f8a62d2e4dbf7033ccfa2b38de0732a8b1f06d",
+    "zero/capture.tsv": "86ec586c6ed49a871845ce5cb8777a53397f95bc29473e611b97d57a28085e6b",
+    "zero/capture.bin": "99d02b0fed009c50dcf6f43f05e7b2df1aab2f9450daddc4c1280eeb747cdd0d",
+    "zero/internal.bin": "75c594b524c83406d3ac9dd8260ffa604930fe0b58610c75aa4d00504b44d9dd",
+    "zero/tokens.tsv": "ef6ae0b656cdfe7b74390097b3de1b6a2ffbf9ca23e28acef70ca127fa110025"
+  },
+  "business": "NOT_RUN",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "evaluationLabelsRead": false,
+  "scope": "ADAPT04_TRAIN_NATIVE_RELOAD_ONLY"
+}

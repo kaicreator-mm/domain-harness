@@ -1,0 +1,3389 @@
+[
+  {
+    "id": "r55-workshop-planning-train-0021-a",
+    "family": "r55-workshop-planning-train-0021",
+    "split": "train",
+    "stratum": "duration-boundary",
+    "language": "en",
+    "lineage": "workshop-planning/train/duration-boundary/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Compare a longer inspection and a shorter inspection under the confirmed calendar.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 3,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0021-b",
+    "family": "r55-workshop-planning-train-0021",
+    "split": "train",
+    "stratum": "duration-boundary",
+    "language": "en",
+    "lineage": "workshop-planning/train/duration-boundary/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Compare a longer inspection and a shorter inspection under the confirmed calendar.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0022-a",
+    "family": "r55-workshop-planning-train-0022",
+    "split": "train",
+    "stratum": "duration-boundary",
+    "language": "zh",
+    "lineage": "workshop-planning/train/duration-boundary/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "小数工时不进入求解，合法质检时长重新排程。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1.5,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0022-b",
+    "family": "r55-workshop-planning-train-0022",
+    "split": "train",
+    "stratum": "duration-boundary",
+    "language": "zh",
+    "lineage": "workshop-planning/train/duration-boundary/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "小数工时不进入求解，合法质检时长重新排程。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0023-a",
+    "family": "r55-workshop-planning-train-0023",
+    "split": "train",
+    "stratum": "precedence",
+    "language": "en",
+    "lineage": "workshop-planning/train/precedence/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Cross-order dependency must be reflected in the schedule.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair",
+              "b-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0023-b",
+    "family": "r55-workshop-planning-train-0023",
+    "split": "train",
+    "stratum": "precedence",
+    "language": "en",
+    "lineage": "workshop-planning/train/precedence/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Cross-order dependency must be reflected in the schedule.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair",
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0024-a",
+    "family": "r55-workshop-planning-train-0024",
+    "split": "train",
+    "stratum": "precedence",
+    "language": "zh",
+    "lineage": "workshop-planning/train/precedence/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少直接前置检验与包含跨订单检验的约束分别核验。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0024-b",
+    "family": "r55-workshop-planning-train-0024",
+    "split": "train",
+    "stratum": "precedence",
+    "language": "zh",
+    "lineage": "workshop-planning/train/precedence/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少直接前置检验与包含跨订单检验的约束分别核验。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection",
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0025-a",
+    "family": "r55-workshop-planning-train-0025",
+    "split": "train",
+    "stratum": "missing-stages",
+    "language": "en",
+    "lineage": "workshop-planning/train/missing-stages/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An incomplete second order requires clarification.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0025-b",
+    "family": "r55-workshop-planning-train-0025",
+    "split": "train",
+    "stratum": "missing-stages",
+    "language": "en",
+    "lineage": "workshop-planning/train/missing-stages/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An incomplete second order requires clarification.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0026-a",
+    "family": "r55-workshop-planning-train-0026",
+    "split": "train",
+    "stratum": "missing-stages",
+    "language": "zh",
+    "lineage": "workshop-planning/train/missing-stages/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少任务工时不能猜测，补齐后验证。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0026-b",
+    "family": "r55-workshop-planning-train-0026",
+    "split": "train",
+    "stratum": "missing-stages",
+    "language": "zh",
+    "lineage": "workshop-planning/train/missing-stages/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少任务工时不能猜测，补齐后验证。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 4,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0027-a",
+    "family": "r55-workshop-planning-train-0027",
+    "split": "train",
+    "stratum": "duplicate-task",
+    "language": "en",
+    "lineage": "workshop-planning/train/duplicate-task/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Duplicating an entire operation exceeds the six-task contract.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0027-b",
+    "family": "r55-workshop-planning-train-0027",
+    "split": "train",
+    "stratum": "duplicate-task",
+    "language": "en",
+    "lineage": "workshop-planning/train/duplicate-task/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Duplicating an entire operation exceeds the six-task contract.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 3,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0028-a",
+    "family": "r55-workshop-planning-train-0028",
+    "split": "train",
+    "stratum": "duplicate-task",
+    "language": "zh",
+    "lineage": "workshop-planning/train/duplicate-task/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "质检任务编号重复时拒绝，不将同名任务合并。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0028-b",
+    "family": "r55-workshop-planning-train-0028",
+    "split": "train",
+    "stratum": "duplicate-task",
+    "language": "zh",
+    "lineage": "workshop-planning/train/duplicate-task/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "质检任务编号重复时拒绝，不将同名任务合并。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 3,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0029-a",
+    "family": "r55-workshop-planning-train-0029",
+    "split": "train",
+    "stratum": "machine-scope",
+    "language": "en",
+    "lineage": "workshop-planning/train/machine-scope/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An unknown stage cannot substitute for a recognized machine.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "paint",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0029-b",
+    "family": "r55-workshop-planning-train-0029",
+    "split": "train",
+    "stratum": "machine-scope",
+    "language": "en",
+    "lineage": "workshop-planning/train/machine-scope/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An unknown stage cannot substitute for a recognized machine.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0030-a",
+    "family": "r55-workshop-planning-train-0030",
+    "split": "train",
+    "stratum": "machine-scope",
+    "language": "zh",
+    "lineage": "workshop-planning/train/machine-scope/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "第二订单的机器不匹配时拒绝，不能修改工序。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "inspection",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0030-b",
+    "family": "r55-workshop-planning-train-0030",
+    "split": "train",
+    "stratum": "machine-scope",
+    "language": "zh",
+    "lineage": "workshop-planning/train/machine-scope/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "第二订单的机器不匹配时拒绝，不能修改工序。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 1,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0031-a",
+    "family": "r55-workshop-planning-train-0031",
+    "split": "train",
+    "stratum": "downtime",
+    "language": "en",
+    "lineage": "workshop-planning/train/downtime/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An inspection outage changes the feasible schedule.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {
+            "inspection": [
+              0,
+              1
+            ]
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0031-b",
+    "family": "r55-workshop-planning-train-0031",
+    "split": "train",
+    "stratum": "downtime",
+    "language": "en",
+    "lineage": "workshop-planning/train/downtime/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "An inspection outage changes the feasible schedule.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {
+            "inspection": [
+              0
+            ]
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0032-a",
+    "family": "r55-workshop-planning-train-0032",
+    "split": "train",
+    "stratum": "downtime",
+    "language": "zh",
+    "lineage": "workshop-planning/train/downtime/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "质检设备不可用时段必须位于规划范围内。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {
+            "qc": [
+              -1
+            ]
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0032-b",
+    "family": "r55-workshop-planning-train-0032",
+    "split": "train",
+    "stratum": "downtime",
+    "language": "zh",
+    "lineage": "workshop-planning/train/downtime/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "质检设备不可用时段必须位于规划范围内。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {
+            "qc": [
+              0,
+              1
+            ]
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0033-a",
+    "family": "r55-workshop-planning-train-0033",
+    "split": "train",
+    "stratum": "horizon",
+    "language": "en",
+    "lineage": "workshop-planning/train/horizon/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Compare an unsupported extended horizon to a supported horizon.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 13,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0033-b",
+    "family": "r55-workshop-planning-train-0033",
+    "split": "train",
+    "stratum": "horizon",
+    "language": "en",
+    "lineage": "workshop-planning/train/horizon/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Compare an unsupported extended horizon to a supported horizon.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 11,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0034-a",
+    "family": "r55-workshop-planning-train-0034",
+    "split": "train",
+    "stratum": "horizon",
+    "language": "zh",
+    "lineage": "workshop-planning/train/horizon/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非整数规划长度不合法。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 10.5,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0034-b",
+    "family": "r55-workshop-planning-train-0034",
+    "split": "train",
+    "stratum": "horizon",
+    "language": "zh",
+    "lineage": "workshop-planning/train/horizon/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非整数规划长度不合法。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 9,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0035-a",
+    "family": "r55-workshop-planning-train-0035",
+    "split": "train",
+    "stratum": "infeasibility",
+    "language": "en",
+    "lineage": "workshop-planning/train/infeasibility/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A fully closed inspection machine is infeasible.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 9,
+          "closed": {
+            "inspection": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0035-b",
+    "family": "r55-workshop-planning-train-0035",
+    "split": "train",
+    "stratum": "infeasibility",
+    "language": "en",
+    "lineage": "workshop-planning/train/infeasibility/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A fully closed inspection machine is infeasible.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 9,
+          "closed": {
+            "inspection": []
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0036-a",
+    "family": "r55-workshop-planning-train-0036",
+    "split": "train",
+    "stratum": "infeasibility",
+    "language": "zh",
+    "lineage": "workshop-planning/train/infeasibility/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "质检工序超过规划长度时不可行。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 14,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0036-b",
+    "family": "r55-workshop-planning-train-0036",
+    "split": "train",
+    "stratum": "infeasibility",
+    "language": "zh",
+    "lineage": "workshop-planning/train/infeasibility/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "质检工序超过规划长度时不可行。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 10,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0037-a",
+    "family": "r55-workshop-planning-train-0037",
+    "split": "train",
+    "stratum": "budget",
+    "language": "en",
+    "lineage": "workshop-planning/train/budget/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Insufficient step budget stops the solver before invocation.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 7,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0037-b",
+    "family": "r55-workshop-planning-train-0037",
+    "split": "train",
+    "stratum": "budget",
+    "language": "en",
+    "lineage": "workshop-planning/train/budget/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Insufficient step budget stops the solver before invocation.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 9,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0038-a",
+    "family": "r55-workshop-planning-train-0038",
+    "split": "train",
+    "stratum": "budget",
+    "language": "zh",
+    "lineage": "workshop-planning/train/budget/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "调用预算为零不进入求解，足额预算才可执行。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 0,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0038-b",
+    "family": "r55-workshop-planning-train-0038",
+    "split": "train",
+    "stratum": "budget",
+    "language": "zh",
+    "lineage": "workshop-planning/train/budget/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "调用预算为零不进入求解，足额预算才可执行。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 5,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0039-a",
+    "family": "r55-workshop-planning-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "workshop-planning/train/handoff/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing predecessor and invalid calendar need different handoffs.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair",
+              "missing"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0039-b",
+    "family": "r55-workshop-planning-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "workshop-planning/train/handoff/en",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing predecessor and invalid calendar need different handoffs.",
+      "language": "en",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": []
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {
+            "paint": [
+              0
+            ]
+          }
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0040-a",
+    "family": "r55-workshop-planning-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "workshop-planning/train/handoff/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "跨订单循环不能执行；合法跨订单依赖可以求解。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": [
+              "b-qc"
+            ]
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": [
+              "a-qc"
+            ]
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "r55-workshop-planning-train-0040-b",
+    "family": "r55-workshop-planning-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "workshop-planning/train/handoff/zh",
+    "scopeId": "workshop-planning.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "跨订单循环不能执行；合法跨订单依赖可以求解。",
+      "language": "zh",
+      "request": {
+        "tasks": [
+          {
+            "id": "a-inspection",
+            "order": "a",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "a-repair",
+            "order": "a",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 3,
+            "after": [
+              "a-inspection"
+            ]
+          },
+          {
+            "id": "a-qc",
+            "order": "a",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 1,
+            "after": [
+              "a-repair"
+            ]
+          },
+          {
+            "id": "b-inspection",
+            "order": "b",
+            "stage": "inspection",
+            "machine": "inspection",
+            "duration": 1,
+            "after": []
+          },
+          {
+            "id": "b-repair",
+            "order": "b",
+            "stage": "repair",
+            "machine": "repair",
+            "duration": 2,
+            "after": [
+              "b-inspection"
+            ]
+          },
+          {
+            "id": "b-qc",
+            "order": "b",
+            "stage": "qc",
+            "machine": "qc",
+            "duration": 2,
+            "after": [
+              "b-repair"
+            ]
+          }
+        ],
+        "policy": {
+          "revision": "shop-v1",
+          "horizon": 12,
+          "closed": {}
+        },
+        "limits": {
+          "maxCalls": 4,
+          "maxSteps": 8,
+          "maxDepth": 2
+        }
+      }
+    }
+  }
+]

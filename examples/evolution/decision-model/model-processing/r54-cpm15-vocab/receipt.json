@@ -1,0 +1,161 @@
+{
+  "schema": "dh-r54-cpm15-vocab-receipt/v1",
+  "status": "TECH_PASS_SCOPED_NATIVE_VOCAB_COMPILER",
+  "sourceHead": "87dff055a43f096e2c258db4015b1d401cef1e12",
+  "executionJob": "job_01M9ARGXGH0079SZFC5SJFF5QF",
+  "exit": 0,
+  "readbackJob": "job_01M9ARJTKW00YQ8ATFA5ED6HSJ",
+  "readbackExit": 0,
+  "sourceBlobs": {
+    "probe": "ae042e3d52272cfd20cbc50f12686ad5de95de0f",
+    "compiler": "2db8db4971408c4a0fe9fe6945df24526e723cab",
+    "sharedNeutral": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+  },
+  "attemptHistory": [
+    {
+      "job": "job_01M9ARD5Y9007J7GDWMY0YP5X9",
+      "exit": 1,
+      "reason": "gguf module absent in venv import path",
+      "repair": "Use pinned runtime source gguf-py, no installation or model change"
+    },
+    {
+      "job": "job_01M9ARDM9200TFWP32GFRY7EQ5",
+      "exit": 0,
+      "reason": "Exact GGUF template inspected"
+    },
+    {
+      "job": "job_01M9ARG0TM0078AN6M541NBPAJ",
+      "exit": 1,
+      "reason": "Pinned llama_model_params has no use_mmap; compile-only failure; 22/22 linkage checks passed",
+      "repair": "Remove obsolete field; no acceptance change",
+      "originalProbeBlob": "7a792debb27b0191784781b5d5c7e3a242151c9b"
+    }
+  ],
+  "executionLog": "b19c30955a533846af472cac80d2a6b0f70743af55ab5d66b9973dad7dc8a3a1  r54_cpm15_vocab_v2.cpp\n8a9ecffeacba9f2953c2b5a5727cdde9fd5456f765c1412bd378020516bd4a46  r54_cpm15_vocab.py\n0367e6d30edb3fde8922c44840858994769b65abfc57c43b3fdee60fa878d8f3  r54_neutral_compile.py\n6e3d66930fec7d4b6b8b5912cda6f45985ea1487b6378838a8ca13cb8f3a24d3  probe\n\tlibllama.so.1 => /home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libllama.so.1 (0x0000709f9d800000)\n\tlibggml.so.1 => /home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml.so.1 (0x0000709f9de1f000)\n\tlibggml-cpu.so.1 => /home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-cpu.so.1 (0x0000709f9d22c000)\n\tlibggml-cuda.so.1 => /home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-cuda.so.1 (0x0000709f8e200000)\n\tlibggml-base.so.1 => /home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/build-sm70/bin/libggml-base.so.1 (0x0000709f9dd48000)\n",
+  "actual": {
+    "status": "TECH_PASS_SCOPED_NATIVE_VOCAB_COMPILER",
+    "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "templateSHA256": "cc945752db555d60949b16989df4ccfeb52a313d6b4b5c5229dd786e2e9fcf1c",
+    "eogIds": [
+      1,
+      130073
+    ],
+    "bos": 0,
+    "rows": 6,
+    "targets": 20,
+    "trainTargets": 13,
+    "calTargets": 7,
+    "fixtureChecks": 19,
+    "derivation": [
+      {
+        "id": "T01",
+        "promptSHA256": "36a76fcfe19efea6858e6326aa1a14c50e628ebcade75786a5f883b1c349dc51",
+        "fullSHA256": "b707f424b276c06461d5c0fa287fc16719eaaa372701343f4fede18f600b6332",
+        "historySHA256": "2e800a0a85c9f424c7437e063678464a723a01cb9276084de126053d23de61ea",
+        "excludedFormattingToken": 220,
+        "nativeEOG": 130073,
+        "promptTokens": 18,
+        "fullTokens": 22
+      },
+      {
+        "id": "T02",
+        "promptSHA256": "fd1f22ba6587dbaacb5365e263e0d115814e676ee12dc68a44c7d4ac7926fd2b",
+        "fullSHA256": "df6b6509c11f594c5d377ace93b6571339e7b19819a555f93b7cc4828de9cd14",
+        "historySHA256": "2f87490096fbcf8d082299f3f9542a809081c929c695258f116b43c89a05024a",
+        "excludedFormattingToken": 220,
+        "nativeEOG": 130073,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "T03",
+        "promptSHA256": "8c9089a517e54630b45c01e20a00ba4b936a0ec509ca0311c7c2e5fc0a42861b",
+        "fullSHA256": "231507f777895bf532930134c349ac9b55b5f01ad19ea4585b67e5ccbe6b19d1",
+        "historySHA256": "9aea7117f6002c0d5cbe6e5eed8744a068ec69c9274cc45d1ff9f0e4b67e1be5",
+        "excludedFormattingToken": 220,
+        "nativeEOG": 130073,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "T04",
+        "promptSHA256": "b586e157e123058199d2f36f4d5201103d3ea581c31345f1e7d2242e46fd51d3",
+        "fullSHA256": "177af490aba6c48b6e518103539d8b8baee6d77d839fc8a3244485f3a21b5c3b",
+        "historySHA256": "a5c2889ede205595219d62414b7fd589cba13e86ac426fc91889bf66647f4ab3",
+        "excludedFormattingToken": 220,
+        "nativeEOG": 130073,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "C01",
+        "promptSHA256": "4cbc00658834bfc5d8f42b43b661238b3ff910b072cef8b1cc17f1f3eee3f209",
+        "fullSHA256": "27bfec1f5aefcf89fbee60bbd511498b8f333b750c757152343cbe8e07e00882",
+        "historySHA256": "1796be27c92e7eaa6849ddeafead64d7b66149aee954a4f7a2d997e2bef2c405",
+        "excludedFormattingToken": 220,
+        "nativeEOG": 130073,
+        "promptTokens": 18,
+        "fullTokens": 21
+      },
+      {
+        "id": "C02",
+        "promptSHA256": "4608d645fb03385c5d3f45e59dce82886bfba88dfc65da11ae6d3863ef9f7022",
+        "fullSHA256": "2155a2d0bfff98321a060b06b7cf952731d5a55f1725638b8f498fbc4e0743ad",
+        "historySHA256": "3e2855df996df70e7ff3bf298736d93676a67f183219aa6e3e6917426ced0c76",
+        "excludedFormattingToken": 220,
+        "nativeEOG": 130073,
+        "promptTokens": 19,
+        "fullTokens": 23
+      }
+    ],
+    "files": {
+      "C01.full": "27bfec1f5aefcf89fbee60bbd511498b8f333b750c757152343cbe8e07e00882",
+      "C01.history": "1796be27c92e7eaa6849ddeafead64d7b66149aee954a4f7a2d997e2bef2c405",
+      "C01.prompt": "4cbc00658834bfc5d8f42b43b661238b3ff910b072cef8b1cc17f1f3eee3f209",
+      "C02.full": "2155a2d0bfff98321a060b06b7cf952731d5a55f1725638b8f498fbc4e0743ad",
+      "C02.history": "3e2855df996df70e7ff3bf298736d93676a67f183219aa6e3e6917426ced0c76",
+      "C02.prompt": "4608d645fb03385c5d3f45e59dce82886bfba88dfc65da11ae6d3863ef9f7022",
+      "T01.full": "b707f424b276c06461d5c0fa287fc16719eaaa372701343f4fede18f600b6332",
+      "T01.history": "2e800a0a85c9f424c7437e063678464a723a01cb9276084de126053d23de61ea",
+      "T01.prompt": "36a76fcfe19efea6858e6326aa1a14c50e628ebcade75786a5f883b1c349dc51",
+      "T02.full": "df6b6509c11f594c5d377ace93b6571339e7b19819a555f93b7cc4828de9cd14",
+      "T02.history": "2f87490096fbcf8d082299f3f9542a809081c929c695258f116b43c89a05024a",
+      "T02.prompt": "fd1f22ba6587dbaacb5365e263e0d115814e676ee12dc68a44c7d4ac7926fd2b",
+      "T03.full": "231507f777895bf532930134c349ac9b55b5f01ad19ea4585b67e5ccbe6b19d1",
+      "T03.history": "9aea7117f6002c0d5cbe6e5eed8744a068ec69c9274cc45d1ff9f0e4b67e1be5",
+      "T03.prompt": "8c9089a517e54630b45c01e20a00ba4b936a0ec509ca0311c7c2e5fc0a42861b",
+      "T04.full": "177af490aba6c48b6e518103539d8b8baee6d77d839fc8a3244485f3a21b5c3b",
+      "T04.history": "a5c2889ede205595219d62414b7fd589cba13e86ac426fc91889bf66647f4ab3",
+      "T04.prompt": "b586e157e123058199d2f36f4d5201103d3ea581c31345f1e7d2242e46fd51d3",
+      "compiled.json": "f1c07cf6997cdf91226d6c5c29a661885e9829ab4be1a405e833df02f849e33d",
+      "fixture-tests.json": "cdee436eda2c9db9fef9eac75476ff798c94514b975935e7bb84fd5ec8de4dc2",
+      "native-tokens.json": "0f95ca14ab2fe4e6c6b709228738026d90ed8b4cbdc66f72751a82433a82901d",
+      "native.log": "8357ba9bcacff7d97170968d31f1176dfba2717ef56a2350e19e5214f099dc91",
+      "tokens.log": "e47caffbaf92682b59d8c082d884b7c381baed5ee4a65ba469b1b7175aab9967"
+    },
+    "nativeRender": "GGUF_TEMPLATE_JINJA_RENDER_NOT_SERVER",
+    "nativeTokenizer": "LLAMA_CPP_VOCAB_ONLY",
+    "gpu": "NOT_RUN",
+    "fit": "NOT_RUN",
+    "business": "NOT_RUN",
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "readback": {
+    "files": 23,
+    "receiptSHA256": "4e9efe1d04c4e1c0940a2898996c2e2f877cd12156998dd9f315399bec068088",
+    "nativeLogTail": "NATIVE_LOG_TAIL el_loader: - kv  24:           minicpm5_moe.expert_weights_norm bool             = true\nllama_model_loader: - kv  25:          minicpm5_moe.expert_weights_scale f32              = 3.660000\nllama_model_loader: - kv  26:            minicpm5_moe.expert_gating_func u32              = 2\nllama_model_loader: - kv  27:                       tokenizer.ggml.model str              = gpt2\nllama_model_loader: - kv  28:                         tokenizer.ggml.pre str              = minicpm5\nllama_model_loader: - kv  29:                      tokenizer.ggml.tokens arr[str,130560]  = [\"<s>\", \"</s>\", \"<tool_call>\", \"</too...\nllama_model_loader: - kv  30:                  tokenizer.ggml.token_type arr[i32,130560]  = [3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 3, 3, ...\nllama_model_loader: - kv  31:                      tokenizer.ggml.merges arr[str,129794]  = [\"Ġ t\", \"h e\", \"Ġ a\", \"i n\", \"Ġ Ġ...\nllama_model_loader: - kv  32:                tokenizer.ggml.bos_token_id u32              = 0\nllama_model_loader: - kv  33:                tokenizer.ggml.eos_token_id u32              = 1\nllama_model_loader: - kv  34:            tokenizer.ggml.unknown_token_id u32              = 130074\nllama_model_loader: - kv  35:            tokenizer.ggml.padding_token_id u32              = 1\nllama_model_loader: - kv  36:               tokenizer.ggml.add_bos_token bool             = true\nllama_model_loader: - kv  37:               tokenizer.ggml.add_sep_token bool             = false\nllama_model_loader: - kv  38:               tokenizer.ggml.add_eos_token bool             = false\nllama_model_loader: - kv  39:                    tokenizer.chat_template str              = {{- bos_token }}{%- if tools %}\\n    {...\nllama_model_loader: - kv  40:               general.quantization_version u32              = 2\nllama_model_loader: - kv  41:                          general.file_type u32              = 15\nllama_model_loader: - kv  42:                      quantize.imatrix.file str              = /user/xuchengyang/models/16B-A3B-quan...\nllama_model_loader: - kv  43:                   quantize.imatrix.dataset str              = /user/xuchengyang/work/runs/15b-opd12...\nllama_model_loader: - kv  44:             quantize.imatrix.entries_count u32              = 332\nllama_model_loader: - kv  45:              quantize.imatrix.chunks_count u32              = 92\nllama_model_loader: - type  f32:  111 tensors\nllama_model_loader: - type q4_K:  265 tensors\nllama_model_loader: - type q6_K:   42 tensors\nprint_info: file format = GGUF V3 (latest)\nprint_info: file type   = Q4_K - Medium\nprint_info: file size   = 8.49 GiB (4.86 BPW) \ninit_tokenizer: initializing tokenizer for type 2\nload: 478 unused tokens\nload: control token: 130081 '/no_think' is not marked as EOG\nload: control token: 130079 '<|execute_end|>' is not marked as EOG\nload: control token: 130078 '<|execute_start|>' is not marked as EOG\nload: control token: 130077 '<|tool_call|>' is not marked as EOG\nload: control token: 130076 '<|thought_end|>' is not marked as EOG\nload: control token: 130075 '<|thought_begin|>' is not marked as EOG\nload: control token: 130074 '<unk>' is not marked as EOG\nload: control token: 130080 '/think' is not marked as EOG\nload: control token: 130072 '<|im_start|>' is not marked as EOG\nload: control token:     21 '</param>' is not marked as EOG\nload: control token:     20 '<param' is not marked as EOG\nload: control token:     19 '</function>' is not marked as EOG\nload: control token:     18 '<function' is not marked as EOG\nload: control token:     17 '</parameters>' is not marked as EOG\nload: control token:     16 '<parameters>' is not marked as EOG\nload: control token:     15 '</arguments>' is not marked as EOG\nload: control token:     14 '<arguments>' is not marked as EOG\nload: control token:     13 '</tools>' is not marked as EOG\nload: control token:     12 '<tools>' is not marked as EOG\nload: control token:     11 '</tool_response>' is not marked as EOG\nload: control token:     10 '<tool_response>' is not marked as EOG\nload: control token:      7 '<|fim_suffix|>' is not marked as EOG\nload: control token:      6 '<|fim_middle|>' is not marked as EOG\nload: control token:      5 '<|fim_prefix|>' is not marked as EOG\nload: control token:      4 '<|im_sep|>' is not marked as EOG\nload: control token:      3 '</tool_call>' is not marked as EOG\nload: control token:      2 '<tool_call>' is not marked as EOG\nload: control token:      0 '<s>' is not marked as EOG\nload: printing all EOG tokens:\nload:   - 1 ('</s>')\nload:   - 130073 ('<|im_end|>')\nload: special tokens cache size = 510\nload: token to piece cache size = 0.8291 MB\nprint_info: arch                  = minicpm5_moe\nprint_info: vocab_only            = 1\nprint_info: no_alloc              = 0\nprint_info: vocab type            = BPE\nprint_info: n_vocab               = 130560\nprint_info: n_merges              = 129794\nprint_info: BOS token             = 0 '<s>'\nprint_info: EOS token             = 1 '</s>'\nprint_info: EOT token             = 130073 '<|im_end|>'\nprint_info: UNK token             = 130074 '<unk>'\nprint_info: PAD token             = 1 '</s>'\nprint_info: LF token              = 220 'Ċ'\nprint_info: FIM PRE token         = 5 '<|fim_prefix|>'\nprint_info: FIM SUF token         = 7 '<|fim_suffix|>'\nprint_info: FIM MID token         = 6 '<|fim_middle|>'\nprint_info: EOG token             = 1 '</s>'\nprint_info: EOG token             = 130073 '<|im_end|>'\nprint_info: max token length      = 1024\nllama_model_load: vocab only - skipping tensors\n"
+  },
+  "scope": {
+    "A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
+    "A04": "PARTIAL_HISTORICAL_SHORT_LONG_PERF_AND_VOCAB_TEMPLATE_WITNESS_SERVER_PARITY_PENDING",
+    "A06": "PENDING_EXACT_NEUTRAL_ZERO_SCALE_RECONCILIATION",
+    "note": "Actual GGUF Jinja template rendering and native vocabulary-only tokenization; no native server-renderer or C++/HTTP parity claim. M158 4K generation retained, no repeat. A05 only neutral user/assistant no tools, no production domain compiler claim."
+  },
+  "method": "Load exact vocabulary with CUDA hidden, no context, no tensors, 6 neutral rows, exact prompt/history and EOG from llama_vocab_is_eog. Explicit BOS in template, add_special=false. Remove only verified formatting tail after native EOG. Reuse 19 inherited mask regression checks. Preserve failed staging/API compile attempts. CPU cost only.",
+  "gpu": "NOT_RUN",
+  "fit": "NOT_RUN",
+  "business": "NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
