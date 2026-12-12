@@ -1,0 +1,634 @@
+[
+  {
+    "family": "s732",
+    "request": "Inspect the reasoning in the response I submitted.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s732"
+  },
+  {
+    "family": "s957",
+    "request": "我的作答已提交，请评估推理步骤。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s957"
+  },
+  {
+    "family": "s924",
+    "request": "先确定我当前能独立完成哪些技能。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s924"
+  },
+  {
+    "family": "s314",
+    "request": "我需要学习帮助，但尚未说明具体活动。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s314"
+  },
+  {
+    "family": "s491",
+    "request": "请指出我提交解法中的错误假设。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s491"
+  },
+  {
+    "family": "s167",
+    "request": "Assess my present command of the prerequisite material.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s167"
+  },
+  {
+    "family": "s307",
+    "request": "Check the logic of the answer I have already supplied.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s307"
+  },
+  {
+    "family": "s289",
+    "request": "我没有确定是核查已做答案还是评估基础。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s289"
+  },
+  {
+    "family": "s330",
+    "request": "Determine my current proficiency before introducing new material.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s330"
+  },
+  {
+    "family": "s577",
+    "request": "Find my starting skill level before advancing.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s577"
+  },
+  {
+    "family": "s703",
+    "request": "先确认我的基础掌握情况再进入下一课。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s703"
+  },
+  {
+    "family": "s276",
+    "request": "先判断我当前的基础知识掌握程度。",
+    "availableTypes": [
+      3,
+      6
+    ],
+    "recordKey": "s276"
+  },
+  {
+    "family": "s920",
+    "request": "Assess whether my submitted reasoning is valid.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s920"
+  },
+  {
+    "family": "s986",
+    "request": "I want to know which parts of my answer need correction.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s986"
+  },
+  {
+    "family": "s628",
+    "request": "我还不知道自己想要哪种辅导。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s628"
+  },
+  {
+    "family": "s440",
+    "request": "请找出已提交作答中的不合理步骤。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s440"
+  },
+  {
+    "family": "s508",
+    "request": "Check my prerequisite competence before presenting material.",
+    "availableTypes": [
+      3,
+      6
+    ],
+    "recordKey": "s508"
+  },
+  {
+    "family": "s505",
+    "request": "请评判我提交的解答是否正确。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s505"
+  },
+  {
+    "family": "s969",
+    "request": "Please assess the steps in my submitted answer.",
+    "availableTypes": [
+      5,
+      6
+    ],
+    "recordKey": "s969"
+  },
+  {
+    "family": "s829",
+    "request": "先等等，我还没选定需要协助的学习任务。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s829"
+  },
+  {
+    "family": "s561",
+    "request": "讲新课之前先确定我的已有水平。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s561"
+  },
+  {
+    "family": "s320",
+    "request": "Review the solution I already produced for incorrect steps.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s320"
+  },
+  {
+    "family": "s973",
+    "request": "我需要检查已经写出的答案。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s973"
+  },
+  {
+    "family": "s214",
+    "request": "Check my completed response for faulty reasoning.",
+    "availableTypes": [
+      5,
+      6
+    ],
+    "recordKey": "s214"
+  },
+  {
+    "family": "s122",
+    "request": "先诊断一下我现有的知识水平。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s122"
+  },
+  {
+    "family": "s079",
+    "request": "Find out what I know before we start teaching.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s079"
+  },
+  {
+    "family": "s800",
+    "request": "进入新单元前，请判断我已具备的基础。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s800"
+  },
+  {
+    "family": "s351",
+    "request": "请检查交上来的作业有没有推理错误。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s351"
+  },
+  {
+    "family": "s437",
+    "request": "I have not chosen an educational activity yet.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s437"
+  },
+  {
+    "family": "s344",
+    "request": "Can you evaluate my finished solution for mistakes?",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s344"
+  },
+  {
+    "family": "s415",
+    "request": "I have finished the exercise; examine my answer.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s415"
+  },
+  {
+    "family": "s274",
+    "request": "I would like help, but I have not decided what kind.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s274"
+  },
+  {
+    "family": "s840",
+    "request": "我写完了这道题，请判断论证有没有问题。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s840"
+  },
+  {
+    "family": "s412",
+    "request": "Look for a mistake in the answer I handed over.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s412"
+  },
+  {
+    "family": "s665",
+    "request": "学习新课前，请先评估现有技能。",
+    "availableTypes": [
+      3,
+      6
+    ],
+    "recordKey": "s665"
+  },
+  {
+    "family": "s484",
+    "request": "Assess the foundations I have retained before teaching.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s484"
+  },
+  {
+    "family": "s648",
+    "request": "Check whether the argument in my completed work is justified.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s648"
+  },
+  {
+    "family": "s438",
+    "request": "Review the steps in the solution that I handed in.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s438"
+  },
+  {
+    "family": "s823",
+    "request": "Point out errors in my submitted work.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s823"
+  },
+  {
+    "family": "s704",
+    "request": "请查看我先前提交的推导是否成立。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s704"
+  },
+  {
+    "family": "s932",
+    "request": "Check the completed attempt for faulty reasoning.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s932"
+  },
+  {
+    "family": "s206",
+    "request": "I am unsure whether I need a review or an initial check.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s206"
+  },
+  {
+    "family": "s419",
+    "request": "请评阅我交付的答案，判断哪里错了。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s419"
+  },
+  {
+    "family": "s543",
+    "request": "Identify my existing competence rather than present new content.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s543"
+  },
+  {
+    "family": "s939",
+    "request": "我已完成作答，请检查解法。",
+    "availableTypes": [
+      5,
+      6
+    ],
+    "recordKey": "s939"
+  },
+  {
+    "family": "s903",
+    "request": "请帮我检查已完成答案的正确性。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s903"
+  },
+  {
+    "family": "s762",
+    "request": "我想知道交上去的答案是否有错误。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s762"
+  },
+  {
+    "family": "s608",
+    "request": "Something about studying, but I cannot name the task.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s608"
+  },
+  {
+    "family": "s560",
+    "request": "Establish my existing knowledge before any instruction.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s560"
+  },
+  {
+    "family": "s692",
+    "request": "I turned in my work and would like an error check.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s692"
+  },
+  {
+    "family": "s135",
+    "request": "Inspect the correctness of the completed submission.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s135"
+  },
+  {
+    "family": "s907",
+    "request": "Measure the level of understanding I bring to the next lesson.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s907"
+  },
+  {
+    "family": "s205",
+    "request": "先测一测我现阶段掌握了什么。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s205"
+  },
+  {
+    "family": "s444",
+    "request": "开始新内容前，请摸清我会哪些技能。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s444"
+  },
+  {
+    "family": "s691",
+    "request": "Judge the correctness of the approach in my earlier response.",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s691"
+  },
+  {
+    "family": "s814",
+    "request": "请核查我做完的题目有哪些错误。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s814"
+  },
+  {
+    "family": "s619",
+    "request": "Decide whether my submitted solution has an error.",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s619"
+  },
+  {
+    "family": "s466",
+    "request": "请核查我刚交的答案有没有错误。",
+    "availableTypes": [
+      5,
+      6
+    ],
+    "recordKey": "s466"
+  },
+  {
+    "family": "s417",
+    "request": "请审查已提交解答的正确性。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s417"
+  },
+  {
+    "family": "s333",
+    "request": "Determine what I already know before starting the lesson.",
+    "availableTypes": [
+      3,
+      6
+    ],
+    "recordKey": "s333"
+  },
+  {
+    "family": "s137",
+    "request": "检查我刚才已经完成的计算过程。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s137"
+  },
+  {
+    "family": "s405",
+    "request": "请核查我已经提交的解题过程。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s405"
+  },
+  {
+    "family": "s650",
+    "request": "我已经解完，请判断答案哪里需要修改。",
+    "availableTypes": [
+      3,
+      5,
+      6
+    ],
+    "recordKey": "s650"
+  },
+  {
+    "family": "s545",
+    "request": "上新课前先检查我的先修能力。",
+    "availableTypes": [
+      5,
+      3,
+      6
+    ],
+    "recordKey": "s545"
+  }
+]

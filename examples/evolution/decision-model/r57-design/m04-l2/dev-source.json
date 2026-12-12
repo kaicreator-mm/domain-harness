@@ -1,0 +1,482 @@
+[
+  {
+    "recordKey": "s417",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s505",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s545",
+    "kind": 5,
+    "report": "先修能力的评价已经完成，确定学习者仍存在必要能力缺口。"
+  },
+  {
+    "recordKey": "s800",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s438",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s412",
+    "kind": 3,
+    "report": "Verified reviewers reached mutually exclusive findings about competence in the same skill."
+  },
+  {
+    "recordKey": "s920",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s505",
+    "kind": 3,
+    "report": "已核查的记录对同一标准给出互不相容的达标和不达标结论。"
+  },
+  {
+    "recordKey": "s903",
+    "kind": 3,
+    "report": "经过实际检查，学习者能够独立完成对应任务。"
+  },
+  {
+    "recordKey": "s907",
+    "kind": 5,
+    "report": "After the assessor finished checking the evidence, the finding was insufficient mastery."
+  },
+  {
+    "recordKey": "s561",
+    "kind": 5,
+    "report": "必要的实际评价仍待完成，不能确定已有能力。"
+  },
+  {
+    "recordKey": "s438",
+    "kind": 3,
+    "report": "The completed evaluation found that the learner cannot reliably apply the relevant rule."
+  },
+  {
+    "recordKey": "s561",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s307",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s703",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s444",
+    "kind": 5,
+    "report": "全部必要观察已完成，并确认指定技能达到标准。"
+  },
+  {
+    "recordKey": "s823",
+    "kind": 3,
+    "report": "Inspection is finished and establishes that the required concept is not yet understood."
+  },
+  {
+    "recordKey": "s560",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s135",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s823",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s440",
+    "kind": 3,
+    "report": "两项实际检查分别证实能力充分和能力不足，结论存在冲突。"
+  },
+  {
+    "recordKey": "s650",
+    "kind": 3,
+    "report": "正式评阅尚未进行，暂定结论称能力不足。"
+  },
+  {
+    "recordKey": "s619",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s691",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s704",
+    "kind": 3,
+    "report": "没有完整的评价证据，只有对达到标准的预期。"
+  },
+  {
+    "recordKey": "s907",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s543",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s932",
+    "kind": 3,
+    "report": "A finished examination establishes that the learner can apply the method independently."
+  },
+  {
+    "recordKey": "s692",
+    "kind": 3,
+    "report": "The record contains only a proposal that the skill is inadequate, without a verified observation."
+  },
+  {
+    "recordKey": "s351",
+    "kind": 3,
+    "report": "核验材料仍缺失，不能确认所说的能力不足。"
+  },
+  {
+    "recordKey": "s415",
+    "kind": 3,
+    "report": "The verified observation establishes a remaining gap in the required skill."
+  },
+  {
+    "recordKey": "s957",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s650",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s444",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s903",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s330",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s079",
+    "kind": 5,
+    "report": "The recorded assessment is complete and supports the conclusion that the foundation is established."
+  },
+  {
+    "recordKey": "s079",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s122",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s137",
+    "kind": 3,
+    "report": "实际检查已经结束，结果表明相关能力尚未达到要求。"
+  },
+  {
+    "recordKey": "s307",
+    "kind": 3,
+    "report": "The submission has not been inspected. A preliminary note predicts that the criterion is satisfied."
+  },
+  {
+    "recordKey": "s973",
+    "kind": 3,
+    "report": "两名评阅者完成核验后，对同一技能得出相反的掌握程度判断。"
+  },
+  {
+    "recordKey": "s924",
+    "kind": 5,
+    "report": "同一技能的已完成观察支持相反结论，不能确定统一的掌握状态。"
+  },
+  {
+    "recordKey": "s491",
+    "kind": 3,
+    "report": "完整审查确认该概念尚未掌握。"
+  },
+  {
+    "recordKey": "s405",
+    "kind": 3,
+    "report": "评阅已经结束，实际作业表明该项能力符合要求。"
+  },
+  {
+    "recordKey": "s932",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s205",
+    "kind": 5,
+    "report": "诊断尚未结束，对掌握程度的陈述仅为推测。"
+  },
+  {
+    "recordKey": "s320",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s545",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s135",
+    "kind": 3,
+    "report": "The checked reports conflict: the same required capability is both confirmed and contradicted."
+  },
+  {
+    "recordKey": "s840",
+    "kind": 3,
+    "report": "评阅者已核查全部必要材料，确认相关知识已掌握。"
+  },
+  {
+    "recordKey": "s986",
+    "kind": 3,
+    "report": "The completed observation establishes performance sufficient for the stated criterion."
+  },
+  {
+    "recordKey": "s703",
+    "kind": 5,
+    "report": "已完成的评价记录证实学习者具备所需的基础能力。"
+  },
+  {
+    "recordKey": "s648",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s543",
+    "kind": 5,
+    "report": "Two independently completed reports of the same assessment contradict one another about mastery."
+  },
+  {
+    "recordKey": "s840",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s577",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s417",
+    "kind": 3,
+    "report": "记录中只有可能已经掌握的说法，尚无实际核查结果。"
+  },
+  {
+    "recordKey": "s122",
+    "kind": 5,
+    "report": "经实际检查，学习者尚不具备所需的熟练程度。"
+  },
+  {
+    "recordKey": "s415",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s412",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s419",
+    "kind": 3,
+    "report": "经核验的作业表明，学习者仍不能独立运用所需方法。"
+  },
+  {
+    "recordKey": "s732",
+    "kind": 3,
+    "report": "The tutor examined the actual demonstration and found that the required skill was mastered."
+  },
+  {
+    "recordKey": "s648",
+    "kind": 3,
+    "report": "An anticipated passing result is documented; the actual assessment is still pending."
+  },
+  {
+    "recordKey": "s619",
+    "kind": 3,
+    "report": "After reviewing the recorded work, the reviewer confirmed sound understanding of the required concept."
+  },
+  {
+    "recordKey": "s440",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s167",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s484",
+    "kind": 5,
+    "report": "Completed checks of the same foundation yield both sufficient and insufficient proficiency conclusions."
+  },
+  {
+    "recordKey": "s800",
+    "kind": 5,
+    "report": "两份完整评价记录对同一先修技能是否达到要求存在冲突。"
+  },
+  {
+    "recordKey": "s560",
+    "kind": 5,
+    "report": "The planned assessment predicts mastery; observations have not been collected."
+  },
+  {
+    "recordKey": "s732",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s814",
+    "kind": 3,
+    "report": "对同一能力的两项完整评价，一项确认已掌握，另一项确认尚未掌握。"
+  },
+  {
+    "recordKey": "s484",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s973",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s330",
+    "kind": 5,
+    "report": "The completed proficiency check verifies that the foundation is inadequate."
+  },
+  {
+    "recordKey": "s924",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s691",
+    "kind": 3,
+    "report": "The assessed performance falls below the criterion, as established by the completed review."
+  },
+  {
+    "recordKey": "s692",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s920",
+    "kind": 3,
+    "report": "Two completed examinations of the same criterion disagree: one establishes mastery and the other establishes inadequate understanding."
+  },
+  {
+    "recordKey": "s205",
+    "kind": 3,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s491",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s419",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s167",
+    "kind": 5,
+    "report": "The assessor completed the required inspection; evidence confirms sufficient proficiency."
+  },
+  {
+    "recordKey": "s344",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s351",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s704",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s762",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s405",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s344",
+    "kind": 3,
+    "report": "The reviewer expects a deficit, but no completed examination is available."
+  },
+  {
+    "recordKey": "s137",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s320",
+    "kind": 3,
+    "report": "One finished observation supports the required proficiency, while another finished observation for that criterion denies it."
+  },
+  {
+    "recordKey": "s814",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s577",
+    "kind": 5,
+    "report": "The requested evidence has not been returned, and the proposed conclusion is only an estimate."
+  },
+  {
+    "recordKey": "s957",
+    "kind": 3,
+    "report": "已完成的评价表明表现低于必要标准。"
+  },
+  {
+    "recordKey": "s986",
+    "kind": 5,
+    "report": "No completed assessment is available for this separate record."
+  },
+  {
+    "recordKey": "s762",
+    "kind": 3,
+    "report": "完整核查的结论是学习者满足该项能力标准。"
+  }
+]

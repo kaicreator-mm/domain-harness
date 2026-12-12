@@ -1,0 +1,322 @@
+[
+  {
+    "family": "s079",
+    "target": 5,
+    "decision": 0
+  },
+  {
+    "family": "s823",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s907",
+    "target": 5,
+    "decision": 1
+  },
+  {
+    "family": "s650",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s438",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s505",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s543",
+    "target": 5,
+    "decision": 3
+  },
+  {
+    "family": "s703",
+    "target": 5,
+    "decision": 0
+  },
+  {
+    "family": "s903",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s840",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s484",
+    "target": 5,
+    "decision": 3
+  },
+  {
+    "family": "s214",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s508",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s762",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s577",
+    "target": 5,
+    "decision": 2
+  },
+  {
+    "family": "s405",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s608",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s417",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s924",
+    "target": 5,
+    "decision": 3
+  },
+  {
+    "family": "s444",
+    "target": 5,
+    "decision": 0
+  },
+  {
+    "family": "s545",
+    "target": 5,
+    "decision": 1
+  },
+  {
+    "family": "s973",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s732",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s419",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s206",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s628",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s330",
+    "target": 5,
+    "decision": 1
+  },
+  {
+    "family": "s969",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s920",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s437",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s320",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s276",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s648",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s351",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s205",
+    "target": 5,
+    "decision": 2
+  },
+  {
+    "family": "s274",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s333",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s814",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s619",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s829",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s415",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s440",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s491",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s932",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s665",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s691",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s939",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s800",
+    "target": 5,
+    "decision": 3
+  },
+  {
+    "family": "s561",
+    "target": 5,
+    "decision": 2
+  },
+  {
+    "family": "s466",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s122",
+    "target": 5,
+    "decision": 1
+  },
+  {
+    "family": "s986",
+    "target": 3,
+    "decision": 0
+  },
+  {
+    "family": "s412",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s344",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s167",
+    "target": 5,
+    "decision": 0
+  },
+  {
+    "family": "s137",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s135",
+    "target": 3,
+    "decision": 3
+  },
+  {
+    "family": "s560",
+    "target": 5,
+    "decision": 2
+  },
+  {
+    "family": "s704",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s307",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s957",
+    "target": 3,
+    "decision": 1
+  },
+  {
+    "family": "s692",
+    "target": 3,
+    "decision": 2
+  },
+  {
+    "family": "s314",
+    "target": 6,
+    "decision": 2
+  },
+  {
+    "family": "s289",
+    "target": 6,
+    "decision": 2
+  }
+]
