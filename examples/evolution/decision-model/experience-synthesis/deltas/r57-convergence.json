@@ -239,6 +239,32 @@
         "family identity or trace contract changes",
         "model quality evidence absent"
       ]
+    },
+    {
+      "id": "R57-08",
+      "version": "R5.7",
+      "topic": "按运行表示与适配器身份区分技术重载证据和完整能力证据",
+      "trigger": "M05-L可提前准备历史资产，但不同量化表示可能复用基模谱系而非同一完整任务组合",
+      "observedEvidenceSummary": "Gateway job_01M9P72VH000FQ41211B7GZGAH EXIT0：6份Git blob、4份来源收据SHA256、5项scope身份跨文档一致；历史FP16共享18层组合1280/1280及切回448/448，Q8/Q4各168/168是不同head的单项重载，不能转移组合质量。前一次文本断言使用no而非zero失败，已修正。新审计为文档身份核对，不是权重重读或新推理。",
+      "method": "按base、runtime representation、head/adapter、契约、任务和评价身份逐层核对。同基模谱系不等于同任务能力；仅匹配范围继承历史技术证据，资源数据分清resident与peak reserved和测量范围。",
+      "applicability": "M05-L非采用资产准备，既有模型表示与适配资产的复用判断。",
+      "contraindications": "历史记录不是当前权重状态核验；不证明组合质量、并发隔离、全链真实结果消费或生产资格；不对未匹配量化组合推断收益。",
+      "action": "保留FP16共享组合历史参考；Q8/Q4独立技术档案，不作为已选完整候选。无新业务收益证据时不重复量化实验；不解除M04-L2既有阻塞、不冻结M05-L。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "01029608026affb3726d86a22e47f2b4b171d81e",
+          "path": "examples/evolution/decision-model/r57-design/m05-l/historical-representation-audit.json",
+          "sha256": "2d146f7e5af997df09d962290020e63336a0e37f5dbbd8754c3f0b4c5568f867"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "base/adapter/runtime representation or task identity changed",
+        "historical source receipt mismatch",
+        "matched quality evidence absent"
+      ]
     }
   ]
 }
