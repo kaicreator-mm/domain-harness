@@ -888,6 +888,31 @@
         "source identity changed",
         "task, taxonomy, visible information, model, asset layout, calibration or evaluation contract changed"
       ]
+    },
+    {
+      "id": "R56-30",
+      "version": "R5.6",
+      "topic": "独立编码器直接训练与实际工作流目标核验",
+      "trigger": "模型选择上下文记录后由确定性工作流查询，工具自身正确但可能选错用户目标",
+      "observedEvidenceSummary": "独立18层直接训练108步含72 LoRA；普通LoRA raw69/72但3错误具体化，校准44/72且召回2/16，新transfer40/72全ASK，全部未过门。192/192重载；现有EducationPlanningElement实际调用224次，160模型预测驱动及64已知角色对照，绑定记录事实224/224正确、源不变，但端到端目标仍有误。",
+      "method": "固定精确非生成主干及任务资产；实际训练并冻结预测，再经既有工作流按可见角色元数据绑定，分别评价用户目标、绑定记录、实际返回值、ASK和来源不变性；把正确工具结果与正确目标区分。",
+      "applicability": "Education合成只读角色指代；其他领域须实际匹配原生工作流与语义合同。",
+      "contraindications": "不合格阈值仅隔离诊断，不可采用；小样本相关表达族，已知角色对照不是可用模型输入；主机核验不等于DM2消费结果；SDK编译执行不等于完整发行打包。",
+      "action": "复用独立编码器训练配方，停止已暴露指代面板；优先已有合格模型与实际匹配工作流，若新语义机制则使用新家族和预先声明校准门。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "aaddca1e898c51e528b23b8662fe9c8b8efac003",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-reference-route/RECEIPT.md",
+          "sha256": "2fe32f10e1245d1bb08c1b617e0bc682a42c5f408ce1c465c1e6de99221e521c"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "model, visible roles, workflow binding, input distribution or evaluation contract changed"
+      ]
     }
   ]
 }
