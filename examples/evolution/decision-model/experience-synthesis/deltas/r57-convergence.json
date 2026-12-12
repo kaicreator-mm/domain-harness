@@ -173,6 +173,39 @@
         "target reconstruction rounding semantics changed",
         "whole-model task retention not established"
       ]
+    },
+    {
+      "id": "R57-06",
+      "version": "R5.7",
+      "topic": "按场景族估计模型效果与配对不确定性",
+      "trigger": "同族跨语言和模板样本相关，行级准确率不足以比较复杂微调方案",
+      "observedEvidenceSummary": "实际归档复算：typed 26/28完整正确族，普通证据9/12，配对证据7/12；配对相对普通少4正确行集中在2族，其余10族持平。条件精确符号翻转p=0.5。独立64族零失败的单侧95%上界4.57%，仅为示例。Gateway job_01M9P3G6JN0058RW2E6HP3YZQC EXIT0，源码精确哈希校验与变更拒绝通过。",
+      "method": "同一模型作用域按场景族报告全部正确比例和各族错误；比较同族两臂的差值，避免将双语或交叉模板行作为独立样本。保留行级指标与类别召回作为补充。只有新独立评价证实可训练残差时才增加训练。",
+      "applicability": "已有成对场景族预测的领域模型开发诊断和候选筛选。",
+      "contraindications": "同作者模拟族的独立性和可交换性未证实，区间与p值仅条件诊断，不是总体质量保证。64族上界示例不新增验收门槛，不扩展数据量，不对已暴露面板调参。",
+      "action": "保留普通证据LoRA及较简洁的typed head；未来允许且独立的匹配评价中同时报告族级指标、成本和类别错误，现有正式门槛不变。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "72ca1f8fb430978205f4e97516fbc5e952307959",
+          "path": "examples/evolution/decision-model/r57-design/retrospective/result.json",
+          "sha256": "a6e37594fd4bb29611baf8710e9aa16e46683531d0e3ca00c054bce61c5da79c"
+        },
+        {
+          "sourceHead": "ff65f3103c58f77f835222b3c7cdca848b0c5b37",
+          "path": "examples/evolution/decision-model/r57-design/retrospective/family-evidence.mjs",
+          "sha256": "e127bbb6e15bdfc024cef8b32fd3e5d5487bee482eb1045070e0a22ca785f43e"
+        }
+      ],
+      "issueEvidenceIds": [
+        7660486034
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "model or archive identity changed",
+        "family definition or sampling distribution changed",
+        "matched scope or metric definition changed"
+      ]
     }
   ]
 }
