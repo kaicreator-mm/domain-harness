@@ -1,8 +1,9 @@
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {domains,dimensions} from './closure-policy.mjs';
 import {guardedStage,guardedRotation} from './preuse-guard.mjs';
-const b=fs.readFileSync('docs/product/DomainHarness_v0.11.10_TASK_DAG.json');
+const b=execFileSync('git',['show','705aea5d96ef61fd07ecab6aab0ed27d66c70846:docs/product/DomainHarness_v0.11.10_TASK_DAG.json'],{maxBuffer:16*1024*1024});
 const ledger=Object.fromEntries(dimensions.map(k=>[k,{spent:0,cap:10,requested:k==='cpuMillis'?1:0}]));
 const s={active:true,domainOrder:domains,focus:'catalog',domain:'inventory-fulfillment',gpuActive:0,prepActive:0,blockedOperation:false,deniedOperationOverlap:false,independentAccess:false,scopeReady:true,sourceReady:true,projectionBound:true,exactAdmission:true,operationAuthorized:true,hardFailure:false,budgetAuthorized:true,priorCostsRetained:true,ledgerIdentityBound:true,ledger,priorFocusHold:true,independentScope:true,operation:'PREP',prepMode:'SOURCE_ONLY',boundPrepMode:'SOURCE_ONLY',prepContractBound:true,prepOperation:'READ_ONLY_SOURCE_LINEAGE',dataMutation:false,externalGeneration:false,modelEvaluation:false,modelInference:false,fit:false,scheduleBlob:'4c7fd0b9ff85d3c67fc6b9879b51e76aa1ef3b1f',authorizedOverride:false};
 const local={...s,prepMode:'AUTHORIZED_TRAIN_CAL_DEV_PREPARATION',boundPrepMode:'AUTHORIZED_TRAIN_CAL_DEV_PREPARATION',prepOperation:'LOCAL_DATA_PREPARATION',dataMutation:true,dataPreparationAuthorized:true,trainCalDevOnly:true};

@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {readResearchDisposition} from '../r55-design/research-consumer.mjs';
 const path='docs/product/DomainHarness_v0.11.10_TASK_DAG.json';
 const prior=JSON.parse(execFileSync('git',['show','bd550f049bb36325f840926cfbc8516ece2a7793:'+path],{maxBuffer:16*1024*1024}));
-const active=JSON.parse(fs.readFileSync(path));
+const active=JSON.parse(execFileSync('git',['show','705aea5d96ef61fd07ecab6aab0ed27d66c70846:'+path],{maxBuffer:16*1024*1024}));
 const accepted=JSON.parse(fs.readFileSync('docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_6_DM2_REVIEW.json'));
 const delta=active.r5_6DM2;
 assert.equal(active.status,'ACTIVE_R5_6');

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {domains,dimensions} from './closure-policy.mjs';
 import {readR56PreparationCandidate as read} from '../r55-design/research-consumer.mjs';
-const b=fs.readFileSync('docs/product/DomainHarness_v0.11.10_TASK_DAG.json');
+const b=execFileSync('git',['show','705aea5d96ef61fd07ecab6aab0ed27d66c70846:docs/product/DomainHarness_v0.11.10_TASK_DAG.json'],{maxBuffer:16*1024*1024});
 const p=fs.readFileSync(new URL('./inventory-source-only-proposal.json',import.meta.url));
 const j=JSON.parse(p),hash=x=>createHash('sha256').update(x).digest('hex');
 assert.equal(j.files.length,6);

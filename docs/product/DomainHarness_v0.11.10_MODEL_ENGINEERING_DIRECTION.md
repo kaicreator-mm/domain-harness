@@ -1,3 +1,9 @@
+# R5.7 current research precedence
+
+R5.7 affected research freeze: [accepted design](DomainHarness_v0.11.10_TASK_DAG_R5_7_DM2_REVIEW.md), [freeze](DomainHarness_v0.11.10_R5_7_DM2_FREEZE.md). DM2 builds models for runtime semantic/typed processing, not open-ended generation or new runtime construction. DM3 owns generation within separate authority. Actual representative simulation PASS counts research; negative comparative deliverables can close without quality promotion. Existing production qualification, adoption, release, permissions and historical holds unchanged. Historical material follows.
+
+---
+
 # DomainHarness 0.11.10 — 领域模型建设方向（Owner 确认）
 
 STATUS=OWNER_DIRECTION_FROZEN_R5_DAG_DESIGN_PENDING

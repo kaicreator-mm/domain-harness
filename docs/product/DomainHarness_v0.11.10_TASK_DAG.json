@@ -1,6 +1,6 @@
 {
   "schema": "dh-v01110-task-dag/r5-candidate",
-  "status": "ACTIVE_R5_6",
+  "status": "ACTIVE_R5_7",
   "versionMaster": 1847,
   "pr": 1855,
   "previousActiveHead": "815c765865400153149657a70165986d751cf46d",
@@ -519,7 +519,7 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_SCOPED_LOCAL_PASS_ORIGINAL_QUALITY_GATE_OPEN",
+      "status": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
       "deliverable": "DM2 动态内容和残余意图开发评价",
       "exitEvidence": "基模和适配候选实际生成/结构化输出；内容正确性、知识/流程理解、任务完成/验证、幻觉及拒答、成本；不将 R3 等分类正确数代替；固定 dev 选择可用候选或记录失败；至少一项真实常用工具任务实证：DM2 模型提议→原生 eligibility/typed binding/validation/budget guard→现有工具实际调用→实际结果被 DM2 消费用于可验证内容/下一决策；native/base/tuned 以同任务/可比资源对照，记录非法提议、ASK、工具成本和实际业务收益、零未授权效果。仅 JSON/工具名生成、模拟工具返回或 DM1 的工具调用不能代替 DM2 witness",
       "reuseFrom": "M04-L2,M04-L; S4; reusable calibration/assessment",
@@ -548,6 +548,16 @@
         "localPass": 1,
         "originalQuality": "NOT_QUALIFIED",
         "originalWitnessScope": "UNCHANGED"
+      },
+      "r5_7ResearchClosure": {
+        "status": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
+        "deliverable": "实际运行时语义处理效果评价",
+        "exitEvidence": "一个预声明代表性适用范围，实际模型提议、原生绑定/权限/验证、实际模拟工具执行、DM2消费返回值作类型化决策、独立可观测评分及native/base/tuned适用对照。保留零错误具体化/未授权效果、有效召回、成本、语言边界及既有更严格适用门。",
+        "legacyProductionContractRetained": true,
+        "evidenceLedger": "examples/evolution/decision-model/r57-design/reconciliation.json",
+        "authority": "RESEARCH_ONLY",
+        "productionQualification": false,
+        "productionStatus": "IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_SCOPED_LOCAL_PASS_ORIGINAL_QUALITY_GATE_OPEN"
       }
     },
     {
@@ -742,7 +752,17 @@
           "when": "registered scope.languageExpansionRequirement == REQUIRED"
         }
       ],
-      "r5_3ExecutionClause": "Only registered required extra-language scope requires M03-LA; unknown blocks, explicit N/A reason necessary. Original required business task language/retention and actual evidence remain."
+      "r5_3ExecutionClause": "Only registered required extra-language scope requires M03-LA; unknown blocks, explicit N/A reason necessary. Original required business task language/retention and actual evidence remain.",
+      "r5_7ResearchClosure": {
+        "status": "PENDING_DEPENDENCIES",
+        "deliverable": "DM2精确模型资产及运行形态",
+        "exitEvidence": "冻结M04-L2通过范围的base/head/adapter/tokenizer/recipe/representation/projection/route/contract/threshold与实际目标资源、独立重载；C/X和语言条件按适用范围，未知阻断；不强制全部量化/模型/领域。",
+        "legacyProductionContractRetained": true,
+        "evidenceLedger": "examples/evolution/decision-model/r57-design/reconciliation.json",
+        "authority": "RESEARCH_ONLY",
+        "productionQualification": false,
+        "productionStatus": "PENDING_DEPENDENCIES"
+      }
     },
     {
       "id": "M04-QB",
@@ -770,7 +790,17 @@
       "exitEvidence": "冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实动态内容与残余意图 shadow、实际业务验证与该角色原生路由；保留新语言/旧语言证据要求，量化另证；未通过不得采用，不调同一 test。；独立裁决绑定 scopeId 与 M05 全部 exact identity、适用 C/X 收据及实际原生路由；任何不匹配、资格不覆盖的投影/适配器/运行形态/路由拒绝该范围，变化部分须按新候选重新独立核定（不调旧 test）；必须在正式独立工具任务 witness 中实际执行 DM2 模型提议→原生验证绑定→真实既有工具调用→DM2 消费实际结果→独立验证内容/决策；对照 native/base/tuned 的适用证据，记录非法提议/ASK/零未授权效果。仅 DM1 工具证据不能满足；按scopedReadiness逐scope核验精确冻结身份及对应前驱收据；开发/影子或不使用处置不得代替实际资格、授权采用；不等待其他scope聚合完成。",
       "reuseFrom": "M04a/b/t,M06b; verify-product-qualification; original seal boundaries",
       "resources": "V100_CPU_GPU_GUARDED",
-      "role": "DM2"
+      "role": "DM2",
+      "r5_7ResearchClosure": {
+        "status": "PENDING_DEPENDENCIES",
+        "deliverable": "DM2冻结模型的独立家族模拟评价",
+        "exitEvidence": "冻结候选与门槛后执行未暴露家族完整模拟工作流，实际模型提议、原生调用、结果消费、可验证决策；不调同一测试，保留适用语言/保持。研究通过不等于生产资格。",
+        "legacyProductionContractRetained": true,
+        "evidenceLedger": "examples/evolution/decision-model/r57-design/reconciliation.json",
+        "authority": "RESEARCH_ONLY",
+        "productionQualification": false,
+        "productionStatus": "PENDING_DEPENDENCIES"
+      }
     },
     {
       "id": "M06-B",
@@ -798,7 +828,17 @@
       "exitEvidence": "同 DM1 资格/授权原则；按 DM2 实际模型、数据、领域/语言、运行形态和 root 绑定，保持 fallback；不因 DM1 未完成阻断已合格 DM2 的 scoped 采用。；启用的 scopeId/asset/projection/route 必须与该范围独立资格严格相等且授权有效，拒绝扩权；若 C/X 之后发现需变更，不扩大旧采用范围，执行 affected-role loop；成功采用即时释放本角色实际 future-task 与 rollback 收据采集子步骤（无需等待 M07 或另一角色），失败不释放；按scopedReadiness逐scope核验精确冻结身份及对应前驱收据；开发/影子或不使用处置不得代替实际资格、授权采用；不等待其他scope聚合完成。",
       "reuseFrom": "M06a/b/t; .9 candidate lifecycle",
       "resources": "V100_CPU",
-      "role": "DM2"
+      "role": "DM2",
+      "r5_7ResearchClosure": {
+        "status": "PENDING_DEPENDENCIES",
+        "deliverable": "DM2模拟模型采用/拒绝、反馈及回滚",
+        "exitEvidence": "实际匹配候选研究资格和模拟采用/拒绝、后续任务消费及反馈、已知基线回滚；无生产采用或实际外部权限。",
+        "legacyProductionContractRetained": true,
+        "evidenceLedger": "examples/evolution/decision-model/r57-design/reconciliation.json",
+        "authority": "RESEARCH_ONLY",
+        "productionQualification": false,
+        "productionStatus": "PENDING_DEPENDENCIES"
+      }
     },
     {
       "id": "M07",
@@ -1260,7 +1300,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_MINICPM5_TECH_PASS_CONTEXTUAL_DEV_NEGATIVE_SCOPE_CLOSURE",
+      "status": "COMPLETE_SCOPED_R57_COMPARATIVE_RESEARCH",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -2557,6 +2597,16 @@
           },
           "next": "Complete MC05 scoped negative/technical portfolio boundary and design successor based on causal failure, not same-panel tuning. MC04 requires justified fit gap and trainability. Original M04-L2 actual quality gate remains open, independent Q and adoption not authorized. #1859 paused; 44/68 unchanged."
         }
+      },
+      "r5_7ResearchClosure": {
+        "status": "COMPLETE_SCOPED_R57_COMPARATIVE_RESEARCH",
+        "deliverable": "有限的领域运行时模型适配与比较研究",
+        "exitEvidence": "实际多基模/语义表示、训练与重载、匹配效果/成本和适用边界；完整比较的负结果可关闭研究，不授予失败模型质量。实际完整工具结果消费在M04-L2，原生产门不变。",
+        "legacyProductionContractRetained": true,
+        "evidenceLedger": "examples/evolution/decision-model/r57-design/reconciliation.json",
+        "authority": "RESEARCH_ONLY",
+        "productionQualification": false,
+        "productionStatus": "IN_PROGRESS_R53_MINICPM5_TECH_PASS_CONTEXTUAL_DEV_NEGATIVE_SCOPE_CLOSURE"
       }
     },
     {
@@ -2567,7 +2617,7 @@
       ],
       "priority": "P0",
       "kind": "portfolio",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "COMPLETE_SCOPED_R57_MODEL_ENGINEERING_METHOD",
       "deliverable": "Few-B多方案适用边界、可执行建设/部署模板",
       "exitEvidence": "记录多个基模/适配/知识工具组合的适用条件、质量、语言、资源、失败与回退；保留差异化候选或证据支持的未达标结论，不强制一个checkpoint或每路线达标；语言scope需匹配M03-LA，不阻塞其他开发。新增范围经M05-L/QL/M06-L精确资格链；原scope仍须通过原门槛。；依据scopedReadiness.stageRules先释放已具备实际匹配证据的scope收据，不宣称聚合节点完成；未适用前驱须注册理由；开发表示不得伪造runtime digest。",
       "reuseFrom": [
@@ -2576,7 +2626,17 @@
         "M03-LA"
       ],
       "resources": "ChatGPT/CPU",
-      "r5_3ExecutionClause": "输出多基模/知识注入/训练机制及范围级可执行领域模型生成、评价和部署模板；记录不需要模型的范围及负面边界。"
+      "r5_3ExecutionClause": "输出多基模/知识注入/训练机制及范围级可执行领域模型生成、评价和部署模板；记录不需要模型的范围及负面边界。",
+      "r5_7ResearchClosure": {
+        "status": "COMPLETE_SCOPED_R57_MODEL_ENGINEERING_METHOD",
+        "deliverable": "可复用领域运行时模型建设配方及方法论",
+        "exitEvidence": "精确来源方法库、现有可执行训练/评价/交付实现索引、选择条件、资源/失败/停止/迁移说明；不宣称所有领域/架构通过或生产资格。",
+        "legacyProductionContractRetained": true,
+        "evidenceLedger": "examples/evolution/decision-model/r57-design/reconciliation.json",
+        "authority": "RESEARCH_ONLY",
+        "productionQualification": false,
+        "productionStatus": "PENDING_DEPENDENCIES"
+      }
     },
     {
       "id": "ER01",
@@ -5567,7 +5627,7 @@
       "actualPostUpdate": 480,
       "modelProbabilityParity": 480,
       "coverage": 1,
-      "shiftRelativeGain": 0.000011829738587402289,
+      "shiftRelativeGain": 1.1829738587402289e-05,
       "shiftPositiveUtility": false,
       "retentionProxyPass": true,
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
@@ -10355,7 +10415,7 @@
           ],
           "adapterSHA256": "116443f075b28e8a2d20ac2d0dda4622f9f2c56278931281bf9638e3ef54a9cb",
           "zeroScaleExact": true,
-          "nativePredictionMaxAbs": 9.5367431640625e-7,
+          "nativePredictionMaxAbs": 9.5367431640625e-07,
           "baseUnchanged": true
         },
         "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
@@ -10382,10 +10442,10 @@
             "zeroExact": true,
             "frozenSwiGLUExact": true,
             "nativeDeltaRMS": 0.0004395624855533242,
-            "predDeltaRMS": 0.00002363379462622106,
+            "predDeltaRMS": 2.363379462622106e-05,
             "relativeDeltaError": 1.0036461683881062,
             "deltaCosine": -0.04105515405535698,
-            "residualDeltaMaxError": 0.000003814697265625,
+            "residualDeltaMaxError": 3.814697265625e-06,
             "nativeTrainCE": [
               0.11936315894126892,
               0.1193123385310173
@@ -10420,7 +10480,7 @@
             "predDeltaRMS": 0.006260688416659832,
             "relativeDeltaError": 0.062267382968054806,
             "deltaCosine": 0.9980633854866028,
-            "residualDeltaMaxError": 0.000003814697265625,
+            "residualDeltaMaxError": 3.814697265625e-06,
             "nativeTrainCE": [
               0.11936315894126892,
               0.1142900362610817
@@ -21447,7 +21507,7 @@
                 "I": 128,
                 "U": 32
               },
-              "provenance": "New author-constructed training controls; exact/masked question, span and typed request exclusion against enumerated ADAPT04\u201308 sources. Shared templates across folds remain a confound. No prior scored panel fit or formal heldout read."
+              "provenance": "New author-constructed training controls; exact/masked question, span and typed request exclusion against enumerated ADAPT04–08 sources. Shared templates across folds remain a confound. No prior scored panel fit or formal heldout read."
             },
             "result": {
               "schema": "dh-r55-adapt08-shared-train-probe/v1",
@@ -22194,7 +22254,7 @@
                 "INACTIVE",
                 "UNKNOWN"
               ],
-              "provenance": "Author-created new train-only controls; exact and numeric-masked question, exact span and typed request exclusion against enumerated ADAPT04\u201308 sources; within-group identical-span claim swaps intentional. No scored evaluation used for fitting. Shared author templates remain confound."
+              "provenance": "Author-created new train-only controls; exact and numeric-masked question, exact span and typed request exclusion against enumerated ADAPT04–08 sources; within-group identical-span claim swaps intentional. No scored evaluation used for fitting. Shared author templates remain confound."
             },
             "result": {
               "schema": "dh-r55-adapt08-role-probe/v1",
@@ -22345,7 +22405,7 @@
             "baseModelFitUpdates": 0,
             "admitted": 0,
             "qualification": "NOT_QUALIFIED",
-            "disposition": "Matched claim/span role swaps improve fixed head train-pool balance and both-correct pairs in new group folds compared with old pool only. New-family folds are not identical training exposures to old-pool baseline. Ranking 42\u201345/48 exceeds both-correct 18\u201327/48, indicating useful relative signal but not validated absolute decision; no oracle pair ranking deployed. No final head selected or independent transfer claim.",
+            "disposition": "Matched claim/span role swaps improve fixed head train-pool balance and both-correct pairs in new group folds compared with old pool only. New-family folds are not identical training exposures to old-pool baseline. Ranking 42–45/48 exceeds both-correct 18–27/48, indicating useful relative signal but not validated absolute decision; no oracle pair ranking deployed. No final head selected or independent transfer claim.",
             "next": "Freeze separate mechanism-diverse prospective reference with new source authorship where feasible; compare frozen old and new role-conditioned relevance heads using fixed training-only recipe, paired and individual metrics. Include ambiguous/multi-entity claims and no-match evidence; retain authority/polarity and flat controls. Do not tune on scored panels or escalate base-model fit before evidence.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-role-train-probe-disposition.json",
             "receiptSHA256": "0354afd9b95413bbcde239f0aa10e5967bab356cda3de53efaa1878bf4fa0dac"
@@ -30560,5 +30620,105 @@
     "qualification": "NOT_QUALIFIED",
     "release": "NO",
     "dispatch": false
+  },
+  "r5_7DM2": {
+    "status": "ACTIVE_OWNER_CONFIRMED_SCOPED_R5_7",
+    "baseHead": "705aea5d96ef61fd07ecab6aab0ed27d66c70846",
+    "baseDagBlob": "4c7fd0b9ff85d3c67fc6b9879b51e76aa1ef3b1f",
+    "ownerDirection": "升级为 R5.7",
+    "precedence": "Affected DM2 research exits only. Production frontier and original gatePolicy remain unchanged. r5_7ResearchClosure is not a qualification or adoption receipt.",
+    "reviewRequired": false,
+    "dispatch": false,
+    "qualification": "NOT_QUALIFIED",
+    "release": "NO",
+    "roleBoundary": {
+      "DM0": "authoritative deterministic execution",
+      "DM1": "structured residual unchanged",
+      "DM2": "model engineering for runtime semantic/typed decisions; no mandatory generation",
+      "DM3": "open-ended generation and evolution/teacher/fallback, separately authorized"
+    },
+    "researchCompletion": {
+      "actualSimulationPass": true,
+      "separatePersonRequiredForOrdinaryResearch": false,
+      "productionWaived": false,
+      "negativeComparisonMayComplete": true,
+      "failedCapabilityPass": false,
+      "requiredScope": "one representative full-loop scope for remaining DM2 research; no arbitrary scope expansion",
+      "optionalExtensions": "deferred/unqualified, preserve all evidence and holds"
+    },
+    "counts": {
+      "nodes": 68,
+      "staticEdges": 114,
+      "conditionalEdges": 2,
+      "priorComplete": 44,
+      "priorDM2Complete": 10,
+      "proposedComplete": 46,
+      "proposedDM2Complete": 12,
+      "proposedTerminal": 47,
+      "proposedDM2Terminal": 13,
+      "currentComplete": 46,
+      "currentDM2Complete": 12,
+      "currentTerminal": 47,
+      "currentDM2Terminal": 13
+    },
+    "next": [
+      "M04-L2",
+      "M05-L",
+      "M04-QL",
+      "M06-L"
+    ],
+    "resource": {
+      "gpuFocusMax": 1,
+      "releaseOnFinish": true,
+      "cpuParallel": true,
+      "budgetReset": false,
+      "automaticDispatch": false
+    },
+    "historicalHolds": {
+      "ADAPT10": "HOLD_NO_RETRY_OR_CIRCUMVENTION",
+      "E67": "BLOCKED_NOT_RUN",
+      "#1859": "UNCHANGED"
+    },
+    "activation": "ACTIVE_RESEARCH_ONLY_NO_DISPATCH",
+    "evidenceLedger": "examples/evolution/decision-model/r57-design/reconciliation.json",
+    "recipeIndex": "examples/evolution/decision-model/r57-design/recipes.json",
+    "review": {
+      "head": "972470ab0e79e5a7a791508512c4cd6647c1db92",
+      "tree": "4452df50f07bf584546e3bb6c450187df0c4e1e5",
+      "candidateBlob": "581b90156c0b04ec30ebd93d6d91b9cf31784efb",
+      "reviewId": 6314691174,
+      "verdict": "ACCEPT_SCOPED_DESIGN"
+    },
+    "freeze": {
+      "head": "a2ef9b1d63b1ca79c2008038b8f2ee5acae598f9",
+      "blob": "362de1a75ebdd4b4511d8b6b455a21180be8ef47",
+      "ownerComment": 7657610518,
+      "stages": [
+        "PRODUCT",
+        "L2",
+        "TASK_DAG"
+      ]
+    },
+    "researchFrontier": {
+      "completeResearchNodes": [
+        "LR04B",
+        "LR05"
+      ],
+      "readyResearchNodes": [
+        "M04-L2"
+      ],
+      "pending": [
+        "M05-L",
+        "M04-QL",
+        "M06-L"
+      ],
+      "dispatch": false,
+      "complete": 46,
+      "dm2Complete": 12,
+      "terminal": 47,
+      "dm2Terminal": 13
+    },
+    "productionFrontier": "UNCHANGED_HISTORICAL_FRONTIER_NO_R57_AUTHORITY",
+    "legacyPreuse": "HOLD_ON_SUCCESSOR_BYTES; HISTORICAL_EXACT_R56_ONLY"
   }
 }

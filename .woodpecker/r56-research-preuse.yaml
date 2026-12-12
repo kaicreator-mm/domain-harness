@@ -6,6 +6,7 @@ when:
       include:
         - '.woodpecker/r56-research-preuse.yaml'
         - 'examples/evolution/decision-model/r56-design/**'
+        - 'examples/evolution/decision-model/r57-design/**'
         - 'examples/evolution/decision-model/r55-design/**'
         - 'docs/product/DomainHarness_v0.11.10_TASK_DAG*.json'
       on_empty: false
@@ -25,6 +26,7 @@ clone:
       sparse:
         - examples/evolution/decision-model/r55-design
         - examples/evolution/decision-model/r56-design
+        - examples/evolution/decision-model/r57-design
         - docs/product
 steps:
   - name: r56-preuse-fixtures
