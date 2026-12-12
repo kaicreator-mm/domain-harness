@@ -70,6 +70,37 @@
         "source identity changed",
         "task, error definition, model, family distribution, or calibration contract changed"
       ]
+    },
+    {
+      "id": "R57-03",
+      "version": "R5.7",
+      "topic": "压缩模型Meta构造与冷启动资源优化",
+      "trigger": "独立Q8/Q4模型包先分配和随机初始化完整FP16模型再替换压缩权重，历史加载约35秒",
+      "observedEvidenceSummary": "实际CPU四个独立进程：Q8普通/Meta构造及绑定34.4219/.044106s，峰值RSS2655.10/525.49MiB；Q4 34.45485/.044179s，2654.93/525.53MiB。四组各290个状态条目严格绑定，126个线性权重容器，无残留Meta，RoPE非持久缓冲区按配置重建且精确相等。四组各一次，排除文件校验、GPU传输、首次访问映射页和实际推理；无forward实现，仅技术构造原型。",
+      "method": "对独立压缩checkpoint先验证manifest和全部文件哈希，使用Meta设备构造结构，按已知格式直接绑定压缩buffer；strict assign并核对状态键/shape/dtype/device/指针，显式重建非持久缓冲区，检查无残留Meta。原生实际推理实现、首请求延迟和匹配质量须另外独立验证，不能把构造耗时当完整加载延迟。",
+      "applicability": "现有18层Llama型MiniCPM5压缩encoder的CPU构造阶段；版本、格式和RoPE合同精确匹配时适用。",
+      "contraindications": "不支持任意架构、动态RoPE或未知非持久状态的推断；单次测量与内存映射/缓存影响，非端到端速度、GPU吞吐或质量证据。此原型故意没有线性forward，不可用于运行时。",
+      "action": "保留已有FP16/Q8/Q4技术证据；未来独立允许的压缩模型冷启动研究优先用Meta构造并验证完整运行时等价性，不重做无价值随机初始化。当前M04-L2被拒绝操作保持HOLD。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "c9dd61a107be4d38b8aa79b077672b0eda65d37b",
+          "path": "examples/evolution/decision-model/r57-design/packed-cold-construction/diagnostic.py",
+          "sha256": "e650b40e953d4858af28dc21390732ded5c82be757304fb695413d411b64b5b8"
+        },
+        {
+          "sourceHead": "c9dd61a107be4d38b8aa79b077672b0eda65d37b",
+          "path": "examples/evolution/decision-model/r57-design/packed-cold-construction/results.jsonl",
+          "sha256": "c1accf6bf9981b4ffe932cc3125800f1057d17ea4f7b89fbfe63892fc85ea948"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "model/package/manifest/runtime version changed",
+        "nonpersistent buffer or state loading contract changed",
+        "actual runtime parity missing"
+      ]
     }
   ]
 }
