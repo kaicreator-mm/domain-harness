@@ -1,0 +1,147 @@
+{
+  "status": "PARTIAL_HISTORICAL_COST_INVENTORY_NOT_AUTHORIZED_LEDGER",
+  "scope": "four selected-asset construction/reload receipts only; not all historical ancestors or cumulative reservations",
+  "sourceRows": [
+    {
+      "run": "r56-education-typed-route01",
+      "summarySHA256": "b8f3f6906f35860b4a3fdac79b46deec08a7b05d1a49540f865ade93c2a2a143",
+      "optimizerUpdates": 30,
+      "loraUpdates": 15,
+      "reportedRows": [
+        70,
+        28,
+        56
+      ],
+      "reportedWallSeconds": 7.417837854998652,
+      "reportedPeakReservedMiB": 2946.0,
+      "reportedReloadMatches": null
+    },
+    {
+      "run": "r56-education-evidence-paired01",
+      "summarySHA256": "49a401da02f6b1a8ad6a6402460f4d2129a198b1676943e752cb8af29e599c25",
+      "optimizerUpdates": 276,
+      "loraUpdates": 138,
+      "reportedRows": [
+        368,
+        48,
+        192
+      ],
+      "reportedWallSeconds": 18.382340497977566,
+      "reportedPeakReservedMiB": 3330.0,
+      "reportedReloadMatches": null
+    },
+    {
+      "run": "r56-education-evidence-reload01",
+      "summarySHA256": "2e98f755d86072679acd2a690474ec01cadd0d32737a3133ceeb1d8638849ab6",
+      "optimizerUpdates": 0,
+      "loraUpdates": 0,
+      "reportedRows": 192,
+      "reportedWallSeconds": 7.30143497500103,
+      "reportedPeakReservedMiB": 2908.0,
+      "reportedReloadMatches": null
+    },
+    {
+      "run": "r56-education-standalone-multicap01",
+      "summarySHA256": "7fce280cebe104cf2d8a3e8e297c6289eb2928b79396883057ef27ae74be6ea3",
+      "optimizerUpdates": 0,
+      "loraUpdates": 0,
+      "reportedRows": null,
+      "reportedWallSeconds": 6.5378732699900866,
+      "reportedPeakReservedMiB": 2420.0,
+      "reportedReloadMatches": 1280
+    }
+  ],
+  "observedSubset": {
+    "observedOptimizerUpdates": 306,
+    "observedLoRAUpdates": 153,
+    "maxReportedTorchReservedMiB": 3330.0,
+    "observedWallSecondsSumWhereReported": 39.639486597967334,
+    "wallSecondsReportedRuns": 4
+  },
+  "dimensions": {
+    "d0Calls": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "nativeCalls": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "guardCalls": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "toolCalls": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "modelTurns": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "inputTokens": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "outputTokens": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "buildLoadUnloadAttempts": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "fitUpdates": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "calCases": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "evalCases": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "failedAttempts": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "cpuMillis": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "gpuMillis": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "peakRssMiB": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    },
+    "peakVramMiB": {
+      "spent": null,
+      "authorizedCap": null,
+      "remaining": null
+    }
+  },
+  "reason": "historical counters are not an authenticated cumulative ledger; unobserved and previous charged reservations cannot be reconstructed from selected summaries. Wall duration is not GPU or CPU charge; torch allocator peak is not whole-device peak. No zero-fill, reset, refund, or authorization inferred.",
+  "dispatch": false,
+  "newModelCalls": 0,
+  "newFitUpdates": 0
+}
