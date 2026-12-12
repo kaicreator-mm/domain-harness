@@ -25,8 +25,8 @@ class Tests(unittest.TestCase):
  def test_r56_methodology(self):
   rows=q.all_records()
   r56=[r for r in rows if r['version']=='R5.6']
-  self.assertEqual(len(r56),25)
-  for term,expected in [('证据充分性','R56-15'),('类型化绑定','R56-17'),('物理裁剪','R56-23'),('冻结前缀','R56-11'),('辅助监督目标','R56-25')]:
+  self.assertEqual(len(r56),26)
+  for term,expected in [('证据充分性','R56-15'),('类型化绑定','R56-17'),('物理裁剪','R56-23'),('冻结前缀','R56-11'),('辅助监督目标','R56-25'),('多来源适用性','R56-26')]:
    self.assertIn(expected,[r['id'] for r in q.search(term,'R5.6')])
   for r in r56:
    self.assertEqual(q.reuse(r,True)['authorization'],'NONE')

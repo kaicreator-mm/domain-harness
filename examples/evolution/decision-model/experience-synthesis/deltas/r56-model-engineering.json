@@ -788,6 +788,31 @@
         "source identity changed",
         "model, task, label mechanism, evaluation distribution or runtime contract changed"
       ]
+    },
+    {
+      "id": "R56-26",
+      "version": "R5.6",
+      "topic": "多来源适用性与跨描述配对评价",
+      "trigger": "当前查询需在只读来源中识别有效、过期、异记录或未核查信息",
+      "observedEvidenceSummary": "Workshop A校准Ridge/head/LoRA/validity LoRA 290/310/312/315 of320，错误具体化0/0/2/0；head与validity过门。B冻结不同来源表达配对203/207/223/220 of256，错误具体化29/28/21/23，全部失败；过期和其他记录为主要误识别。冷重载1280/1280一致。",
+      "method": "按状态监督来源适用性；仅消费可见类型化字段，确定性绑定或ASK/RECONCILE；匹配比较普通与有效性辅助loss，使用不同表达族的独立来源配对，报告每状态假阳性及有效召回。",
+      "applicability": "Workshop受控双语只读信息研究；其他领域需重新验证",
+      "contraindications": "A同状态复用、B表达与配对同时变化，不隔离因果；绑定交换不变性不是模型质量，类型化值非文本提取；限定通过不可扩展为广义来源处理或实际SDK。",
+      "action": "保留A限定配方，B不通过；针对记录身份和修订状态的语义机制构造新监督，不在暴露面板调阈值。若状态是权威结构化元数据，优先DM0。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "6cc5531c7b462a5527d9cd41bc08a771207cdf55",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-source-binding/RECEIPT.md",
+          "sha256": "8df7ac9e4c7948cd6a2f6df116d17d65dc1245c292c2ef8db1073c1acba4b59a"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "task, source semantics, visible metadata, model or evaluation distribution changed"
+      ]
     }
   ]
 }
