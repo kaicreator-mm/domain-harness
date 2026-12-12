@@ -43,11 +43,14 @@ def main():
  if mode=='control':
     f=prior/'features/train.safetensors';rr=json.loads((prior/'features/train.json').read_bytes())
     need(sha(f)==TRAIN_FEATURE==rr['featureSHA256'] and rr['ids']==[v['id'] for v in allrows] and rr['sourceSHA256']==CORPUS,'FEATURE_PIN')
-    z=load_file(str(f))['34'];need(z.shape==(514,4096) and bool(torch.isfinite(z).all()),'FEATURE')
+    z=load_file(str(f))['34'];need(z.shape==(len(allrows),4096) and bool(torch.isfinite(z).all()),'FEATURE')
     x=z[train].double();v=st[y].double()*2-1;xm=x.mean(0);ym=v.mean(0);c=x-xm;g=c@c.T;g.diagonal().add_(.1*float(c.square().sum(1).mean()));w=c.T@torch.linalg.solve(g,v-ym)
     if not hp.exists():save_file({'weight':w.T.float().contiguous(),'bias':(ym-xm@w).float().contiguous()},str(hp))
     initial=load_file(str(hp));need(torch.equal(initial['weight'],w.T.float()) and torch.equal(initial['bias'],(ym-xm@w).float()),'INITIAL_PARITY')
-    save(out.parent/'split.json',{'trainFamilies':sorted(tg),'heldFamilies':sorted(hg),'objective':objective,'splitSHA256':SPLIT})
+    split_record={'trainFamilies':sorted(tg),'heldFamilies':sorted(hg),'splitSHA256':SPLIT}
+    sp=out.parent/'split.json'
+    if sp.exists():need(json.loads(sp.read_bytes())==split_record,'SPLIT_PARITY')
+    else:save(sp,split_record)
  INITIAL_HEAD=sha(hp)
  init=load_file(str(hp));need(init['weight'].shape==(7,4096) and init['bias'].shape==(7,),'HEAD')
  if mode!='control':
