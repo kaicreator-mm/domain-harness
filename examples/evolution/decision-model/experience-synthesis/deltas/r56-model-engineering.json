@@ -1,0 +1,768 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "R5.6 cumulative research synthesis; no execution authorization, production qualification, or DAG mutation. Issue snapshot IDs are exact source identifiers; source identity not semantic revalidation.",
+  "records": [
+    {
+      "id": "R56-01",
+      "version": "R5.6",
+      "topic": "运行时模型目标与模拟验收",
+      "trigger": "新领域、Workflow 或训练目标变化",
+      "observedEvidenceSummary": "Owner 调整为 DM2 运行时模型建设，DM3 生成；历史限定模拟任务通过可计对应研究范围，不能重复计算聚合节点。",
+      "method": "先确定未结构化残余；DM0绑定权威事实/候选、DM2语义决策，按能力设置模拟门。",
+      "applicability": "个人研究及现有授权 scope",
+      "contraindications": "不得扩大生产资格或撤销历史 HOLD；模拟未达标不能标通过。",
+      "action": "建立模型建设输入合同和分能力评价；先查已有配方。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "docs/product/DomainHarness_v0.11.10_R5_6_OWNER_RUNTIME_SIMULATION_DELTA.md",
+          "sha256": "25eae24a7857a443396b56a25f3cd547fbe5df587efa6b0aeb7848ae1a651ab6"
+        },
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+          "sha256": "1d4487b504a7a50fffea1f8e43f06ec4dfea6879cf2bd6062a7aeee59e02d5f6"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-02",
+      "version": "R5.6",
+      "topic": "数值稳定、部分检查点与有限训练预算",
+      "trigger": "长时 AMP 溢出/训练失败",
+      "observedEvidenceSummary": "三个长时 arm 在 clip_grad_norm_ 非有限检查失败；六份检查点有限但三份仅部分完成。稳定化后2091/2157步无跳过；旧64 joint51→39、factor45→44。",
+      "method": "区分尝试/成功/跳过，限 scale 增长、FP32 head/稳定梯度范数，原始父权重和部分 checkpoint 分开评估。",
+      "applicability": "FP16/V100实际训练与恢复",
+      "contraindications": "溢出根因未完全证明；数值稳定不是语义改善；不重派被阻断任务。",
+      "action": "保留失败签名、检查点身份和恢复边界，按新评价裁决。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        }
+      ],
+      "issueEvidenceIds": [
+        7645766348,
+        7646656390,
+        7637589165
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-03",
+      "version": "R5.6",
+      "topic": "训练分布与持续训练停止",
+      "trigger": "loss下降但多目标退化",
+      "observedEvidenceSummary": "稳定 joint targeted 51→39；平衡 replay 恢复44/64仍低于51；低LR factor40/64低于45。",
+      "method": "统计 cardinality、语言、极性与真实执行前缀；父模型配对、匹配预算，保留多意图、ASK、完整组。",
+      "applicability": "Inventory合成研究",
+      "contraindications": "不能证明分布是唯一根因；不得用已暴露 dev 反复调参。",
+      "action": "冻结较强父模型，转向新机制或新数据，避免继续堆更新。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        }
+      ],
+      "issueEvidenceIds": [
+        7646656390,
+        7647007862,
+        7647389383
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-04",
+      "version": "R5.6",
+      "topic": "跨域迁移与向后保持",
+      "trigger": "复用已训练 adapter 到新领域",
+      "observedEvidenceSummary": "Repair fresh/transfer 12/32 of64；冻结 base/inventory 19/34；原 Inventory 经 transfer 后42/44 vs46/46，双域共享40/38、repair26。",
+      "method": "新域 fresh vs transfer vs frozen readout 配对；同时测旧域，保留原权重及独立头。",
+      "applicability": "Inventory/Repair合成研究",
+      "contraindications": "新域收益不证明旧域保留；训练预算或表示不匹配不可作因果。",
+      "action": "优先独立可验证资产；共享必须逐域达标。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        }
+      ],
+      "issueEvidenceIds": [
+        7647681407,
+        7648244841,
+        7648612745,
+        7650729490
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-05",
+      "version": "R5.6",
+      "topic": "低秩残差和适配器压缩",
+      "trigger": "保留已有基座同时减少新域参数",
+      "observedEvidenceSummary": "posthoc rank4 对 full transfer 64/64预测相同；直接rank4 fit27/64 vs32；rank2 count32/64但未证逐行一致；融合头45/64。",
+      "method": "用低秩Gram计算有效更新距离，压缩后实际 native reload，比较直接训练和posthoc。",
+      "applicability": "原 Inventory adapter 冻结、Repair残差",
+      "contraindications": "rank4增量节省不等于总 rank/吞吐下降；count parity不是逐行 parity。",
+      "action": "保留 exact 原资产，目标域重验；不因低rank强制替换。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        }
+      ],
+      "issueEvidenceIds": [
+        7648244841,
+        7648612745,
+        7648829227,
+        7648925155
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-06",
+      "version": "R5.6",
+      "topic": "多标签结构化目标与读出",
+      "trigger": "多意图 cardinality 或合法状态退化",
+      "observedEvidenceSummary": "Repair NLL head/LoRA62/126，冻结/适配后重拟 Ridge均114且预测一致；Inventory frozen489/512，NLL320/330，MSE464/466。",
+      "method": "固定合法状态解码，比较 Ridge、NLL、MSE、交互与计数损失；训练和分组 held 隔离；必要时重拟 head。",
+      "applicability": "Inventory/Repair已知枚举语义",
+      "contraindications": "合法输出或loss改善不代表完整正确率；oracle/已评分诊断不得进fit。",
+      "action": "低成本冻结头优先；仅有明确增量才继续内部训练。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        }
+      ],
+      "issueEvidenceIds": [
+        7647389383,
+        7648963977,
+        7650791945,
+        7651190769
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-07",
+      "version": "R5.6",
+      "topic": "语义池化、表示融合及特征压缩",
+      "trigger": "末token或全维读出效果/成本不佳",
+      "observedEvidenceSummary": "Repair last/mean/fusion34/40/45 of64；PCA128 repair114/126同全维、Inventory436/512低于489。",
+      "method": "精确 tokenizer span，归一化 last 与mean，按需拼接；PCA只fit，原始与压缩保持成本和错误对照。",
+      "applicability": "已知特征合同",
+      "contraindications": "融合参数更多；缓存尺寸节省不等于模型权重压缩。",
+      "action": "先表示选择再训练，按域选择维数，不一刀切。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        }
+      ],
+      "issueEvidenceIds": [
+        7648925155,
+        7650028334,
+        7651281287,
+        7649087119,
+        7647880924
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-08",
+      "version": "R5.6",
+      "topic": "合并、batch推理与真实物理深度",
+      "trigger": "需优化实际执行成本",
+      "observedEvidenceSummary": "Inventory merged64/64预测一致；Repair63/64。batch4/8 Inventory64/64一致、约3.40/4.15x；Repair61/62一致；不同领域偏好不同深度。",
+      "method": "逐行、logit和完整决策 parity；同输入测吞吐、资源，区分层读出和实际裁剪。",
+      "applicability": "同模型/精度/backend",
+      "contraindications": "近似数值不能宣称 bit exact；所有权重驻留的层截断不等于显存收益。",
+      "action": "复用已实测优化，按任务接受误差界而非仅吞吐。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-3.json",
+          "sha256": "e25ba75a779336cd99d22cfeccab77361dc353e48695b092ea1840e505c20644"
+        }
+      ],
+      "issueEvidenceIds": [
+        7650100066,
+        7650234036,
+        7650330081,
+        7650456402,
+        7653256729,
+        7653168406
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-09",
+      "version": "R5.6",
+      "topic": "运行时指纹漂移与恢复",
+      "trigger": "系统库升级或连接/预检失败",
+      "observedEvidenceSummary": "glibc升级后 linkage HOLD，未加载模型；限定历史192行实际字节一致恢复，未全局 repin；后续连接失败需查询unit。",
+      "method": "先 read-only audit 依赖路径+hash、runtime、模型；仅受影响路径做技术重验；失败前不计模型结果。",
+      "applicability": "原生GGUF路径及实际部署",
+      "contraindications": "不把局部重放作为所有模型/模式资格；安全拒绝不绕过。",
+      "action": "记录旧失败、精确恢复证据，不重复启动任务。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+          "sha256": "bba8dc0e0d66c55826dd91b69f06c1c58c53a0453b9eb80006e6712d1450db1b"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        }
+      ],
+      "issueEvidenceIds": [
+        7651190769,
+        7651281287,
+        7651398760,
+        7649960243
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-10",
+      "version": "R5.6",
+      "topic": "大模型输入合同与强非LLM对照",
+      "trigger": "原生输出合法但全ASK或语义崩溃",
+      "observedEvidenceSummary": "Gemma/15B repair126/126合法却8/126且全部ASK；明确任务及示例 fit侧改善但多目标仍差；RBF repair117/126 vs114，Inventory488 vs489且资产显著增大。",
+      "method": "分离模板/grammar/输入合同、合法性、语义；比较 CPU Ridge、简单与复杂读出，明确监督vs零样本。",
+      "applicability": "大模型GGUF、固定领域候选",
+      "contraindications": "不能推导模型固有劣势，fit侧诊断不算独立质量；不得为DM2扩大生成责任。",
+      "action": "优先验证模型特定输入与内部表示，不以输出语法通过替代能力。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-1.json",
+          "sha256": "23bb9894d3c85cab0408f3098da41a56ea664d56484ff9a3d2f231c14cf650a9"
+        }
+      ],
+      "issueEvidenceIds": [
+        7651533385,
+        7651589278,
+        7651463893,
+        7637962924
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-11",
+      "version": "R5.6",
+      "topic": "训练吞吐与冻结前缀缓存",
+      "trigger": "重复处理冻结层、GPU利用率不足",
+      "observedEvidenceSummary": "physical32约102 rows/s vs64约105，少2832MiB；prefix native/cached45.210/11.431s，含capture1.772x且参数逐步完全一致；质量489/488/489无增益。",
+      "method": "测实际微批/峰值，冻结层与数据精确指纹，CPU cache、固定batch顺序；分别计capture/parity/训练。",
+      "applicability": "原34 frozen30 suffix4 配置",
+      "contraindications": "cache组件CPU fixture不等于新GPU吞吐，版本guard不能防任意.data变异，串行使用。",
+      "action": "复用 guarded prefix 组件并在变更后定向重验。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/reusable-prefix/README.md",
+          "sha256": "30b2876c9bfecb2d2b5c21e946b83a1eb83e08ba7ada769b837530ac8fe2a0f4"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        }
+      ],
+      "issueEvidenceIds": [
+        7651724527,
+        7651794222,
+        7651983774
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-12",
+      "version": "R5.6",
+      "topic": "领域准入及低成本对照",
+      "trigger": "新领域合成训练",
+      "observedEvidenceSummary": "Workshop D0 247/256 vs ridge133；Education D0 216/256 vs frozen140/joint125；负例仍有互补边界。",
+      "method": "按明确只读/研究范围构造分组，先强规则，再条件微调；实际比较D0-only/模型-only错误。",
+      "applicability": "Workshop信息查询、Education辅助意图",
+      "contraindications": "规则与模板同作者、非正式DM0泛化；不扩展真实排程或动作。",
+      "action": "能确定性处理则不训练；新语义族评估后再适配。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        }
+      ],
+      "issueEvidenceIds": [
+        7652090238,
+        7652195151
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-13",
+      "version": "R5.6",
+      "topic": "原子意图、确定性分段和组合",
+      "trigger": "多意图整段分类低效",
+      "observedEvidenceSummary": "原子CE/CE_pair49/56；实际组合旧头整段24/48、分段43/48、LoRA44/48；新parser125→174/192，三模型同准确率。",
+      "method": "分段与极性保持、原子语义分类、DM0组合；同时评价真实分段与 oracle 分段并区分。",
+      "applicability": "可确定分隔/明确语义原子",
+      "contraindications": "不能把oracle span计端到端成功；pair一致性不等于正确。",
+      "action": "优先修复确定性边界，不重复低收益LoRA。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-2.json",
+          "sha256": "d4c38da002fd7e0b7a0eaff271d4b7c682f0c03d4b3feee52f1c0aa52bdad544"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-3.json",
+          "sha256": "e25ba75a779336cd99d22cfeccab77361dc353e48695b092ea1840e505c20644"
+        }
+      ],
+      "issueEvidenceIds": [
+        7652535652,
+        7652590656,
+        7652651464,
+        7653120542
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-14",
+      "version": "R5.6",
+      "topic": "当前请求、否定和背景角色",
+      "trigger": "信息相同但角色改变",
+      "observedEvidenceSummary": "role head202/288→LoRA206；joint无角色78/192，hard head92/LoRA94，cal83/88；FP/FN/ASK成本存在取舍。",
+      "method": "显式角色监督与内容监督，比较硬门/校准/拒答；记录FP/FN/falseAsk及代价敏感性。",
+      "applicability": "受控文本角色及多意图",
+      "contraindications": "模板相关、校准迁移负结果；被安全阻断的残差任务未执行，不应重试或引用为通过。",
+      "action": "以新可用上下文和实际语义残余选择方法，不泛化固定门。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-3.json",
+          "sha256": "e25ba75a779336cd99d22cfeccab77361dc353e48695b092ea1840e505c20644"
+        }
+      ],
+      "issueEvidenceIds": [
+        7652763139,
+        7652865575,
+        7653035752
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-15",
+      "version": "R5.6",
+      "topic": "证据充分性与专业判断分因子监督",
+      "trigger": "结果理解中缺证据被判不达标",
+      "observedEvidenceSummary": "初始LoRA111/144未达标；分因子161/192未达标；新配对家族普通/配对LoRA178/174 of192且零错误放行，两个通过。",
+      "method": "三态证据+二态专业判断，后者仅充分证据时监督；校准advance margin；比较普通与额外配对损失，普通方案较简。",
+      "applicability": "Education合成结果消费",
+      "contraindications": "小模板群、Python fixture，不是实际SDK调用或生产安全；新面板共享错误仍需保留。",
+      "action": "保留普通factor LoRA和严格逐能力门，新增表达机制时重验。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-result-consumption/RECEIPT.md",
+          "sha256": "6fe68db72ff7d0ae2f9a9a5378c9c46a8a2f9f09353cbc6d4b959f7d616b1dcf"
+        },
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+          "sha256": "170c8694c863072c0ca2858d8a2e026b010023ae7638cdd492fc32da2992abc4"
+        },
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/RECEIPT.md",
+          "sha256": "b4c8f5e5c0da402d773784723cea308e1097cc08282f12f997728e9ab71fd80d"
+        },
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+          "sha256": "bba8dc0e0d66c55826dd91b69f06c1c58c53a0453b9eb80006e6712d1450db1b"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-16",
+      "version": "R5.6",
+      "topic": "校准集多样性与条件训练门",
+      "trigger": "校准高分却新家族失效",
+      "observedEvidenceSummary": "Workshop 34ridge cal55/56、dev157/210，18ridge162；Education继续head127、LoRA128/168仍未达标。",
+      "method": "按真实语义变化、角色、上下文分组；gate覆盖失败机制，匹配比较不同候选、报告拒答而非仅准确率。",
+      "applicability": "有限领域上下文模拟",
+      "contraindications": "窄校准会错误跳过训练；不依据已暴露dev重设门。",
+      "action": "扩大新校准表达族，保留校准失配负证据。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+          "sha256": "1d4487b504a7a50fffea1f8e43f06ec4dfea6879cf2bd6062a7aeee59e02d5f6"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-3.json",
+          "sha256": "e25ba75a779336cd99d22cfeccab77361dc353e48695b092ea1840e505c20644"
+        }
+      ],
+      "issueEvidenceIds": [
+        7654211183
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-17",
+      "version": "R5.6",
+      "topic": "不透明候选排序与类型化绑定",
+      "trigger": "Workflow提供可选操作",
+      "observedEvidenceSummary": "逐候选排序168/168顺序一致，但cal最高87/168；新typed目标head/LoRA162/168零falseSpecific，72/72缺失或不明回退。",
+      "method": "语义目标理解与类型化候选匹配解耦；已知类型走确定性绑定；未知类型用独立候选评分研究。",
+      "applicability": "Workflow提供真实已知类型和当前目标",
+      "contraindications": "不同panel不可直接归因；无类型候选仍未解决；不能用隐藏标签当候选元数据。",
+      "action": "优先分类头+DM0绑定，已知类型不需额外LoRA。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-typed-route/RECEIPT.md",
+          "sha256": "1d4487b504a7a50fffea1f8e43f06ec4dfea6879cf2bd6062a7aeee59e02d5f6"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-18",
+      "version": "R5.6",
+      "topic": "共享基模、共享适配器及独立任务头",
+      "trigger": "多能力共享训练",
+      "observedEvidenceSummary": "Education共享/独立目标168/168；证据176/174，均5次相同错误放行；bundle3.19 vs6.19MiB，608/608重载。",
+      "method": "相同初始头/数据/批次，分别比较独立与共享，逐任务门和配对损失；资产大小与运行成本分开。",
+      "applicability": "同一Education两能力",
+      "contraindications": "共享优化器历史不同，不能从相同错误证明灾难性遗忘；组合未通过。",
+      "action": "保留独立已验证方案，只有逐任务过门才采用共享。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/RECEIPT.md",
+          "sha256": "b4c8f5e5c0da402d773784723cea308e1097cc08282f12f997728e9ab71fd80d"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-19",
+      "version": "R5.6",
+      "topic": "跨领域共享表示、领域掩码及无生成编码器",
+      "trigger": "多领域共用主干",
+      "observedEvidenceSummary": "新跨域18 specific concat165/168 vs generic153，Education-only LoRA166；实际18层AutoModel1.117B无LM head，独立盘重载技术16行logit/feature delta0。",
+      "method": "Workflow提供真实域；分域掩码，归一化组合池化，比较 frozen 与匹配 adapter；单独导出语义编码器。",
+      "applicability": "Education/Workshop只读研究",
+      "contraindications": "域掩码不是域推断；Workshop不做新主干训练；单进程重载不冒充独立进程。",
+      "action": "保留轻量域特定读出，按任务和资源配方选择。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/cross-domain-encoder-export/README.md",
+          "sha256": "ff29ec73eacfc9173c2eeee4e7ced75cc9cc565f029ed6eec41e57314102caf1"
+        },
+        {
+          "sourceHead": "3531e48eebaea311efd330cd1d07de1fca501df6",
+          "path": "examples/evolution/decision-model/experience-synthesis/r56-evidence/issue-part-3.json",
+          "sha256": "e25ba75a779336cd99d22cfeccab77361dc353e48695b092ea1840e505c20644"
+        }
+      ],
+      "issueEvidenceIds": [
+        7653355945,
+        7653524285
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-20",
+      "version": "R5.6",
+      "topic": "实际Q8/Q4量化及重训",
+      "trigger": "驻留资源受限",
+      "observedEvidenceSummary": "FP16/Q8/Q4 resident2131/1363/958MiB；归档重训163/163/161，Q8全预测一致；Q8/Q4实际包1.32/.93GiB，336/336冷重载。",
+      "method": "group64 packed weight、FP16尺度/embedding/norm，匹配分类头重训；严格包manifest、无原FP16权重构造。",
+      "applicability": "18层编码器、已知域语义",
+      "contraindications": "当前解量化慢1.27/1.65x；不是原生INT或新泛化资格，Q8原head略优于重训。",
+      "action": "按显存/延迟/保真选FP16/Q8/Q4，优化真实算子和冷启动再重验。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+          "sha256": "b9e30b5f6192051fb3f515744124169fa4508f701b04922cd98eafb10c18034c"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-21",
+      "version": "R5.6",
+      "topic": "冻结GGUF语义读出与架构差异",
+      "trigger": "三种基模读出同任务",
+      "observedEvidenceSummary": "原生末token2B/Gemma/15B trained108/70/70 of168；用户mean ridge145/67/146；继续SGD均下降。",
+      "method": "同输入比较last/mean/concat、按cal选择，CPU字符和Ridge基线；明确GGUF冻结主干。",
+      "applicability": "三种已核验GGUF原生路径",
+      "contraindications": "不同输入/池化改变不隔离因果；不称为内部LoRA，归档回放不是新质量。",
+      "action": "按模型专属表示/可验证内部适配推进，不以模型规模排名。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-user-pooling/RECEIPT.md",
+          "sha256": "55ce300a6b815659e0ab7f581b56d6d510820c0763f8bf89ecbd6c2f0a7f11a0"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-22",
+      "version": "R5.6",
+      "topic": "中间层语义读出及真实LoRA对照",
+      "trigger": "末层效果不足，考虑浅层表示",
+      "observedEvidenceSummary": "新panel quarter2B/Gemma/15B156/81/158 of168；2B/15B过门；native18 chat ridge166、LoRA163且1次错误具体化。",
+      "method": "同输入4中间层+末层，cal选择；冻结、线性、MLP对照；实际native head和suffix4 LoRA匹配。",
+      "applicability": "相同Education类型决策、70 fit/28cal/56dev",
+      "contraindications": "全主干执行不等于early exit；同能力四配方PASS不计四任务；Gemma负结果限当前方法。",
+      "action": "保留适用中间层；物理裁剪需实际再训练、验证和重载。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/portfolio-intermediate-fit/RECEIPT.md",
+          "sha256": "4c19fbfa160b6e66ce62fdcd9f1728270f001ce5fdbb8c34026f9695710bc692"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-23",
+      "version": "R5.6",
+      "topic": "物理裁剪与能力条件深度",
+      "trigger": "浅层表示好，拟缩短模型",
+      "observedEvidenceSummary": "10/18层1410/2130MiB；10层目标最高157/168仍误具体化；证据LoRA131/186 of192、6/1错误放行，均未过门。",
+      "method": "同数据和预算实际物理保留层数，只编码器CUDA，按能力训练与测驻留；比较复杂证据与简单目标。",
+      "applicability": "FP16 MiniCPM5-2B已验证布局",
+      "contraindications": "没有匹配18层延迟就不算速度收益；浅层原子优势不能外推专业判断。",
+      "action": "18层保留复杂任务候选，针对已验证负判断新监督，不降门槛。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+          "sha256": "bba8dc0e0d66c55826dd91b69f06c1c58c53a0453b9eb80006e6712d1450db1b"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-24",
+      "version": "R5.6",
+      "topic": "模型资产交付、重载与实际执行证据",
+      "trigger": "候选准备交付或跨进程复用",
+      "observedEvidenceSummary": "证据adapter768/768、multi608/608、packed336/336预测重载一致；部分训练/SSH超时/源预检失败均保留。",
+      "method": "固定基座、配置、tokenizer、head/adapter、量化格式、阈值及hash，独立进程严格load并重放；技术和新质量分开。",
+      "applicability": "已有适配器、编码器和包",
+      "contraindications": "仅分类头/特征回放不等于全模型重载；无终态不能报完成；不授予生产。",
+      "action": "现有原经验合同登记精确配方后再消费；GPU任务结束释放。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-evidence-paired/RECEIPT.md",
+          "sha256": "170c8694c863072c0ca2858d8a2e026b010023ae7638cdd492fc32da2992abc4"
+        },
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-shared-adapter/RECEIPT.md",
+          "sha256": "b4c8f5e5c0da402d773784723cea308e1097cc08282f12f997728e9ab71fd80d"
+        },
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/encoder-quant-export/RECEIPT.md",
+          "sha256": "b9e30b5f6192051fb3f515744124169fa4508f701b04922cd98eafb10c18034c"
+        },
+        {
+          "sourceHead": "590dd118e56110ace674099d7aa210f853196c93",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/shallow-evidence/RECEIPT.md",
+          "sha256": "bba8dc0e0d66c55826dd91b69f06c1c58c53a0453b9eb80006e6712d1450db1b"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source or receipt identity changed",
+        "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
+      ]
+    }
+  ]
+}

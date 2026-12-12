@@ -414,3 +414,10 @@ python3 query.py verify
 ### ADAPT10 独立源标注隔离与无标签Cal捕获
 
 [R55-36](deltas/adapt10-independent-cal.json)：两个隔离源包、Cal真实216捕获、独立标签及校准未完成。累计50条经验、114处绑定。
+
+## R5.6 累计模型建设增量
+
+- [DM2 Model Engineering Methodology](R5_6_MODEL_ENGINEERING.md)：从任务语义机制选择训练、适配、压缩及评价方法，区分研究模拟通过与生产采纳。
+- [R5.6 方法卡增量](deltas/r56-model-engineering.json)：通过现有 query.py 按 R5.6 /关键词检索。保留成功、失败、技术重放、资源边界及停止条件。
+- [R5.6 来源索引](r56-evidence/source-index.json)：截至 590dd11 的实际仓库来源、45条选定历史 Issue 收据快照；保留原始快照并指向精确Git证据。不覆盖全部聊天或远端未入库张量。
+- 本段增量遵循 R5.6 Owner 新目标：限定模拟实测过门可计对应研究任务，不新增真实业务或独立人员前置要求；历史章节的旧版本资格说明仍是历史记录。新目录不改变原注册表、DAG、生产授权。

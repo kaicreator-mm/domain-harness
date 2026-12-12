@@ -35,7 +35,8 @@ def verify():
   for ref in r['evidenceRefs']:verify_ref(ref,head,p,d)
  assert len({r['id'] for r in c['records']})==len(c['records'])
  records=all_records()
- return {'totalCuratedRecords':len(records),'deltaRecords':len(records)-len(c['records']),'totalCuratedRefs':sum(len(r['evidenceRefs']) for r in records),'status':'SOURCE_IDENTITY_AND_STRUCTURE_PASS_NOT_SEMANTIC_QUALIFICATION','sourceHead':head,'versions':len(i['versions']),'documents':len(i['documents']),'sections':sum(len(a['sections']) for a in i['documents']),'steps':len(i['steps']),'assets':len(i['assets']),'curatedRecords':len(c['records']),'curatedRefs':sum(len(r['evidenceRefs']) for r in c['records']),'executionAuthorized':False}
+ r56=verify_r56_inventory(records)
+ return {"r56Inventory":r56,'totalCuratedRecords':len(records),'deltaRecords':len(records)-len(c['records']),'totalCuratedRefs':sum(len(r['evidenceRefs']) for r in records),'status':'SOURCE_IDENTITY_AND_STRUCTURE_PASS_NOT_SEMANTIC_QUALIFICATION','sourceHead':head,'versions':len(i['versions']),'documents':len(i['documents']),'sections':sum(len(a['sections']) for a in i['documents']),'steps':len(i['steps']),'assets':len(i['assets']),'curatedRecords':len(c['records']),'curatedRefs':sum(len(r['evidenceRefs']) for r in c['records']),'executionAuthorized':False}
 def all_records():
  c=read('methodology-catalog.json')
  rows=list(c['records'])
@@ -54,6 +55,37 @@ def all_records():
    rows.append(r)
  if len({r['id'] for r in rows})!=len(rows):raise ValueError('DUPLICATE_ID')
  return rows
+def verify_r56_inventory(records):
+ # Source inventory identity and coverage, not semantic qualification.
+ i=read('r56-evidence/source-index.json')
+ assert i['schema']=='dh-r56-source-inventory/v1'
+ head=i['sourceHead']
+ assert subprocess.check_output(['git','rev-parse',head+'^{tree}']).decode().strip()==i['sourceTree']
+ prefix='examples/evolution/decision-model/r56-inventory'
+ expected=[]
+ for line in subprocess.check_output(['git','ls-tree','-r',head,'--',prefix]).decode().splitlines():
+  meta,path=line.split(chr(9),1);mode,kind,blob=meta.split()
+  if kind=='blob':expected.append(dict(path=path,blob=blob))
+ assert expected==i['trackedSources']
+ by_id={}
+ for entry in i['issueSnapshots']:
+  assert entry['sourceHead']==i['issueSnapshotHead']
+  raw=git_read(entry['sourceHead'],entry['path']);assert digest(raw)==entry['sha256']
+  doc=json.loads(raw);assert doc['repo']=='kaicreator-mm/domain-harness' and doc['issue']==1857
+  assert [c['id'] for c in doc['comments']]==entry['commentIds']
+  for c in doc['comments']:
+   assert c['id'] not in by_id and c['body'] and c['url'].endswith('#issuecomment-'+str(c['id']))
+   by_id[c['id']]=(entry['sourceHead'],entry['path'],entry['sha256'])
+ subset=[r for r in records if r['id'] in i['curatedRecordIds']]
+ assert [r['id'] for r in subset]==i['curatedRecordIds'] and all(r['version']=='R5.6' for r in subset)
+ used=set()
+ for r in subset:
+  refs={(x['sourceHead'],x['path'],x['sha256']) for x in r['evidenceRefs']}
+  for cid in r['issueEvidenceIds']:
+   assert by_id[cid] in refs
+   used.add(cid)
+ assert used==set(by_id)
+ return {'status':'SOURCE_IDENTITY_AND_COVERAGE_PASS_NOT_QUALITY','trackedSources':len(expected),'issueComments':len(by_id),'curatedRecords':len(subset),'curatedRefs':sum(len(r['evidenceRefs']) for r in subset),'executionAuthorized':False}
 def search(query,version=None):
  q=query.casefold().strip()
  if not q:raise ValueError('EMPTY_QUERY')

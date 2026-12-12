@@ -141,3 +141,7 @@ M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 interna
 ## R4–R5.5 跨版本经验索引与综合方法论
 
 [跨版本经验与方法论](experience-synthesis/README.md) 汇总历史版本、实际步骤、负面结果、技术与业务边界，并提供精确来源索引和只读查询工具。它补充现有 R5.4 Experience 合同及注册表，不替代活动资格/调度权限，不激活 R5.6。具体可执行配方仍须按现有合同审核并按精确 scope 复用。
+
+## R5.6：运行时模型建设累计经验
+
+[R5.6 DM2 模型建设方法论](experience-synthesis/R5_6_MODEL_ENGINEERING.md) 将近期实际模型训练、失败恢复、语义表示、领域与能力边界、量化和交付经验沉淀到现有跨版本目录。使用 [R5.6 方法卡](experience-synthesis/deltas/r56-model-engineering.json) 与原有只读 query.py；原始实验收据和 Issue 证据保留为事实来源。模拟研究过门、技术重放与生产资格分别记录；不新增活动注册表或更改 DAG。

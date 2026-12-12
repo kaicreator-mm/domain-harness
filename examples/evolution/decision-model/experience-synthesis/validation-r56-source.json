@@ -1,0 +1,15 @@
+{
+  "status": "SOURCE_IDENTITY_AND_COVERAGE_PASS_NOT_QUALITY",
+  "trackedSources": 483,
+  "issueComments": 45,
+  "curatedRecords": 24,
+  "curatedRefs": 43,
+  "executionAuthorized": false,
+  "actualRegression": {
+    "testsPassed": 10,
+    "testsTotal": 10,
+    "job": "job_01M9NMFRPK00M0HCK1SKQVH34Z",
+    "testElapsedSeconds": 54.149
+  },
+  "focusedSourceVerificationJob": "job_01M9NMHQAZ00F77CBPV9JP54DP"
+}

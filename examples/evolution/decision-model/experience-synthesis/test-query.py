@@ -21,7 +21,19 @@ class Tests(unittest.TestCase):
   self.assertTrue(any(r['id']=='R55-34' for r in q.search('类别不均衡','R5.5')))
   self.assertTrue(any(r['id']=='R55-35' for r in q.search('跨家族失效','R5.5')))
   self.assertTrue(any(r['id']=='R55-36' for r in q.search('无标签校准','R5.5')))
-  self.assertEqual(len(q.all_records()),50)
+  self.assertEqual(len([r for r in q.all_records() if r["version"]!="R5.6"]),50)
+ def test_r56_methodology(self):
+  rows=q.all_records()
+  r56=[r for r in rows if r['version']=='R5.6']
+  self.assertEqual(len(r56),24)
+  for term,expected in [('证据充分性','R56-15'),('类型化绑定','R56-17'),('物理裁剪','R56-23'),('冻结前缀','R56-11')]:
+   self.assertIn(expected,[r['id'] for r in q.search(term,'R5.6')])
+  for r in r56:
+   self.assertEqual(q.reuse(r,True)['authorization'],'NONE')
+ def test_r56_source_inventory(self):
+  r=q.verify_r56_inventory(q.all_records())
+  self.assertEqual((r['trackedSources'],r['issueComments'],r['curatedRecords']),(483,45,24))
+  self.assertFalse(r['executionAuthorized'])
  def test_unknown(self):self.assertEqual(q.search('NO_SUCH_EXPERIENCE_9981'),[])
  def test_version(self):self.assertTrue(all(x['version']=='R5.5' for x in q.search('模型','R5.5')))
  def test_empty(self):
