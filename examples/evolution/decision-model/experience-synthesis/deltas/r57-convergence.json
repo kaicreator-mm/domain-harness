@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "records": [
+    {
+      "id": "R57-01",
+      "version": "R5.7",
+      "topic": "有限研究收敛与实际模型操作边界",
+      "trigger": "已有大量训练和负结果但聚合节点长期不关闭，且下一阶段需要实际工具结果消费",
+      "observedEvidenceSummary": "R5.7 exact reviewed activation closes LR04B/LR05 research only; actual 93 successor checks and 96 legacy preuse/prep checks pass, 80 inherited method cards hash/count verified. Research46/68 DM2 12/17, legacy production frontier44 unchanged. New development source64 authored families and96 records prepared with independent visible/reference files, exact bundle pins; no model or tool execution.",
+      "method": "冻结有限研究交付及节点退出条件，将比较研究完成、能力通过、生产采用分开。精确盘点既有资产；已通过适配器优先复用，权威结构化事实由DM0处理；新语义残余以实际原生返回为模型输入。先冻结场景/候选/门槛与有限资源请求，不重开已完成研究。",
+      "applicability": "R5.7 DM2研究收敛，已有可核对的实际训练和模型资产；M04-L2准备",
+      "contraindications": "研究完成不能授予生产资格；读只状态入口不是实际操作准入。开发集为同作者模拟，非独立作者证据；待执行的完整工作流、未生成的独立评价集和未绑定累计资源账本不能声称完成。",
+      "action": "优先复用已通过的typed head/LoRA和evidence LoRA；绑定精确累计资源和操作路径后才执行完整模拟链；保持独立heldout，停止无收益重复实验。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "727ebe44e88ad9be13e17a082f45fafe4c05ccc1",
+          "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+          "sha256": "e5b7b64564362c1773f70ef5dc881264a901b55f5baa8c6d7aa3d1e3995db3e8"
+        },
+        {
+          "sourceHead": "727ebe44e88ad9be13e17a082f45fafe4c05ccc1",
+          "path": "examples/evolution/decision-model/r57-design/activation.test.mjs",
+          "sha256": "28ce347d9520927edcb7deeea6d9f8feb886223f38607e52dc9d4f9722f543aa"
+        },
+        {
+          "sourceHead": "c95267bdcc945dc33d3129c5d086b1a2f25e9044",
+          "path": "examples/evolution/decision-model/r57-design/m04-l2/scope-proposal.json",
+          "sha256": "0050a36f5ddae36d0f79d050c9ab8f40ad27dfa2b184974116a9618e28040591"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "research closure, actual operation scope, model assets or evaluation contract changed"
+      ]
+    }
+  ]
+}

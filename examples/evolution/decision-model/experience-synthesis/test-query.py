@@ -21,7 +21,7 @@ class Tests(unittest.TestCase):
   self.assertTrue(any(r['id']=='R55-34' for r in q.search('类别不均衡','R5.5')))
   self.assertTrue(any(r['id']=='R55-35' for r in q.search('跨家族失效','R5.5')))
   self.assertTrue(any(r['id']=='R55-36' for r in q.search('无标签校准','R5.5')))
-  self.assertEqual(len([r for r in q.all_records() if r["version"]!="R5.6"]),50)
+  self.assertEqual(len([r for r in q.all_records() if r["version"] not in ("R5.6","R5.7")]),50)
  def test_r56_methodology(self):
   rows=q.all_records()
   r56=[r for r in rows if r['version']=='R5.6']
@@ -30,6 +30,8 @@ class Tests(unittest.TestCase):
    self.assertIn(expected,[r['id'] for r in q.search(term,'R5.6')])
   for r in r56:
    self.assertEqual(q.reuse(r,True)['authorization'],'NONE')
+ def test_r57_methodology(self):
+  rows=q.search("有限研究收敛","R5.7");self.assertEqual([r["id"] for r in rows],["R57-01"]);self.assertEqual(q.reuse(rows[0],True)["authorization"],"NONE")
  def test_r56_source_inventory(self):
   r=q.verify_r56_inventory(q.all_records())
   self.assertEqual((r['trackedSources'],r['issueComments'],r['curatedRecords']),(483,45,24))
