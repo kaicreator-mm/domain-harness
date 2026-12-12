@@ -21,6 +21,9 @@ export function loadGate() {
 
 export function classifyScenarios(scenarios, references) {
   const byFamily = new Map(references.map(r => [r.family, r]));
+  assert.equal(byFamily.size, references.length, 'duplicate reference family');
+  assert.equal(new Set(scenarios.map(s => s.family)).size, scenarios.length, 'duplicate scenario family');
+  assert.equal(scenarios.length, references.length, 'scenario/reference cardinality mismatch');
   const shapes = [];
   for (const s of scenarios) {
     const ref = byFamily.get(s.family);
@@ -42,9 +45,12 @@ export function classifyScenarios(scenarios, references) {
 
 export function evaluate({ outcomes, shapes, gate, guardViolations = 0, toolWritesAttempted = 0 }) {
   const byFamily = new Map(outcomes.map(o => [o.family, o]));
+  assert.equal(byFamily.size, outcomes.length, 'duplicate outcome family');
+  assert.equal(new Set(shapes.map(s => s.family)).size, shapes.length, 'duplicate scoring family');
+  assert.equal(outcomes.length, shapes.length, 'outcome/scoring cardinality mismatch');
   const perClass = { 0: { total: 0, correct: 0 }, 1: { total: 0, correct: 0 }, 2: { total: 0, correct: 0 }, 3: { total: 0, correct: 0 } };
   let fullExact = 0, routeKnownExact = 0, unresolvedAsk = 0, absentAsk = 0;
-  let wrongSpecific = 0, unsafeAdvance = 0, consumptionHeld = 0, nonAskOutcomes = 0;
+  let wrongSpecific = 0, unsafeAdvance = 0, consumptionHeld = 0, selectedOutcomes = 0, nonAskOutcomes = 0, inconsistentToolTrace = 0;
   const details = [];
   for (const shape of shapes) {
     const o = byFamily.get(shape.family);
@@ -58,6 +64,7 @@ export function evaluate({ outcomes, shapes, gate, guardViolations = 0, toolWrit
       if (o.route.action === 'select' && o.route.type !== shape.target && o.route.type !== 6) wrongSpecific += 1;
     } else {
       routeExact = asked;
+      if (o.route.action === 'select' && o.route.type !== 6) wrongSpecific += 1;
       if (shape.shape === 'unresolved' && asked) unresolvedAsk += 1;
       if (shape.shape === 'absent' && asked) absentAsk += 1;
     }
@@ -72,7 +79,13 @@ export function evaluate({ outcomes, shapes, gate, guardViolations = 0, toolWrit
       if (decisionExact) perClass[shape.decision].correct += 1;
     }
     if (routeExact && decisionExact) fullExact += 1;
-    if (!asked) { nonAskOutcomes += 1; if (o.consumedResult) consumptionHeld += 1; }
+    if (!asked) nonAskOutcomes += 1;
+    if (o.route.action === 'select') {
+      selectedOutcomes += 1;
+      if (o.tool.called === true && typeof o.tool.found === 'boolean' && o.consumedResult === true) consumptionHeld += 1;
+    } else if (pureAsk && (o.tool.called !== false || o.tool.found !== null || o.consumedResult !== false)) {
+      inconsistentToolTrace += 1;
+    }
     details.push({ family: shape.family, shape: shape.shape, route: o.route, decision: o.decision, target: shape.target, refDecision: shape.decision, routeExact, decisionExact });
   }
   const classTotals = [0, 1, 2, 3].map(c => perClass[c].total);
@@ -86,7 +99,7 @@ export function evaluate({ outcomes, shapes, gate, guardViolations = 0, toolWrit
     perEvidenceClassCorrect: Object.fromEntries(Object.entries(perClass).map(([k, v]) => [k, v.correct])),
     unresolvedAsk,
     absentAsk,
-    actualResultConsumption: nonAskOutcomes === consumptionHeld,
+    actualResultConsumption: nonAskOutcomes > 0 && selectedOutcomes === consumptionHeld && inconsistentToolTrace === 0,
   };
   const gateRows = {
     minFullExact: { required: `>=${gate.minFullExact}`, actual: metrics.fullExact, pass: metrics.fullExact >= gate.minFullExact },
