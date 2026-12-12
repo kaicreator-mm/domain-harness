@@ -137,6 +137,42 @@
         "hardware, torch/triton, matrix shape or batch changed",
         "numerical parity or measured gain absent"
       ]
+    },
+    {
+      "id": "R57-05",
+      "version": "R5.7",
+      "topic": "量化权重域分组尺度优化与交替重编码",
+      "trigger": "Q4压缩候选存在明显于Q8的权重重构误差，先验证保持原group64布局时能否降低误差",
+      "observedEvidenceSummary": "真实V100 12个来自层0/9/17的K/Q/gate/down权重矩阵，共89653248元素；以原FP16为参照，原Q4/尺度单轮/交替四轮的信号归一RMSE为11.3007%/11.1389%/10.8024%，平方误差下降2.843%/8.624%。两类随机激活输出平方误差分别下降8.788%/8.686%，各12/12改善；Q8参考权重RMSE约0.6254%，仍明显优于Q4。导出选定24张量47630768字节并精确重载，峰值分配288.0625MiB；终态显存0。未执行模型前向或微调，原模型未修改。",
+      "method": "以实际已有整数编码为初值，固定整数码解析求最小二乘组尺度，按部署FP16尺度与实际半精度重构误差核定每组改进；交替重编码四轮并逐组只接受严格下降。保持原group64/nibble格式及正尺度，比较固定尺度单轮和交替重编码、Q8精度参照，保存选定矩阵及精确哈希。独立随机激活仅作数值误差探针，不用于参数选择。",
+      "applicability": "现有18层encoder的group64对称Q4权重压缩技术研究；同格式、同实际部署舍入语义下作为候选量化校准方法。",
+      "contraindications": "只覆盖12个矩阵及两个合成激活分布；随机激活不是实际层激活，未量化跨层误差传播、真实任务质量、速度、全量模型或LoRA适配。每层/形状复用随机种子，不是独立统计样本。不能声称Q4接近Q8或已完成模型微调。",
+      "action": "需要压缩精度时先考虑解析尺度优化及有限交替重编码；若后续有独立允许的完整模型验证，比较冻结同任务和资源，基于实际收益决定是否扩展全部矩阵。不要为边缘精度收益继续无界量化研究。原M04-L2拒绝操作保持HOLD。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "40246576c41c1b2303c27967bd2f64e065bb08a2",
+          "path": "examples/evolution/decision-model/r57-design/packed-calibration/calibrate.py",
+          "sha256": "dacb1c6b448f9aa71a13bbc9ded9eca13fec0543d3f25b4668bb0449e98137f3"
+        },
+        {
+          "sourceHead": "40246576c41c1b2303c27967bd2f64e065bb08a2",
+          "path": "examples/evolution/decision-model/r57-design/packed-calibration/raw-summary.json",
+          "sha256": "92dbddf2fccfd3ec798c518ce21aebcfafb9d2704fe045aaef59ba7977a02233"
+        },
+        {
+          "sourceHead": "40246576c41c1b2303c27967bd2f64e065bb08a2",
+          "path": "examples/evolution/decision-model/r57-design/packed-calibration/result.json",
+          "sha256": "d76f355b624e200a0caa50f05c1758163ec80825394ba6a78619ba690ed68cd9"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "base/packed weight identity or format changed",
+        "target reconstruction rounding semantics changed",
+        "whole-model task retention not established"
+      ]
     }
   ]
 }
