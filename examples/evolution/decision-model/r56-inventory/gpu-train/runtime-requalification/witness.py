@@ -36,7 +36,7 @@ def main():
  pkg=subprocess.check_output(['dpkg-query','-W','-f=${Version} ${Status}','libc6:amd64'],text=True)
  need(pkg=='2.43-2ubuntu2.8 install ok installed','PACKAGE')
  verify=subprocess.check_output(['dpkg','-V','libc6:amd64','libc-bin'],text=True);need(not verify.strip(),'PACKAGE_VERIFY')
- hist=subprocess.check_output(['grep','-E',' upgrade (libc6:amd64|libc-bin) 2.43-2ubuntu2.7 2.43-2ubuntu2.8','/var/log/dpkg.log'],text=True);need(len(hist.splitlines())==2,'PACKAGE_HISTORY')
+ hist=subprocess.check_output(['grep','-E',' upgrade (libc6:amd64|libc-bin:amd64) 2.43-2ubuntu2.7 2.43-2ubuntu2.8','/var/log/dpkg.log'],text=True);need(len(hist.splitlines())==2,'PACKAGE_HISTORY')
  loader=P('/lib64/ld-linux-x86-64.so.2');audit={'status':'SCOPED_WITNESS_ENTRY','changed':changes,'serverLibraries':a,'scorerLibraries':b,'loaderSHA256':sha(loader),'package':pkg,'packageHistory':hist,'historicalLinkageSHA256':sha(link)}
  save(out/'audit.json',audit)
  meta=json.loads((old/'render/render-meta.json').read_bytes());lines=(old/'render/manifest.txt').read_text().splitlines();need(len(meta)==192 and len(lines)==384,'ROWS')

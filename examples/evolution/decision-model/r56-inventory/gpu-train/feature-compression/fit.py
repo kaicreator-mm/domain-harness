@@ -1,6 +1,6 @@
 """Train-only PCA and fixed ridge, exact existing family splits, no new inference."""
 import pathlib,json,hashlib,sys,time,itertools,math,importlib.util
-P=pathlib.Path;root=P(__file__).resolve().parent
+P=pathlib.Path;root=P(__file__).resolve().parent.parent
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  import torch

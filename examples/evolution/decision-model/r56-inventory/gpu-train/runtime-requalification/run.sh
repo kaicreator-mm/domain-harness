@@ -4,8 +4,11 @@ umask 077
 cd "$(dirname "$0")"
 sha256sum -c witness.sha256
 base="$HOME/.cache/domain-harness/v01110"
-out="$base/r56-runtime-requalification01"
+out="$base/r56-runtime-requalification02"
 test "$(cat "$base/r56-quantized-readout01/state")" = HOLD_EXIT_1_NO_RETRY
+test "$(cat "$base/r56-runtime-requalification01/state")" = HOLD_EXIT_1_NO_RETRY
+test ! -e "$base/r56-runtime-requalification01/actual/native.log"
+test ! -e "$base/r56-runtime-requalification01/actual/features.bin"
 mkdir "$out"
 exec >>"$out/service.log" 2>&1
 trap 'rc=$?; if ((rc!=0)); then echo "HOLD_EXIT_${rc}_NO_RETRY" > "$out/state"; fi' EXIT
