@@ -813,6 +813,31 @@
         "source identity changed",
         "task, source semantics, visible metadata, model or evaluation distribution changed"
       ]
+    },
+    {
+      "id": "R56-27",
+      "version": "R5.6",
+      "topic": "语义因子分离与校准可行性",
+      "trigger": "多来源语义身份、版本、核验条件需要联合判断，单目标校准失效",
+      "observedEvidenceSummary": "A因子头/LoRA三因子101/90/83与106/105/100 of128，但五方案校准后全部ASK，1568/2048且有效召回0。B同字段输入整体head/LoRA原始因子78/58/81与75/70/83，分字段88/86/96与92/84/96 of96；四方案校准均无可行阈值，分字段未合格回退全部采用。1024选定预测重载一致，仅技术证据。",
+      "method": "对可见字段分别编码与整体编码做匹配监督；报告原始逐因子识别和完整合取决策，校准必须同时约束错误采用与有效召回，若不存在可行点则保留NOT_PASS，回退阈值仅作诊断。",
+      "applicability": "Workshop只读合成来源语义研究，字段边界确实可见时适用；权威结构化字段优先DM0。",
+      "contraindications": "多因子误差累积，配对高度相关且ASK占比高；分字段有三倍序列输入，非同计算预算；有限共同阈值网格失败不证明所有校准不可能；不得使用不合格回退决策或把退化预测重载当质量。",
+      "action": "保留因子/字段原始增益与校准负结果；停止已暴露面板，转向新能力。若需继续研究，先声明独立因子校准与新家族数据机制，不以加训练轮数替代可行性。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "961ceb9859f58fbbe388f9e590c0965758e0bb7d",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/workshop-segment-source/RECEIPT.md",
+          "sha256": "2a74faf6cb55fe60f83fa05c899db10c374621456833aa27db67408d63e9650e"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "visible field boundaries, task, factor semantics, model, calibration or evaluation distribution changed"
+      ]
     }
   ]
 }
