@@ -1,0 +1,1045 @@
+{
+  "status": "SCOPED_WEIGHT_CALIBRATION_COMPLETE",
+  "baseManifest": "496a016b96ae9ae920d4fee4fae2fa22c45b4a99ac178fb04e794f4b0a86ea1e",
+  "packedManifests": {
+    "4": "8b8675280edbf8224c6e3916d5cb45f93016ae8dc28091dd28af685a1e199a0c",
+    "8": "2f0eaf2833be327612f8b380077ca650668d1549b3eb9e68fa348973e5ceac8e"
+  },
+  "matrices": 12,
+  "elements": 89653248,
+  "rows": [
+    {
+      "matrix": "layers.0.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "elements": 524288,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 2.308187484741211,
+          "weightSignal": 50.74645233154297,
+          "outputs": {
+            "isotropic": {
+              "sse": 156.49835205078125,
+              "signal": 3123.0185546875,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 182.21258544921875,
+              "signal": 4299.6083984375,
+              "elements": 16384
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 2.212001323699951,
+          "weightSignal": 50.74645233154297,
+          "outputs": {
+            "isotropic": {
+              "sse": 150.27935791015625,
+              "signal": 3123.0185546875,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 174.7901611328125,
+              "signal": 4299.6083984375,
+              "elements": 16384
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 2.1450366973876953,
+          "weightSignal": 50.74645233154297,
+          "outputs": {
+            "isotropic": {
+              "sse": 145.82009887695312,
+              "signal": 3123.0185546875,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 174.3515167236328,
+              "signal": 4299.6083984375,
+              "elements": 16384
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.008404053747653961,
+          "weightSignal": 50.74645233154297,
+          "outputs": {
+            "isotropic": {
+              "sse": 0.5435530543327332,
+              "signal": 3123.0185546875,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 0.6815663576126099,
+              "signal": 4299.6083984375,
+              "elements": 16384
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        2.308187484741211,
+        2.212001323699951
+      ],
+      "alternatingTrace": [
+        2.308187484741211,
+        2.181565761566162,
+        2.1558237075805664,
+        2.148163318634033,
+        2.1450366973876953
+      ]
+    },
+    {
+      "matrix": "layers.0.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "elements": 4194304,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 3.654263734817505,
+          "weightSignal": 126.7059097290039,
+          "outputs": {
+            "isotropic": {
+              "sse": 233.84713745117188,
+              "signal": 8407.09765625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 308.27264404296875,
+              "signal": 11902.9462890625,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 3.499863624572754,
+          "weightSignal": 126.7059097290039,
+          "outputs": {
+            "isotropic": {
+              "sse": 223.79544067382812,
+              "signal": 8407.09765625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 295.70806884765625,
+              "signal": 11902.9462890625,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 3.338501214981079,
+          "weightSignal": 126.7059097290039,
+          "outputs": {
+            "isotropic": {
+              "sse": 214.38693237304688,
+              "signal": 8407.09765625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 277.7022705078125,
+              "signal": 11902.9462890625,
+              "elements": 131072
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.011649006977677345,
+          "weightSignal": 126.7059097290039,
+          "outputs": {
+            "isotropic": {
+              "sse": 0.7400660514831543,
+              "signal": 8407.09765625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 0.9963715076446533,
+              "signal": 11902.9462890625,
+              "elements": 131072
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        3.654263734817505,
+        3.499863624572754
+      ],
+      "alternatingTrace": [
+        3.654263734817505,
+        3.4401140213012695,
+        3.3768954277038574,
+        3.3506572246551514,
+        3.3385009765625
+      ]
+    },
+    {
+      "matrix": "layers.0.mlp.gate_proj",
+      "shape": [
+        6144,
+        2048
+      ],
+      "elements": 12582912,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 40.20372009277344,
+          "weightSignal": 3340.715087890625,
+          "outputs": {
+            "isotropic": {
+              "sse": 2580.303466796875,
+              "signal": 214105.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 3873.28955078125,
+              "signal": 324578.78125,
+              "elements": 393216
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 39.09819030761719,
+          "weightSignal": 3340.715087890625,
+          "outputs": {
+            "isotropic": {
+              "sse": 2511.701416015625,
+              "signal": 214105.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 3770.17919921875,
+              "signal": 324578.78125,
+              "elements": 393216
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 36.75990295410156,
+          "weightSignal": 3340.715087890625,
+          "outputs": {
+            "isotropic": {
+              "sse": 2356.37890625,
+              "signal": 214105.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 3545.45947265625,
+              "signal": 324578.78125,
+              "elements": 393216
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.122616708278656,
+          "weightSignal": 3340.715087890625,
+          "outputs": {
+            "isotropic": {
+              "sse": 7.853318691253662,
+              "signal": 214105.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 11.71961498260498,
+              "signal": 324578.78125,
+              "elements": 393216
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        40.20371627807617,
+        39.09819030761719
+      ],
+      "alternatingTrace": [
+        40.20371627807617,
+        38.46697998046875,
+        37.55650329589844,
+        37.044677734375,
+        36.75990295410156
+      ]
+    },
+    {
+      "matrix": "layers.0.mlp.down_proj",
+      "shape": [
+        2048,
+        6144
+      ],
+      "elements": 12582912,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 56.94676971435547,
+          "weightSignal": 4351.203125,
+          "outputs": {
+            "isotropic": {
+              "sse": 3659.44091796875,
+              "signal": 277246.75,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 5573.9482421875,
+              "signal": 428434.6875,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 55.27694320678711,
+          "weightSignal": 4351.203125,
+          "outputs": {
+            "isotropic": {
+              "sse": 3550.079345703125,
+              "signal": 277246.75,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 5419.5771484375,
+              "signal": 428434.6875,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 51.98841094970703,
+          "weightSignal": 4351.203125,
+          "outputs": {
+            "isotropic": {
+              "sse": 3324.318359375,
+              "signal": 277246.75,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 5085.04443359375,
+              "signal": 428434.6875,
+              "elements": 131072
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.17358213663101196,
+          "weightSignal": 4351.203125,
+          "outputs": {
+            "isotropic": {
+              "sse": 11.09805679321289,
+              "signal": 277246.75,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 17.149471282958984,
+              "signal": 428434.6875,
+              "elements": 131072
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        56.94676971435547,
+        55.276939392089844
+      ],
+      "alternatingTrace": [
+        56.94676971435547,
+        54.356040954589844,
+        53.075008392333984,
+        52.37401580810547,
+        51.988407135009766
+      ]
+    },
+    {
+      "matrix": "layers.9.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "elements": 524288,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 5.7704572677612305,
+          "weightSignal": 454.8677978515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 368.8633728027344,
+              "signal": 29346.7578125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 558.4378662109375,
+              "signal": 43554.9609375,
+              "elements": 16384
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 5.607926368713379,
+          "weightSignal": 454.8677978515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 356.8485107421875,
+              "signal": 29346.7578125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 545.316162109375,
+              "signal": 43554.9609375,
+              "elements": 16384
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 5.262017250061035,
+          "weightSignal": 454.8677978515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 338.1922912597656,
+              "signal": 29346.7578125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 508.19635009765625,
+              "signal": 43554.9609375,
+              "elements": 16384
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.01757126860320568,
+          "weightSignal": 454.8677978515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 1.1069896221160889,
+              "signal": 29346.7578125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 1.710265874862671,
+              "signal": 43554.9609375,
+              "elements": 16384
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        5.7704572677612305,
+        5.607926368713379
+      ],
+      "alternatingTrace": [
+        5.7704572677612305,
+        5.513427257537842,
+        5.376922130584717,
+        5.302725791931152,
+        5.262017250061035
+      ]
+    },
+    {
+      "matrix": "layers.9.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "elements": 4194304,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 20.222702026367188,
+          "weightSignal": 1677.070068359375,
+          "outputs": {
+            "isotropic": {
+              "sse": 1286.428955078125,
+              "signal": 106697.4375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 1969.515625,
+              "signal": 163506.90625,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 19.679950714111328,
+          "weightSignal": 1677.070068359375,
+          "outputs": {
+            "isotropic": {
+              "sse": 1250.6746826171875,
+              "signal": 106697.4375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 1915.94287109375,
+              "signal": 163506.90625,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 18.484516143798828,
+          "weightSignal": 1677.070068359375,
+          "outputs": {
+            "isotropic": {
+              "sse": 1177.16943359375,
+              "signal": 106697.4375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 1818.2275390625,
+              "signal": 163506.90625,
+              "elements": 131072
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.06150631606578827,
+          "weightSignal": 1677.070068359375,
+          "outputs": {
+            "isotropic": {
+              "sse": 3.9260287284851074,
+              "signal": 106697.4375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 6.036306381225586,
+              "signal": 163506.90625,
+              "elements": 131072
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        20.222700119018555,
+        19.679950714111328
+      ],
+      "alternatingTrace": [
+        20.222700119018555,
+        19.361125946044922,
+        18.894577026367188,
+        18.63272476196289,
+        18.484516143798828
+      ]
+    },
+    {
+      "matrix": "layers.9.mlp.gate_proj",
+      "shape": [
+        6144,
+        2048
+      ],
+      "elements": 12582912,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 60.36320114135742,
+          "weightSignal": 4788.078125,
+          "outputs": {
+            "isotropic": {
+              "sse": 3865.8232421875,
+              "signal": 307071.5,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 5921.255859375,
+              "signal": 467129.28125,
+              "elements": 393216
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 58.64949417114258,
+          "weightSignal": 4788.078125,
+          "outputs": {
+            "isotropic": {
+              "sse": 3753.02783203125,
+              "signal": 307071.5,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 5752.7578125,
+              "signal": 467129.28125,
+              "elements": 393216
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 55.18019485473633,
+          "weightSignal": 4788.078125,
+          "outputs": {
+            "isotropic": {
+              "sse": 3519.72021484375,
+              "signal": 307071.5,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 5411.77587890625,
+              "signal": 467129.28125,
+              "elements": 393216
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.18488582968711853,
+          "weightSignal": 4788.078125,
+          "outputs": {
+            "isotropic": {
+              "sse": 11.82449722290039,
+              "signal": 307071.5,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 18.11867904663086,
+              "signal": 467129.28125,
+              "elements": 393216
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        60.36320114135742,
+        58.64949417114258
+      ],
+      "alternatingTrace": [
+        60.36320114135742,
+        57.69444274902344,
+        56.34366989135742,
+        55.59644317626953,
+        55.180198669433594
+      ]
+    },
+    {
+      "matrix": "layers.9.mlp.down_proj",
+      "shape": [
+        2048,
+        6144
+      ],
+      "elements": 12582912,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 55.60380554199219,
+          "weightSignal": 4474.3447265625,
+          "outputs": {
+            "isotropic": {
+              "sse": 3558.09228515625,
+              "signal": 286868.90625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 5451.654296875,
+              "signal": 434575.625,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 54.05540084838867,
+          "weightSignal": 4474.3447265625,
+          "outputs": {
+            "isotropic": {
+              "sse": 3454.52294921875,
+              "signal": 286868.90625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 5301.5302734375,
+              "signal": 434575.625,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 50.827606201171875,
+          "weightSignal": 4474.3447265625,
+          "outputs": {
+            "isotropic": {
+              "sse": 3274.3212890625,
+              "signal": 286868.90625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 4974.60400390625,
+              "signal": 434575.625,
+              "elements": 131072
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.16968289017677307,
+          "weightSignal": 4474.3447265625,
+          "outputs": {
+            "isotropic": {
+              "sse": 10.89665412902832,
+              "signal": 286868.90625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 16.336137771606445,
+              "signal": 434575.625,
+              "elements": 131072
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        55.60380554199219,
+        54.05540084838867
+      ],
+      "alternatingTrace": [
+        55.60380554199219,
+        53.177146911621094,
+        51.91777038574219,
+        51.218624114990234,
+        50.82760238647461
+      ]
+    },
+    {
+      "matrix": "layers.17.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "elements": 524288,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 5.379417419433594,
+          "weightSignal": 421.07537841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 341.02099609375,
+              "signal": 26828.64453125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 525.5005493164062,
+              "signal": 42330.4375,
+              "elements": 16384
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 5.228997230529785,
+          "weightSignal": 421.07537841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 330.93572998046875,
+              "signal": 26828.64453125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 509.2311706542969,
+              "signal": 42330.4375,
+              "elements": 16384
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 4.90865421295166,
+          "weightSignal": 421.07537841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 307.4075927734375,
+              "signal": 26828.64453125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 481.52685546875,
+              "signal": 42330.4375,
+              "elements": 16384
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.016340071335434914,
+          "weightSignal": 421.07537841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 1.052116870880127,
+              "signal": 26828.64453125,
+              "elements": 16384
+            },
+            "heteroskedastic": {
+              "sse": 1.5940146446228027,
+              "signal": 42330.4375,
+              "elements": 16384
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        5.37941837310791,
+        5.228997230529785
+      ],
+      "alternatingTrace": [
+        5.37941837310791,
+        5.141867637634277,
+        5.0177106857299805,
+        4.947492599487305,
+        4.908653736114502
+      ]
+    },
+    {
+      "matrix": "layers.17.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "elements": 4194304,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 21.21881103515625,
+          "weightSignal": 1741.7115478515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 1358.281982421875,
+              "signal": 110342.359375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 2076.8466796875,
+              "signal": 173385.359375,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 20.643381118774414,
+          "weightSignal": 1741.7115478515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 1321.3709716796875,
+              "signal": 110342.359375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 2018.5078125,
+              "signal": 173385.359375,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 19.38132095336914,
+          "weightSignal": 1741.7115478515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 1244.426025390625,
+              "signal": 110342.359375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 1890.8917236328125,
+              "signal": 173385.359375,
+              "elements": 131072
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.06455124914646149,
+          "weightSignal": 1741.7115478515625,
+          "outputs": {
+            "isotropic": {
+              "sse": 4.131460189819336,
+              "signal": 110342.359375,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 6.345602989196777,
+              "signal": 173385.359375,
+              "elements": 131072
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        21.21881103515625,
+        20.643381118774414
+      ],
+      "alternatingTrace": [
+        21.21881103515625,
+        20.30396270751953,
+        19.811567306518555,
+        19.53621482849121,
+        19.38132095336914
+      ]
+    },
+    {
+      "matrix": "layers.17.mlp.gate_proj",
+      "shape": [
+        6144,
+        2048
+      ],
+      "elements": 12582912,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 59.097129821777344,
+          "weightSignal": 4569.2958984375,
+          "outputs": {
+            "isotropic": {
+              "sse": 3785.463623046875,
+              "signal": 293744.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 5785.80859375,
+              "signal": 446836.5625,
+              "elements": 393216
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 57.426475524902344,
+          "weightSignal": 4569.2958984375,
+          "outputs": {
+            "isotropic": {
+              "sse": 3676.345458984375,
+              "signal": 293744.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 5620.4716796875,
+              "signal": 446836.5625,
+              "elements": 393216
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 54.0360221862793,
+          "weightSignal": 4569.2958984375,
+          "outputs": {
+            "isotropic": {
+              "sse": 3462.159912109375,
+              "signal": 293744.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 5307.12548828125,
+              "signal": 446836.5625,
+              "elements": 393216
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.1829146444797516,
+          "weightSignal": 4569.2958984375,
+          "outputs": {
+            "isotropic": {
+              "sse": 11.710160255432129,
+              "signal": 293744.5625,
+              "elements": 393216
+            },
+            "heteroskedastic": {
+              "sse": 17.859790802001953,
+              "signal": 446836.5625,
+              "elements": 393216
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        59.097129821777344,
+        57.42647933959961
+      ],
+      "alternatingTrace": [
+        59.097129821777344,
+        56.49101257324219,
+        55.16863250732422,
+        54.43998718261719,
+        54.03601837158203
+      ]
+    },
+    {
+      "matrix": "layers.17.mlp.down_proj",
+      "shape": [
+        2048,
+        6144
+      ],
+      "elements": 12582912,
+      "metrics": {
+        "q4_maxabs": {
+          "weightSSE": 65.62490844726562,
+          "weightSignal": 5043.7841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 4239.75537109375,
+              "signal": 320741.40625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 6384.5888671875,
+              "signal": 492686.6875,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_scale_only": {
+          "weightSSE": 63.74544906616211,
+          "weightSignal": 5043.7841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 4117.419921875,
+              "signal": 320741.40625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 6205.88525390625,
+              "signal": 492686.6875,
+              "elements": 131072
+            }
+          }
+        },
+        "q4_alternating4": {
+          "weightSSE": 59.896820068359375,
+          "weightSignal": 5043.7841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 3834.336669921875,
+              "signal": 320741.40625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 5782.83837890625,
+              "signal": 492686.6875,
+              "elements": 131072
+            }
+          }
+        },
+        "q8_reference": {
+          "weightSSE": 0.20031008124351501,
+          "weightSignal": 5043.7841796875,
+          "outputs": {
+            "isotropic": {
+              "sse": 12.830512046813965,
+              "signal": 320741.40625,
+              "elements": 131072
+            },
+            "heteroskedastic": {
+              "sse": 19.20767593383789,
+              "signal": 492686.6875,
+              "elements": 131072
+            }
+          }
+        }
+      },
+      "scaleOnlyTrace": [
+        65.6249008178711,
+        63.745445251464844
+      ],
+      "alternatingTrace": [
+        65.6249008178711,
+        62.68613815307617,
+        61.18233108520508,
+        60.35299301147461,
+        59.896820068359375
+      ]
+    }
+  ],
+  "calibrationRounds": 4,
+  "selectedArtifact": {
+    "sha256": "a7bd40edc8eea1436db24c38a6e6d6dba6ac4a49722a24a2bfc9f4480819a3bb",
+    "bytes": 47630768,
+    "tensorCount": 24,
+    "reloadExact": true
+  },
+  "seconds": 0.6115666489931755,
+  "peakAllocatedMiB": 288.0625,
+  "newModelCalls": 0,
+  "newModelFitUpdates": 0,
+  "qualification": false,
+  "scope": "weight-domain optimization and synthetic linear numerical error only; not task or model quality"
+}
