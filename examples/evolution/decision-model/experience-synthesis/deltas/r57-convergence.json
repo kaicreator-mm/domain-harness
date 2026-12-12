@@ -35,6 +35,41 @@
         "source identity changed",
         "research closure, actual operation scope, model assets or evaluation contract changed"
       ]
+    },
+    {
+      "id": "R57-02",
+      "version": "R5.7",
+      "topic": "历史错误分解与质量门槛迁移",
+      "trigger": "两项限定模型能力分别通过后，需要评估新工作流更严格的错误具体化门槛与是否值得继续微调",
+      "observedEvidenceSummary": "精确归档预测CPU统计：类型head/LoRA 53/56且完全一致，错误非ASK3，均为worked_example/practice_question混淆，目标类3/5各8/8及ASK8/8。证据普通/配对LoRA178/174 of192，错误非ASK12/13，错误ASK2/5，均零错误ADVANCE；完全正确家族9/12及7/12。普通模型错误非ASK包括错误REMEDIATE和RECONCILE；不能将零错误放行等同零错误具体化。新开发64请求/96报告记录与选定资产六个历史分割762行归一化文本无重复，但最高字符4gram Jaccard0.60，非语义独立证明。",
+      "method": "先对历史冻结预测按原子类别、家族、ASK及具体错误重新分解；保持原通过合同不变，将更严格后续合同的潜在差距作为诊断假设，不在已暴露数据调参；相同预测的低成本头优先，新增训练仅由实际匹配新评价确认可训练残差后决定。",
+      "applicability": "多阶段领域运行时模型建设；已有可信历史预测和各阶段输入合同；适用性仍需新的完整链实际评价。",
+      "contraindications": "不同历史面板不构成联合准确率证据，家族相关；目标3/5各8条不足以普遍证明能力。归档算术不是新模型推理、调参或资格；历史原合同通过不撤销，不能将严格门槛失败外推到尚未运行的新评价。",
+      "action": "保留普通证据LoRA及类型head既有通过结果，优先验证真实新作用域，区分错误类别、错误放行和召回；当前被拦截操作不得重试或绕过，未确认资源额度与实际准入不执行。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "72ca1f8fb430978205f4e97516fbc5e952307959",
+          "path": "examples/evolution/decision-model/r57-design/retrospective/result.json",
+          "sha256": "a6e37594fd4bb29611baf8710e9aa16e46683531d0e3ca00c054bce61c5da79c"
+        },
+        {
+          "sourceHead": "72ca1f8fb430978205f4e97516fbc5e952307959",
+          "path": "examples/evolution/decision-model/r57-design/retrospective/analyze.py",
+          "sha256": "fe5a8b4f9eb34836ee7d79d021f81bd098bfef26d9db2fbb8b05564277d49380"
+        },
+        {
+          "sourceHead": "6fa1dd5457572450e75f8a02d813438c8e629696",
+          "path": "examples/evolution/decision-model/r57-design/m04-l2/overlap-audit.json",
+          "sha256": "47d9efd465cad5ad7515be4fc9ff797225dbe11b75dbaddfa93e7321aa192607"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "task, error definition, model, family distribution, or calibration contract changed"
+      ]
     }
   ]
 }

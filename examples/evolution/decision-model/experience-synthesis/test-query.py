@@ -32,6 +32,8 @@ class Tests(unittest.TestCase):
    self.assertEqual(q.reuse(r,True)['authorization'],'NONE')
  def test_r57_methodology(self):
   rows=q.search("有限研究收敛","R5.7");self.assertEqual([r["id"] for r in rows],["R57-01"]);self.assertEqual(q.reuse(rows[0],True)["authorization"],"NONE")
+ def test_r57_error_accounting(self):
+  rows=q.search("历史错误分解","R5.7");self.assertEqual([r["id"] for r in rows],["R57-02"]);self.assertEqual(q.reuse(rows[0],True)["authorization"],"NONE")
  def test_r56_source_inventory(self):
   r=q.verify_r56_inventory(q.all_records())
   self.assertEqual((r['trackedSources'],r['issueComments'],r['curatedRecords']),(483,45,24))
