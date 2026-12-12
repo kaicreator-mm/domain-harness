@@ -763,6 +763,31 @@
         "source or receipt identity changed",
         "task scope, visible information, label mechanism, model/representation, runtime, resource or evaluation contract changed"
       ]
+    },
+    {
+      "id": "R56-25",
+      "version": "R5.6",
+      "topic": "辅助监督目标与类别均衡互补验证",
+      "trigger": "证据充分性和专业判断存在混淆，考虑增加主张极性监督",
+      "observedEvidenceSummary": "匹配18层训练普通/极性辅助LoRA校准263/252 of288，均零错误放行；辅助主张准确176/192仍未改善完整判断。独立冻结均衡panel旧18/普通/辅助124/120/117 of128均过门；已验证不达标召回仍有缺陷。独立重载1152/1152一致。",
+      "method": "固定同初始化和训练预算，辅助标签只监督已知主张，完整决策和逐类召回优先；保持旧权重，使用预设不同类别分布的新家族互补评价，不重校准冻结候选。",
+      "applicability": "Education受控双语证据结果理解，已知工作流决策类型",
+      "contraindications": "校准与评价为同作者相关模板；类别权重不同；新面板通过不撤销旧面板失败。不可将辅助准确率、技术重放或单一聚合通过当成普遍胜者。",
+      "action": "优先保留普通分因子LoRA；新更广能力预设逐类门，针对已验证不足的语义表达机制构建监督，而非重复同配方。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "89b7fe78a9e30f5d455fc2401d89332efd2a6fca",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/evidence-claim-supervision/RECEIPT.md",
+          "sha256": "9955761d19df37aa64cfb5d1846a159e075200835a1312468e8dc2e502402868"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "model, task, label mechanism, evaluation distribution or runtime contract changed"
+      ]
     }
   ]
 }
