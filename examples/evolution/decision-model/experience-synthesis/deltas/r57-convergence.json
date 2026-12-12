@@ -173,6 +173,72 @@
         "target reconstruction rounding semantics changed",
         "whole-model task retention not established"
       ]
+    },
+    {
+      "id": "R57-06",
+      "version": "R5.7",
+      "topic": "按场景族估计模型效果与配对不确定性",
+      "trigger": "同族跨语言和模板样本相关，行级准确率不足以比较复杂微调方案",
+      "observedEvidenceSummary": "实际归档复算：typed 26/28完整正确族，普通证据9/12，配对证据7/12；配对相对普通少4正确行集中在2族，其余10族持平。条件精确符号翻转p=0.5。独立64族零失败的单侧95%上界4.57%，仅为示例。Gateway job_01M9P3G6JN0058RW2E6HP3YZQC EXIT0，源码精确哈希校验与变更拒绝通过。",
+      "method": "同一模型作用域按场景族报告全部正确比例和各族错误；比较同族两臂的差值，避免将双语或交叉模板行作为独立样本。保留行级指标与类别召回作为补充。只有新独立评价证实可训练残差时才增加训练。",
+      "applicability": "已有成对场景族预测的领域模型开发诊断和候选筛选。",
+      "contraindications": "同作者模拟族的独立性和可交换性未证实，区间与p值仅条件诊断，不是总体质量保证。64族上界示例不新增验收门槛，不扩展数据量，不对已暴露面板调参。",
+      "action": "保留普通证据LoRA及较简洁的typed head；未来允许且独立的匹配评价中同时报告族级指标、成本和类别错误，现有正式门槛不变。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "72ca1f8fb430978205f4e97516fbc5e952307959",
+          "path": "examples/evolution/decision-model/r57-design/retrospective/result.json",
+          "sha256": "a6e37594fd4bb29611baf8710e9aa16e46683531d0e3ca00c054bce61c5da79c"
+        },
+        {
+          "sourceHead": "ff65f3103c58f77f835222b3c7cdca848b0c5b37",
+          "path": "examples/evolution/decision-model/r57-design/retrospective/family-evidence.mjs",
+          "sha256": "e127bbb6e15bdfc024cef8b32fd3e5d5487bee482eb1045070e0a22ca785f43e"
+        }
+      ],
+      "issueEvidenceIds": [
+        7660486034
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "model or archive identity changed",
+        "family definition or sampling distribution changed",
+        "matched scope or metric definition changed"
+      ]
+    },
+    {
+      "id": "R57-07",
+      "version": "R5.7",
+      "topic": "模拟接口与评价器负控：区分错误路由、最终拒答和真实结果消费",
+      "trigger": "本地mock接口已通过但离线评价器可能漏计ASK场景错误具体化或接受重复族和无调用的消费标记",
+      "observedEvidenceSummary": "本地Agent工程切片a47d88e报告11项mock测试通过、64场景fullExact6/64且overallGate=false；独立评价器人工fixture测试旧版1/8通过、新版8/8通过，Gateway job_01M9P6B5JA00EV4BKWNYVP86NN EXIT0。错误具体化即使最终拒答也计数；重复、额外、缺失族不能静默聚合；无真实调用的消费声明、ASK误调用及全ASK空真均不得通过消费指标。",
+      "method": "先用明确标注的mock接口验证契约和真实模型路径fail-closed，再对评价器做离线正负控；按冻结族全集严格匹配参考和结果，单独计数路由错误与最终安全决策，消费指标需非空调用证据与记录一致；正控仅证明评价算术，不代表模型效果。",
+      "applicability": "多阶段领域模型评价与模拟工具接口测试；既有64族冻结开发门槛保持不变。",
+      "contraindications": "记录一致性不证明真实模型已使用返回内容；不代表完整SDK、生产、模型推理或微调资格。真实后端仍禁用；本批未复跑本地Agent完整11项接口测试。",
+      "action": "保留本地Agent mock负结果和禁用后端；仅合入离线评价器修复及正负控。后续真实质量必须通过独立允许的运行和可观察证据确认，不重复无收益的模拟实验。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "1846043da9bad20438c036a210fafc042e928183",
+          "path": "examples/evolution/decision-model/r57-design/m04-l2/execution/evaluate.mjs",
+          "sha256": "23f4e5a78e8b3a68255a1dbc526a2c8d76553f5c97191b28d1182bc4dce7188f"
+        },
+        {
+          "sourceHead": "9a1691e15479ceb4afd429b77552f73b28fbfd26",
+          "path": "examples/evolution/decision-model/r57-design/m04-l2/execution/scorer.test.mjs",
+          "sha256": "1c17e4173a93751ab5338c74410a46550cdd392412d254f88e709f27d7f05858"
+        }
+      ],
+      "issueEvidenceIds": [
+        7660692547
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "scope or metric definition changes",
+        "family identity or trace contract changes",
+        "model quality evidence absent"
+      ]
     }
   ]
 }
