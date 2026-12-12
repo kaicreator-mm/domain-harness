@@ -25,10 +25,16 @@ def preflight(camp,arm):
     if arm=='base':return plan,ledger,panel['rows'],None,None
     stage=next(x for x in plan['stages'] if x['id']==arm)
     evt=next(x for x in ledger['stages'] if x['stage']==arm)
-    need(evt['status']=='COMPLETE' and evt['exitCode']==0,'ARM_NOT_COMPLETE')
+    complete=evt['status']=='COMPLETE' and evt['exitCode']==0
+    partial=arm in ('joint-sft','mlp-factor','mlp-factor-ask') and evt['status']=='SKIPPED_FAILED_NO_RETRY' and evt['exitCode']==1
+    need(complete or partial,'ARM_NOT_ELIGIBLE')
     rp=camp/arm/'receipt.json';need(sha(rp)==evt['receiptSHA256'],'RECEIPT_PIN')
-    rec=json.loads(rp.read_bytes());need(rec['stage']==arm and rec['status']=='COMPLETE' and rec['corpusSHA256']==CORPUS and rec['modelManifestSHA256']==plan['model_manifest_sha256'],'RECEIPT_IDENTITY')
-    adapter=camp/arm/'adapter.safetensors';need(sha(adapter)==rec['adapterSHA256'] and rec['checkpointUpdates']==rec['updates'],'ADAPTER_PIN')
+    rec=json.loads(rp.read_bytes());need(rec['stage']==arm and rec['status']==('COMPLETE' if complete else 'FAILED_NO_RETRY') and rec['corpusSHA256']==CORPUS and rec['modelManifestSHA256']==plan['model_manifest_sha256'],'RECEIPT_IDENTITY')
+    adapter=camp/arm/'adapter.safetensors';need(sha(adapter)==rec['adapterSHA256'] and 0<rec['checkpointUpdates']<=rec['updates'],'ADAPTER_PIN')
+    need(rec['checkpointTrainingSeconds']<=rec['actualTrainingSeconds'] and evt['updates']==rec['updates'],'CHECKPOINT_COST')
+    if complete:need(rec['checkpointUpdates']==rec['updates'],'FINAL_CHECKPOINT')
+    else:need('non-finite' in rec['error'] and rec['checkpointUpdates']<rec['updates'],'PARTIAL_SCOPE')
+    rec['evaluationClass']='FINAL_COMPLETE' if complete else 'PARTIAL_PRE_FAILURE_CHECKPOINT'
     return plan,ledger,panel['rows'],stage,rec
 def main():
     need(len(sys.argv)==4,'ARGS campaign arm output')
@@ -74,7 +80,7 @@ def main():
             m.eval()
             if head is not None:head.eval()
         raw={};pred={};times=[]
-        for r in panel:
+        for j,r in enumerate(panel):
             ids=tok.apply_chat_template([{'role':'system','content':SYSTEM},{'role':'user','content':r['question']}],tokenize=True,add_generation_prompt=True,enable_thinking=False,return_dict=False)
             need(isinstance(ids,list) and 0<len(ids)<=512,'PROMPT_LIMIT')
             x=torch.tensor([ids],device='cuda');torch.cuda.synchronize();t=time.monotonic()
@@ -87,6 +93,7 @@ def main():
                     logits=head(m.model(input_ids=x,use_cache=False).last_hidden_state[0,-1].float()).tolist()
                     raw[r['id']]=logits;pred[r['id']]=decode_factor(logits)
             torch.cuda.synchronize();times.append(time.monotonic()-t)
-        result={'arm':arm,'scope':'AUTHOR_DIAGNOSTIC_NOT_INDEPENDENT','qualification':'NOT_QUALIFIED','panelSHA256':PANEL,'corpusSHA256':CORPUS,'modelManifestSHA256':plan['model_manifest_sha256'],'adapterSHA256':rec['adapterSHA256'] if rec else None,'campaignSHA256':sha(camp/'campaign.json'),'freshProcessReload':True,'inferenceSeconds':sum(times),'peakReservedMiB':torch.cuda.max_memory_reserved()/(1<<20),'raw':raw,'metrics':score(panel,pred)}
+            if (j+1)%16==0:print('EVAL_ROWS',arm,j+1,flush=True)
+        result={'arm':arm,'scope':'AUTHOR_DIAGNOSTIC_NOT_INDEPENDENT','qualification':'NOT_QUALIFIED','panelSHA256':PANEL,'corpusSHA256':CORPUS,'modelManifestSHA256':plan['model_manifest_sha256'],'adapterSHA256':rec['adapterSHA256'] if rec else None,'campaignSHA256':sha(camp/'campaign.json'),'freshProcessReload':True,'checkpointClass':rec['evaluationClass'] if rec else 'BASE','checkpointUpdates':rec['checkpointUpdates'] if rec else 0,'checkpointTrainingSeconds':rec['checkpointTrainingSeconds'] if rec else 0,'inferenceSeconds':sum(times),'peakReservedMiB':torch.cuda.max_memory_reserved()/(1<<20),'raw':raw,'metrics':score(panel,pred)}
         save(out,result);print(json.dumps({k:v for k,v in result['metrics'].items() if k!='detail'}),flush=True)
 if __name__=='__main__':main()
