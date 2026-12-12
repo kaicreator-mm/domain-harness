@@ -131,8 +131,8 @@ def main():
                 t=time.monotonic()
                 for pack in packs:
                     need(time.monotonic()-t<180,'ARM_BUDGET')
-                    t0=time.monotonic();loss,norm=update(pack,batch,opt);torch.cuda.synchronize();secs.append(time.monotonic()-t0)
-                    losses.append(loss);norms.append(norm)
+                    t0=time.monotonic();loss,gradnorm=update(pack,batch,opt);torch.cuda.synchronize();secs.append(time.monotonic()-t0)
+                    losses.append(loss);norms.append(gradnorm)
                     need(torch.cuda.max_memory_reserved()/(1<<20)<=14336,'MEMORY_BUDGET')
                 wall=time.monotonic()-t
             finally:
