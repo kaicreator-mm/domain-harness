@@ -838,6 +838,56 @@
         "source identity changed",
         "visible field boundaries, task, factor semantics, model, calibration or evaluation distribution changed"
       ]
+    },
+    {
+      "id": "R56-28",
+      "version": "R5.6",
+      "topic": "领域知识原型约束与概念定位",
+      "trigger": "需要把自然语言请求映射到已知领域知识概念",
+      "observedEvidenceSummary": "原型/ridge/head/普通LoRA/知识辅助LoRA校准156/238/240/236/234 of252；普通与辅助零错误具体化但召回64/63 of72，所有校准不可行。冻结transfer112/161/161/155/155 of168均未过门；辅助vs普通逐原子gain0 loss1。",
+      "method": "固定知识描述锚点，匹配分类目标与额外原型约束；分别报告概念召回、候选不存在回退及错误具体化，冻结新表达验证。",
+      "applicability": "Education六概念+ASK封闭合成研究",
+      "contraindications": "描述原型不是完整领域知识；同作者相关双语族；辅助约束负结果不代表其他知识注入方法无效；未合格阈值不可采用。",
+      "action": "保留简单监督读出候选及失败边界，改变知识监督机制才重验，不在暴露面板调参。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "a0c05e3a38245ca5816d86258f84da063a54f695",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+          "sha256": "5c99e4352536a0355606fb69acd6e0c39fdc83c0a6141271dd721f03dd1bad98"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "task, taxonomy, visible information, model, asset layout, calibration or evaluation contract changed"
+      ]
+    },
+    {
+      "id": "R56-29",
+      "version": "R5.6",
+      "topic": "独立编码器共享与任务适配器精确切换",
+      "trigger": "多个已通过的非生成模型需低成本复用同一主干",
+      "observedEvidenceSummary": "实际独立18层1.117B编码器驻留2130MiB，三个任务资产及合同6.30MiB；原型无关的新资产组使用已通过typed head/typed LoRA/evidence LoRA，1280/1280预测和绑定重放，切回head另448/448一致。",
+      "method": "固定完整主干manifest、tokenizer、各任务prompt/pool/adapter布局/标签/阈值；严格加载并逐次清理或替换adapter，匹配历史原子及派生决策，测实际驻留与加载。",
+      "applicability": "同一精确基座、相同物理层及适配器结构；顺序切换的已验证研究配方",
+      "contraindications": "bundle引用现有基座并非独立可携包；顺序切换不证明并发隔离、原生SDK或产品资格；不等于联合共享adapter训练。",
+      "action": "优先共享已验证独立编码器，保持任务独立头和适配器；进一步消费或并发前单独验证。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "a0c05e3a38245ca5816d86258f84da063a54f695",
+          "path": "examples/evolution/decision-model/r56-inventory/gpu-train/education-concept-grounding/RECEIPT.md",
+          "sha256": "5c99e4352536a0355606fb69acd6e0c39fdc83c0a6141271dd721f03dd1bad98"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source identity changed",
+        "task, taxonomy, visible information, model, asset layout, calibration or evaluation contract changed"
+      ]
     }
   ]
 }
