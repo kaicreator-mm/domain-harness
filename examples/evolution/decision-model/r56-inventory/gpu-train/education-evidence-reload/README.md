@@ -1,0 +1,1 @@
+Actual fresh process reload of the two simulation-passing adapters from pinned disk files, exact model/environment, strict layout and keys, replay 192 archived diagnostic predictions raw and calibrated. This is technical identity verification only, no new quality score, no training or threshold changes. 300s/14GiB/8GiB, no retry.
