@@ -1,0 +1,3 @@
+# Coherent intent-head research
+
+Existing factor decoder independently gates ask and six focus bits, then repairs empty focus to ask. Alternative: condition the additive seven-logit distribution on the 64 valid outputs (ask alone or any nonempty focus set). MAP uses fixed state scores; no tuning or calibration. A positive ask logit is not an absolute veto here. This can weaken useful abstention; compare actual false/missed ask and paired losses before adopting. CPU replay uses only existing author development output, not ADAPT10, no new inference, no deployment. Differentiable normalized state NLL supplies a future matched objective contrast, not yet a domain fit. Independent validation remains required.
