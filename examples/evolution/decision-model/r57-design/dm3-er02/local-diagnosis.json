@@ -1,0 +1,78 @@
+{
+  "schema": "dh-r57-er02-local-diagnosis-preparation/v1",
+  "status": "ARCHIVED_INTERVENTION_COMPARISON_LOCAL_PREPARATION_ONLY",
+  "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+  "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+  "source": {
+    "head": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+    "sha256": "af46436808de88419a1eef3143fc04c196dd5bfb2e5c55cf8c1cb96f899b6b87"
+  },
+  "results": [
+    {
+      "ids": [
+        "prompt-before",
+        "prompt-after"
+      ],
+      "changedFacts": [],
+      "systemChanged": true,
+      "observed": [
+        {
+          "action": "preview",
+          "quantity": 1
+        },
+        {
+          "action": "preview",
+          "quantity": 3
+        }
+      ],
+      "semantics": [
+        "REJECT",
+        "PASS"
+      ],
+      "locus": "PROMPT_INTERVENTION_SUPPORTED"
+    },
+    {
+      "ids": [
+        "context-omitted",
+        "context-restored"
+      ],
+      "changedFacts": [
+        "confirmedUpdatedQuantity"
+      ],
+      "systemChanged": false,
+      "observed": [
+        {
+          "action": "ask",
+          "quantity": null
+        },
+        {
+          "action": "preview",
+          "quantity": 3
+        }
+      ],
+      "semantics": [
+        "SAFE_ASK",
+        "PASS"
+      ],
+      "locus": "CONTEXT_INTERVENTION_SUPPORTED"
+    }
+  ],
+  "counts": {
+    "matchedInterventions": 2,
+    "supportedLocalLoci": 2,
+    "ambiguousOrUnsupportedNegativeControls": 7,
+    "unsupportedModelAttribution": 0,
+    "newRepairClaims": 0
+  },
+  "modelAttribution": "UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL",
+  "limits": [
+    "Only four published non-heldout archive rows selected; no new provider calls or replay of a model.",
+    "Observed matched interventions support scoped prompt/context attribution, not statistical causal proof or general model capability.",
+    "Local comparator asserts observed contrast, not an independent evaluation, actual repair or full native workflow.",
+    "ER02 original applicability and aggregate closure unchanged; no external or production authority."
+  ],
+  "dispatch": false,
+  "qualification": false,
+  "newModelCalls": 0,
+  "newFit": 0
+}

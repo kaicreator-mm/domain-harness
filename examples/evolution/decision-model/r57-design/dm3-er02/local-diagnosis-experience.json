@@ -1,0 +1,11 @@
+{
+  "id": "R57-DM3-07",
+  "status": "LOCAL_DIAGNOSIS_PREPARATION_ARCHIVED_INTERVENTIONS",
+  "sourceHead": "9f797ce71c7cd0ecfaf3efc833e6cccf6909924d",
+  "execution": "job_01M9Q82AGP0069M3TXDQWTBCXZ",
+  "exit": 0,
+  "resultSha256": "42d1462c7861cfa7ed928d15f9d951aa6fe4058897e7dc78abd99212dc13db51",
+  "result": "Two historical paired interventions verified against exact archived input and instruction bytes. Prompt-only change supported a correction from quantity 1 to 3; restored confirmed quantity supported transition from ASK to preview 3. Seven altered/ambiguous controls remain UNKNOWN. No unsupported model attribution or actual repair claim.",
+  "method": "Separate prompt, context and model attribution by checking which input dimension actually changed in a matched intervention. An observed pair supports a scoped hypothesis, not broad causal or model-capability proof. Preserve UNKNOWN when multiple dimensions change or no controlled model comparison exists.",
+  "limitations": "Four previously published non-heldout archive rows, no independent scoring, new model replay, provider call, training, GPU, actual repair or qualification. Local preparation only; ER02 aggregate and original applicability unchanged; M04-L2 restriction unchanged."
+}
