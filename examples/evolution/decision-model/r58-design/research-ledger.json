@@ -1,25 +1,23 @@
 {
-  "acceptedArtifact": 5,
+  "acceptedArtifact": 6,
   "acceptedNegative": 0,
   "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
   "conditionalNext": {
-    "E02": "Own manifest only; retain custody, no teacher release",
-    "E04": "Requires E02",
-    "L01": "Own manifest only; A02 grant does not admit DM2 data or restricted execution",
+    "E04": "Own manifest only; exact E02/E03 applicable dependencies, no automatic execution",
+    "L01": "One P1 reusable recipe artifact and independent delta only",
     "X01": "Requires L01/E05"
   },
-  "delivered": 5,
+  "delivered": 6,
   "denominator": 11,
   "dispatch": false,
   "eligibleForOwnManifest": [
-    "L01",
-    "E02"
+    "E04"
   ],
   "experience": {
-    "id": "R58-A02-FINAL-CLOSE-13",
-    "lesson": "Consume explicit final readback authorization once; verify exact immutable unit and active leaf digests before ledger mutation. Release only own-manifest preparation, not new data or execution authority."
+    "id": "R58-E02-CLOSE-L01-PARTIAL-18",
+    "lesson": "Consume separate scope/item verdicts independently. Freeze both exact manifests, persist only reviewed active leaves, count E02 once after readback, and keep L01 pending one required artifact. Data custody review does not expand execution authority."
   },
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -27,7 +25,7 @@
     "terminal": 48,
     "total": 68
   },
-  "pending": 6,
+  "pending": 5,
   "production": false,
   "release": false,
   "schema": "dh-r58-research-ledger/v1",
@@ -56,9 +54,20 @@
       "receiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
       "state": "DELIVERED_ARTIFACT"
     },
+    "E02": {
+      "receiptDigest": "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+      "state": "DELIVERED_ARTIFACT"
+    },
     "E03": {
       "receiptDigest": "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
       "state": "DELIVERED_ARTIFACT"
+    },
+    "L01": {
+      "activeItems": 4,
+      "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+      "pendingItem": "recipe-and-handoff",
+      "requiredItems": 5,
+      "state": "MANIFEST_FROZEN_DELIVERY_PENDING"
     }
   }
 }
