@@ -1,0 +1,49 @@
+{
+  "schema": "dh-r58-experience-recovery-audit/v1",
+  "batch": "R58-POST-CLOSE-RECOVERY-38",
+  "sourceHead": "467b91a0845c0e5fd3bb8a49de5d4f0e63412c4d",
+  "priorVerifiedHead": "3c339d2dc2a9ada1c6d5ef6e96410c1fa8db8526",
+  "records": [
+    {
+      "attemptId": "R58-38-C1",
+      "status": "FAILED_TOOL_CALL_LIMIT",
+      "observation": "Combined 7 reference and 15 recovery-file reads exceeded Code Mode per-call limit after the two guarded writes had succeeded.",
+      "lesson": "Do not combine more than supported tool calls; avoid retrying writes when only post-write verification failed."
+    },
+    {
+      "attemptId": "R58-38-C2",
+      "status": "SUCCEEDED",
+      "observation": "Reconciled immutable prior head using 7 reference and 13 earlier recovery files:1202 refs,973 unique recovered,229 pending, exact first100 planned IDs.",
+      "lesson": "Use immutable prior partition plus bounded delta validation as corpus grows."
+    },
+    {
+      "attemptId": "R58-38-C3",
+      "status": "SUCCEEDED",
+      "observation": "Read back both new blobs, exact ordered100 IDs against prior plan, all100 source pairs against seven reference parts, no duplicate, both files only in diff, unchanged exact ledger.",
+      "lesson": "Validate disjoint delta and scope rather than repeatedly exceeding aggregate read cap."
+    }
+  ],
+  "artifacts": [
+    {
+      "commit": "0cdfe8eab059af00f6e800c4c75eca4a9bbeb4e7",
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-06.json",
+      "blob": "d562e61b4ba0b333343e469511ba2f36cac29294",
+      "count": 50
+    },
+    {
+      "commit": "467b91a0845c0e5fd3bb8a49de5d4f0e63412c4d",
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-07.json",
+      "blob": "dac177fa6f19e6bd73f8aec41486f196fc9541b3",
+      "count": 50
+    }
+  ],
+  "coverage": {
+    "known": 1202,
+    "directStatusContext": 57,
+    "sourceReported": 1016,
+    "referenceOnly": 129,
+    "uniqueRecovered": 1073
+  },
+  "ledgerBlob": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+  "limits": "Source-reported raw status unverified; unknown local/unreferenced/expired attempts excluded. No new model experiment, production admission, adoption or release."
+}
