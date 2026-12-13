@@ -1,0 +1,104 @@
+{
+  "schema": "dh-r57-implementation-convergence/v1",
+  "status": "OWNER_DIRECTED_IMPLEMENTATION_STRATEGY_NO_DAG_OR_GATE_CHANGE",
+  "sourceHead": "4d19c36bcf543c9e73e49404eb3b1a44c395f800",
+  "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+  "ownerDirection": "2026-12-13: converge R5.7, execute bounded batch, decide R5.8 only if persistent structural blockage; inherit all valid assets",
+  "executionPrinciples": [
+    "Existing datasets, models and receipts first; only generate new families for demonstrated coverage gaps.",
+    "Do not use train/cal/consumed dev as independent test; no heldout payload access by implementer; preserve independent custodian and split lineage.",
+    "No default new model experiment, repeated historical audit, new approval workflow or redundant experience card; every batch maps to a canonical node exit requirement.",
+    "Gateway runs admitted local scripts; GitHub persists code/results and exact receipts; never treat a task comment as execution.",
+    "Keep separate actual research completion, model quality, independent qualification, adoption, production and original witnesses; preserve policy refusals, no alternate-route retry."
+  ],
+  "inventory": {
+    "initial": {
+      "domains": 12,
+      "trainCandidates": 3600,
+      "calCandidates": 600,
+      "devCandidates": 1200,
+      "total": 5400
+    },
+    "laterRecordedCumulative": {
+      "candidateTotal": 37800,
+      "trainFingerprinted": 36000,
+      "trainFamilies": 18000,
+      "distinctTypedPairs": 17257,
+      "redundantTypedPairFamilies": 743,
+      "auditedTrainCases": 14400,
+      "externalB002ThroughB006ActualNativeReplay": 26400,
+      "externalB001ActualNativeReplay": 6000,
+      "externalCorpusAdmitted": 0,
+      "scope": "historical receipt counts, not a fresh raw corpus read; initial count included in cumulative, do not sum",
+      "sourcePins": [
+        {
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/train-corpus-visible-quality.json",
+          "blob": "2997260548592c56a09b6d586a2cff2c9ee90108"
+        },
+        {
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b002-b003-native-completion-receipt.json",
+          "blob": "c9ba42dc80962e435779c20431d68e2e642721c2"
+        },
+        {
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b006-intake-receipt.json",
+          "blob": "f8c14847c61f25930e70da993203dc3dd26fdf14"
+        }
+      ]
+    },
+    "dm3": {
+      "priorIndependent64": "consumed by prior rules, do not claim new blind evaluation without custodial decision",
+      "teacher48": "train-candidate-only",
+      "local144": "train80/cal24/dev40, consumed",
+      "new144": "paused",
+      "reuseNext": "find existing authorized unconsumed Catalog text-intent scope via metadata/custodian; assess matching typed facts, family, labels, split and use history; if unavailable record precise gap, no automatic generation"
+    }
+  },
+  "actualBatch": {
+    "job": "job_01M9QJNQHK00VZDC3QPYF8CRFS",
+    "exit": 0,
+    "metadataProjectionOnly": true,
+    "graphAcyclic": true,
+    "nodes": 68,
+    "complete": 47,
+    "terminal": 48,
+    "dm2Complete": 12,
+    "staticReadyNotComplete": [
+      "M04-L2",
+      "M05-B",
+      "ER02"
+    ],
+    "localRegistryScopes": 4,
+    "localRegistryVersionRequired": 0,
+    "heldoutPayloadsRead": 0,
+    "newData": 0
+  },
+  "closureMatrix": [
+    {
+      "node": "M04-L2",
+      "evidence": "reported two arms 64/64 side-branch receipts #1857/7670131399,7670324311; comparison #1857/7670558146",
+      "status": "HOLD_NO_VALIDATED_PERMITTED_EXECUTION_INTEGRATION",
+      "action": "preserve reported results as such; legitimate platform resolution or explicit bounded incomplete disposition, not success; no prohibited execution/integration"
+    },
+    {
+      "node": "M05-B",
+      "evidence": "actual 400-call cal/dev target parity, M106 summary blob 58786c6c9d83d64ddca4b5fdab18ed518e82f79d; realized cal worse and dev tied",
+      "status": "HOLD_AGGREGATE_SCOPE_ARTIFACT_AND_WITNESS_CROSSWALK",
+      "action": "reconcile original unchanged target exact pins and scope-local freeze eligibility without claiming Q; product Q is downstream M04-QB, not an M05-B prerequisite in DAG; separately disposition negative additive scopes; no rerun of M106"
+    },
+    {
+      "node": "ER02",
+      "evidence": "ER01 closed; four registered local optional/not-applicable scopes; independent64 and teacher48 reviewed, three E5 fits and actual adapter smoke",
+      "status": "HOLD_ORIGINAL_REQUIRED_SCOPE_APPLICABILITY",
+      "action": "map original required purposes and witnesses to exact contracts or explicit justified no-use under original policy; existing local-only scope receipts do not close aggregate or authorize service. Negative research quality belongs to later purpose evaluation, not a reason to indefinitely repeat contract preparation."
+    }
+  ],
+  "structuralDiagnosis": "Acyclic graph; three static-ready nodes, distinct evidence/admission/aggregate gaps. M05-B wording about product Q may conflate asset freezing with downstream independent qualification; check exact contract before changing it. ER02 local registered scopes do not resolve original required applicability; later data/implementation work already exists but cannot count aggregate. This is evidence of closure alignment issues, not yet proof DAG topology must be replaced.",
+  "nextBatch": "Prioritize M05-B exact existing artifact closure and ER02 original applicability reconciliation; reuse existing candidate data only within admitted purpose, avoid opening holdout. Stop peripheral E5 iteration. If finite node exit remains structurally impossible under unchanged contract, propose targeted R5.8 preserving original witness obligations and all effective evidence; do not activate automatically.",
+  "experience": {
+    "id": "R57-CONVERGENCE-01",
+    "lesson": "A large candidate corpus is not a qualified corpus; a complete experiment is not an aggregate node. Track dataset admission and scope-local closure separately; use exact evidence-to-exit crosswalk and finite stop conditions."
+  },
+  "formalStatusChanged": false,
+  "qualification": false,
+  "release": false
+}
