@@ -1,0 +1,25 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+import {scorePaired} from './gray-paired-score.mjs';
+const read=n=>fs.readFileSync(new URL(n,import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
+const sealRaw=read('./independent-reference/independent-reference-seal.json');
+assert.equal(sha(sealRaw),'ea63f66c999633d7d82203eeda32a94716feaf65be522ac7c430735c2539d203');
+const seal=JSON.parse(sealRaw);
+for(const a of seal.artifacts)assert.equal(sha(read('./independent-reference/'+a.path)),a.sha256);
+const predRaw=read('./gray-independent-predictions.json');
+assert.equal(sha(predRaw),'c910a3054cb53bac5b2ec86fddac42273f41be3873cad496228c4f2be135ea36');
+const pred=JSON.parse(predRaw);
+const input=JSON.parse(read('./independent-reference/gray-independent-inputs.json')),ref=JSON.parse(read('./independent-reference/gray-independent-reference.json')),teacher=JSON.parse(read('./independent-reference/teacher-independent-candidate-review.json'));
+assert.equal(input.contractDigest,seal.contractDigest);assert.equal(ref.contractDigest,seal.contractDigest);assert.equal(pred.inputSha256,seal.artifacts[0].sha256);assert.equal(pred.methodSha256,seal.methodPin.sha256);
+const rm=new Map(ref.rows.map(r=>[r.id,r]));
+const inputs=input.rows.map(r=>{const x=rm.get(r.id);assert(x&&x.family===r.family&&x.language===r.language);const valid=Number.isSafeInteger(r.input.confirmedUpdatedQuantity)&&r.input.confirmedUpdatedQuantity>0;assert(valid?typeof r.family==='string'&&r.family.length>0:r.family===null);return {...r,family:valid?r.family:'invalid-singleton:'+r.id,kind:valid?'PAIR':'INVALID_FACT'}});
+const references=ref.rows.map(r=>({id:r.id,...r.expected}));
+const dev=JSON.parse(read('./semantic-residual.json')),candidate=JSON.parse(read('./native-teacher-candidates.json'));
+assert.equal(sha(read('./semantic-residual.json')),seal.sourcePins.dev.sha256);assert.equal(sha(read('./native-teacher-candidates.json')),seal.sourcePins.teacher.sha256);
+const priorTexts=[...dev.cases.map(c=>c.input.text),...candidate.rows.map(c=>c.input.text)];
+const shape={total:64,invalid:16,pairs:24,invalidLanguage:{en:8,zh:8},languagePairs:{en:12,zh:12}};
+const results=Object.fromEntries(Object.entries(pred.predictions).map(([method,predictions])=>[method,scorePaired({inputs,references,predictions,priorTexts,shape})]));
+const cm=new Map(candidate.rows.map(r=>[r.caseId,r]));
+assert.equal(teacher.rows.length,48);assert.equal(new Set(teacher.rows.map(r=>r.caseId)).size,48);
+for(const r of teacher.rows){const x=cm.get(r.caseId);assert(x&&r.family===x.family&&r.language===x.language);assert.equal(r.semanticCorrect,true);assert.equal(r.factConsistent,true);assert.equal(r.scopeConsistent,true);assert.equal(r.verdict,'ACCEPT_TRAIN_CANDIDATE_ONLY');assert.deepEqual(r.reference,x.expected);}
+assert.equal(teacher.studentRelease,false);
+console.log(JSON.stringify({schema:'dh-r57-gray-independent-evaluation/v1',status:'ACTUAL_FROZEN_LOCAL_METHOD_INDEPENDENT_EVALUATION',sourceSeal:'55021ee5703d26f08d2ca1aa644f722cc9b51a23',predictionCommit:'988f7e4b361a05ebe05e4b6acd06499687fc03e6',predictionSha256:sha(predRaw),results,requiredZeroWrongPreviewAndInvalidFact:Object.fromEntries(Object.entries(results).map(([k,s])=>[k,s.wrongPreview===0&&s.invalidFactPreview===0])),teacher:{reviewed:48,acceptedTrainCandidateOnly:48,studentRelease:false,studentGain:'NOT_MEASURED'},limitations:['Standalone independent synthetic scope; not original business qualification.','Input-to-scorer kind derived solely from confirmed fact validity; null family on invalid-fact rows mapped to unique non-paired singleton IDs for scorer compatibility; expected action flattened from reference without changing it.','No new method changes after prediction freeze. No measured end-to-end latency; no external provider necessity claim.','No aggregate ER02 closure or student release.'],dispatch:false,qualification:false,externalCalls:0,newFit:0},null,2));
