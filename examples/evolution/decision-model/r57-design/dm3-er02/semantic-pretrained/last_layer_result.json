@@ -1,0 +1,70 @@
+{
+  "schema": "dh-r57-e5-last-layer-pair-study/v1",
+  "scope": "exploratory on previously consumed matched dev; no independent evaluation",
+  "datasetSha256": "659c38a3c86247d4b7a23fad3805b6bee55d372c6baa1ec9005029174e374a48",
+  "scriptSha256": "2150e4267673751bca3b2a2c9b85dd95922f99559482d49021adad9576c3f33e",
+  "baseModelSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "device": "cpu",
+  "epochs": 6,
+  "updates": 30,
+  "trainableParameters": 1774849,
+  "lossFirstBatch": 1.342334270477295,
+  "lossLastBatch": 1.1639944314956665,
+  "fitSeconds": 1.7911183859687299,
+  "elapsedSeconds": 5.650922066997737,
+  "peakRssKiB": 1502824,
+  "threshold": 0.10822889953851701,
+  "calibration": {
+    "total": 24,
+    "exact": 24,
+    "correctPreview": 12,
+    "wrongPreview": 0,
+    "missedPreview": 0,
+    "byLanguage": {
+      "en": {
+        "total": 12,
+        "exact": 12,
+        "correctPreview": 6,
+        "wrongPreview": 0
+      },
+      "zh": {
+        "total": 12,
+        "exact": 12,
+        "correctPreview": 6,
+        "wrongPreview": 0
+      }
+    },
+    "matchedFamilies": 12,
+    "totalFamilies": 12
+  },
+  "development": {
+    "total": 40,
+    "exact": 30,
+    "correctPreview": 11,
+    "wrongPreview": 1,
+    "missedPreview": 9,
+    "byLanguage": {
+      "en": {
+        "total": 20,
+        "exact": 16,
+        "correctPreview": 6,
+        "wrongPreview": 0
+      },
+      "zh": {
+        "total": 20,
+        "exact": 14,
+        "correctPreview": 5,
+        "wrongPreview": 1
+      }
+    },
+    "matchedFamilies": 10,
+    "totalFamilies": 20
+  },
+  "invalidFactControls": 8,
+  "reloadPredictionParity": true,
+  "assetSha256": "644b9a15d2aca794438f577d78933975903e8fb209e80668133e5de5eedd1b8c",
+  "qualification": false,
+  "production": false,
+  "teacherConsumption": false
+}
