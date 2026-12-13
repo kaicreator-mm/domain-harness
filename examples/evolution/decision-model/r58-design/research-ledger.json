@@ -1,18 +1,21 @@
 {
-  "acceptedArtifact": 2,
+  "acceptedArtifact": 4,
   "acceptedNegative": 0,
   "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
-  "delivered": 2,
+  "conditionalNext": {
+    "A02": "await independent receipt/ledger readback confirmation, then L01/E02 eligible for own manifests",
+    "E04": "still requires E02",
+    "X01": "still requires L01/E05"
+  },
+  "delivered": 4,
   "denominator": 11,
   "dispatch": false,
-  "eligibleForOwnManifest": [
-    "E03"
-  ],
+  "eligibleForOwnManifest": [],
   "experience": {
-    "id": "R58-E01-CLOSE-02",
-    "lesson": "Combined review may approve manifests and accept complete artifacts independently. Persist exact frozen manifest and all active receipts; release E03 only to own manifest preparation, A02 still gates E02. Approval is not actual asset admission."
+    "id": "R58-B01-E03-CLOSE-11",
+    "lesson": "Persist reviewed exact item leaves and verify unit dependencies before credit. A02 reviewer explicitly requires independent confirmation of the actual decision and persisted receipts, so keep A02 pending; B01/E03 accepted scoped artifacts count once. No downstream execution or production promotion."
   },
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -20,7 +23,7 @@
     "terminal": 48,
     "total": 68
   },
-  "pending": 9,
+  "pending": 7,
   "production": false,
   "release": false,
   "schema": "dh-r58-research-ledger/v1",
@@ -32,14 +35,19 @@
     },
     "A02": {
       "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
-      "state": "MANIFEST_FROZEN_DELIVERY_PENDING"
+      "receiptDigest": "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+      "state": "RECEIPTS_PERSISTED_PENDING_INDEPENDENT_READBACK"
     },
     "B01": {
-      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
-      "state": "MANIFEST_FROZEN_DELIVERY_PENDING"
+      "receiptDigest": "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+      "state": "DELIVERED_ARTIFACT"
     },
     "E01": {
       "receiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+      "state": "DELIVERED_ARTIFACT"
+    },
+    "E03": {
+      "receiptDigest": "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
       "state": "DELIVERED_ARTIFACT"
     }
   }
