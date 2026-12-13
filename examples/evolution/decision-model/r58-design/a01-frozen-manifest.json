@@ -1,0 +1,72 @@
+{
+  "schema": "dh-r58-frozen-manifest/v1",
+  "manifest": {
+    "schema": "dh-r58-unit-manifest/v1",
+    "unitId": "A01",
+    "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+    "scopeSetDigest": "af94fc37bff3665b557bd3bd4952331ecbd730f7fecda83bf604e3bb0cbd24a3",
+    "items": [
+      {
+        "itemId": "asset-index",
+        "evidenceClass": "ARTIFACT",
+        "required": true,
+        "scopeId": "r58.a01.asset-inventory/v1",
+        "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab"
+      },
+      {
+        "itemId": "lineage-and-limits",
+        "evidenceClass": "ARTIFACT",
+        "required": true,
+        "scopeId": "r58.a01.asset-inventory/v1",
+        "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab"
+      },
+      {
+        "itemId": "unverified-inventory",
+        "evidenceClass": "ARTIFACT",
+        "required": true,
+        "scopeId": "r58.a01.asset-inventory/v1",
+        "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab"
+      }
+    ]
+  },
+  "manifestDigest": "062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741",
+  "contract": {
+    "scopeId": "r58.a01.asset-inventory/v1",
+    "role": "COMMON",
+    "unitId": "A01",
+    "acceptedDesignHead": "4f33ccd692036627dd286c7497c2b8a4b87fe754",
+    "proposalBlob": "76abd437d1fc2f610ce0711043027b6a43eea4dc",
+    "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+    "sourceTree": "a0daf5089dcac288e98d41401d9cbe5039885ee1",
+    "scope": "ALL inherited asset roots and provenance; metadata inventory, verify permitted exact assets; retain unknowns; no protected payload, qualification, data admission or refused-operation execution",
+    "requiredItems": [
+      {
+        "itemId": "asset-index",
+        "evidenceClass": "ARTIFACT",
+        "required": true
+      },
+      {
+        "itemId": "lineage-and-limits",
+        "evidenceClass": "ARTIFACT",
+        "required": true
+      },
+      {
+        "itemId": "unverified-inventory",
+        "evidenceClass": "ARTIFACT",
+        "required": true
+      }
+    ]
+  },
+  "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+  "reviewReceipt": {
+    "issue": 1847,
+    "comment": 7672778254,
+    "pr": 1855,
+    "prComment": 7672778990,
+    "exactHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
+    "verdict": "ACCEPT_SCOPED",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "reviewer": "kaicreator-mm"
+  },
+  "status": "FROZEN_APPROVED_EXACT"
+}

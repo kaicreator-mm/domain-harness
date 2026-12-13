@@ -1,0 +1,36 @@
+{
+  "schema": "dh-r58-research-ledger/v1",
+  "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+  "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
+  "delivered": 1,
+  "denominator": 11,
+  "acceptedArtifact": 1,
+  "acceptedPositive": 0,
+  "acceptedNegative": 0,
+  "terminalIncomplete": 0,
+  "pending": 10,
+  "units": {
+    "A01": {
+      "state": "DELIVERED_ARTIFACT",
+      "receiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+    }
+  },
+  "legacy": {
+    "complete": 47,
+    "terminal": 48,
+    "total": 68,
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6"
+  },
+  "eligibleForOwnManifest": [
+    "A02",
+    "B01",
+    "E01"
+  ],
+  "dispatch": false,
+  "production": false,
+  "release": false,
+  "experience": {
+    "id": "R58-A01-CLOSE-01",
+    "lesson": "Independent review is not ledger mutation: publish exact approved manifest and all active reviewed item receipts atomically, read back before one unit credit or releasing artifact dependencies. Inherit exact verified evidence without repeating broad inventory; missing admission and custody remain independent obligations."
+  }
+}

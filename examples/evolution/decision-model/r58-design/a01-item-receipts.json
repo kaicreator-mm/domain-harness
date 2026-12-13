@@ -1,0 +1,193 @@
+{
+  "schema": "dh-r58-item-receipts/v1",
+  "items": [
+    {
+      "schema": "dh-r58-item-receipt/v1",
+      "unitId": "A01",
+      "manifestDigest": "062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741",
+      "itemId": "asset-index",
+      "scopeId": "r58.a01.asset-inventory/v1",
+      "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+      "evidenceDigest": "e746c703c22e9976e04317f31c33e322950e321f93995e17ca77248395cf82ee",
+      "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+      "artifactPins": [
+        {
+          "path": "examples/evolution/decision-model/r58-design/a01-git-tree-index.json",
+          "blob": "0ec4d3e165109dcbd0d155fc0bc196b5ef136abc",
+          "head": "97326d625a8869dc449d6676cd77e9cdc406e55c"
+        },
+        {
+          "path": "examples/evolution/decision-model/r58-design/a01-inventory-coverage-preparation.json",
+          "blob": "82b4e913d28bd2c73ad273f250ba00a54e70890b",
+          "head": "97326d625a8869dc449d6676cd77e9cdc406e55c"
+        },
+        {
+          "path": "examples/evolution/decision-model/r58-design/a01-source-integrity-delta.json",
+          "blob": "73cfb4ee6c42f2bc93864727653f19e9b514e94c",
+          "head": "97326d625a8869dc449d6676cd77e9cdc406e55c"
+        }
+      ],
+      "actualEvidenceOrExplicitNoUse": {
+        "files": 3690,
+        "dirs": 284,
+        "groups": 52,
+        "bytes": 260456350,
+        "treeMatches": 285,
+        "coverageJob": "job_01M9QPW64200AANJ9CVHY8AT7Z",
+        "addendum": 7672410320
+      },
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "disposition": "DELIVERED_ARTIFACT",
+      "remainingObligations": [
+        "Git tree metadata and object identity; not individual payload admission."
+      ],
+      "limitations": [
+        "Git tree metadata and object identity; not individual payload admission."
+      ],
+      "reviewReceipt": {
+        "issue": 1847,
+        "comment": 7672778254,
+        "pr": 1855,
+        "prComment": 7672778990,
+        "exactHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
+        "verdict": "ACCEPT_SCOPED",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "reviewer": "kaicreator-mm"
+      },
+      "supersedes": null,
+      "revision": 1,
+      "evidenceClass": "ARTIFACT",
+      "reviewedReason": "Exact independent acceptance of inherited preparation after manifest freeze.",
+      "receiptDigest": "430ab2d5853e16c3276ae92b198c760296c9b29b5d98f7bd189ac7e35b1cbb53"
+    },
+    {
+      "schema": "dh-r58-item-receipt/v1",
+      "unitId": "A01",
+      "manifestDigest": "062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741",
+      "itemId": "lineage-and-limits",
+      "scopeId": "r58.a01.asset-inventory/v1",
+      "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+      "evidenceDigest": "f4b7649147bb81f21746906471a6d98baddc01d6204e1809ff26478af843411f",
+      "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+      "artifactPins": [
+        {
+          "path": "examples/evolution/decision-model/r58-design/a01-source-inventory-preparation.json",
+          "blob": "473a1f307c9a6eb486e78e21d539313b0f545559",
+          "head": "97326d625a8869dc449d6676cd77e9cdc406e55c"
+        },
+        {
+          "path": "examples/evolution/decision-model/r58-design/a01-inventory-coverage-preparation.json",
+          "blob": "82b4e913d28bd2c73ad273f250ba00a54e70890b",
+          "head": "97326d625a8869dc449d6676cd77e9cdc406e55c"
+        }
+      ],
+      "actualEvidenceOrExplicitNoUse": {
+        "localByteJob": "job_01M9QNDQ0800P6JYP90VF7WND9",
+        "matched": 6,
+        "manifestJob": "job_01M9QNG76W00GPX2F6KP7BRXD2",
+        "candidates": 37800,
+        "screenedTrain": 36000,
+        "trainFamilies": 18000,
+        "externalAdmittedRecorded": 0
+      },
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "disposition": "DELIVERED_ARTIFACT",
+      "remainingObligations": [
+        "Restricted branch metadata only; custodian-only reference; E5 weights not qualified."
+      ],
+      "limitations": [
+        "Restricted branch metadata only; custodian-only reference; E5 weights not qualified."
+      ],
+      "reviewReceipt": {
+        "issue": 1847,
+        "comment": 7672778254,
+        "pr": 1855,
+        "prComment": 7672778990,
+        "exactHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
+        "verdict": "ACCEPT_SCOPED",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "reviewer": "kaicreator-mm"
+      },
+      "supersedes": null,
+      "revision": 1,
+      "evidenceClass": "ARTIFACT",
+      "reviewedReason": "Exact independent acceptance of inherited preparation after manifest freeze.",
+      "receiptDigest": "6975b7b47fa6b48c60d3508763cb068007b7405f49d4fa674bd409cdba9977ed"
+    },
+    {
+      "schema": "dh-r58-item-receipt/v1",
+      "unitId": "A01",
+      "manifestDigest": "062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741",
+      "itemId": "unverified-inventory",
+      "scopeId": "r58.a01.asset-inventory/v1",
+      "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+      "evidenceDigest": "20237ba380a72816471818437cb33fe7bf7b2f0b63d7ed512d6d5722770b9a43",
+      "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+      "artifactPins": [
+        {
+          "path": "examples/evolution/decision-model/r58-design/a01-source-inventory-preparation.json",
+          "blob": "473a1f307c9a6eb486e78e21d539313b0f545559",
+          "head": "97326d625a8869dc449d6676cd77e9cdc406e55c"
+        }
+      ],
+      "actualEvidenceOrExplicitNoUse": {
+        "cache": {
+          "comment": 7672609953,
+          "job": "job_01M9QQN8TZ00TEN0SM93MEP50W",
+          "entries": 372,
+          "digest": "f52ef5273fc37354227835dbcf1cd67c28150f2e0ef2843442d3b362d00fea16"
+        },
+        "drive": {
+          "comment": 7672691802,
+          "job": "job_01M9QQX6AV007K6DDGT8RPNHTH",
+          "folders": 19,
+          "names": 18,
+          "digest": "68a1900d72aa00a8c7568940a2c7a5d727f2eac1166ca525741f1a8752a3f1fa"
+        }
+      },
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "disposition": "DELIVERED_ARTIFACT",
+      "remainingObligations": [
+        "Root and folder metadata only; off-repository payloads, rights and lineage gaps retained; no protected access."
+      ],
+      "limitations": [
+        "Root and folder metadata only; off-repository payloads, rights and lineage gaps retained; no protected access."
+      ],
+      "reviewReceipt": {
+        "issue": 1847,
+        "comment": 7672778254,
+        "pr": 1855,
+        "prComment": 7672778990,
+        "exactHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
+        "verdict": "ACCEPT_SCOPED",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "reviewer": "kaicreator-mm"
+      },
+      "supersedes": null,
+      "revision": 1,
+      "evidenceClass": "ARTIFACT",
+      "reviewedReason": "Exact independent acceptance of inherited preparation after manifest freeze.",
+      "receiptDigest": "07f864d8c9491644dcd07b4fa344f97e4d61b376bef396192e8931289f06acee"
+    }
+  ],
+  "coverageKeys": [
+    {
+      "itemId": "asset-index",
+      "scopeId": "r58.a01.asset-inventory/v1",
+      "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+      "receiptDigest": "430ab2d5853e16c3276ae92b198c760296c9b29b5d98f7bd189ac7e35b1cbb53"
+    },
+    {
+      "itemId": "lineage-and-limits",
+      "scopeId": "r58.a01.asset-inventory/v1",
+      "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+      "receiptDigest": "6975b7b47fa6b48c60d3508763cb068007b7405f49d4fa674bd409cdba9977ed"
+    },
+    {
+      "itemId": "unverified-inventory",
+      "scopeId": "r58.a01.asset-inventory/v1",
+      "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+      "receiptDigest": "07f864d8c9491644dcd07b4fa344f97e4d61b376bef396192e8931289f06acee"
+    }
+  ]
+}
