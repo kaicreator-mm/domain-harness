@@ -1,0 +1,472 @@
+{
+  "schema": "dh-r58-raw-evidence-recovery/v1",
+  "sourceHead": "117cf0c2fe00376ca267ebb64c3712e8796a66dd",
+  "batch": "R58-POST-CLOSE-RAW-40",
+  "priorCoverage": {
+    "known": 1202,
+    "directStatusContext": 57,
+    "sourceReported": 1145,
+    "referenceOnly": 0
+  },
+  "records": [
+    {
+      "jobId": "job_01M9NDG6A900Y97KD2H4Y8767Y",
+      "source": [
+        1857,
+        7654211183
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 577,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "NOT_ASSERTED",
+      "disposition": "SERVICE_RUNNING_AT_READBACK",
+      "observation": "ActiveState=active; Result=success; GPU6239MiB/97%.",
+      "lesson": "The readback job succeeded, not the training service terminal; retain pending terminal evidence."
+    },
+    {
+      "jobId": "job_01M9NCHEM200AP1YCFTE2DS98K",
+      "source": [
+        1857,
+        7653881050
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 3222,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "TERMINAL_NEGATIVE",
+      "observation": "RESULT_CONSUMPTION_TERMINAL; 96/32/144; head24/LoRA24; exact45/101/98/111 of144, all passes false at130; unsafe advance/effects0, GPU0.",
+      "lesson": "Model gain without satisfying fixed decision-quality threshold does not qualify; simulation is not SDK execution."
+    },
+    {
+      "jobId": "job_01M9N4F6JY00BM68DVDAXSBQTE",
+      "source": [
+        1857,
+        7651794222
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 58,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "PAIRED_NEGATIVE",
+      "observation": "joint same507 gain2 loss3; refit same512 gain0 loss0.",
+      "lesson": "Preserve prefix-cache execution optimization separately from negative quality result."
+    },
+    {
+      "jobId": "job_01M9N39ME000E7JF47S6APHNTD",
+      "source": [
+        1857,
+        7651533385
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2952,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "ALL_ASK_COLLAPSE",
+      "observation": "Gemma4-12B and MiniCPM5-15B each126 identical ask=true/focus=[] outputs; GPU0.",
+      "lesson": "Valid grammar does not imply useful decisions; assess prompt/grammar confounds before attributing to model."
+    },
+    {
+      "jobId": "job_01M9N23591002VYBS0X8DSRTDR",
+      "source": [
+        1857,
+        7651281287
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2521,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "NOT_ASSERTED",
+      "disposition": "RUNTIME_AUDIT",
+      "observation": "Historical service failed; libc6:amd64 2.43-2ubuntu2.8, upgrade from .7; GPU0.",
+      "lesson": "Separate successful inspection command from failed service, require explicit successor dependency identity."
+    },
+    {
+      "jobId": "job_01M9MFWSD8004MHGZV2TSF7X0M",
+      "source": [
+        1857,
+        7646656390
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 3998,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "PAIRED_NEGATIVE_ANALYSIS",
+      "observation": "Original31960 targeted3216; joint gains2 losses14, factor gains6 losses7; actual joint2091/factor2157 training-prefix cardinalities recorded; another eval active.",
+      "lesson": "Inspect executed sample distribution and paired changes; distribution shift is plausible, not isolated causal proof."
+    },
+    {
+      "jobId": "job_01M9MDZ38H00EQHP5G8E6WG8W6",
+      "source": [
+        1857,
+        7646110563
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1236,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "NOT_ASSERTED",
+      "disposition": "SERVICE_RUNNING_AT_READBACK",
+      "observation": "ActiveState=active; skipped0; GPU6891MiB/33%.",
+      "lesson": "Do not infer terminal fit or effect from successful progress readback."
+    },
+    {
+      "jobId": "job_01M9MDPY6G00Q3N2K0QXWS8GX8",
+      "source": [
+        1847,
+        7646000814
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1290,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "NOT_ASSERTED",
+      "disposition": "INJECTED_OVERFLOW_PASS",
+      "observation": "OVERFLOW_SKIP_RECOVERY_PASS cuda; active service; skipped0 at observed state.",
+      "lesson": "Controlled injection verifies recovery mechanism, not long-run convergence or semantic gain."
+    },
+    {
+      "jobId": "job_01M9KNX4TY00HMG922DT2S9DYR",
+      "source": [
+        1857,
+        7638263065
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1260,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "NOT_ASSERTED",
+      "disposition": "TRANSPORT_INSPECTION",
+      "observation": "Listener present and established TCP send queue2043736 bytes; no V100 command evidence.",
+      "lesson": "Socket presence is not verified SSH session or GPU state; keep transport blocker."
+    },
+    {
+      "jobId": "job_01M9KMSG1M00EZWYTWSFJH7NNX",
+      "source": [
+        1857,
+        7637852496
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1097,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "NOT_ASSERTED",
+      "disposition": "ENVIRONMENT_INSPECTION",
+      "observation": "include-system-site-packages=true; Python symlink to other project base; GPU6059MiB/31%, service active.",
+      "lesson": "Inspect inherited dependency paths before isolated bootstrap; avoid disrupting active service."
+    },
+    {
+      "jobId": "job_01M9KMN8QT00G78BFXXTZKK9S4",
+      "source": [
+        1857,
+        7637589165
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1157,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "RETROSPECTIVE_DIAGNOSTIC",
+      "observation": "Exact1→2/8, strict3→7, ASK1→0 of2, focus F1 0→.4; 256 steps69.1236s; subsequent FIT_mlp active.",
+      "lesson": "Keep paired ASK regression and tiny author-panel scope; status of next arm is separate."
+    },
+    {
+      "jobId": "job_01M9KMJWP600VER7BDM5PP8MRQ",
+      "source": [
+        1857,
+        7637589165
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2740,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "PER_CASE_NEGATIVE",
+      "observation": "d01/d02 become correct, d07 becomes incorrect; d08 ask=true with nonempty focus; four artifact hashes printed.",
+      "lesson": "Inspect per-case transitions and contract validity, not only aggregate JSON shape."
+    },
+    {
+      "jobId": "job_01M9QK0V6V003SMJD45WCY73SQ",
+      "source": [
+        1847,
+        7671479169
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1547,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "HISTORICAL_IDENTITY_CHECK",
+      "observation": "M05B nine identity matches,11 paired checks, historical reload changed-return; relation Cal worse/Dev tied; ER02 four digests, required original applicability unresolved; no model calls/fits.",
+      "lesson": "Exact historical scope evidence is not aggregate closure or independent qualification."
+    },
+    {
+      "jobId": "job_01M9NWK1DP00JMN9YY89EAYFVZ",
+      "source": [
+        1857,
+        7658603787
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 663,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "PARTIAL_COST_INVENTORY",
+      "observation": "306 updates/153 LoRA; four reported wall intervals39.6394866s; max3330MiB; cumulative spent cap unresolved16.",
+      "lesson": "Sum only reported exact costs; do not extrapolate incomplete campaign budget."
+    },
+    {
+      "jobId": "job_01M9NWCRG8005SZ8YP2DWQ45YR",
+      "source": [
+        1847,
+        7658557161
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1530,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "RETROSPECTIVE_SCORE",
+      "observation": "Typed53/56,26/28 all-correct families; ordinary178/192,paired174/192; unsafeAdvance0 for both evidence arms.",
+      "lesson": "Compare matched per-class and family results; paired objective not automatic improvement."
+    },
+    {
+      "jobId": "job_01M9NVRQ9N000YXEFW12XX8KCQ",
+      "source": [
+        1857,
+        7658393447
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 2588,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "LINEAGE_AUDIT",
+      "observation": "Six prior exact fit/cal/dev assets,64 visible requests,49 unique reports,96 records; exact text overlap checks.",
+      "lesson": "Zero normalized overlap is not semantic independence or holdout qualification."
+    },
+    {
+      "jobId": "job_01M9NREZ0C00FF4HWYJFGG0VJX",
+      "source": [
+        1847,
+        7657568171
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1668,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "PUBLICATION_RECOVERY",
+      "observation": "Six files/31213 additions committed and pushed at exact972470ab… tree4452df50… after prior staging failure.",
+      "lesson": "Preserve initial staging failure; corrected publication is not rerun of historical model experiment."
+    },
+    {
+      "jobId": "job_01M9NDCAJN00953H0H4VZZK5QB",
+      "source": [
+        1857,
+        7654211183
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 4082,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "TERMINAL_CONTEXT_RESEARCH",
+      "observation": "Workshop168/56/210, six ridge fits,42 head updates, Cal34-ridge55/56, no LoRA by gate, inactive success/GPU0.",
+      "lesson": "Small correlated calibration can be optimistic; gate exclusion of fit is not broad semantic qualification."
+    },
+    {
+      "jobId": "job_01M9NBC6Y000M0HTKCA032R9SM",
+      "source": [
+        1857,
+        7653524285
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1046,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "ENCODER_PARITY",
+      "observation": "16 rows,1,116,809,216 parameters,2,243,779,473 bytes export; feature/logit delta0; 2648.50→2138.50MiB resident; no promotion.",
+      "lesson": "Standalone encoder reduces resident cost for exact export/pooling contract, not generation or general quality."
+    },
+    {
+      "jobId": "job_01M9NB96JN00821EJ0WMWJ5TFR",
+      "source": [
+        1857,
+        7653524285
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 3658,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "CROSS_DOMAIN_RESEARCH",
+      "observation": "280/28/168 fit/cal/dev, four ridge fits,21 head+21 LoRA updates, Education LoRA Cal28/28; author synthetic scope.",
+      "lesson": "Compare low-cost specific pooling and matched adaptation; keep cross-domain author-panel results nonqualified."
+    },
+    {
+      "jobId": "job_01M9NAPTN800SD96FAFRS2ZDS0",
+      "source": [
+        1857,
+        7653355945
+      ],
+      "gatewayStatus": "succeeded",
+      "gatewayExitCode": 0,
+      "reportedOutputBytes": 1890,
+      "outputInspection": "DIRECT_GATEWAY_OUTPUT_CONTEXT",
+      "outputCompleteness": "RETURNED_HAS_MORE_FALSE_TRUNCATED_FALSE",
+      "disposition": "FIT_ONLY_POOLING",
+      "observation": "168 rows/42 families/3 folds;48 ridge fits,0 backbone updates; 18-specific-concat148/168 vs34-specific128/168.",
+      "lesson": "Depth and pooling are task-specific; grouped fit-only comparison does not qualify model or prove universal depth advantage."
+    }
+  ],
+  "unavailable": [
+    {
+      "jobId": "job_01M977W8H100YH6XGYXAKPQ0JX",
+      "source": [
+        1856,
+        7470624260
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "Olmicro technical mechanism/autonomous negative",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M98SBPET009N2CSVCWSBFB53",
+      "source": [
+        1847,
+        7490792557
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "native GPU success then CPU scorer failure",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M9D4ZEFJ00FJH2XYR9ZPTAKS",
+      "source": [
+        1857,
+        7547818149
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "ADAPT04 negative matched evaluation",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M9D7NF2D00JYWHKSWT142Q9M",
+      "source": [
+        1857,
+        7549015011
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "ADAPT05 atomic train-only diagnostic",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M9DGMKF8003TJB2V82PCHKA8",
+      "source": [
+        1857,
+        7553020593
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "ADAPT05 authorized nonstrict score",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M9FKHF8F00W6KEQ0XG95GM8W",
+      "source": [
+        1857,
+        7581041897
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "runtime linkage audit",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M9FTSDYC00JPJCGCCPJYZVYW",
+      "source": [
+        1857,
+        7584265524
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "assessment recovery after serialization error",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M9FVEM6000FV27XV6QQ0T958",
+      "source": [
+        1857,
+        7584554327
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "ADAPT10 negative head assessment",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    },
+    {
+      "jobId": "job_01M9P6JYCP00R5SBQ8NR6XZT6B",
+      "source": [
+        1857,
+        7661314571
+      ],
+      "lookup": "NOT_FOUND",
+      "context": "integrated mock/evaluator regression",
+      "lesson": "Keep source-reported tier; search durable receipt/archive separately if justified, do not rerun experiment or infer terminal status from missing lookup."
+    }
+  ],
+  "reconciliation": {
+    "known": 1202,
+    "contextRecovered": 1202,
+    "directStatusContext": 78,
+    "sourceReported": 1124,
+    "referenceOnly": 0,
+    "newDirectOutputContext": 21,
+    "unavailableAttempted": 9
+  },
+  "currentAttempts": [
+    {
+      "id": "R58-40-A",
+      "status": "SUCCEEDED_NO_MATCH",
+      "observation": "Read four Gateway list pages (400 recent jobs) against 1202 indexed and16 separately recovered IDs; no known matches or explicit project-command candidates in this limited window.",
+      "lesson": "Recent global job listing is not full project history; prefer exact ID lookup and do not assert absence beyond scanned window."
+    },
+    {
+      "id": "R58-40-B",
+      "status": "SUCCEEDED",
+      "observation": "Exact lookups of 12 late-R5.6 source-reported jobs returned status/exit and original Gateway output; six read again for targeted complete metric context.",
+      "lesson": "Use narrow exact output checks; successful status readback may report an active or failed underlying service."
+    },
+    {
+      "id": "R58-40-C",
+      "status": "FAILED_NOT_FOUND",
+      "observation": "First older-job batch stopped on uncaught not_found for job_01M977W8H100YH6XGYXAKPQ0JX.",
+      "lesson": "Catch errors per job so unavailable history does not abort unrelated lookups; no write occurred."
+    },
+    {
+      "id": "R58-40-D",
+      "status": "SUCCEEDED_WITH_UNAVAILABLE",
+      "observation": "Retried exact status lookup only with per-job exception isolation for eight older IDs; all8 not_found. No execution rerun.",
+      "lesson": "Not found is availability failure, not evidence of original job failure or certain deletion."
+    },
+    {
+      "id": "R58-40-E",
+      "status": "SUCCEEDED_WITH_UNAVAILABLE",
+      "observation": "Ten recent source-reported IDs selected from six files; nine directly retrieved, one not_found. Selected direct output excerpts used to refine technical/semantic/service/readback dispositions.",
+      "lesson": "Retention varies; newer ID alone does not guarantee availability. Preserve exact source and direct evidence separately."
+    },
+    {
+      "id": "R58-40-F",
+      "status": "SUCCEEDED_PREPARED",
+      "observation": "30 distinct IDs checked against immutable reference universe and prior57 direct records; all exact source pairs, no overlap.",
+      "lesson": "Append verification overlay without replacing historical source or changing research ledger."
+    }
+  ],
+  "limits": [
+    "Direct Gateway output/context inspection is not complete audit of underlying model artifact, training logs, or external archive. Not-found records remain part of 1124 source-only tier.",
+    "Unknown local/unreferenced/expired attempts outside original denominator; recent scan only400 jobs.",
+    "No new model execution, no GPU resource use, no admission/release/production changes."
+  ]
+}
