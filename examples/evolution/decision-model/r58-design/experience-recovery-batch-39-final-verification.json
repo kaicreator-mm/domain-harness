@@ -1,0 +1,59 @@
+{
+  "schema": "dh-r58-experience-recovery-audit/v1",
+  "batch": "R58-POST-CLOSE-RECOVERY-39",
+  "sourceHead": "0a23eadb7042ddc281f90212cf184bfdbc582383",
+  "priorVerifiedHead": "84a215b1e8f49beff2e0ef6225a12f540f3602fb",
+  "records": [
+    {
+      "attemptId": "R58-39-C1",
+      "status": "SUCCEEDED",
+      "observation": "Checked available JavaScript runtime capabilities; crypto, subtle and TextEncoder absent. Selected exact set membership checks instead of computed digest comparison.",
+      "lesson": "Do not assume optional runtime APIs; use supported exact membership verification without adding dependencies."
+    },
+    {
+      "attemptId": "R58-39-C2",
+      "status": "SUCCEEDED",
+      "observation": "Read all17 recovery files at immutable final recovery head in each of three bounded verification calls. Verified all1202 record IDs unique; reference parts1–3 all600 present; parts4–6 all600 present and all129 new source pairs exact; part7 all2 present. Previously verified reference universe unchanged by additive-only diff.",
+      "lesson": "Partition verification by reference pages, using the entire recovered ID set for each partition; no checksum shortcut or false completion after tool cap."
+    },
+    {
+      "attemptId": "R58-39-C3",
+      "status": "SUCCEEDED",
+      "observation": "Both new blobs read back, live PR head verified, diff exactly two added recovery files, research ledger exact original blob with delivered11.",
+      "lesson": "Keep evidence-recovery closure separate from already finalized research and original product obligations."
+    }
+  ],
+  "artifacts": [
+    {
+      "commit": "9c166d4902130a053895b907753591c6b413eeb5",
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-08.json",
+      "blob": "d186dacce4d8cbe6fdd065a24402aea888a7793a",
+      "count": 62
+    },
+    {
+      "commit": "0a23eadb7042ddc281f90212cf184bfdbc582383",
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-09.json",
+      "blob": "731b438fda084ba288e630bfee3d3db9a4786423",
+      "count": 67
+    }
+  ],
+  "coverage": {
+    "known": 1202,
+    "directStatusContext": 57,
+    "sourceReported": 1145,
+    "referenceOnly": 0,
+    "uniqueRecovered": 1202,
+    "newSourcePairsVerified": 129,
+    "duplicates": 0,
+    "referencePartsVerified": 7,
+    "recoveryFilesVerified": 17
+  },
+  "disposition": "COMPLETE_KNOWN_REFERENCE_CONTEXT_RECOVERY_ONLY",
+  "ledgerBlob": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+  "limits": [
+    "1145 source-reported raw Gateway statuses/logs remain not directly reverified; 57 direct status/context records are not necessarily complete raw-output audits.",
+    "Unknown local, unreferenced and expired attempts remain outside the known historical reference denominator.",
+    "A cross-project GPU status-only reference remains in the original denominator and is explicitly not a DH model experiment; running/partial/unknown reports remain nonterminal unless established by evidence.",
+    "No model rerun, new admission, production qualification, adoption, release or reopening of previously blocked operations."
+  ]
+}
