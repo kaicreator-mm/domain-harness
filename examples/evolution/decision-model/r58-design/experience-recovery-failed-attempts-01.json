@@ -1,0 +1,413 @@
+{
+  "schema": "dh-r58-failed-attempt-recovery/v1",
+  "sourceHead": "89ac9e6ae5c72f71bcbe653920bcca024a17afcb",
+  "scan": {
+    "failedPages": 3,
+    "failedRowsScanned": 300,
+    "timedOutRowsScanned": 11,
+    "cancelledRowsScanned": 0,
+    "matched": 22,
+    "failed": 21,
+    "timedOut": 1
+  },
+  "records": [
+    {
+      "jobId": "job_01M9QGKS3S00BHG36G1Q5EMFDK",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1858,
+          7670919157
+        ]
+      ],
+      "observation": "Null-family schema mismatch on 16 invalid-fact singleton rows.",
+      "lesson": "Normalize singleton identity only; preserve frozen predictions, reference labels and scorer; separate evaluation result.",
+      "recoveryJob": "job_01M9QGMMD2002SP3Q3KJFVZAJ6",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9P722QQ00JA86NV89PZSGRS",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1857,
+          7661441619
+        ]
+      ],
+      "observation": "Historical audit wording assertion failed.",
+      "lesson": "Check exact source wording; distinguish zero backbone/LoRA updates from other fitting.",
+      "recoveryJob": "job_01M9P73PVZ00SV7CY6GTRWK8VQ",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9P69ZNF00ZBPEBVQ0MMM4R1",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1857,
+          7661257475
+        ]
+      ],
+      "observation": "Report extraction failed; no patch from that job.",
+      "lesson": "Use explicit TAP report, verify nonvacuous trace coverage; no inference credit.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9NREC7J00DZVGJRXEWR6QYJ",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1847,
+          7657568171
+        ],
+        [
+          1857,
+          7657567179
+        ]
+      ],
+      "observation": "All reported checks passed before git add failed on sparse checkout.",
+      "lesson": "Separate tests and persistence status; use git add --sparse only on exact intended paths.",
+      "recoveryJob": "job_01M9NREZ0C00FF4HWYJFGG0VJX",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9NDJ65J00Q6VC0WA5X9A22Q",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1857,
+          7654211183
+        ]
+      ],
+      "observation": "Read-only status probe SSH banner timeout.",
+      "lesson": "Reconnect for readback only; do not redispatch a possibly running service.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9NDH8FA003DS8MTJHXKF1R5",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1857,
+          7654211183
+        ]
+      ],
+      "observation": "Earlier read-only status probe SSH banner timeout.",
+      "lesson": "Keep distinct retry; remote GPU state unknown until actual terminal evidence.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9NDGMXW00DVP7YEEP9MZZTZ",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1857,
+          7654211183
+        ]
+      ],
+      "observation": "CPU diagnosis status query SSH banner timeout.",
+      "lesson": "Separate diagnosis access failure from experiment outcome.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9N2P4J500AAM0AHBDQQPFJE",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1847,
+          7651399307
+        ],
+        [
+          1857,
+          7651398760
+        ]
+      ],
+      "observation": "Extraction failed before native execution: intervening RESERVE records.",
+      "lesson": "Filter event kinds and bind id/arm/stage; no new labels or native execution inferred.",
+      "recoveryJob": "job_01M9N2S7AZ00X2BJKWFJG9J4N1",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9MQNHV1004Y5VCCABCAJCBM",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1847,
+          7648829766
+        ],
+        [
+          1857,
+          7648829227
+        ]
+      ],
+      "observation": "Transient SSH banner timeout while reading rank4 terminal.",
+      "lesson": "Recover durable service receipt rather than repeating fit.",
+      "recoveryJob": "job_01M9MQSXZ8007VVJ36959WFHVF",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9MD35JZ00GGQ3PZK1QTR9XA",
+      "status": "failed",
+      "exitCode": 2,
+      "sourceRefs": [
+        [
+          1857,
+          7645829227
+        ]
+      ],
+      "observation": "Local diff-check trailing whitespace.",
+      "lesson": "Run diff-check before deploy, fix whitespace only.",
+      "recoveryJob": "job_01M9MD3P5Z00BABPGB8Z0CC7WM",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9KNZCJR003WZDBKEZXHBQVH",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1857,
+          7638263065
+        ]
+      ],
+      "observation": "Final bounded reverse SSH probe banner timeout.",
+      "lesson": "Do not claim remote deployment or GPU state; preserve exact handoff.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9KNXWYT00Y1Y9A4K0G2Y1HB",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1857,
+          7638263065
+        ]
+      ],
+      "observation": "Direct ZeroTier route: no route to host.",
+      "lesson": "Alternative path failure is not a model failure; retain route-specific evidence.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9KNWAV2006AQ681TJHZYA3B",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1857,
+          7638263065
+        ]
+      ],
+      "observation": "First reverse SSH probe banner timeout.",
+      "lesson": "A TCP listener is not an authenticated usable session; do not force shared tunnel changes.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9KNR0KW00R2KX37ZDVE9D9A",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1847,
+          7638178980
+        ],
+        [
+          1857,
+          7638177916
+        ]
+      ],
+      "observation": "Git push succeeded, remote deployment banner timeout.",
+      "lesson": "Separate pushed source from deployed/running state; verify exact worker/service readback.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9KMZ0C900VA3MWZ6290T5M1",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1847,
+          7637853450
+        ],
+        [
+          1857,
+          7637852496
+        ]
+      ],
+      "observation": "Offline conda attempt failed within paired solver/archive failure evidence; precise per-job subcause not isolated.",
+      "lesson": "Use verified available runtime and dependency closure; no unverified package inheritance.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9KMVWDJ00BK8D3DGY2TJE6T",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1847,
+          7637853450
+        ],
+        [
+          1857,
+          7637852496
+        ]
+      ],
+      "observation": "Offline conda attempt failed within paired solver/archive failure evidence; precise per-job subcause not isolated.",
+      "lesson": "Offline extracted cache is not necessarily installable; record solver/archive constraints.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9K876CN004S4ZCDV9M3187W",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1847,
+          7631720088
+        ],
+        [
+          1847,
+          7637484711
+        ],
+        [
+          1857,
+          7631719155
+        ],
+        [
+          1857,
+          7637483882
+        ]
+      ],
+      "observation": "Gateway terminal failed after previously observed WAITING_FOR_EXACT_MODEL_MANIFEST; remote terminal cause not established.",
+      "lesson": "Wait/transport status is not fit outcome; verify exact manifest and durable worker receipt before retry.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9K8108T00PPT95QNA6JSXVE",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1857,
+          7631662795
+        ]
+      ],
+      "observation": "Data-build syntax check failed.",
+      "lesson": "Run structural checks before actual model dispatch.",
+      "recoveryJob": "job_01M9K81K5E00F2JB3PCBSPK592",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9K7XS7200VN8QTN8VZB1QFM",
+      "status": "failed",
+      "exitCode": 255,
+      "sourceRefs": [
+        [
+          1847,
+          7631720088
+        ],
+        [
+          1847,
+          7637484711
+        ],
+        [
+          1857,
+          7631591989
+        ],
+        [
+          1857,
+          7631719155
+        ],
+        [
+          1857,
+          7637483882
+        ]
+      ],
+      "observation": "Gateway acquisition job failed after reported first progress; exact remote download terminal cause not established.",
+      "lesson": "Do not infer completion or incomplete bytes as admitted; verify pinned snapshot manifest.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9K7S4Y700XCY13ACBDTTHHS",
+      "status": "failed",
+      "exitCode": 126,
+      "sourceRefs": [
+        [
+          1847,
+          7631547968
+        ],
+        [
+          1857,
+          7631546953
+        ]
+      ],
+      "observation": "Deployment hashes passed; CPU self-test launch failed due local HOME expansion.",
+      "lesson": "Quote remote shell variables correctly; retain prior staging and rerun only self-test.",
+      "recoveryJob": "job_01M9K7T2NC00P0GA9X69XYVFQF",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9HZQGYB00MTRR1YMXFKRXEE",
+      "status": "failed",
+      "exitCode": 1,
+      "sourceRefs": [
+        [
+          1857,
+          7613359717
+        ]
+      ],
+      "observation": "Initial admission blocked before inference.",
+      "lesson": "Keep rejected attempt distinct; only actual admitted later capture counts.",
+      "recoveryJob": "job_01M9HZW4P4009TGR6NS7N1TX6D",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    },
+    {
+      "jobId": "job_01M9KNRWHE007WCR0QHH2P3159",
+      "status": "timed_out",
+      "exitCode": 143,
+      "sourceRefs": [
+        [
+          1847,
+          7638178980
+        ],
+        [
+          1857,
+          7638177916
+        ]
+      ],
+      "observation": "Follow-up reverse SSH readback timed out; no deployed or running service confirmation.",
+      "lesson": "Keep PREPARED_NOT_DISPATCHED state; remote GPU unknown; no duplicate worker.",
+      "evidence": "Gateway exact terminal status + historical issue receipt; no rerun; where cause unknown explicitly retained"
+    }
+  ],
+  "priorReferenceOnly": 1202,
+  "resolvedReferenceDetails": 22,
+  "remainingReferenceOnly": 1180,
+  "currentExperience": [
+    {
+      "attemptId": "R58-RECOVERY-READBACK-TOOL-CALL-LIMIT",
+      "status": "READBACK_INTERRUPTED_AFTER_SUCCESSFUL_REF_UPDATE",
+      "observation": "Combined blob persistence and readback exceeded Code Mode tool call maximum after successful expected-ref update; separate subsequent readback confirmed 8 files and all 1202 distinct reference rows.",
+      "lesson": "Separate publish and readback calls; inspect live ref, then verify persisted content without retrying the write."
+    },
+    {
+      "attemptId": "R58-RECOVERY-FAILED-JOB-SCAN",
+      "status": "SUCCEEDED",
+      "observation": "Matched 22 failed/timed-out job records to known project reference index; cross-read exact role issue evidence and record each cause or unknown.",
+      "lesson": "Prioritize failure recovery because it prevents repeated errors; distinguish command failure, experiment negative, and transport unknown."
+    }
+  ],
+  "limits": [
+    "No attempt to repeat rejected or failed training, no new execution or protected data; source-only index remains immutable and is reduced logically by this recovery delta.",
+    "Two remote terminal causes remain unknown; paired conda subcauses not individually isolated. 1180 other referenced jobs still need detail, plus unreferenced local logs."
+  ]
+}
