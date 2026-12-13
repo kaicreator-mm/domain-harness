@@ -1,0 +1,84 @@
+{
+  "schema": "dh-r58-ads-affected-freeze-preparation/v1",
+  "status": "READY_FOR_OWNER_CONFIRMATION_NOT_FROZEN_NOT_ACTIVE",
+  "acceptedDesignHead": "4f33ccd692036627dd286c7497c2b8a4b87fe754",
+  "activeR57Head": "8ebea998ebfea3e2808738e5b6d1865ff5f90609",
+  "review": {
+    "issue1847": 7671961875,
+    "pr1875": 7671962353,
+    "verdict": "ACCEPT_SCOPED_DESIGN",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "adsVersion": "4.18.0 (inherited R5.7 affected freeze process)",
+  "affectedStages": [
+    "PRODUCT",
+    "L2",
+    "TASK_DAG"
+  ],
+  "exactInputs": {
+    "proposal": {
+      "blob": "76abd437d1fc2f610ce0711043027b6a43eea4dc",
+      "sha256": "419d79ab65a78d79916f6f39945f20df4f2f09ca30db1ab0d66c7d37171decc4"
+    },
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "otherFiles": [
+      {
+        "path": "examples/evolution/decision-model/r58-design/PRODUCT_L2_DELTA.md",
+        "blob": "786e6797b01bdecfb60dc572d3081f020f00ccda"
+      },
+      {
+        "path": "examples/evolution/decision-model/r58-design/check_design.py",
+        "blob": "0a6f2323cc135d8c1afb6cfa8f4374946d8cc2ae"
+      },
+      {
+        "path": "examples/evolution/decision-model/r58-design/self-check-receipt.json",
+        "blob": "9c4e16f772da540cc8072dd1bf38b6a9057ef3de"
+      },
+      {
+        "path": "examples/evolution/decision-model/r58-design/check_review_delta.py",
+        "blob": "277c394971f96800ad5cd81970114182f2b03986"
+      },
+      {
+        "path": "examples/evolution/decision-model/r58-design/review-delta-receipt.json",
+        "blob": "40d83ffa5cd1392b955becb0282b617cbc1ada87"
+      }
+    ]
+  },
+  "preflight": {
+    "jobId": "job_01M9QN73V700JCB6CYDPSE8GH8",
+    "exitCode": 0,
+    "result": {
+      "status": "FREEZE_INPUTS_VERIFIED_NOT_FROZEN",
+      "acceptedHead": "4f33ccd692036627dd286c7497c2b8a4b87fe754",
+      "base": "8ebea998ebfea3e2808738e5b6d1865ff5f90609",
+      "proposalBlob": "76abd437d1fc2f610ce0711043027b6a43eea4dc",
+      "proposalSha256": "419d79ab65a78d79916f6f39945f20df4f2f09ca30db1ab0d66c7d37171decc4",
+      "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+      "legacyComplete": 47,
+      "researchCredit": 0,
+      "units": 11,
+      "edges": 16,
+      "items": 33,
+      "ownerConfirmationRequired": true,
+      "activation": false
+    },
+    "scope": "actual proposal digest and structural check; GitHub canonical before/after byte equality checked separately; other files exact Git blob pins"
+  },
+  "activationPlan": [
+    "Record explicit Owner confirmation referencing accepted design head.",
+    "Freeze affected Product/L2/Task DAG as exact additive R5.8 research overlay; preserve accepted proposal bytes and original canonical legacy file.",
+    "Reconcile active base and accepted source pins, publish freeze and activation receipt on authorized branch; reject any unreviewed design drift.",
+    "Initialize 0/11 research progress, no automatic migration credit; instantiate A01 required manifest, then actual inventory and unit review, parallel A02/B01/E01 after accepted A01.",
+    "Keep legacy 47/68 and all authority, dispatch, production, qualification, release and protected reference boundaries unchanged."
+  ],
+  "experience": {
+    "id": "R58-DESIGN-03",
+    "lesson": "Accepted design and freeze-input preflight are distinct from activation; pin exact reviewed bytes and preserve legacy gates without duplicate review."
+  },
+  "ownerConfirmation": null,
+  "activated": false,
+  "dispatch": false,
+  "production": false
+}
