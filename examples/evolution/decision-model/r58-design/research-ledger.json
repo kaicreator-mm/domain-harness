@@ -1,21 +1,17 @@
 {
-  "acceptedArtifact": 10,
+  "acceptedArtifact": 11,
   "acceptedNegative": 0,
   "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
-  "conditionalNext": {
-    "Z01": "X01 delivered; own cumulative manifest and independent scoped acceptance required; no production or release."
-  },
-  "delivered": 10,
+  "conditionalNext": {},
+  "delivered": 11,
   "denominator": 11,
   "dispatch": false,
-  "eligibleForOwnManifest": [
-    "Z01"
-  ],
+  "eligibleForOwnManifest": [],
   "experience": {
-    "id": "R58-X01-CLOSE-31",
-    "lesson": "Persist independently approved exact manifest and all three leaves, validate readback before ledger credit. Actual historical configuration inheritance is not a new execution or capability qualification."
+    "id": "R58-Z01-CLOSE-34",
+    "lesson": "Count final research delivery once only after exact receipt persistence/readback and explicit Owner disposition; retain 68-node original obligations and historical evidence gaps."
   },
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -23,7 +19,7 @@
     "terminal": 48,
     "total": 68
   },
-  "pending": 1,
+  "pending": 0,
   "production": false,
   "release": false,
   "schema": "dh-r58-research-ledger/v1",
@@ -75,6 +71,21 @@
     "X01": {
       "receiptDigest": "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0",
       "state": "DELIVERED_ARTIFACT"
+    },
+    "Z01": {
+      "state": "DELIVERED_ARTIFACT",
+      "receiptDigest": "1f4fd29ce63c2f0a50805988262150ee8477bd923db8c4c18b32c360b9b804e5",
+      "manifestDigest": "0a3b790bda0da7c1eb31fbfd2068ea30bc0bd29d7e176fd991c07b1b3db8b551",
+      "ownerDisposition": {
+        "issue": 1847,
+        "comment": 7680521570,
+        "disposition": "ACCEPT_SCOPED_RESEARCH_CLOSEOUT"
+      },
+      "independentReview": {
+        "issue": 1847,
+        "comment": 7680258421,
+        "exactHead": "fb83a87da899f415f429f3f707dd50e42536859e"
+      }
     }
   }
 }

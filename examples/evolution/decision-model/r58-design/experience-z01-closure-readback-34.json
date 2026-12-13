@@ -1,0 +1,48 @@
+{
+  "schema": "dh-r58-attempt-experience/v1",
+  "id": "R58-Z01-CLOSE-34",
+  "role": "CONTROLLER_AUTHORIZED_LEDGER_MUTATION",
+  "sourceHead": "1adf5359df7976a47345f60859ac591d4a1119d3",
+  "receiptPins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/z01-frozen-manifest.json",
+      "head": "1adf5359df7976a47345f60859ac591d4a1119d3",
+      "blob": "76fb4b6cce88935464c87ff4eea913d0374c86ab"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/z01-item-receipts.json",
+      "head": "1adf5359df7976a47345f60859ac591d4a1119d3",
+      "blob": "0f6e842f99d0b18a4c553817791d4edb24d01edd"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/z01-unit-acceptance.json",
+      "head": "1adf5359df7976a47345f60859ac591d4a1119d3",
+      "blob": "5532dc9db3bfc1038dc1db80ed4cd16eb0d18c1d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-z01-closure-33.json",
+      "head": "1adf5359df7976a47345f60859ac591d4a1119d3",
+      "blob": "cbc5d8cacb5838d3e22ee2b4705f23737b366c40"
+    }
+  ],
+  "checks": {
+    "exactBlobReadback": 4,
+    "manifestDigestVerified": true,
+    "activeLeavesVerified": 2,
+    "coverageDigestVerified": true,
+    "unitDigestVerified": true,
+    "tenPriorUnitDigestsVerified": 10,
+    "ownerDispositionBodyVerified": true,
+    "legacyUnchanged": true,
+    "predecessorLedgerDelivered": 10
+  },
+  "attempts": [
+    {
+      "attempt": "persisted-receipt-readback",
+      "outcome": "SUCCEEDED",
+      "lesson": "Verify persisted receipt bytes and canonical hashes, all mandatory leaf keys, Owner disposition identity and all prior units before one-time ledger mutation."
+    }
+  ],
+  "production": false,
+  "release": false
+}
