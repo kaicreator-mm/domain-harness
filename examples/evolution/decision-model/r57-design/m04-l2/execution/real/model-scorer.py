@@ -28,6 +28,9 @@ HERE=pathlib.Path(__file__).resolve().parent
 GPU_TRAIN=HERE.parents[3]/'r56-inventory'/'gpu-train'  # execution/real -> m04-l2 -> r57-design -> decision-model
 sys.path.insert(0,str(GPU_TRAIN))
 from train import need,sha,verify_model,make_lora  # noqa: E402
+# Pin the imported helper module itself: verify_model guards the base model,
+# so train.py joins the fail-closed verification surface.
+need(sha(GPU_TRAIN/'train.py')=='f0dc554fccedfc05b5eb22ff8d11a56bb7b9876db35759be4a8bdd7e6fb35b19','TRAIN_HELPER_PIN')
 
 TYPED_MARGIN=0.0    # scope-proposal.json calibratedMargins.typed_head / .typed_lora
 EVIDENCE_MARGIN=2.0 # scope-proposal.json calibratedMargins.evidence_lora

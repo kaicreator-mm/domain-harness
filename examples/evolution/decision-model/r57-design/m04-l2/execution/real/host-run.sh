@@ -13,7 +13,7 @@ sha256sum -c <<'PINS'
 82771c2fde3f98028f8de24df2df5122adb6e3f5fc91a9d0a35496b2f8e57573  ../report-store.mjs
 23f4e5a78e8b3a68255a1dbc526a2c8d76553f5c97191b28d1182bc4dce7188f  ../evaluate.mjs
 634e3ff8966f47da08ffd24bc0529a789250e56bc5d430bf87f28cb73aaeed53  ../two-stage.mjs
-c5799d13335d871ab9ef1d176c1969ae97463472904c30dfb6628d271a8b4dcc  model-scorer.py
+8a06ea3426556dc4a8d3aa0553cf5b2ac704fe57062d9ae2b401dec7c195141d  model-scorer.py
 5ec6964534b6ccc3f0a0cadc0ba486b465e781fed8a7d20908f10f2877abbc6d  run-two-stage-real.mjs
 6716d7f863469462e00a586144832f2a3bd4b77c8219d00a7e6d38751189ea50  ../../dev-input.json
 dcecc2b24f9cb79123a3eefc2b292e620e7aa83a8d73aad7fe20e55547bb593a  ../../dev-source.json
