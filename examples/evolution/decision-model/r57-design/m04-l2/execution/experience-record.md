@@ -106,3 +106,30 @@ Remaining state after this round:
   pinned-bundle execution on top of it.
 - 19/19 tests green, mock quality result FAIL (interface only), gates,
   isolation, and permissions unchanged.
+
+## Update — real pinned-bundle execution round (R5.7, 2026-12-13)
+
+Owner admitted the direct V100 execution (session reply 授权); the full
+sequence ran end-to-end and both model arms PASS the frozen gate at ceiling
+(64/64 fullExact each; see `real/RUN_RECORD.md`). Method cards from this
+round:
+
+7. **Authorization binds a file identity, not caller claims.** The owner
+   receipt lives on disk and its sha256 is pinned inside the factory;
+   caller-supplied receipt objects are never consulted, so "self-asserted
+   authorization" is structurally impossible, and editing the receipt file
+   re-closes admission. The fail-closed boundary got WEAKER for the admitted
+   path and UNCHANGED for everything else.
+8. **A shared-GPU lease releases on the lock, not on memory.** Instantaneous
+   `nvidia-smi` used-memory dipped below the idle threshold between another
+   project's training phases while its lease lock was still held; a memory-
+   based poller declared a false window. The authoritative signal is the
+   flock probe (try LOCK_EX|LOCK_NB on the lease lock) — and the scorer's
+   own flock check would have rejected the false window anyway. Defense in
+   depth caught what the poller missed.
+9. **Stage the dependency closure, pin every imported helper.** The first
+   window was burned by a missing `train.py` (import-time abort, zero GPU
+   contact); the second by a mis-calibrated param assertion (recorded
+   1,116,809,216 is the encoder body without LM head). Abort-at-boundary is
+   the design working: each failure cost seconds, produced a precise code,
+   and fixed nothing silently.
