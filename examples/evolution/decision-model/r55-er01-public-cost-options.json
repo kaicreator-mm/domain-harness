@@ -1,0 +1,32 @@
+{
+ "schema":"dh-r55-er01-public-cost-options/v1",
+ "observedDate":"2026-12-12",
+ "scope":"PUBLIC_STANDARD_OR_PEAK_TEXT_TOKEN_RATE_ONLY",
+ "unit":"USD_PER_MILLION_TOKENS",
+ "sources":{
+  "deepseek":"https://api-docs.deepseek.com/quick_start/pricing/?model_version=DeepSeek-V4-Pro-0813",
+  "openai":"https://developers.openai.com/api/docs/pricing?site_locale=en",
+  "claude":"https://platform.claude.com/docs/en/about-claude/pricing?m=1",
+  "gemini":"https://aistudio.google.com/docs/pricing"
+ },
+ "models":[
+  {"id":"deepseek-flash","provider":"DeepSeek","source":"deepseek","tier":"PEAK","input":0.3,"cachedInput":0.006,"output":1.2,"publicVersion":"DeepSeek-V4.1-Flash-1017","cacheWrite":null},
+  {"id":"deepseek-v4-pro","provider":"DeepSeek","source":"deepseek","tier":"PEAK","input":1.32,"cachedInput":0.044,"output":3.96,"publicVersion":"DeepSeek-V4-Pro-0813","cacheWrite":null},
+  {"id":"gpt-6.2-sol","provider":"OpenAI","source":"openai","tier":"STANDARD_SHORT_CONTEXT","input":2,"cachedInput":0.1,"output":10,"publicVersion":null,"cacheWrite":{"30m":2.5,"12h":5}},
+  {"id":"gpt-6.2-astra","provider":"OpenAI","source":"openai","tier":"STANDARD_SHORT_CONTEXT","input":8,"cachedInput":0.4,"output":40,"publicVersion":null,"cacheWrite":{"30m":10,"12h":20}},
+  {"id":"claude-sonnet-5-5","provider":"Anthropic","source":"claude","tier":"STANDARD","input":2,"cachedInput":0.1,"output":10,"publicVersion":null,"cacheWrite":{"5m":2.5,"1h":4}},
+  {"id":"claude-opus-5-5","provider":"Anthropic","source":"claude","tier":"STANDARD","input":4,"cachedInput":0.2,"output":20,"publicVersion":null,"cacheWrite":{"5m":5,"1h":8}},
+  {"id":"gemini-4-carbon","provider":"Google Gemini Developer API","source":"gemini","tier":"PAID_STANDARD","input":4,"cachedInput":0.2,"output":20,"publicVersion":null,"cacheWrite":null}
+ ],
+ "modifiers":[
+  "DeepSeek off-peak is half peak; stand-alone search/fetch each 0.75 USD per 1000 successful calls; model-triggered server-side search/fetch currently billed via model tokens. Not included in example.",
+  "OpenAI batch and other speed tiers, regional and private-inference uplifts and long context may alter rates; no assumed entitlement.",
+  "Anthropic batch is half standard; fast mode and residency modifiers not included; standard and batch table prices must not be conflated.",
+  "Gemini Carbon paid only; current implicit caching; public docs announce future Jan 12 2027 cache changes. Grounding search charges depend on shared allowance and actual queries; not included."
+ ],
+ "illustration":{"requests":100,"inputPerRequest":4000,"outputPerRequest":1000,"cacheHits":0,"tools":0,"retries":0,"verificationCost":null},
+ "accountAuthority":"UNKNOWN",
+ "budgetAuthorization":"NONE",
+ "dispatch":false,
+ "qualification":"NOT_VALIDATED"
+}
