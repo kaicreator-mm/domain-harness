@@ -1,0 +1,471 @@
+{
+  "schema": "dh-r58-historical-source-context-experience/v1",
+  "sourceHead": "bbd3737b20795a85f513e31c3d0ff0ae783780de",
+  "priorCoverage": {
+    "directStatusContext": 57,
+    "sourceReported": 826,
+    "referenceOnly": 319
+  },
+  "evidenceTier": "SOURCE_REPORTED_CONTEXT_AND_INDIVIDUAL_LESSON_RAW_GATEWAY_STATUS_UNVERIFIED",
+  "records": [
+    {
+      "jobId": "job_01M94XE9V700Y4DRK504PHTYJV",
+      "source": [
+        1856,
+        7452489462
+      ],
+      "outcome": "FAILED_PREPARATION_REPORTED",
+      "observation": "Control canonical hash assertion failed before research extraction; eight temporal GBDT controls differ in numeric JSON representation.",
+      "lesson": "Verify exact original bytes, semantic equality and historical locked object digest separately; never alter model numeric parameters to satisfy serialization."
+    },
+    {
+      "jobId": "job_01M94XRGKW00VZ1GVWVZY65396",
+      "source": [
+        1856,
+        7452489462
+      ],
+      "outcome": "FAILED_SUMMARY_REPORTED",
+      "observation": "New summary wrapper syntax error after actual Workflow completed.",
+      "lesson": "Validate summary syntax independently; retain actual output and repair wrapper without rerunning evaluation."
+    },
+    {
+      "jobId": "job_01M94XS58X00KSBPPNB4P3T1EW",
+      "source": [
+        1856,
+        7452489462
+      ],
+      "outcome": "FAILED_SUMMARY_REPORTED",
+      "observation": "Tabular aggregates retained; historical set strong DM0 lacked explicit families field; frozen 24/48 mapping used in corrected summary.",
+      "lesson": "Use original locked mapping and assert prior loss/control identity; do not reselect controls after test."
+    },
+    {
+      "jobId": "job_01M94YFHFF00B0YJHXMXPGKSWT",
+      "source": [
+        1856,
+        7452603785
+      ],
+      "outcome": "EXIT_ZERO_PUBLICATION_UNCONFIRMED",
+      "observation": "Actual catalog built from 12 pinned sources; 32 candidates,96 research panels,92 coverage/1 utility; publication and query tests unconfirmed.",
+      "lesson": "Build, durable publication, query tests and production qualification are separate deliverables."
+    },
+    {
+      "jobId": "job_01M951BD8T00DVK5XFSSX89QR1",
+      "source": [
+        1856,
+        7453171075
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Shared generator 4 fits,1416 reloads,16 SDK calls,12 negative rejects; 2 prior asset/consumption identities reproduced; novel domain reference preseal incomplete.",
+      "lesson": "Reproduce existing exact model and consumed bytes to validate refactor; not evidence of independent domain transfer."
+    },
+    {
+      "jobId": "job_01M95225J100CBT25JHMQ0CRDQ",
+      "source": [
+        1856,
+        7453327484
+      ],
+      "outcome": "EXIT_NONZERO_AFTER_CHECKS_REPORTED",
+      "observation": "Six reference-only fixture panels and30/30 negative checks completed; optional Python cryptography import probe failed; later archive job separate.",
+      "lesson": "Preflight optional dependencies independently; preserve completed verification and distinguish environment failure from evaluator failure."
+    },
+    {
+      "jobId": "job_01M952VXVA00Z55B1917Y61PWM",
+      "source": [
+        1856,
+        7453482392
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "12 routes,360 train-side SDK workflows,507 native calls,147 actual returned reads,48 rejection checks; multiline stdout initial parse failed, JSON-line parsing recovered.",
+      "lesson": "Separate actual returned evidence from potential evidence; parse structured output without rerunning successful execution; technical bridge is not independent qualification."
+    },
+    {
+      "jobId": "job_01M9543Z7K00G31WXVZ5F11RAN",
+      "source": [
+        1856,
+        7453729084
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "96/96 exact research queries,12 historical,7 rejects; original raw receipts0/24, independent research0/11280.",
+      "lesson": "A queryable evidence catalog must expose missing authority and original gaps, not silently turn replay into independent evidence."
+    },
+    {
+      "jobId": "job_01M954D7G900SQG0QXK554VTTJ",
+      "source": [
+        1856,
+        7453842537
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "32 candidates,44 shape panels,132 isolated processes,132000 timed calls; matched DM0 not yet run.",
+      "lesson": "Isolate process startup/runtime memory and matched comparator; candidate-only RSS includes JIT and input overhead."
+    },
+    {
+      "jobId": "job_01M954MFT20093972A7YZ2PSD4",
+      "source": [
+        1856,
+        7453842537
+      ],
+      "outcome": "TECHNICAL_PASS_SUPERSEDED_REPORTED",
+      "observation": "Initial collector passed4 negative controls; native-return schema later tightened to five.",
+      "lesson": "Bind complete native return digest, reject extra fields, preserve initial weaker test result."
+    },
+    {
+      "jobId": "job_01M954P90000PBZZAGAZJV7S8X",
+      "source": [
+        1856,
+        7453842537
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "60 SDK events,27 observed,33 unobserved excluded,6 families,5/5 rejection controls; formal source not admitted.",
+      "lesson": "Do not invent counterfactual labels; technical observation rate is not actual business rate or formal sufficiency."
+    },
+    {
+      "jobId": "job_01M95690MM006ZN3SR2JFZQD9S",
+      "source": [
+        1856,
+        7454199225
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "47 verified files,8 frozen controls,58 panels,174 isolated processes,174000 calls,44 matched resource pairs.",
+      "lesson": "Use same boundary and shape for learned/native resource comparisons; technical resource observation not product adoption."
+    },
+    {
+      "jobId": "job_01M956T79Y00V2MBDHFT1VMZJ0",
+      "source": [
+        1856,
+        7454286881
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Legal queue technical transfer 4/4 fits,9/9 file readbacks, P1 disposition pending.",
+      "lesson": "Distinguish actual fit and legal mechanism checks from transfer qualification; retain pre-disposition limitations."
+    },
+    {
+      "jobId": "job_01M95H0Y6E00R6NBBJKMFDVFZT",
+      "source": [
+        1856,
+        7456488420
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "120 SDK events,32 observed used,88 excluded; 40-step update,768 parity checks,10 rejects; old BCE rose, formal source not admitted.",
+      "lesson": "Use equal-budget old replay/no-update comparators; technical feedback gain can cost old capability; require independent source and retention evidence."
+    },
+    {
+      "jobId": "job_01M95HY27900MH2GK9TCYBCGAM",
+      "source": [
+        1856,
+        7456686294
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "96 research,44 resource,12 historical,2 technical queries and12 rejects,7 exact source blobs.",
+      "lesson": "Preserve immutable prior catalog and add bounded supplement; query success does not close actual experiment dependencies."
+    },
+    {
+      "jobId": "job_01M95PMS4K00EWGM1B9TZ2ZH2Q",
+      "source": [
+        1856,
+        7457746672
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "60 inputs,5 batches/32 existing assets verified,2 actual GNN reproductions exact; other four batches verify only.",
+      "lesson": "Verification-first reuse; explicit reproduce is separate from verify mode, preserve asset/consumption identity and professional environment."
+    },
+    {
+      "jobId": "job_01M95QA9ZK00RW62JH7FJG4HE7",
+      "source": [
+        1856,
+        7457892071
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "96 research,44 resource,12 historical,4 delivery queries; 4 cross-scope rejects; earlier download EOF/timeout separate.",
+      "lesson": "Keep query boundaries and production obligations visible; recover exact bytes after transport errors without retraining."
+    },
+    {
+      "jobId": "job_01M95WS6DH00EBB32RF4KBN7HQ",
+      "source": [
+        1856,
+        7459347671
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "P02/P06 distinct synthetic successor seed, candidate/control, evaluator and thresholds frozen before execution.",
+      "lesson": "A successor reference is not original heldout; freeze identities and preserve original unresolved receipt obligation."
+    },
+    {
+      "jobId": "job_01M95WVBAP00H55WYV1BC4ZTCN",
+      "source": [
+        1856,
+        7459347671
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "SDK0.11.9 actual source build on Node24.21; npm unavailable and full clone timeout; exact-file source retrieval used.",
+      "lesson": "Record acquisition failures separately from successful exact-source compilation; Node24 build not Node22 target qualification."
+    },
+    {
+      "jobId": "job_01M95X0B1A00XWS0JXNJW2S27H",
+      "source": [
+        1856,
+        7459347671
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_UTILITY_REPORTED",
+      "observation": "11280/11280 workflows,36 panels,8/24 learned quality pass,0/24 positive loss utility; no refit.",
+      "lesson": "Keep loss utility distinct from quality gate and preserve weak strong-DM0 strata; no global model selection."
+    },
+    {
+      "jobId": "job_01M95XMBZC007HNY964P3Y1Q98",
+      "source": [
+        1856,
+        7459444049
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "400/400 source-built SDK cal/dev replay, metric parity; target runtime still pending.",
+      "lesson": "Require exact target runtime evidence separately from source-build replay parity."
+    },
+    {
+      "jobId": "job_01M95Y5V7100BPC6NTC5742KRG",
+      "source": [
+        1856,
+        7459618663
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "240 selected-action collection events,47 observed,193 excluded,25 families,32/15 labels.",
+      "lesson": "Use observed action outcomes only; freeze source and thresholds prior to collection, retain excluded cases."
+    },
+    {
+      "jobId": "job_01M95Y8KAG00WNHBTYKG5DZ43E",
+      "source": [
+        1856,
+        7459618663
+      ],
+      "outcome": "EXIT_ZERO_NEGATIVE_UTILITY_REPORTED",
+      "observation": "2 actual updates,480 post-update workflows,480 parity; feedback BCE improved but shift gain0.001183%, CI lower0; retention cost rose.",
+      "lesson": "Training-loss gain is not decision utility; require frozen noninferiority and same-budget control; fix source/output collision before evaluation."
+    },
+    {
+      "jobId": "job_01M95Z2D4900VXZQ9WYRT91W8P",
+      "source": [
+        1856,
+        7459800180
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Current evidence query passed,8/8 readbacks, aggregates open.",
+      "lesson": "Queries report current evidence and pending gates rather than auto-close aggregates."
+    },
+    {
+      "jobId": "job_01M967ZZKX00M8M5MDKSDTZC60",
+      "source": [
+        1856,
+        7462100580
+      ],
+      "outcome": "EXIT_ZERO_REPORTED_HISTORICAL_RAW_UNAVAILABLE",
+      "observation": "All five registered batches actually reproduced exactly,9/9 readbacks; later X01 review reported raw Gateway job no longer retrievable.",
+      "lesson": "Preserve durable execution/trainer receipts and source digests; do not imply fresh raw job access."
+    },
+    {
+      "jobId": "job_01M9693V8700YR1ZK32Z7W50H4",
+      "source": [
+        1856,
+        7462373008
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Evidence-bound domain plan engineering pass,8/8 readbacks.",
+      "lesson": "Bind planning options to evidence and stop rules; planning does not grant new domain admission."
+    },
+    {
+      "jobId": "job_01M96BYQDN006295QRY7KPDCT3",
+      "source": [
+        1856,
+        7463093030
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Original target inventory discovery stage, bridge still pending.",
+      "lesson": "Recover exact runtime identity first; discovery is not replay or metric parity."
+    },
+    {
+      "jobId": "job_01M96C01RG00X6CWHBDZ0GGQWR",
+      "source": [
+        1856,
+        7463093030
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Original target inventory verification,2/2 readbacks across stages.",
+      "lesson": "Pin original target inventory before executing exact cal/dev bridge."
+    },
+    {
+      "jobId": "job_01M96C690D00C27CYX3YDH56HY",
+      "source": [
+        1856,
+        7463168734
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Exact target cal/dev bridge,400 actual Workflow calls,metric parity.",
+      "lesson": "Validate matched target runtime with exact inputs and comparator rather than substitute source-build result."
+    },
+    {
+      "jobId": "job_01M96C9JD00099ZKV67JSYYFMG",
+      "source": [
+        1856,
+        7463168734
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Bridge publication,4/4 readbacks.",
+      "lesson": "Separate executed evidence from verified durable publication."
+    },
+    {
+      "jobId": "job_01M96CRYXW00ZPGSRCDGS35PK7",
+      "source": [
+        1856,
+        7463310880
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Fresh reference prepared, formal fit not admitted.",
+      "lesson": "Reference preparation does not authorize fit; keep scope admission explicit."
+    },
+    {
+      "jobId": "job_01M96CTFH900W4SP05DE0W4CYM",
+      "source": [
+        1856,
+        7463310880
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Reference preparation publication,3/3 readbacks.",
+      "lesson": "Persist reference provenance and unresolved admission without upgrading status."
+    },
+    {
+      "jobId": "job_01M96D2YWS005Z0PA27VNFBN3V",
+      "source": [
+        1856,
+        7463406228
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Prospective registration and reference seal prepared,formal fit blocked.",
+      "lesson": "Register source/threshold and reference seal before collection; no fit from preparation."
+    },
+    {
+      "jobId": "job_01M96D520Z00QJBB8RDSHR8Y2H",
+      "source": [
+        1856,
+        7463406228
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Prospective registration publication,6/6 readbacks.",
+      "lesson": "Keep persisted registration identity and formal fit authorization distinct."
+    },
+    {
+      "jobId": "job_01M96DWSDW00QGCNV6CDF6FC09",
+      "source": [
+        1856,
+        7463614528
+      ],
+      "outcome": "EXIT_ZERO_NOT_ESTIMABLE_REPORTED",
+      "observation": "240 SDK calls,240 arithmetic parity,23 observed<32,14 families<16,20/3 labels below per-class8; no fit.",
+      "lesson": "Stop on predeclared data sufficiency failure; do not change seed, budget or force exploration to manufacture passing data."
+    },
+    {
+      "jobId": "job_01M96DYPP100VZ1DNDJRT44HSZ",
+      "source": [
+        1856,
+        7463614528
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Published P07 v2 NOT_ESTIMABLE evidence,6/6 readbacks.",
+      "lesson": "Publish source limitation as terminal scoped outcome, not failed model quality or positive update."
+    },
+    {
+      "jobId": "job_01M96G9TPT00K4HFK8TDJCNTJ5",
+      "source": [
+        1856,
+        7464371058
+      ],
+      "outcome": "EXIT_NONZERO_NO_VALID_RECEIPT_REPORTED",
+      "observation": "New SDK replay EXIT1,0 new verified calls; prior9 pass/19 rejection fixtures and88 historical receipts retained.",
+      "lesson": "Do not count historical replay or unit fixtures as new SDK calls; missing valid receipt leaves new execution unverified."
+    },
+    {
+      "jobId": "job_01M96H6D69004PDW2ZCKF12T0R",
+      "source": [
+        1856,
+        7464546321
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Targeted Node22 consumer P1 remediation pass, independent acceptance pending at source time.",
+      "lesson": "Separate implementer regression result from independent acceptance; reuse exact reviewed consumer identity."
+    },
+    {
+      "jobId": "job_01M96HF62W00GQMS3JYVCZK6XA",
+      "source": [
+        1856,
+        7464617590
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Native technical replay/export without model,88 parity,64 COMPLETE,24 REJECT,8 ASK no call.",
+      "lesson": "Distinguish native replay and train export from model fit; ASK must not trigger unauthorized tool call."
+    },
+    {
+      "jobId": "job_01M96HJ1GN00BA9HA9TBTF4E3H",
+      "source": [
+        1856,
+        7464617590
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Native technical replay publication,8/8 file readbacks.",
+      "lesson": "Preserve source, actual tool receipt and export identity without model-quality claim."
+    },
+    {
+      "jobId": "job_01M96HVY4V00Q45KB7WPCBF8BS",
+      "source": [
+        1856,
+        7464705180
+      ],
+      "outcome": "REVIEWER_INVOCATION_FAILURE_REPORTED",
+      "observation": "Independent verification of exact DAG/36 blobs and five suites passed; planner stopped because reviewer omitted required output argument; follow-up passed.",
+      "lesson": "Separate reviewer command error from product assertion failure; retain prior successful suites and rerun only affected probe."
+    },
+    {
+      "jobId": "job_01M96JFJJ500MKXGBM3WZVWQXM",
+      "source": [
+        1856,
+        7464847634
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Scoped independent research acceptance execution and8/8 readbacks.",
+      "lesson": "Persist exact acceptance and limits; independent research does not grant production qualification."
+    },
+    {
+      "jobId": "job_01M96JP56800WSK56J6M8NNGXE",
+      "source": [
+        1856,
+        7464902789
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "LR02 registered compact advisory scope,88 historical SDK receipts/120 technical exits,32 families,64 PROPOSE/56 ADVISE; no new model run.",
+      "lesson": "Keep compact semantic research additive to original workflow witnesses and require independent affected reference plus implementation before fit."
+    }
+  ],
+  "reconciliation": {
+    "newlyRecovered": 43,
+    "directStatusContext": 57,
+    "sourceReported": 869,
+    "referenceOnly": 276
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-36A",
+      "status": "SUCCEEDED",
+      "observation": "Exact PR and prior closure/experience comment checked; 1202 references,883 recovered,319 pending.",
+      "lesson": "Use live exact-head and all unique recovery parts as source of truth."
+    },
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-36B",
+      "status": "SUCCEEDED",
+      "observation": "43 pending IDs selected in original order and individual issue #1856 contexts reviewed; source text output cap on additional detail view did not replace earlier targeted summaries.",
+      "lesson": "Limit source projections; retain only explicit facts and never extrapolate missing stage results from aggregate pass."
+    },
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-36C",
+      "status": "SUCCEEDED_PREPARED",
+      "observation": "43 unique source pairs checked against exact issue comment text.",
+      "lesson": "Preserve failed preparation, summary and reviewer invocation separately from negative utility and data insufficiency."
+    }
+  ],
+  "limits": [
+    "Raw Gateway status not reverified for source-reported records. No new experiment, model access, research ledger mutation, production admission or adoption; unknown unreferenced/expired logs remain."
+  ]
+}
