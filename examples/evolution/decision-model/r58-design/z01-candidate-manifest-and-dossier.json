@@ -1,0 +1,1746 @@
+{
+  "schema": "dh-r58-z01-candidate-manifest-and-dossier/v1",
+  "status": "CANDIDATE_PENDING_INDEPENDENT_FREEZE_AND_OWNER_DISPOSITION",
+  "manifest": {
+    "schema": "dh-r58-unit-manifest/v1",
+    "unitId": "Z01",
+    "sourceHead": "09184cee6042b7c1619f94dd32c0c196c6630086",
+    "scopeSetDigest": "3dd54f7333c31a72acd8e088a498aae817fc3744eb5d4949d8a28860f94ff2a2",
+    "items": [
+      {
+        "itemId": "cumulative-dossier",
+        "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+        "contractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7",
+        "evidenceClass": "ARTIFACT",
+        "required": true
+      },
+      {
+        "itemId": "independent-final-review",
+        "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+        "contractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7",
+        "evidenceClass": "ARTIFACT",
+        "required": true
+      }
+    ]
+  },
+  "manifestDigest": "0a3b790bda0da7c1eb31fbfd2068ea30bc0bd29d7e176fd991c07b1b3db8b551",
+  "commonContract": {
+    "role": "INTEGRATION",
+    "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+    "sourceHead": "09184cee6042b7c1619f94dd32c0c196c6630086",
+    "dependencyReceiptDigests": [
+      "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+      "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0"
+    ],
+    "allTenUnitReceiptDigests": [
+      "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+      "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+      "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+      "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+      "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+      "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+      "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
+      "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
+      "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c",
+      "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0"
+    ],
+    "canonicalLegacyBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "required": "完整资产目录、11单位结果及未完成清单、原68节点义务完整映射，独立累计审查与Owner裁决；研究关闭不发布、不生产合格。",
+    "limits": [
+      "All ten prior units delivered as research artifacts only; no legacy credit or production/release.",
+      "Independent cumulative review and explicit Owner disposition required; Z01 remains pending until valid final receipt.",
+      "Experience recovery incomplete: 359 reference-only and 786 source-reported pending raw verification where available; unknown local/unreferenced/out-of-retention logs remain."
+    ]
+  },
+  "commonContractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7",
+  "scopePairs": [
+    {
+      "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+      "contractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7"
+    }
+  ],
+  "checks": {
+    "priorReceipts": 10,
+    "originalNodes": 68,
+    "units": 11,
+    "experienceNew": 24,
+    "experienceCoverage": {
+      "newlyRecovered": 24,
+      "directStatusContext": 57,
+      "sourceReported": 786,
+      "referenceOnly": 359
+    },
+    "newExecution": 0,
+    "production": false
+  },
+  "dependencyReceiptDigests": [
+    "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+    "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0"
+  ],
+  "typedEdges": [
+    {
+      "from": "A02",
+      "to": "Z01",
+      "mode": "ARCHIVE_OR_COMPLETE",
+      "requires": "verified registry deliverable for complete Z01",
+      "limitationUse": "incomplete dossier only"
+    },
+    {
+      "from": "X01",
+      "to": "Z01",
+      "mode": "ARCHIVE_OR_COMPLETE",
+      "requires": "verified toolchain and distinct contract actual configuration for complete Z01",
+      "limitationUse": "incomplete dossier only"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "2a64c99e4e6ac6f25d22553fd7f49e3242279a9b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/task-dag-candidate.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "76abd437d1fc2f610ce0711043027b6a43eea4dc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/z01-cumulative-preparation.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "7b37a9c1dccad40f2a9f4f362413cabe6a525b2d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-02.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "9027a318fd6dfd24b0a2899ed0115d89fb53214e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a01-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "014c22a7a7b2b5d3cb688921e86d96e57f4133d3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "87e6fe362d2abbaea36026524d1e51a5a4ab1b2b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/b01-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "3b1bbe047f541447e11d79a87bfa51d764817383"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/l01-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "1612a5dc990851a58c814df37f73963987804dc6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e01-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "ebe3389b0ea1d783b8c3c860918453ad29e490a6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e02-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "7eeabde003e95962bc76c08615059d0a5807e4e3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e03-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "262d5b458c09f70b679971ca1ac9a22834af8e1e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e04-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "a13389f890450618811179bacbfd090bc5c43cf1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e05-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "1c938b9864746c54736b17300dd92e3b724d9868"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/x01-unit-acceptance.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "6bbf0671b293f84678c90d590a7cecd0b80df30e"
+    }
+  ],
+  "units": [
+    {
+      "id": "A01",
+      "role": "COMMON",
+      "depends": [],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+        "path": "examples/evolution/decision-model/r58-design/a01-unit-acceptance.json",
+        "blob": "014c22a7a7b2b5d3cb688921e86d96e57f4133d3",
+        "review": {
+          "issue": 1847,
+          "comment": 7672778254,
+          "pr": 1855,
+          "prComment": 7672778990,
+          "exactHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
+          "verdict": "ACCEPT_SCOPED",
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "reviewer": "kaicreator-mm"
+        }
+      },
+      "originalLegacyReferences": [],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "A02",
+      "role": "COMMON",
+      "depends": [
+        "A01"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+        "path": "examples/evolution/decision-model/r58-design/a02-unit-acceptance.json",
+        "blob": "87e6fe362d2abbaea36026524d1e51a5a4ab1b2b",
+        "review": {
+          "comment": 7674879894,
+          "exactHead": "c5b526a9f2755fc41cacdce87a78e73316ef388c",
+          "issue": 1847,
+          "pr": 1855,
+          "reviewer": "kaicreator-mm",
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "B01",
+      "role": "DM1",
+      "depends": [
+        "A01"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+        "path": "examples/evolution/decision-model/r58-design/b01-unit-acceptance.json",
+        "blob": "3b1bbe047f541447e11d79a87bfa51d764817383",
+        "review": {
+          "comment": 7674907404,
+          "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "issue": 1847,
+          "pr": 1855,
+          "reviewer": "kaicreator-mm",
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [
+        "M05-B",
+        "M04-QB",
+        "M06-B"
+      ],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "L01",
+      "role": "DM2",
+      "depends": [
+        "A01",
+        "A02"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+        "path": "examples/evolution/decision-model/r58-design/l01-unit-acceptance.json",
+        "blob": "1612a5dc990851a58c814df37f73963987804dc6",
+        "review": {
+          "comment": 7679270150,
+          "exactHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+          "issue": 1847,
+          "pr": 1855,
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED_FOCUSED_DELTA"
+        }
+      },
+      "originalLegacyReferences": [
+        "M04-L2",
+        "M05-L",
+        "M04-QL",
+        "M06-L"
+      ],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "E01",
+      "role": "DM3",
+      "depends": [
+        "A01"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+        "path": "examples/evolution/decision-model/r58-design/e01-unit-acceptance.json",
+        "blob": "ebe3389b0ea1d783b8c3c860918453ad29e490a6",
+        "review": {
+          "comment": 7673765470,
+          "exactHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "issue": 1847,
+          "pr": 1855,
+          "reviewer": "kaicreator-mm",
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [
+        "ER02"
+      ],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "E02",
+      "role": "DM3",
+      "depends": [
+        "A02",
+        "E01"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+        "path": "examples/evolution/decision-model/r58-design/e02-unit-acceptance.json",
+        "blob": "7eeabde003e95962bc76c08615059d0a5807e4e3",
+        "review": {
+          "comment": 7677480962,
+          "exactHead": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+          "issue": 1847,
+          "pr": 1855,
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [
+        "ER03D"
+      ],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "E03",
+      "role": "DM3",
+      "depends": [
+        "E01"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
+        "path": "examples/evolution/decision-model/r58-design/e03-unit-acceptance.json",
+        "blob": "262d5b458c09f70b679971ca1ac9a22834af8e1e",
+        "review": {
+          "comment": 7674907404,
+          "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "issue": 1847,
+          "pr": 1855,
+          "reviewer": "kaicreator-mm",
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [
+        "ER03I"
+      ],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "E04",
+      "role": "DM3",
+      "depends": [
+        "E02",
+        "E03"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
+        "path": "examples/evolution/decision-model/r58-design/e04-unit-acceptance.json",
+        "blob": "a13389f890450618811179bacbfd090bc5c43cf1",
+        "review": {
+          "comment": 7678705134,
+          "exactHead": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+          "issue": 1847,
+          "pr": 1855,
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [
+        "ER04T",
+        "ER04D",
+        "ER04F"
+      ],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "E05",
+      "role": "DM3",
+      "depends": [
+        "E04"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c",
+        "path": "examples/evolution/decision-model/r58-design/e05-unit-acceptance.json",
+        "blob": "1c938b9864746c54736b17300dd92e3b724d9868",
+        "review": {
+          "comment": 7679094815,
+          "exactHead": "bc531496af6cdba9eb3d72efa0609e4d9b6dfec2",
+          "issue": 1847,
+          "pr": 1855,
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [
+        "ER05",
+        "ER06Q",
+        "ER06V"
+      ],
+      "remaining": "Original production/qualification obligations retained in accepted receipt."
+    },
+    {
+      "id": "X01",
+      "role": "INTEGRATION",
+      "depends": [
+        "B01",
+        "L01",
+        "E05"
+      ],
+      "state": "DELIVERED_ARTIFACT",
+      "receipt": {
+        "digest": "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0",
+        "path": "examples/evolution/decision-model/r58-design/x01-unit-acceptance.json",
+        "blob": "6bbf0671b293f84678c90d590a7cecd0b80df30e",
+        "review": {
+          "comment": 7680056205,
+          "exactHead": "87fd97cb11eaafe38c0c2bc830d19433eeb1450a",
+          "issue": 1847,
+          "pr": 1855,
+          "role": "INDEPENDENT_NON_IMPLEMENTER",
+          "verdict": "ACCEPT_SCOPED"
+        }
+      },
+      "originalLegacyReferences": [
+        "M04-C",
+        "M04-X",
+        "M04-T"
+      ],
+      "remaining": "All original M04-C/X/T/M07 obligations retained; no new execution/qualification."
+    },
+    {
+      "id": "Z01",
+      "role": "INTEGRATION",
+      "depends": [
+        "A02",
+        "X01"
+      ],
+      "state": "PENDING_CUMULATIVE_INDEPENDENT_REVIEW_AND_OWNER_DISPOSITION",
+      "receipt": null,
+      "originalLegacyReferences": [
+        "M07"
+      ],
+      "remaining": "Exact manifest and cumulative dossier require independent acceptance; Owner disposition required before formal completion."
+    }
+  ],
+  "original68NodeCrosswalk": [
+    {
+      "id": "M01-R",
+      "role": "SHARED",
+      "originalStatus": "COMPLETE_SCOPED",
+      "originalDepends": [],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "复用与差距清单、统一模型建设 Profile/收据最小骨架",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M01-R",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M01-B0",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_SIMULATOR_CONTRACT",
+      "originalDepends": [
+        "M01-R"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 真实剩余结构化决策、可度量业务效用与最小契约",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M01-B0",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M01-L2",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_CONTRACT",
+      "originalDepends": [
+        "M01-R"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 实际动态内容/残余意图任务及领域知识流程契约、基模要求",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M01-L2",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M02-B",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_REFERENCE_SEAL",
+      "originalDepends": [
+        "M01-B0"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 结构化数据与独立参考封存",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M02-B",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M02-L2",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_REFERENCE_SEAL",
+      "originalDepends": [
+        "M01-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 动态内容、领域流程与残余意图数据、独立评价参考",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M02-L2",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M02-LA",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE",
+      "originalDepends": [
+        "M01-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P1",
+      "deliverable": "新增语言适配语料与冻结研究参考",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M02-LA",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M03-B0",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_TECHNICAL_AND_DEVELOPMENT_BASELINE",
+      "originalDepends": [
+        "M01-B0"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 确定性/简单模型基线与可执行训练适配",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M03-B0",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M03-LP",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_FEW_B_CAUSAL_FEASIBILITY",
+      "originalDepends": [
+        "M01-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 基模选型及实际训练可行性",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M03-LP",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M03-B1",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_SMALL_STRUCTURED_TRAIN",
+      "originalDepends": [
+        "M02-B",
+        "M03-B0"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 首个自主训练模型及训练配方",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M03-B1",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M03-L2",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_FROZEN_BODY_DOMAIN_ADAPTATION",
+      "originalDepends": [
+        "M02-L2",
+        "M03-LP"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 已有基模领域适配与动态任务候选",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M03-L2",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-B1",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_DEVELOPMENT_ABLATION",
+      "originalDepends": [
+        "M03-B1"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 单步知识应用和工具决策开发证据",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-B1",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M03-B2",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR",
+      "originalDepends": [
+        "M04-B1"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 真实多步工具调用 Workflow 与结果反馈",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M03-B2",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-B2",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE",
+      "originalDepends": [
+        "M03-B2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 多步开发闭环及候选选择",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-B2",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-L2",
+      "role": "DM2",
+      "originalStatus": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
+      "originalDepends": [
+        "M03-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 动态内容和残余意图开发评价",
+      "researchReferences": [
+        "L01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-L2",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M03-LA",
+      "role": "DM2",
+      "originalStatus": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE",
+      "originalDepends": [
+        "M02-LA",
+        "M03-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P2",
+      "deliverable": "DM2 语言扩展与保持方法实证",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M03-LA",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-C",
+      "role": "INTEGRATION",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "kind": "CONDITIONAL",
+      "priority": "P1",
+      "deliverable": "按真实混合输入需求的适配与评价或不适用",
+      "researchReferences": [
+        "X01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-C",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-X",
+      "role": "INTEGRATION",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "多角色分流与 DM3 条件协同的真实 shadow 路径",
+      "researchReferences": [
+        "X01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-X",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-T",
+      "role": "INTEGRATION",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "可执行模型建设方法、模板、跨领域迁移见证",
+      "researchReferences": [
+        "X01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-T",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M05-B",
+      "role": "DM1",
+      "originalStatus": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_EXACT_CAL_DEV_BRIDGE_PASS_PRODUCT_Q_PENDING",
+      "originalDepends": [
+        "M04-B2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 候选资产及目标运行形态",
+      "researchReferences": [
+        "B01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M05-B",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M05-L",
+      "role": "DM2",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M04-L2"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 候选资产及目标运行形态",
+      "researchReferences": [
+        "L01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M05-L",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-QB",
+      "role": "DM1",
+      "originalStatus": "IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED",
+      "originalDepends": [
+        "M05-B"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 精确模型/运行形态独立资格",
+      "researchReferences": [
+        "B01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-QB",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M04-QL",
+      "role": "DM2",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M05-L"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 精确模型/运行形态独立资格",
+      "researchReferences": [
+        "L01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-QL",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M06-B",
+      "role": "DM1",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M04-QB"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM1 独立 Evolution Workflow 授权采用/拒绝及回滚",
+      "researchReferences": [
+        "B01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M06-B",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M06-L",
+      "role": "DM2",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M04-QL"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "DM2 独立 Evolution Workflow 授权采用/拒绝及回滚",
+      "researchReferences": [
+        "L01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M06-L",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "M07",
+      "role": "INTEGRATION",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "M06-B",
+        "M06-L",
+        "M04-X",
+        "M04-C",
+        "M04-T",
+        "BR05",
+        "LR05",
+        "ER06V",
+        "D1-12"
+      ],
+      "kind": "REQUIRED",
+      "priority": "P0",
+      "deliverable": "真实后续业务消费、反馈及版本方法交付验收",
+      "researchReferences": [
+        "Z01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M07",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "BR01",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_TECHNOLOGY_OPTIONS",
+      "originalDepends": [
+        "M01-R"
+      ],
+      "kind": "research",
+      "priority": "P0",
+      "deliverable": "结构化技术选项、实现和适用假设",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:BR01",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "BR02",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING",
+      "originalDepends": [
+        "BR01",
+        "M01-B0"
+      ],
+      "kind": "contract",
+      "priority": "P0",
+      "deliverable": "代表性多场景任务与评价合同",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:BR02",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "BR03D",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_INDEPENDENT_REFERENCE",
+      "originalDepends": [
+        "BR02"
+      ],
+      "kind": "independent-reference",
+      "priority": "P0",
+      "deliverable": "模拟器、可核定结构化数据及独立参考",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:BR03D",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "BR03I",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE",
+      "originalDepends": [
+        "BR02"
+      ],
+      "kind": "implementation",
+      "priority": "P0",
+      "deliverable": "基础与结构化候选实现/训练推理适配",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:BR03I",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "BR04A",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_DEVELOPMENT_AND_BOUNDED_CURVE",
+      "originalDepends": [
+        "BR03D",
+        "BR03I"
+      ],
+      "kind": "experiment",
+      "priority": "P0",
+      "deliverable": "表格/基础预测与排序多方案对比",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:BR04A",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "BR04B",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE",
+      "originalDepends": [
+        "BR03D",
+        "BR03I"
+      ],
+      "kind": "experiment",
+      "priority": "P0",
+      "deliverable": "集合/关系/优化/序贯策略及组合对比",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:BR04B",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "BR05",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE",
+      "originalDepends": [
+        "BR04A",
+        "BR04B"
+      ],
+      "kind": "portfolio",
+      "priority": "P0",
+      "deliverable": "结构化方案库、选择规则、可执行自主训练/部署模板",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:BR05",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "LR01",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_PINNED_OPTION_MATRIX",
+      "originalDepends": [
+        "M01-R"
+      ],
+      "kind": "research",
+      "priority": "P0",
+      "deliverable": "基模/知识/适配/部署技术选项",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:LR01",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "LR02",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING",
+      "originalDepends": [
+        "LR01",
+        "M01-L2"
+      ],
+      "kind": "contract",
+      "priority": "P0",
+      "deliverable": "领域能力及多方案评价合同",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:LR02",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "LR03D",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE",
+      "originalDepends": [
+        "LR02"
+      ],
+      "kind": "research-reference",
+      "priority": "P0",
+      "deliverable": "领域、流程、知识、工具轨迹与冻结研究参考",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:LR03D",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "LR03I",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING",
+      "originalDepends": [
+        "LR02"
+      ],
+      "kind": "implementation",
+      "priority": "P0",
+      "deliverable": "候选基模及必要知识/训练/工具适配实现",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:LR03I",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "LR04A",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY",
+      "originalDepends": [
+        "LR03D",
+        "LR03I"
+      ],
+      "kind": "experiment",
+      "priority": "P0",
+      "deliverable": "多路线同任务低成本实际基线及失败归因",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:LR04A",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "LR04B",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_R57_COMPARATIVE_RESEARCH",
+      "originalDepends": [
+        "LR04A"
+      ],
+      "kind": "experiment",
+      "priority": "P0",
+      "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:LR04B",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "LR05",
+      "role": "DM2",
+      "originalStatus": "COMPLETE_SCOPED_R57_MODEL_ENGINEERING_METHOD",
+      "originalDepends": [
+        "LR04B"
+      ],
+      "kind": "portfolio",
+      "priority": "P0",
+      "deliverable": "Few-B多方案适用边界、可执行建设/部署模板",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:LR05",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER01",
+      "role": "DM3",
+      "originalStatus": "COMPLETE_SCOPED_PUBLIC_RESEARCH_ONLY",
+      "originalDepends": [
+        "M01-R"
+      ],
+      "kind": "research",
+      "priority": "P0",
+      "deliverable": "教师/诊断/灰度/兜底技术与服务选项",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER01",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER02",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER01"
+      ],
+      "kind": "contract",
+      "priority": "P0",
+      "deliverable": "四类用途独立任务合同和授权边界",
+      "researchReferences": [
+        "E01"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER02",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER03D",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER02"
+      ],
+      "kind": "independent-reference",
+      "priority": "P0",
+      "deliverable": "专项数据与独立评价参考",
+      "researchReferences": [
+        "E02"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER03D",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER03I",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER02"
+      ],
+      "kind": "implementation",
+      "priority": "P0",
+      "deliverable": "可选服务调用及评估适配、预算/guard",
+      "researchReferences": [
+        "E03"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER03I",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER04T",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER03D",
+        "ER03I"
+      ],
+      "kind": "experiment",
+      "priority": "P0",
+      "deliverable": "教师与数据候选研究/可用数据产物",
+      "researchReferences": [
+        "E04"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER04T",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER04D",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER03D",
+        "ER03I"
+      ],
+      "kind": "experiment",
+      "priority": "P0",
+      "deliverable": "进化分析与问题归因专项比较",
+      "researchReferences": [
+        "E04"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER04D",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER04F",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER03D",
+        "ER03I"
+      ],
+      "kind": "experiment",
+      "priority": "P0",
+      "deliverable": "灰度与必要兜底专项比较",
+      "researchReferences": [
+        "E04"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER04F",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER05",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER04T",
+        "ER04D",
+        "ER04F"
+      ],
+      "kind": "portfolio",
+      "priority": "P0",
+      "deliverable": "专项强模型来源选型资产及可执行评价/调用模板",
+      "researchReferences": [
+        "E05"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER05",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER06Q",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER05"
+      ],
+      "kind": "qualification",
+      "priority": "P0",
+      "deliverable": "按实际用途的精确独立能力与权限核定",
+      "researchReferences": [
+        "E05"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER06Q",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "ER06V",
+      "role": "DM3",
+      "originalStatus": "PENDING_DEPENDENCIES",
+      "originalDepends": [
+        "ER06Q"
+      ],
+      "kind": "consumption",
+      "priority": "P0",
+      "deliverable": "实际授权消费或条件性未消费处置",
+      "researchReferences": [
+        "E05"
+      ],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER06V",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-01",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_PATTERN_AND_ASSET_MAP",
+      "originalDepends": [
+        "BR01",
+        "BR02",
+        "M01-B0"
+      ],
+      "kind": "contract",
+      "priority": "P0",
+      "deliverable": "决策模式与历史资产映射",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-01",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-02",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_TECHNOLOGY_REGISTER",
+      "originalDepends": [
+        "BR01"
+      ],
+      "kind": "research",
+      "priority": "P0",
+      "deliverable": "模型/训练技术选项及实现版本登记",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-02",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-03",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-01",
+        "D1-02"
+      ],
+      "kind": "contract",
+      "priority": "P0",
+      "deliverable": "按决策模式×模型×训练配方预注册实验矩阵",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-03",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-04",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-03",
+        "BR03I"
+      ],
+      "kind": "implementation",
+      "priority": "P0",
+      "deliverable": "共用训练、评估及普通Workflow执行框架",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-04",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-05",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-03",
+        "BR03D"
+      ],
+      "kind": "independent-reference",
+      "priority": "P0",
+      "deliverable": "按scope补齐模拟器、训练数据及独立参考",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-05",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F01",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "Linear/Logistic 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F01",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F02",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "Decision Tree 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F02",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F03",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "Random Forest 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F03",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F04",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "GBDT 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F04",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F05",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "MLP 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F05",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F06",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "Deep Sets 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F06",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F07",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "GRU/TCN 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F07",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-F08",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-04",
+        "D1-05"
+      ],
+      "kind": "family-experiment",
+      "priority": "P0",
+      "deliverable": "GNN 独立模型研究与实际训练/执行",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-F08",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-07",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-F01",
+        "D1-F02",
+        "D1-F03",
+        "D1-F04",
+        "D1-F05",
+        "D1-F06",
+        "D1-F07",
+        "D1-F08"
+      ],
+      "kind": "evaluation",
+      "priority": "P0",
+      "deliverable": "跨模型数据效率、泛化与资源适用边界",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-07",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-08",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-07"
+      ],
+      "kind": "conditional-experiment",
+      "priority": "P1",
+      "deliverable": "缺口驱动P1有界扩展",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-08",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-09",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-07"
+      ],
+      "kind": "experiment",
+      "priority": "P1",
+      "deliverable": "反馈、模仿与增量训练能力验证",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-09",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-10",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-07",
+        "D1-08",
+        "D1-09"
+      ],
+      "kind": "deliverable",
+      "priority": "P0",
+      "deliverable": "模型能力目录、适用矩阵和可执行方案库",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-10",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-11",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY",
+      "originalDepends": [
+        "D1-10"
+      ],
+      "kind": "integration",
+      "priority": "P0",
+      "deliverable": "新领域从零到模型的可复用生成验证",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-11",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    },
+    {
+      "id": "D1-12",
+      "role": "DM1",
+      "originalStatus": "COMPLETE_SCOPED_INDEPENDENT_RESEARCH_ACCEPTANCE",
+      "originalDepends": [
+        "D1-11"
+      ],
+      "kind": "acceptance",
+      "priority": "P0",
+      "deliverable": "DM1研究交付与累计能力验收",
+      "researchReferences": [],
+      "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:D1-12",
+      "rule": "Original status/exit/dependencies unchanged; no research overlay grants production closure."
+    }
+  ],
+  "legacyLedger": {
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "complete": 47,
+    "terminal": 48,
+    "total": 68
+  },
+  "researchLedger": {
+    "delivered": 10,
+    "denominator": 11,
+    "pending": 1,
+    "acceptedArtifact": 10,
+    "acceptedNegative": 0,
+    "acceptedPositive": 0,
+    "production": false,
+    "dispatch": false,
+    "release": false
+  },
+  "assetIndexPointers": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/a01-git-tree-index.json",
+      "meaning": "Existing exact source inventory, not all bytes/admission."
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02-registry.json",
+      "meaning": "Current purpose-specific registry, no blanket data reuse."
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json",
+      "meaning": "DM1 exact methods and boundaries."
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json",
+      "meaning": "DM2 exact historical recipes, no current admitted execution."
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e05-candidate-manifest-and-portfolio.json",
+      "meaning": "DM3 local/no-use and negative purpose boundaries."
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/x01-toolchain-and-legacy-handoff.json",
+      "meaning": "Pending independent acceptance."
+    }
+  ],
+  "assetIndexOriginalPins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "d142417603629de437be730c7b244021238df4a0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/task-dag-candidate.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "76abd437d1fc2f610ce0711043027b6a43eea4dc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a01-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "014c22a7a7b2b5d3cb688921e86d96e57f4133d3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "87e6fe362d2abbaea36026524d1e51a5a4ab1b2b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/b01-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "3b1bbe047f541447e11d79a87bfa51d764817383"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/l01-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "1612a5dc990851a58c814df37f73963987804dc6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e01-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "ebe3389b0ea1d783b8c3c860918453ad29e490a6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e02-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "7eeabde003e95962bc76c08615059d0a5807e4e3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e03-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "262d5b458c09f70b679971ca1ac9a22834af8e1e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e04-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "a13389f890450618811179bacbfd090bc5c43cf1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e05-unit-acceptance.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "1c938b9864746c54736b17300dd92e3b724d9868"
+    },
+    {
+      "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+      "head": "f4f49120b656d29545c7841a573d414703b83297",
+      "blob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6"
+    }
+  ],
+  "experiencePointers": [
+    "examples/evolution/decision-model/r58-design/attempt-experience-backfill.json",
+    "examples/evolution/decision-model/r58-design/experience-recovery-delta.json",
+    "examples/evolution/decision-model/r58-design/experience-recovery-failed-attempts-01.json",
+    "examples/evolution/decision-model/r58-design/experience-recovery-success-attempts-01.json",
+    "examples/evolution/decision-model/r58-design/experience-recovery-coverage-checkpoint.json",
+    "examples/evolution/decision-model/r58-design/experience-recovery-negative-causal-refinement-01.json",
+    "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-01.json",
+    "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-02.json",
+    "examples/evolution/decision-model/r58-design/experience-x01-closure-31.json",
+    "examples/evolution/decision-model/r58-design/experience-x01-closure-readback-31.json"
+  ],
+  "experienceCoverage": {
+    "knownReferenceSet": 1202,
+    "directStatusContext": 57,
+    "sourceReported": 786,
+    "referenceOnly": 359,
+    "sourceReportedRawVerificationPending": 786,
+    "unknownUnreferencedLocalAndExpired": true,
+    "latestDeltaPin": {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-early-source-context-02.json",
+      "head": "09184cee6042b7c1619f94dd32c0c196c6630086",
+      "blob": "9027a318fd6dfd24b0a2899ed0115d89fb53214e"
+    },
+    "rule": "Coverage is not complete; source reports and reference-only IDs are not direct raw verification. Continue recovery without repeating experiments or inventing results."
+  },
+  "remainingObligations": {
+    "research": [
+      "Z01 independent cumulative review and Owner disposition"
+    ],
+    "legacy": [
+      {
+        "id": "M04-L2",
+        "status": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-L2"
+      },
+      {
+        "id": "M03-LA",
+        "status": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M03-LA"
+      },
+      {
+        "id": "M04-C",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-C"
+      },
+      {
+        "id": "M04-X",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-X"
+      },
+      {
+        "id": "M04-T",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-T"
+      },
+      {
+        "id": "M05-B",
+        "status": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_EXACT_CAL_DEV_BRIDGE_PASS_PRODUCT_Q_PENDING",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M05-B"
+      },
+      {
+        "id": "M05-L",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M05-L"
+      },
+      {
+        "id": "M04-QB",
+        "status": "IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-QB"
+      },
+      {
+        "id": "M04-QL",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M04-QL"
+      },
+      {
+        "id": "M06-B",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M06-B"
+      },
+      {
+        "id": "M06-L",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M06-L"
+      },
+      {
+        "id": "M07",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:M07"
+      },
+      {
+        "id": "ER02",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER02"
+      },
+      {
+        "id": "ER03D",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER03D"
+      },
+      {
+        "id": "ER03I",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER03I"
+      },
+      {
+        "id": "ER04T",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER04T"
+      },
+      {
+        "id": "ER04D",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER04D"
+      },
+      {
+        "id": "ER04F",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER04F"
+      },
+      {
+        "id": "ER05",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER05"
+      },
+      {
+        "id": "ER06Q",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER06Q"
+      },
+      {
+        "id": "ER06V",
+        "status": "PENDING_DEPENDENCIES",
+        "obligationSource": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json#node:ER06V"
+      }
+    ],
+    "authority": "All original qualification, business witnesses, adoption, CI and release remain independent of R5.8 research."
+  },
+  "closureChecklist": {
+    "tenPriorReceiptsMatched": true,
+    "allOriginalNodesMapped": true,
+    "x01UnitReceipt": true,
+    "z01ManifestFrozen": false,
+    "cumulativeIndependentReview": false,
+    "ownerDisposition": false
+  },
+  "verificationJob": "job_01M9RJTMK300HQSYV2BXPPRXDT",
+  "experience": {
+    "id": "R58-Z01-CANDIDATE-32",
+    "lesson": "Bind the ten valid receipts and canonical 68-node obligation crosswalk to the exact candidate; report historical experience backlog separately and do not turn independent-review or Owner gates into preaccepted artifacts."
+  }
+}
