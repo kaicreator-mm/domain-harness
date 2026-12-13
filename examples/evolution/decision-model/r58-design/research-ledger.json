@@ -1,23 +1,23 @@
 {
-  "acceptedArtifact": 6,
+  "acceptedArtifact": 7,
   "acceptedNegative": 0,
   "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
   "conditionalNext": {
-    "E04": "Own manifest only; exact E02/E03 applicable dependencies, no automatic execution",
-    "L01": "One P1 reusable recipe artifact and independent delta only",
+    "E05": "Own manifest/portfolio reconciliation only; no automatic service or execution authority",
+    "L01": "One P1 reusable recipe artifact independent delta pending",
     "X01": "Requires L01/E05"
   },
-  "delivered": 6,
+  "delivered": 7,
   "denominator": 11,
   "dispatch": false,
   "eligibleForOwnManifest": [
-    "E04"
+    "E05"
   ],
   "experience": {
-    "id": "R58-E02-CLOSE-L01-PARTIAL-18",
-    "lesson": "Consume separate scope/item verdicts independently. Freeze both exact manifests, persist only reviewed active leaves, count E02 once after readback, and keep L01 pending one required artifact. Data custody review does not expand execution authority."
+    "id": "R58-E04-CLOSE-21",
+    "lesson": "Count the reviewed four-purpose artifact once after exact active-leaf and dependency readback; a negative gray result and three no-use dispositions are not positive model qualifications. Release only the portfolio reconciliation dependency."
   },
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -25,7 +25,7 @@
     "terminal": 48,
     "total": 68
   },
-  "pending": 5,
+  "pending": 4,
   "production": false,
   "release": false,
   "schema": "dh-r58-research-ledger/v1",
@@ -60,6 +60,10 @@
     },
     "E03": {
       "receiptDigest": "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
+      "state": "DELIVERED_ARTIFACT"
+    },
+    "E04": {
+      "receiptDigest": "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
       "state": "DELIVERED_ARTIFACT"
     },
     "L01": {
