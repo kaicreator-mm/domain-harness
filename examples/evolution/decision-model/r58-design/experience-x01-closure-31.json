@@ -1,0 +1,41 @@
+{
+  "schema": "dh-r58-attempt-experience/v1",
+  "id": "R58-X01-CLOSE-31",
+  "sourceHead": "0be1c6c678138d268fe0e35c183f84cd7807e345",
+  "attempts": [
+    {
+      "attempt": "issue-and-pr-read",
+      "outcome": "SUCCEEDED",
+      "evidence": "#1847/7680056205 and PR1855 exact head",
+      "lesson": "Consume independent authorization instead of reissuing review."
+    },
+    {
+      "attempt": "exact-scope-compare",
+      "outcome": "SUCCEEDED",
+      "evidence": "87fd97cb..0be1c6c, 7 ahead, only Z01 and experience additions",
+      "lesson": "Unchanged reviewed scope allows exact receipt mutation; do not infer approval for later changed artifacts."
+    },
+    {
+      "attempt": "schema-and-pin-read",
+      "outcome": "SUCCEEDED",
+      "evidence": "X01 three reviewed artifact blobs and E05 historical receipt shapes",
+      "lesson": "Reuse actual schema and validate hash convention against accepted receipt before generating new leaves."
+    },
+    {
+      "attempt": "cpu-receipt-construction",
+      "job": "job_01M9RJMRBN00YY0V9CWZR96QHK",
+      "outcome": "SUCCEEDED",
+      "exit": 0,
+      "lesson": "Use distinct contract digests, not batch count; historical ACTUAL is separate from new execution. Verify existing receipt hashes and exact dependencies before persisting."
+    },
+    {
+      "attempt": "job-output-read",
+      "outcome": "SUCCEEDED",
+      "evidence": "job_01M9RJMRBN00YY0V9CWZR96QHK",
+      "lesson": "Extract complete stdout chunks rather than displaying oversized job stdin."
+    }
+  ],
+  "limits": [
+    "No GPU/model runs or new qualification; remaining experience gaps unchanged."
+  ]
+}
