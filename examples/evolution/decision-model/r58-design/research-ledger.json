@@ -1,21 +1,25 @@
 {
-  "acceptedArtifact": 4,
+  "acceptedArtifact": 5,
   "acceptedNegative": 0,
   "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
   "conditionalNext": {
-    "A02": "await independent receipt/ledger readback confirmation, then L01/E02 eligible for own manifests",
-    "E04": "still requires E02",
-    "X01": "still requires L01/E05"
+    "E02": "Own manifest only; retain custody, no teacher release",
+    "E04": "Requires E02",
+    "L01": "Own manifest only; A02 grant does not admit DM2 data or restricted execution",
+    "X01": "Requires L01/E05"
   },
-  "delivered": 4,
+  "delivered": 5,
   "denominator": 11,
   "dispatch": false,
-  "eligibleForOwnManifest": [],
+  "eligibleForOwnManifest": [
+    "L01",
+    "E02"
+  ],
   "experience": {
-    "id": "R58-B01-E03-CLOSE-11",
-    "lesson": "Persist reviewed exact item leaves and verify unit dependencies before credit. A02 reviewer explicitly requires independent confirmation of the actual decision and persisted receipts, so keep A02 pending; B01/E03 accepted scoped artifacts count once. No downstream execution or production promotion."
+    "id": "R58-A02-FINAL-CLOSE-13",
+    "lesson": "Consume explicit final readback authorization once; verify exact immutable unit and active leaf digests before ledger mutation. Release only own-manifest preparation, not new data or execution authority."
   },
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -23,7 +27,7 @@
     "terminal": 48,
     "total": 68
   },
-  "pending": 7,
+  "pending": 6,
   "production": false,
   "release": false,
   "schema": "dh-r58-research-ledger/v1",
@@ -34,9 +38,15 @@
       "state": "DELIVERED_ARTIFACT"
     },
     "A02": {
+      "finalReadbackReview": {
+        "comment": 7675109559,
+        "exactHead": "855d8a44707ecbad6f7f8216d0e0e1d4527231a8",
+        "issue": 1847,
+        "verdict": "ACCEPT_SCOPED_FINAL_READBACK"
+      },
       "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
       "receiptDigest": "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
-      "state": "RECEIPTS_PERSISTED_PENDING_INDEPENDENT_READBACK"
+      "state": "DELIVERED_ARTIFACT"
     },
     "B01": {
       "receiptDigest": "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
