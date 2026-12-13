@@ -1,0 +1,87 @@
+{
+  "schema": "dh-v01110-r59-ads-activation/v1",
+  "status": "FROZEN_ACTIVE_FINAL_CONVERGENCE_ON_EXACT_INTEGRATION",
+  "ads": "4.18.0",
+  "version": "0.11.10",
+  "ownerConfirmation": "#1847/7681550403",
+  "acceptedDesign": {
+    "head": "2a5ffe7d28ebc134e33a87e353bf267d937459b8",
+    "tree": "96ae755514d9d37fdce9500158d6d97f2e4280e1",
+    "blob": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+    "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_FINAL_CONVERGENCE_REVIEW.json",
+    "review": "#1847/7681523103",
+    "prReview": 6322551003,
+    "verdict": "ACCEPT_SCOPED_DESIGN",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "affectedStages": [
+    "PRODUCT",
+    "L2",
+    "TASK_DAG"
+  ],
+  "frozenPins": [
+    {
+      "path": "docs/product/DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md",
+      "blob": "a9f5b909bc24e7a5feb56c13b2b81cb1e451318f"
+    },
+    {
+      "path": "docs/architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md",
+      "blob": "c05ba9920bf4cd1dd4e238e9f39bdabaccedd925"
+    },
+    {
+      "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+      "blob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "blob": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516"
+    }
+  ],
+  "preflight": {
+    "exactHead": true,
+    "designAndLegacyPins": true,
+    "units": 8,
+    "managementEdges": 12,
+    "originalNodes": 68,
+    "staticEdges": 114,
+    "conditionalLanguageEdges": 2,
+    "uniqueNoncompleteMapping": 21,
+    "mismatches": 0,
+    "scopeTopology": "PASS per independent review",
+    "qa10": "reuse existing business workflow/SDK/Ext; no new generic mechanism"
+  },
+  "inheritance": {
+    "research": "11/11",
+    "legacyComplete": 47,
+    "legacyTerminal": 48,
+    "knownHistoricalContexts": 1202,
+    "directStatusContext": 78,
+    "sourceOnly": 1124,
+    "unknownLocal": "unknown",
+    "allHoldsRetained": true
+  },
+  "activationRule": "Effective only on exact implementation branch after readback of this receipt, original accepted design and frozen pins; design candidate remains immutable. This receipt supersedes candidate pending activation state only. All original gatePolicy, exitEvidence, rolePolicy and authority remain binding.",
+  "dispatchPolicy": "R00 ready on validated integration; subsequent six workstreams only after R00 receipt and applicable exact original scope dependencies. No automatic external/provider calls, protected-reference access, qualification or adoption; existing authority only.",
+  "qualification": false,
+  "adoption": false,
+  "release": false,
+  "production": false,
+  "merge": false,
+  "experience": {
+    "attemptId": "R59-ACTIVATION-01",
+    "scopeId": "affected Product/L2/Task DAG",
+    "intent": "Freeze and activate reviewed additive overlay",
+    "inputIdentity": "2a5ffe7d28ebc134e33a87e353bf267d937459b8",
+    "actualOutcome": "Owner recorded; exact input pins and mapping validated; activation conditional on integration readback",
+    "evidence": [
+      "#1847/7681550403",
+      "#1847/7681523103",
+      "PR1855 review6322551003"
+    ],
+    "limitations": "No runtime/CI/production verification; no experiments",
+    "lesson": "Keep immutable design separate from mutable execution state and original DAG; resolve exact tree via raw Git endpoint.",
+    "reuseDecision": "Reuse all valid historical receipts, no repeat."
+  }
+}

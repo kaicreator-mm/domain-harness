@@ -1,0 +1,56 @@
+{
+  "schema": "dh-v01110-r59-final-convergence-ledger/v1",
+  "activation": "examples/evolution/decision-model/r59-final-convergence/activation.json",
+  "designBlob": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+  "units": [
+    {
+      "id": "R00",
+      "status": "READY_ON_ACTIVATION_READBACK"
+    },
+    {
+      "id": "A01",
+      "status": "PENDING_DEPENDENCIES"
+    },
+    {
+      "id": "A02",
+      "status": "PENDING_DEPENDENCIES"
+    },
+    {
+      "id": "A03",
+      "status": "PENDING_DEPENDENCIES"
+    },
+    {
+      "id": "B01",
+      "status": "PENDING_DEPENDENCIES"
+    },
+    {
+      "id": "B02",
+      "status": "PENDING_DEPENDENCIES"
+    },
+    {
+      "id": "C01",
+      "status": "PENDING_DEPENDENCIES"
+    },
+    {
+      "id": "Z01",
+      "status": "PENDING_DEPENDENCIES"
+    }
+  ],
+  "delivered": 0,
+  "denominator": 8,
+  "legacy": {
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "complete": 47,
+    "terminal": 48,
+    "total": 68
+  },
+  "research": {
+    "ledgerBlob": "e941cef44a5f6e47e2c86fc5b972d3dcde0e7516",
+    "delivered": 11,
+    "total": 11
+  },
+  "production": false,
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}
