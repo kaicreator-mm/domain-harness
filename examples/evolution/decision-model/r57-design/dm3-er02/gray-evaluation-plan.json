@@ -1,0 +1,17 @@
+{
+  "schema": "dh-r57-gray-independent-evaluation-plan/v1",
+  "status": "METHOD_PINNED_REFERENCE_NOT_AUTHORED",
+  "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+  "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+  "methodSourceHead": "cafae9bca4edb6e04ff295faf41a49138cc2409e",
+  "methodBlob": "6c4e6d0317632daeddbf22849fcee0af9ebdc9af",
+  "methodSha256": "a9ebe6d8c844aa8ac7c2bbdb082309202ae771799a6f4163450765b17c19f8a1",
+  "methods": ["always-ask", "literal", "scoped"],
+  "proposedPanel": {"pairedFamilies": 24, "pairedRows": 48, "englishFamilies": 12, "chineseFamilies": 12, "invalidFactRows": 16, "totalRows": 64},
+  "reference": "Independent author creates new paired synthetic preview/ASK intents after method pin. Same typed facts within each pair, opposite expected action. Separate missing or invalid confirmed-fact cases, 8 per language. No copying visible dev or teacher candidate texts; no inspection of candidate implementation or predictions while authoring. Seal inputs and references separately before execution.",
+  "metrics": ["full typed exact", "wrong preview", "invalid fact preview", "missed preview", "both correct per family", "per-language results", "actual execution resource observations"],
+  "interpretation": "Existing contract requires zero wrong previews and invalid fact previews; report useful coverage and all family results. Do not set a new aggregate pass criterion or infer external model necessity. Same-author fixture scoring is not an independent result.",
+  "referenceState": "NOT_AUTHORED_OR_OPENED",
+  "dispatch": false,
+  "qualification": false
+}
