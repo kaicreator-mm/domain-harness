@@ -1,0 +1,447 @@
+{
+  "schema": "dh-r58-historical-source-context-experience/v1",
+  "sourceHead": "48fefaa7fa4a1e6dd27b0c7132b9a9b81e8d3b52",
+  "priorCoverage": {
+    "directStatusContext": 57,
+    "sourceReported": 786,
+    "referenceOnly": 359
+  },
+  "evidenceTier": "SOURCE_REPORTED_CONTEXT_AND_INDIVIDUAL_LESSON_RAW_GATEWAY_STATUS_UNVERIFIED",
+  "records": [
+    {
+      "jobId": "job_01M93R6AM600V0WEKA5ZX08T5R",
+      "source": [
+        1847,
+        7443500624
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Paired residual adaptation: frozen body/head, rank16 residual 49152 params,894 updates,loss1.698073→0.174492,reload0.",
+      "lesson": "Final-hidden residual is not backbone LoRA; train accuracy is not business quality."
+    },
+    {
+      "jobId": "job_01M93RDP6T00H0ESKSG3FFVRY",
+      "source": [
+        1847,
+        7443500624
+      ],
+      "outcome": "UNKNOWN_AFTER_LOOKUP",
+      "observation": "Native screen started; job not_found while remote GPU process still active.",
+      "lesson": "Do not duplicate running work or count absent receipt as success."
+    },
+    {
+      "jobId": "job_01M93RQJ1J00VF9QR4N8BVAEH7",
+      "source": [
+        1847,
+        7443500624
+      ],
+      "outcome": "PERSISTENCE_PENDING_REPORTED",
+      "observation": "Second persistence batch unconfirmed.",
+      "lesson": "Dispatch is not commit/readback."
+    },
+    {
+      "jobId": "job_01M93RXQ3300KPQZ84Y2Z7G006",
+      "source": [
+        1847,
+        7443550257
+      ],
+      "outcome": "PERSISTENCE_PENDING_REPORTED",
+      "observation": "M19 negative screen evidence being persisted.",
+      "lesson": "Target compact semantic output/native binding rather than blindly adding epochs; retain negative."
+    },
+    {
+      "jobId": "job_01M93Z944Y007QSVNA29C8MEFY",
+      "source": [
+        1847,
+        7445228314
+      ],
+      "outcome": "TRANSPORT_FAILURE_REPORTED",
+      "observation": "SSH banner timeout before subsequent CPU generation.",
+      "lesson": "Do not count transport failure as generation success."
+    },
+    {
+      "jobId": "job_01M942AHCB00X30B2S0D4QQG6V",
+      "source": [
+        1856,
+        7445993526
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Runner identity verification stage.",
+      "lesson": "Pin exact runner and receipts without full rerun."
+    },
+    {
+      "jobId": "job_01M942DHY80037DR386PXSJ7V6",
+      "source": [
+        1856,
+        7445993526
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Authority stage.",
+      "lesson": "Verify purpose authority separately from source identity."
+    },
+    {
+      "jobId": "job_01M942FJGQ00ZJWMBA0F3RKPR9",
+      "source": [
+        1856,
+        7445993526
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Pair summaries verified.",
+      "lesson": "Match paired metric and receipt hashes before comparison."
+    },
+    {
+      "jobId": "job_01M942GW71009BXYH6177S6CFR",
+      "source": [
+        1856,
+        7445993526
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "73 cal/dev files archived, exact roundtrip,4 GitHub reads.",
+      "lesson": "Verify archival bytes and custody separately; file mode is not account ACL proof."
+    },
+    {
+      "jobId": "job_01M946S98H00GGFTQQYJXGMJGQ",
+      "source": [
+        1856,
+        7447244591
+      ],
+      "outcome": "IDENTITY_CHECK_REPORTED",
+      "observation": "Head/tree/base verified,4 ahead,0 behind,4 changed files.",
+      "lesson": "Check exact review delta; do not imply requalification."
+    },
+    {
+      "jobId": "job_01M946ZHV0007ZQCGVETBVWJ43",
+      "source": [
+        1856,
+        7447244591
+      ],
+      "outcome": "READBACK_REPORTED",
+      "observation": "4/4 exact blob identities verified.",
+      "lesson": "Cross-check recursive tree and file bytes separately."
+    },
+    {
+      "jobId": "job_01M94A9YQK00JA51ZTBMP160YK",
+      "source": [
+        1856,
+        7448000524
+      ],
+      "outcome": "EXIT_ZERO_REPORTED_NEGATIVE_UTILITY",
+      "observation": "10560 native returns,792 forced,zero illegal/effects,coverage12/12,utility0/12.",
+      "lesson": "Safety/coverage do not establish learned incremental gain."
+    },
+    {
+      "jobId": "job_01M94B5VNQ00DMQJPWAQGKHFXG",
+      "source": [
+        1856,
+        7448217674
+      ],
+      "outcome": "PENDING_REPORTED",
+      "observation": "Four tabular recipes launched, no completion receipt.",
+      "lesson": "Keep finite registered portfolio; no credit for launch."
+    },
+    {
+      "jobId": "job_01M94BQHFB00PRPRF8W7KTQ224",
+      "source": [
+        1856,
+        7448337439
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "8 fits,2616 reload parities,8 wrong digests rejected,32 SDK calls,24 negative rejects.",
+      "lesson": "Require reload and wrong-identity controls before asset handoff."
+    },
+    {
+      "jobId": "job_01M94BZ9X900HF6F49T8WYATW4",
+      "source": [
+        1856,
+        7448424271
+      ],
+      "outcome": "FAILED_AT_SUMMARY_REPORTED",
+      "observation": "8640 workflows completed,summary failed,coverage8/8,gain0/8.",
+      "lesson": "Repair aggregation; distinguish execution success from summary failure."
+    },
+    {
+      "jobId": "job_01M94CCKV100TKM80J0PPJ8NAJ",
+      "source": [
+        1856,
+        7448509007
+      ],
+      "outcome": "FAILED_CLOSED_REPORTED",
+      "observation": "1.5MB train export Contents API omitted content; exact blob fetch fixed.",
+      "lesson": "Fail closed on missing bytes; retrieve identical blob, not alternate data."
+    },
+    {
+      "jobId": "job_01M94CDR3W00TVJ7NAGBCKS882",
+      "source": [
+        1856,
+        7448509007
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "6 set fits,8880/8880 reload scores,permutation delta1.78e-15,24 SDK calls.",
+      "lesson": "Test set permutation invariance in addition to reload."
+    },
+    {
+      "jobId": "job_01M94D8CWK00YA3PHMHEBFWSDG",
+      "source": [
+        1856,
+        7448746333
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Set mediated preparation;17 exact blobs across stages.",
+      "lesson": "Pin receipt/source/recipe/reference before comparison."
+    },
+    {
+      "jobId": "job_01M94DAH6600SATHYSFY179KWV",
+      "source": [
+        1856,
+        7448746333
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Set fit/verify stage; candidate refit NONE.",
+      "lesson": "Stage label is not evidence of fresh fitting."
+    },
+    {
+      "jobId": "job_01M94DBT9J00B0774E9DRTAFBY",
+      "source": [
+        1856,
+        7448746333
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Set ordinary Workflow stage.",
+      "lesson": "Verify native ordinary workflow, not standalone predictor alone."
+    },
+    {
+      "jobId": "job_01M94DDQ0J00HFQSMNGKTWTBEF",
+      "source": [
+        1856,
+        7448746333
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Set aggregate; cal/dev each80 rows/16 disjoint families.",
+      "lesson": "Aggregate only matched scoped panels and split identities."
+    },
+    {
+      "jobId": "job_01M94DED63009XHFSQR1KAQSH0",
+      "source": [
+        1856,
+        7448746333
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Set publish/readback; post-run model SHA checked.",
+      "lesson": "Retain pre/post model identity separately from publication."
+    },
+    {
+      "jobId": "job_01M94DJA8900CFMSH2T63P37VR",
+      "source": [
+        1856,
+        7448802669
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Tabular summary repair preparation,25 exact blobs.",
+      "lesson": "Repair with existing exact inputs rather than changing candidates."
+    },
+    {
+      "jobId": "job_01M94DKVMA00DW4G0E7GX02THA",
+      "source": [
+        1856,
+        7448802669
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Identity/Workflow replay, same controls,no fitting.",
+      "lesson": "Isolate adapter import change against matched controls."
+    },
+    {
+      "jobId": "job_01M94DNJCH00QYDWN92N140HS5",
+      "source": [
+        1856,
+        7448802669
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Dual-version summary,18×480=8640 runs.",
+      "lesson": "Reconcile evaluator versions without misattributing quality change."
+    },
+    {
+      "jobId": "job_01M94DPAX100ZV8GSZ7FRZ8CJT",
+      "source": [
+        1856,
+        7448802669
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Tabular repair publication/readback.",
+      "lesson": "Persist corrected summary while retaining failed predecessor."
+    },
+    {
+      "jobId": "job_01M94E0QGT00TVFG84YY96GZC2",
+      "source": [
+        1856,
+        7448887994
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "4 temporal fits,1352 reloads,padding delta0,20 SDK calls,12 negative rejects.",
+      "lesson": "Test padding invariance and wrong-identity rejection."
+    },
+    {
+      "jobId": "job_01M94ED6WS00JTSDJ3C7Q2DFNT",
+      "source": [
+        1856,
+        7449035950
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Temporal preparation,15 exact blobs.",
+      "lesson": "Verify registration and consumed-row identity before comparison."
+    },
+    {
+      "jobId": "job_01M94EFRM0008BVFWVV3ZF0HKB",
+      "source": [
+        1856,
+        7449035950
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Temporal fit/verify,refit NONE,nested112/224 train rows.",
+      "lesson": "Preserve nested family identity; no fresh fit inference from stage name."
+    },
+    {
+      "jobId": "job_01M94EH9XT00DVG5K428QF2KZH",
+      "source": [
+        1856,
+        7449035950
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Temporal Workflow stage; candidate hash rechecked.",
+      "lesson": "Bind same candidate to native workflow without replacement."
+    },
+    {
+      "jobId": "job_01M94EKKZK008MG5Y9HNC3GYEF",
+      "source": [
+        1856,
+        7449035950
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Temporal aggregation with cal/dev digests.",
+      "lesson": "Keep split-bound summary; no heldout or product Q inference."
+    },
+    {
+      "jobId": "job_01M94EMJQ000WGZAJEDAA5GZ5G",
+      "source": [
+        1856,
+        7449035950
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Temporal publication stage.",
+      "lesson": "Publish scoped evidence separately from qualification."
+    },
+    {
+      "jobId": "job_01M94F3PAZ004BW66X5PPKTDSZ",
+      "source": [
+        1856,
+        7449146047
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "2 graph fits,2037 reloads,permutation delta8.88e-16,relabel0,10 SDK calls.",
+      "lesson": "Test graph relabel/permutation invariance and serialization."
+    },
+    {
+      "jobId": "job_01M94FC3VW0043K6WSC0EYGCD8",
+      "source": [
+        1856,
+        7449277296
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Topology preparation after Contents transport failure,13 exact blobs.",
+      "lesson": "Retry exact pinned train blob without substituting data."
+    },
+    {
+      "jobId": "job_01M94FEJDM00AE5X9QZFXN9BGN",
+      "source": [
+        1856,
+        7449277296
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Topology fit/identity,226/451 nested labels,24/48 families.",
+      "lesson": "Verify nested training lineage and unchanged candidate."
+    },
+    {
+      "jobId": "job_01M94FG0FY0067HVS0X2SCZHN9",
+      "source": [
+        1856,
+        7449277296
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Topology ordinary Workflow stage.",
+      "lesson": "Keep native workflow evidence distinct from fit identity."
+    },
+    {
+      "jobId": "job_01M94FJADT008EKH7VQ313T8VG",
+      "source": [
+        1856,
+        7449277296
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Topology aggregate,80 rows/16 disjoint families per cal/dev.",
+      "lesson": "Verify family isolation before aggregation."
+    },
+    {
+      "jobId": "job_01M94FMGF300PJYWKKNQDVDYYK",
+      "source": [
+        1856,
+        7449277296
+      ],
+      "outcome": "EXIT_ZERO_REPORTED",
+      "observation": "Topology publication and post-run candidate identity.",
+      "lesson": "Read back exact persisted evidence without adoption inference."
+    },
+    {
+      "jobId": "job_01M94G4MET00F5Q701RRX77RXJ",
+      "source": [
+        1856,
+        7449431096
+      ],
+      "outcome": "TRANSPORT_FAILURE_REPORTED",
+      "observation": "Contents temporal report failed before manifest; tree/blob+HTTP1.1 bounded retry fixed.",
+      "lesson": "Preserve transport failure and exact identity; bounded retries."
+    },
+    {
+      "jobId": "job_01M94G9Z74005WQQNF6EC40P6E",
+      "source": [
+        1856,
+        7449431096
+      ],
+      "outcome": "EXIT_ZERO_REPORTED_NEGATIVE_UTILITY",
+      "observation": "4 scopes,16 recipes,32 assets,48 controls,6 negative tests,48518 dev runs,utility0/32,research runs0.",
+      "lesson": "Freeze strong per-scope controls before independent testing; coverage is not utility."
+    }
+  ],
+  "reconciliation": {
+    "newlyRecovered": 40,
+    "directStatusContext": 57,
+    "sourceReported": 826,
+    "referenceOnly": 319
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-35A",
+      "status": "SUCCEEDED",
+      "observation": "Final Z01 and Owner disposition verified; no research mutation.",
+      "lesson": "Separate continuing recovery from closed research."
+    },
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-35B",
+      "status": "SUCCEEDED",
+      "observation": "Seven reference parts and ten recovery files: 1202 known,843 unique resolved,359 pending; first40 exact source excerpts inspected.",
+      "lesson": "Reconcile unique IDs before selecting records."
+    },
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-35C",
+      "status": "FAILED_TOOL_CALL_LIMIT",
+      "observation": "Combined full revalidation and publish exceeded Code Mode tool call cap. Live PR head unchanged, target file lookup 404.",
+      "lesson": "Separate bounded verification, publication, and readback; do not assume successful persistence or blindly retry writes."
+    },
+    {
+      "attemptId": "R58-POST-CLOSE-RECOVERY-35D",
+      "status": "RECOVERY_PREPARED",
+      "observation": "40 individually sourced records reconstructed for separate write after confirming no branch movement.",
+      "lesson": "Preserve source-reported unknown, failed, negative and pending states rather than promoting them to success."
+    }
+  ],
+  "limits": [
+    "No raw Gateway recheck for source-reported rows, no new model run, no admission or product qualification. Final Z01 ledger unchanged; local/unreferenced/expired logs unknown."
+  ]
+}
