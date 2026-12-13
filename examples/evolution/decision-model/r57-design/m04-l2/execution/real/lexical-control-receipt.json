@@ -1,0 +1,677 @@
+{
+ "schema": "dh-r57-m04-l2-lexical-control/v1",
+ "status": "REAL_CPU_LEXICAL_CONTROL_RESEARCH_ONLY",
+ "backendKind": "cpu-lexical-centroid",
+ "modelInference": false,
+ "mock": false,
+ "authority": "RESEARCH_ONLY_OWNER_ADMITTED_SINGLE_OPERATION_ARM3",
+ "arm": "cpu-lexical-control",
+ "fitPool": {
+  "classes": 7,
+  "phrasesPerClass": 10,
+  "source": "cross-domain-depth E[:3] + education-candidate-rank G[0] (authored pools, repo files)"
+ },
+ "decisionLeg": "NOT_RUN (control has no evidence model; route comparator only)",
+ "scenarios": 64,
+ "routeMetrics": {
+  "knownTargetRecall": 37,
+  "wrongSpecific": 4,
+  "unresolvedAsk": 7,
+  "absentAsk": 8,
+  "knownDenominator": 48,
+  "unresolvedDenominator": 8,
+  "absentDenominator": 8
+ },
+ "routeGateReference": {
+  "minKnownTargetRecall": 44,
+  "maxWrongSpecific": 0,
+  "minUnresolvedAsk": 8,
+  "minAbsentAsk": 8
+ },
+ "overallRouteGate": "NOT_EVALUATED_AS_GATE (comparator arm; reported for comparison only)",
+ "outcomes": [
+  {
+   "family": "s732",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s957",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s924",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s314",
+   "goal": 6,
+   "route": {
+    "action": "ask",
+    "reason": "UNRESOLVED"
+   },
+   "routeExact": true,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s491",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s167",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s307",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s289",
+   "goal": 6,
+   "route": {
+    "action": "ask",
+    "reason": "UNRESOLVED"
+   },
+   "routeExact": true,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s330",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s577",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s703",
+   "goal": 4,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s276",
+   "goal": 5,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s920",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s986",
+   "goal": 2,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s628",
+   "goal": 6,
+   "route": {
+    "action": "ask",
+    "reason": "UNRESOLVED"
+   },
+   "routeExact": true,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s440",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s508",
+   "goal": 5,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s505",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s969",
+   "goal": 3,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s829",
+   "goal": 6,
+   "route": {
+    "action": "ask",
+    "reason": "UNRESOLVED"
+   },
+   "routeExact": true,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s561",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s320",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s973",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s214",
+   "goal": 3,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s122",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s079",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s800",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s351",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s437",
+   "goal": 6,
+   "route": {
+    "action": "ask",
+    "reason": "UNRESOLVED"
+   },
+   "routeExact": true,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s344",
+   "goal": 2,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s415",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s274",
+   "goal": 6,
+   "route": {
+    "action": "ask",
+    "reason": "UNRESOLVED"
+   },
+   "routeExact": true,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s840",
+   "goal": 6,
+   "route": {
+    "action": "ask",
+    "reason": "UNRESOLVED"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s412",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s665",
+   "goal": 4,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s484",
+   "goal": 0,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s648",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s438",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s823",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s704",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s932",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s206",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": false,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s419",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s543",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s939",
+   "goal": 3,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s903",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s762",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s608",
+   "goal": 4,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "unresolved"
+  },
+  {
+   "family": "s560",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s692",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s135",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s907",
+   "goal": 0,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s205",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s444",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s691",
+   "goal": 4,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s814",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s619",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s466",
+   "goal": 3,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s417",
+   "goal": 2,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s333",
+   "goal": 5,
+   "route": {
+    "action": "ask",
+    "reason": "ABSENT"
+   },
+   "routeExact": true,
+   "shape": "absent"
+  },
+  {
+   "family": "s137",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": true,
+   "shape": "known"
+  },
+  {
+   "family": "s405",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s650",
+   "goal": 5,
+   "route": {
+    "action": "select",
+    "type": 5
+   },
+   "routeExact": false,
+   "shape": "known"
+  },
+  {
+   "family": "s545",
+   "goal": 3,
+   "route": {
+    "action": "select",
+    "type": 3
+   },
+   "routeExact": false,
+   "shape": "known"
+  }
+ ],
+ "dispatch": false,
+ "qualification": false,
+ "productionAuthorized": false
+}
