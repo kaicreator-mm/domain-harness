@@ -87,7 +87,7 @@ def main():
         need(m.config.model_type=='llama' and len(m.model.layers)==42,'ARCH')
         m.model.layers=torch.nn.ModuleList(list(m.model.layers)[:18]);m.config.num_hidden_layers=18
         m.requires_grad_(False);m.to('cuda').eval()
-        need(sum(p.numel() for p in m.parameters())==1116809216,'STANDALONE18_PARAMS')
+        need(sum(p.numel() for p in m.model.parameters())==1116809216,'STANDALONE18_PARAMS')  # encoder body, LM head excluded (concept-grounding receipt)
         pad=tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
 
         # ---- one wrapper set; role values swapped by copy (historical infer() mode) ---

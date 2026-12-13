@@ -84,12 +84,14 @@ export async function runRealArm({ arm, scorerUrl, scenarios, references, record
   const switched = await backend.selectTypedAsset(arm === 'typed-head' ? 'typed-head' : 'typed-lora');
   const store = buildReportStore(records);
   const selector = openReportSelector(store);
-  let run, evaluation, shapes, receipt;
+  let run, evaluation, shapes, receipt, scorerStats = null;
   const startedAt = new Date().toISOString();
   try {
     run = await runTwoStageAsync({ scenarios, backend, selector });
     shapes = classifyScenarios(scenarios, references);
     evaluation = evaluate({ outcomes: run.outcomes, shapes, gate, guardViolations: run.guardViolations });
+    try { scorerStats = await backend.getStats(); }
+    catch (error) { scorerStats = { status: 'MEASUREMENT_FETCH_FAILED', error: String(error.message || error) }; }
   } finally {
     const storeStats = { ...selector.stats };
     selector.close();

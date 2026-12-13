@@ -109,6 +109,11 @@ class RealBackend {
   scorerMeasurements() {
     return this.stats;
   }
+  async getStats() {
+    const res = await fetch(this.scorerUrl + '/stats', { signal: AbortSignal.timeout(30000) });
+    if (!res.ok) throw new ModelBackendError('SCORER_ERROR', `stats HTTP ${res.status}`);
+    return res.json();
+  }
   async route({ request, availableTypes }) {
     assert.ok(typeof request === 'string' && request.length > 0, 'route expects a non-empty request string');
     const types = validateTypes(availableTypes);
