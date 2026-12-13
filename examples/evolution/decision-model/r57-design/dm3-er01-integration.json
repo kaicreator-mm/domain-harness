@@ -1,0 +1,51 @@
+{
+  "schema": "dh-r57-independent-role-integration/v1",
+  "role": "DM3",
+  "node": "ER01",
+  "status": "ACCEPTED_PUBLIC_RESEARCH_ASSETS_INTEGRATED_FORMAL_TRANSITION_PENDING",
+  "baseHead": "caa897dbebff97624a25c9b8135cb908b7f80059",
+  "reviewedHead": "972f3ae2f41bae032dd88f73dc75170b75dff7ce",
+  "reviewedTree": "9cfe8aef800b3e466b87dda72eb5de825bb14d84",
+  "review": {
+    "issue": 1858,
+    "comment": 7628082816,
+    "pr": 1869,
+    "reviewId": 6302893355,
+    "verdict": "ACCEPT_SCOPED",
+    "p0": 0,
+    "p1": 0,
+    "p2": 1
+  },
+  "integratedFilesHead": "77fbaac41c2c5f3677881528f0b12191e948885f",
+  "integrationVerification": {
+    "job": "job_01M9PZDVF700JFPYFYFK2NXK4P",
+    "exit": 0,
+    "exactGitBlobs": 9,
+    "unchangedReviewedFiles": 5,
+    "unchangedDependencyBlobs": 4,
+    "models": 7,
+    "purposes": 4,
+    "records": 28,
+    "priceArithmetic": 7,
+    "unknownPurposeRejected": true,
+    "snapshotParity": true
+  },
+  "limits": [
+    "Historical dated public-rate snapshot; not current price quote, rights or account authorization.",
+    "P2-01 dated direct source excerpts and independently frozen source manifest remain open before executable consumption; Gemini Developer API excluded.",
+    "ER01 formal closure and ER02 preparation transition pending; no DAG mutation or new qualification.",
+    "M04-L2 prior refused operation unchanged; no retry or circumvention."
+  ],
+  "experience": {
+    "id": "R57-DM3-01",
+    "method": "When one role is blocked, integrate independently accepted work of another role using exact reviewed file identities and dependency parity rather than repeat completed research. Distinguish public research completion eligibility from operational authorization and formal state transition.",
+    "evidence": "Five reviewed files identical, four current dependencies identical; targeted CPU regression passes with no provider calls.",
+    "invalidation": "Any source, purpose, rate tier, provider surface, or scope change requires affected evidence review; no automatic external invocation."
+  },
+  "newProviderCalls": 0,
+  "newFitUpdates": 0,
+  "gpuDispatch": false,
+  "dispatch": false,
+  "qualification": false,
+  "productionAuthorized": false
+}
