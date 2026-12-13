@@ -226,13 +226,129 @@
         "DELIVERED_NEGATIVE",
         "DELIVERED_POSITIVE"
       ],
-      "dependencyRule": "artifact-producing dependencies must provide exact required usable artifact; a terminal incomplete or negative outcome never satisfies a positive capability predicate; downstream reconciliation can consume a limitation receipt only where explicit research exit permits, cannot fabricate missing artifact; Z01 may seal an incomplete dossier, classified TERMINAL_INCOMPLETE if any required research exit unmet.",
-      "closureRule": "Research completion requires all 11 delivered and independent cumulative acceptance; incomplete archival is separate terminal outcome. Z01 final review checks remaining ten units; no self-cycle."
+      "dependencyRule": "edgeContracts govern each edge. ARTIFACT_REQUIRED requires verified usable exact artifact for dependent actual work and delivery; a missing required artifact prevents execution and dependent credit. LIMITATION_RECONCILIATION_ALLOWED allows only listed documentary reconciliation, not actual/positive evidence; downstream unit can deliver only if all its own frozen items are met, including actual distinct contract config where required. No execution for missing route. ARCHIVE_OR_COMPLETE permits incomplete dossier independently of missing dependencies; Z01 delivered only all ten other units delivered and independent cumulative acceptance.",
+      "closureRule": "Z01 delivered only when all other ten units have valid unit acceptance receipts and cumulative independent review; otherwise archive TERMINAL_INCOMPLETE, no delivered credit. Research overlay 11/11 only all delivered. Legacy unchanged.",
+      "edgeContracts": [
+        {
+          "from": "A01",
+          "to": "A02",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "asset index and lineage/limits",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "A01",
+          "to": "B01",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "DM1 exact asset index",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "A01",
+          "to": "L01",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "DM2 permitted evidence index",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "A02",
+          "to": "L01",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "admission for any data actually used; no-use work may document limits but not execute",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "A01",
+          "to": "E01",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "existing purpose/source index",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "A02",
+          "to": "E02",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "data registry and scoped admission/custody records",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "E01",
+          "to": "E02",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "four purpose contracts and scope roster",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "E01",
+          "to": "E03",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "applicable local contract and guard boundary",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "E02",
+          "to": "E04",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "matching reference/data authorization where required; optional no-use only with exact contract",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "E03",
+          "to": "E04",
+          "mode": "ARTIFACT_REQUIRED",
+          "requires": "applicable actual adapter/guard for execution",
+          "limitationUse": "NONE"
+        },
+        {
+          "from": "E04",
+          "to": "E05",
+          "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+          "requires": "actual purpose results for positive portfolio entries",
+          "limitationUse": "portfolio limitation/handoff only; no service or capability claim"
+        },
+        {
+          "from": "B01",
+          "to": "X01",
+          "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+          "requires": "usable DM1 recipe for DM1 executable demonstration",
+          "limitationUse": "index missing route and remaining obligation only"
+        },
+        {
+          "from": "L01",
+          "to": "X01",
+          "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+          "requires": "usable admitted DM2 recipe for DM2 executable demonstration",
+          "limitationUse": "index missing route and remaining obligation only"
+        },
+        {
+          "from": "E05",
+          "to": "X01",
+          "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+          "requires": "usable DM3 interface for DM3 executable demonstration",
+          "limitationUse": "index missing route and remaining obligation only"
+        },
+        {
+          "from": "A02",
+          "to": "Z01",
+          "mode": "ARCHIVE_OR_COMPLETE",
+          "requires": "verified registry deliverable for complete Z01",
+          "limitationUse": "incomplete dossier only"
+        },
+        {
+          "from": "X01",
+          "to": "Z01",
+          "mode": "ARCHIVE_OR_COMPLETE",
+          "requires": "verified toolchain and distinct contract actual configuration for complete Z01",
+          "limitationUse": "incomplete dossier only"
+        }
+      ]
     }
   },
   "accounting": {
     "scopeKey": [
       "unitId",
+      "manifestDigest",
+      "itemId",
       "scopeId",
       "contractDigest",
       "evidenceDigest",
@@ -251,11 +367,269 @@
       "disposition",
       "remainingObligations",
       "limitations",
-      "reviewReceipt"
+      "reviewReceipt",
+      "manifestDigest",
+      "itemId",
+      "receiptDigest",
+      "supersedes",
+      "revision",
+      "evidenceClass",
+      "reviewedReason"
     ],
-    "dedupe": "one fixed unit contributes at most one delivered count; scope ledger shows separate accepted receipts, not arbitrary denominator expansion; immutable successor supersedes only affected receipt; conflicts HOLD; no credit before exact review",
+    "dedupe": "Use unitAcceptance exact manifest and per-item active leaf resolution; one reviewed complete unit acceptance receipt per fixed unit; never count scope receipt directly.",
     "legacyProjection": "47/68 completed, 48/68 terminal; research overlay initially 0/11 until activation and migration review; never add 47+11",
-    "negative": "only completed predeclared experiment with actual evidence or verified existing artifact with explicitly applicable no-use disposition may be delivered negative/artifact. Missing execution, refused operation, unavailable reference, unverified claim -> BLOCKED/TERMINAL_INCOMPLETE, not negative success."
+    "negative": "only completed predeclared experiment with actual evidence or verified existing artifact with explicitly applicable no-use disposition may be delivered negative/artifact. Missing execution, refused operation, unavailable reference, unverified claim -> BLOCKED/TERMINAL_INCOMPLETE, not negative success.",
+    "unitAcceptance": {
+      "schema": "dh-r58-unit-acceptance/v1",
+      "expectedManifest": "Before execution or migration credit, freeze one review-approved immutable manifest per unit; expand all REGISTERED/MATCHING_EXISTING selectors into exact scopeId/contractDigest pairs from A01/A02/E01 as applicable, include scope set digest and required item IDs. No empty required set, no late removal to obtain credit; changes require affected review and invalidate prior unit receipt. Fixed purpose names in E01/E04 are mandatory coverage even if an individual purpose has an applicable optional/no-use disposition.",
+      "items": {
+        "A01": [
+          {
+            "itemId": "asset-index",
+            "scopeSelector": "ALL",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "lineage-and-limits",
+            "scopeSelector": "ALL",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "unverified-inventory",
+            "scopeSelector": "ALL",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "A02": [
+          {
+            "itemId": "registry",
+            "scopeSelector": "COMMON",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "admission-control",
+            "scopeSelector": "COMMON",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "existing-asset-reuse",
+            "scopeSelector": "MATCHING_EXISTING",
+            "evidenceClass": "ACTUAL",
+            "required": true
+          },
+          {
+            "itemId": "custody-and-gaps",
+            "scopeSelector": "COMMON",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "B01": [
+          {
+            "itemId": "candidate-dispositions",
+            "scopeSelector": "DM1_REGISTERED",
+            "evidenceClass": "DISPOSITION",
+            "required": true
+          },
+          {
+            "itemId": "recipe-and-boundary",
+            "scopeSelector": "DM1",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "L01": [
+          {
+            "itemId": "fit-reload-comparison",
+            "scopeSelector": "DM2_REGISTERED",
+            "evidenceClass": "ACTUAL",
+            "required": true
+          },
+          {
+            "itemId": "full-loop-boundary",
+            "scopeSelector": "DM2_REGISTERED",
+            "evidenceClass": "DISPOSITION",
+            "required": true
+          },
+          {
+            "itemId": "recipe-and-handoff",
+            "scopeSelector": "DM2",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "E01": [
+          {
+            "itemId": "purpose-contract",
+            "scopeSelector": "TEACHER",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "purpose-contract",
+            "scopeSelector": "DIAGNOSIS",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "purpose-contract",
+            "scopeSelector": "GRAY",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "purpose-contract",
+            "scopeSelector": "FALLBACK",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "E02": [
+          {
+            "itemId": "teacher-review-reuse",
+            "scopeSelector": "TEACHER",
+            "evidenceClass": "DISPOSITION",
+            "required": true
+          },
+          {
+            "itemId": "reference-history",
+            "scopeSelector": "GRAY",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "admission-and-gaps",
+            "scopeSelector": "DM3",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "E03": [
+          {
+            "itemId": "local-adapter",
+            "scopeSelector": "DM3_LOCAL",
+            "evidenceClass": "ACTUAL",
+            "required": true
+          },
+          {
+            "itemId": "guard-and-reload",
+            "scopeSelector": "DM3_LOCAL",
+            "evidenceClass": "ACTUAL",
+            "required": true
+          },
+          {
+            "itemId": "external-boundary",
+            "scopeSelector": "DM3",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "E04": [
+          {
+            "itemId": "purpose-result",
+            "scopeSelector": "TEACHER",
+            "evidenceClass": "DISPOSITION",
+            "required": true
+          },
+          {
+            "itemId": "purpose-result",
+            "scopeSelector": "DIAGNOSIS",
+            "evidenceClass": "DISPOSITION",
+            "required": true
+          },
+          {
+            "itemId": "purpose-result",
+            "scopeSelector": "GRAY",
+            "evidenceClass": "DISPOSITION",
+            "required": true
+          },
+          {
+            "itemId": "purpose-result",
+            "scopeSelector": "FALLBACK",
+            "evidenceClass": "DISPOSITION",
+            "required": true
+          }
+        ],
+        "E05": [
+          {
+            "itemId": "portfolio",
+            "scopeSelector": "DM3",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "consumption-and-limits",
+            "scopeSelector": "DM3",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "X01": [
+          {
+            "itemId": "toolchain",
+            "scopeSelector": "COMMON",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "distinct-contract-config",
+            "scopeSelector": "COMMON",
+            "evidenceClass": "ACTUAL",
+            "required": true
+          },
+          {
+            "itemId": "legacy-handoff",
+            "scopeSelector": "COMMON",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ],
+        "Z01": [
+          {
+            "itemId": "cumulative-dossier",
+            "scopeSelector": "ALL",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "independent-final-review",
+            "scopeSelector": "ALL",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ]
+      },
+      "evidenceClasses": {
+        "ARTIFACT": "verified exact applicable required artifact, not merely receipt or limitation",
+        "ACTUAL": "actual permitted measured result satisfying item's required engineering/comparison delivery; negative actual comparison only if contract explicitly permits it",
+        "DISPOSITION": "actual completed applicable research result or independently verified registered OPTIONAL/NOT_APPLICABLE no-use with reason and authority limits; required/unresolved missing evidence never delivered"
+      },
+      "receiptKey": [
+        "unitId",
+        "manifestDigest",
+        "itemId",
+        "scopeId",
+        "contractDigest"
+      ],
+      "scopeReceipts": "One immutable active leaf per key; duplicate identical receipt id idempotent; different scope/item keys aggregate. Successor must reference exact prior receipt digest of same key, new revision and reviewed reason; original remains history. Fork, missing predecessor, cross-key supersession, stale manifest or unreviewed successor blocks affected key. No successor can remove another required item/scope.",
+      "unitReceiptFields": [
+        "unitId",
+        "manifestDigest",
+        "activeItemReceiptDigests",
+        "coverageDigest",
+        "dependencyReceiptDigests",
+        "unitExitChecklist",
+        "reviewReceipt",
+        "disposition"
+      ],
+      "acceptance": "Validate exact manifest, all required keys, evidence class, relevant independent acceptance and typed dependency conditions, plus reviewed unit exit checklist. Unit receipt binds all current leaf digests and dependencies. Partial/missing/conflicting coverage => BLOCKED or TERMINAL_INCOMPLETE, zero credit; one valid unit receipt counts once. Limitations may be documented without implying actual result. Z01 requires all other ten delivered plus cumulative independent review; archival incomplete can be recorded separately without credit.",
+      "migration": "exact inherited evidence can meet a frozen item without rerun; unknown scope/rights/authority or missing evidence remains incomplete"
+    }
   },
   "data": {
     "registryFields": [
@@ -309,23 +683,32 @@
     "sourcePins": [
       {
         "path": "examples/evolution/decision-model/r57-design/implementation-convergence.json",
-        "head": "cd9bc298cb08d558962e02dbb2b290d162aad846"
+        "head": "cd9bc298cb08d558962e02dbb2b290d162aad846",
+        "blob": "9c126186f0de9b8a5dabd2169f9bad490f3a217e",
+        "verification": "EXACT_GIT_METADATA_AND_FILE_READBACK_NOT_ADMISSION"
       },
       {
         "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json",
         "head": "8ebea998ebfea3e2808738e5b6d1865ff5f90609",
-        "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9"
+        "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+        "verification": "EXACT_GIT_METADATA_AND_FILE_READBACK_NOT_ADMISSION"
       },
       {
-        "path": "examples/evolution/decision-model/r57-design/reconciliation.json"
+        "path": "examples/evolution/decision-model/r57-design/reconciliation.json",
+        "head": "8ebea998ebfea3e2808738e5b6d1865ff5f90609",
+        "blob": "a5efc816bcd7d77bc43179e44c3bbe9e1c260c0a",
+        "verification": "EXACT_GIT_METADATA_AND_FILE_READBACK_NOT_ADMISSION"
       },
       {
-        "path": "examples/evolution/decision-model/r57-design/recipes.json"
+        "path": "examples/evolution/decision-model/r57-design/recipes.json",
+        "head": "8ebea998ebfea3e2808738e5b6d1865ff5f90609",
+        "blob": "604f97e56c6c2a622eeff73ada7025b2983624a8",
+        "verification": "EXACT_GIT_METADATA_AND_FILE_READBACK_NOT_ADMISSION"
       }
     ],
     "sideBranches": [
       {
-        "head": "26712269",
+        "head": "267122693a00ea64d62a2a08175bca512b302b69",
         "scope": "DM2 reported receipt only, restrictions unchanged"
       },
       {
@@ -337,7 +720,14 @@
         "scope": "DM3 E5 engineering results, weights local, not qualified"
       }
     ],
-    "rule": "inventory all valid assets incl negative evidence and unresolved limits; exact pins, no forced reruns; full asset manifest is A01 deliverable, not claimed complete in design"
+    "rule": "inventory all valid assets incl negative evidence and unresolved limits; exact pins, no forced reruns; full asset manifest is A01 deliverable, not claimed complete in design",
+    "assetStates": [
+      "REPORTED_METADATA_ONLY",
+      "VERIFIED_BYTES",
+      "ADMITTED_SCOPED",
+      "REUSABLE_EXECUTION_VERIFIED"
+    ],
+    "stateRule": "No automatic upward transition; exact rights, custody, permitted operation and matching actual evidence are independently checked; restricted DM2 report stays metadata-only."
   },
   "execution": {
     "gateway": "direct admitted script execution, CPU/GPU resource aware; existing technical limits preserved, no repeat refused operation or execution workaround; GPU release on finish, no idle reservation",
@@ -362,5 +752,25 @@
   "experience": {
     "id": "R58-DESIGN-01",
     "lesson": "Separate closed research deliverables from product obligations, inherit evidence by exact scope and identity, finite outcomes including incomplete without inventing progress."
+  },
+  "implementationAcceptanceTests": [
+    "authenticate exact evidence content digest, immutable source and reviewer authority; reject caller asserted status and forged review",
+    "verify manifest and unit coverage receipt, conflicts/supersession and dependency artifact identities against actual stored bytes",
+    "allowlist capability verdicts and item-specific evidence classes; negative measured outcome distinct from missing/refused",
+    "verify actual dataset bytes/schema/source rights, family lineage and cross-split collisions",
+    "custodian-controlled independent reference history and adaptive exposure checks; no raw holdout access by implementer",
+    "compare actual canonical bytes and all gate/edge identities before and after; reject activation/release side effects"
+  ],
+  "reviewDelta": {
+    "source": "#1847/7671577634 and #1875/7671578035",
+    "status": "IMPLEMENTER_REMEDIATION_PENDING_INDEPENDENT_ACCEPTANCE",
+    "P1": [
+      "unit acceptance manifest and scope-level supersession",
+      "typed edge contracts and incomplete archival"
+    ],
+    "P2": [
+      "runtime acceptance tests explicitly future",
+      "full existing source pins and asset-state distinctions"
+    ]
   }
 }
