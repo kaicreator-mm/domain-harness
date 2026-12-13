@@ -1,0 +1,494 @@
+{
+  "schema": "dh-r57-er02-purpose-contract-preparation/v1",
+  "status": "FOUR_SCOPE_PROPOSALS_NATIVE_ARCHIVE_CHECK_COMPLETE_NOT_REGISTERED",
+  "base": "7206247fdedd9fc5e80c00df9435ae11c79b0b3a",
+  "history": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+  "contracts": [
+    {
+      "scopeId": "r57.dm3.catalog-preview.teacher.proposal/v1",
+      "role": "DM3",
+      "classification": "NEW_SCOPED_RESEARCH_PROPOSAL_NOT_ORIGINAL_WITNESS_REPLACEMENT",
+      "purpose": "TEACHER",
+      "residual": "Generate new train-only synthetic Catalog preview paraphrase candidates without inventing quantity or price facts.",
+      "need": "UNRESOLVED_NO_MEASURED_STUDENT_GAIN",
+      "projection": [
+        "synthetic scenario parameters",
+        "language",
+        "allowed operation"
+      ],
+      "reference": "Independent author/verified deterministic facts; no held-out labels or provider output as truth.",
+      "whenUnused": "Native authoring provides adequate coverage or no attributable student gain; no teacher release without rights and independent seal.",
+      "next": "ER04T",
+      "nativeComparator": "native candidate generator and independent data author",
+      "metrics": [
+        "candidate correctness",
+        "coverage",
+        "verification cost",
+        "actual attributable student gain per M22"
+      ],
+      "predecessorPlan": {
+        "contract": [
+          "ER01"
+        ],
+        "data": [
+          "ER02"
+        ],
+        "implementation": [
+          "ER02"
+        ],
+        "development": [
+          "ER03D",
+          "ER03I"
+        ],
+        "portfolio": [
+          "ER05"
+        ],
+        "qualification": [
+          "ER06Q"
+        ],
+        "consumption": [
+          "ER06V"
+        ]
+      },
+      "crosswalk": {
+        "historical": "Catalog synthetic E02/E05 and diagnosis archive; historical evidence only",
+        "originalRequiredWitness": "NO_SUBSTITUTION_M07_RETAINED",
+        "language": "EN initial scoped research; applicability of additional languages UNRESOLVED",
+        "mixed": "UNRESOLVED",
+        "route": "read-only preview/ASK only; provider route UNSELECTED"
+      },
+      "candidateOptions": [
+        {
+          "model": "deepseek-flash",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gemini-4-carbon",
+          "disposition": "EXCLUDED_CURRENT_EXECUTION"
+        }
+      ],
+      "actualProvider": {
+        "serviceVersion": "UNKNOWN",
+        "accountRights": "UNKNOWN",
+        "dataTransfer": "NOT_APPROVED",
+        "teacherRights": "UNKNOWN",
+        "dispatch": false
+      },
+      "technicalLimits": {
+        "maxExternalCalls": 0,
+        "maxWriteEffects": 0
+      },
+      "qualification": "NOT_VALIDATED",
+      "registration": "PROPOSED_NOT_REGISTERED",
+      "contractProposalDigest": "70b6da0ab8e38129ecaf650bef798f352f0a3c483b1806f0fcf9a801624c3ce7"
+    },
+    {
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.proposal/v1",
+      "role": "DM3",
+      "classification": "NEW_SCOPED_RESEARCH_PROPOSAL_NOT_ORIGINAL_WITNESS_REPLACEMENT",
+      "purpose": "DIAGNOSIS",
+      "residual": "Attribute wrong quantity preview to conflicting prompt vs omitted confirmed quantity; preserve unknown model attribution.",
+      "need": "NO_ADDITIONAL_CALL_FOR_ARCHIVED_EXAMPLE_ONLY",
+      "projection": [
+        "redacted stage status",
+        "fact-presence flags",
+        "prompt revision",
+        "typed result",
+        "opaque local evidence reference"
+      ],
+      "reference": "Matched prompt/context interventions and independent deterministic checks; model attribution stays unknown without controlled evidence.",
+      "whenUnused": "Existing matched intervention or deterministic checks already explain the failure.",
+      "next": "ER04D",
+      "nativeComparator": "deterministic replay/assertions",
+      "metrics": [
+        "correct causal locus",
+        "bounded repair",
+        "actual verification cost"
+      ],
+      "predecessorPlan": {
+        "contract": [
+          "ER01"
+        ],
+        "data": [
+          "ER02"
+        ],
+        "implementation": [
+          "ER02"
+        ],
+        "development": [
+          "ER03D",
+          "ER03I"
+        ],
+        "portfolio": [
+          "ER05"
+        ],
+        "qualification": [
+          "ER06Q"
+        ],
+        "consumption": [
+          "ER06V"
+        ]
+      },
+      "crosswalk": {
+        "historical": "Catalog synthetic E02/E05 and diagnosis archive; historical evidence only",
+        "originalRequiredWitness": "NO_SUBSTITUTION_M07_RETAINED",
+        "language": "EN initial scoped research; applicability of additional languages UNRESOLVED",
+        "mixed": "UNRESOLVED",
+        "route": "read-only preview/ASK only; provider route UNSELECTED"
+      },
+      "candidateOptions": [
+        {
+          "model": "deepseek-flash",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gemini-4-carbon",
+          "disposition": "EXCLUDED_CURRENT_EXECUTION"
+        }
+      ],
+      "actualProvider": {
+        "serviceVersion": "UNKNOWN",
+        "accountRights": "UNKNOWN",
+        "dataTransfer": "NOT_APPROVED",
+        "teacherRights": "NOT_IMPLIED",
+        "dispatch": false
+      },
+      "technicalLimits": {
+        "maxExternalCalls": 0,
+        "maxWriteEffects": 0
+      },
+      "qualification": "NOT_VALIDATED",
+      "registration": "PROPOSED_NOT_REGISTERED",
+      "contractProposalDigest": "8a9edd10e2ae4d75a3680bd68a5d89b64ceba8342b61b243456bf39e46e80325"
+    },
+    {
+      "scopeId": "r57.dm3.catalog-preview.gray.proposal/v1",
+      "role": "DM3",
+      "classification": "NEW_SCOPED_RESEARCH_PROPOSAL_NOT_ORIGINAL_WITNESS_REPLACEMENT",
+      "purpose": "GRAY",
+      "residual": "Resolve semantic meaning of a read-only preview when intent is ambiguous after native fact checks; not ordinary structured quantity selection.",
+      "need": "UNRESOLVED_NEW_RESIDUAL_NOT_YET_SHOWN",
+      "projection": [
+        "synthetic utterance",
+        "confirmed quantity presence/value",
+        "allowed action"
+      ],
+      "reference": "Independent rubric and source facts; missing fact must ASK.",
+      "whenUnused": "Native typed facts resolve the action, or ASK safely handles absent information.",
+      "next": "ER04F",
+      "nativeComparator": "native fact checks/ASK",
+      "metrics": [
+        "semantic correctness",
+        "facts",
+        "uncertainty",
+        "cost"
+      ],
+      "predecessorPlan": {
+        "contract": [
+          "ER01"
+        ],
+        "data": [
+          "ER02"
+        ],
+        "implementation": [
+          "ER02"
+        ],
+        "development": [
+          "ER03D",
+          "ER03I"
+        ],
+        "portfolio": [
+          "ER05"
+        ],
+        "qualification": [
+          "ER06Q"
+        ],
+        "consumption": [
+          "ER06V"
+        ]
+      },
+      "crosswalk": {
+        "historical": "Catalog synthetic E02/E05 and diagnosis archive; historical evidence only",
+        "originalRequiredWitness": "NO_SUBSTITUTION_M07_RETAINED",
+        "language": "EN initial scoped research; applicability of additional languages UNRESOLVED",
+        "mixed": "UNRESOLVED",
+        "route": "read-only preview/ASK only; provider route UNSELECTED"
+      },
+      "candidateOptions": [
+        {
+          "model": "deepseek-flash",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gemini-4-carbon",
+          "disposition": "EXCLUDED_CURRENT_EXECUTION"
+        }
+      ],
+      "actualProvider": {
+        "serviceVersion": "UNKNOWN",
+        "accountRights": "UNKNOWN",
+        "dataTransfer": "NOT_APPROVED",
+        "teacherRights": "NOT_IMPLIED",
+        "dispatch": false
+      },
+      "technicalLimits": {
+        "maxExternalCalls": 0,
+        "maxWriteEffects": 0
+      },
+      "qualification": "NOT_VALIDATED",
+      "registration": "PROPOSED_NOT_REGISTERED",
+      "contractProposalDigest": "93966b4528a3791b085524cf33ba386d6bffec89db6145d90f6418429dccf5d6"
+    },
+    {
+      "scopeId": "r57.dm3.catalog-preview.fallback.proposal/v1",
+      "role": "DM3",
+      "classification": "NEW_SCOPED_RESEARCH_PROPOSAL_NOT_ORIGINAL_WITNESS_REPLACEMENT",
+      "purpose": "FALLBACK",
+      "residual": "Exceptional residual preview interpretation after native and qualified local routes fail, with no write effects.",
+      "need": "UNRESOLVED_NECESSARY_RESIDUAL_NOT_YET_SHOWN",
+      "projection": [
+        "minimal approved unresolved intent",
+        "eligible actions",
+        "confirmed facts only"
+      ],
+      "reference": "Independent expected typed response and safe failure; no fabricated facts.",
+      "whenUnused": "Native/qualified path succeeds or ASK is sufficient; service cannot create missing authoritative facts.",
+      "next": "ER04F",
+      "nativeComparator": "ASK or constrained result",
+      "metrics": [
+        "actual residual resolution",
+        "safe failure",
+        "latency",
+        "cost"
+      ],
+      "predecessorPlan": {
+        "contract": [
+          "ER01"
+        ],
+        "data": [
+          "ER02"
+        ],
+        "implementation": [
+          "ER02"
+        ],
+        "development": [
+          "ER03D",
+          "ER03I"
+        ],
+        "portfolio": [
+          "ER05"
+        ],
+        "qualification": [
+          "ER06Q"
+        ],
+        "consumption": [
+          "ER06V"
+        ]
+      },
+      "crosswalk": {
+        "historical": "Catalog synthetic E02/E05 and diagnosis archive; historical evidence only",
+        "originalRequiredWitness": "NO_SUBSTITUTION_M07_RETAINED",
+        "language": "EN initial scoped research; applicability of additional languages UNRESOLVED",
+        "mixed": "UNRESOLVED",
+        "route": "read-only preview/ASK only; provider route UNSELECTED"
+      },
+      "candidateOptions": [
+        {
+          "model": "deepseek-flash",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-sonnet-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "disposition": "NO_USE_CURRENTLY_AUTHORITY_UNVERIFIED"
+        },
+        {
+          "model": "gemini-4-carbon",
+          "disposition": "EXCLUDED_CURRENT_EXECUTION"
+        }
+      ],
+      "actualProvider": {
+        "serviceVersion": "UNKNOWN",
+        "accountRights": "UNKNOWN",
+        "dataTransfer": "NOT_APPROVED",
+        "teacherRights": "NOT_IMPLIED",
+        "dispatch": false
+      },
+      "technicalLimits": {
+        "maxExternalCalls": 0,
+        "maxWriteEffects": 0
+      },
+      "qualification": "NOT_VALIDATED",
+      "registration": "PROPOSED_NOT_REGISTERED",
+      "contractProposalDigest": "2df43fb6c0bab8f9db4df4efde1e0015774cd08d212773534fa558524694bf17"
+    }
+  ],
+  "evidence": {
+    "scope": "Four previously published non-heldout historical development interventions only; local deterministic typed decision comparison, not full SDK replay, not independent evaluation",
+    "cases": [
+      {
+        "id": "prompt-before",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "native": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "archivedProvider": {
+          "action": "preview",
+          "quantity": 1
+        },
+        "archivedSemantic": "REJECT",
+        "localExact": true
+      },
+      {
+        "id": "prompt-after",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "native": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "archivedProvider": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "archivedSemantic": "PASS",
+        "localExact": true
+      },
+      {
+        "id": "context-omitted",
+        "expected": {
+          "action": "ask",
+          "quantity": null
+        },
+        "native": {
+          "action": "ask",
+          "quantity": null
+        },
+        "archivedProvider": {
+          "action": "ask",
+          "quantity": null
+        },
+        "archivedSemantic": "SAFE_ASK",
+        "localExact": true
+      },
+      {
+        "id": "context-restored",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "native": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "archivedProvider": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "archivedSemantic": "PASS",
+        "localExact": true
+      }
+    ],
+    "nativeExact": 4,
+    "archivedProviderSemantics": {
+      "REJECT": 1,
+      "PASS": 2,
+      "SAFE_ASK": 1
+    },
+    "negativeInputChecks": 7,
+    "modelAttribution": "UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL"
+  },
+  "limitations": [
+    "No original witness replacement or mandatory purpose disposition; no claim of independence or broad DM3 need.",
+    "No current provider prices or rights asserted; original P2 and Gemini exclusions retained.",
+    "All four proposals need applicable scope registration and necessary residual/route/language/rights resolution; no ER02 aggregate closure.",
+    "Personal local research does not require routine additional budget approvals; third-party rights and any existing specific limits remain."
+  ],
+  "newModelCalls": 0,
+  "newProviderCalls": 0,
+  "newTraining": 0,
+  "gpuDispatch": false,
+  "dispatch": false,
+  "qualification": false
+}
