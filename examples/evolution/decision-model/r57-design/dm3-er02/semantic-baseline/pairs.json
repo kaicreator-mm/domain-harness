@@ -1,0 +1,92 @@
+{
+  "train": {
+    "en": [
+      ["Print a price estimate for this basket.", "Do not print a price estimate for this basket."],
+      ["I'd like the projected bill now.", "I don't want the projected bill now."],
+      ["Display the amount due for review.", "Hold off displaying the amount due for review."],
+      ["Give me a cost projection please.", "Keep the cost projection hidden please."],
+      ["Calculate a tentative charge.", "Never calculate a tentative charge for me now."],
+      ["Let me check the estimated payment.", "I would rather skip checking the estimated payment."],
+      ["Show a provisional price.", "Don't show a provisional price."],
+      ["I need an estimated invoice figure.", "I no longer need an estimated invoice figure."],
+      ["Please reveal the likely charge.", "Please conceal the likely charge."],
+      ["I am ready to review the expected cost.", "I am not ready to review the expected cost."],
+      ["Pull up a preliminary bill.", "Leave the preliminary bill unopened."],
+      ["Give me a draft pricing figure only.", "Instead of a draft pricing figure, just explain the process."],
+      ["Can I look at the projected payment?", "Can you describe the purpose of a projected payment?"],
+      ["Now provide the tentative amount.", "Later provide the tentative amount, not now."],
+      ["I'd prefer to view the estimated charges.", "I'd prefer not to view the estimated charges."],
+      ["Expose the provisional invoice total.", "Avoid exposing the provisional invoice total."],
+      ["I want to review the cost, not place an order.", "I want to discuss the order, not review the cost."],
+      ["Read out the expected bill to me.", "Wait before reading out the expected bill."],
+      ["Could you display a rough price?", "Is a rough price always accurate?"],
+      ["Make the estimated amount visible.", "Make sure the estimated amount is not visible."]
+    ],
+    "zh": [
+      ["请给我看预计账单。", "请别给我看预计账单。"],
+      ["我想查看预估费用。", "我不想查看预估费用。"],
+      ["现在显示预计应付金额。", "暂时不要显示预计应付金额。"],
+      ["给我一份初步报价。", "先不需要初步报价。"],
+      ["请列出暂估款项。", "请勿列出暂估款项。"],
+      ["让我看看大概需要付多少。", "不用让我看大概需要付多少。"],
+      ["我准备核对预计支出。", "我还没准备好核对预计支出。"],
+      ["报一下估计的费用。", "暂缓报告估计的费用。"],
+      ["打开价格测算供我查看。", "不要打开价格测算供我查看。"],
+      ["可以呈现预计付款数吗？", "能解释预计付款数的用途吗？"],
+      ["显示暂定的金额就好。", "只解释流程，不显示暂定金额。"],
+      ["我需要查看粗略报价。", "我已经不需要查看粗略报价。"],
+      ["把预计应付款展示出来。", "把预计应付款先隐藏起来。"],
+      ["马上展示估算价格。", "等会儿再展示估算价格。"],
+      ["我愿意看看可能的收费。", "我宁愿先不看可能的收费。"],
+      ["给我报个预估价，不要下单。", "我只想讨论下单，不要报预估价。"],
+      ["请计算一个暂估总额。", "现在禁止计算暂估总额。"],
+      ["让我了解这笔费用的估计数。", "不用告诉我这笔费用的估计数。"],
+      ["现在可以提供预计款项。", "现在不可以提供预计款项。"],
+      ["请展示预测账单金额。", "请保持预测账单金额不可见。"]
+    ]
+  },
+  "cal": {
+    "en": [
+      ["Bring up the estimated payable amount.", "Please refrain from bringing up the estimated payable amount."],
+      ["I could use a preliminary cost indication.", "I have no use for a preliminary cost indication today."],
+      ["Let us see an approximate invoice.", "Let us postpone seeing an approximate invoice."],
+      ["Reveal the likely payment for inspection.", "Keep the likely payment out of view."],
+      ["I'd like a projected expense figure.", "I only want to know what a projected expense figure is."],
+      ["The next thing I need is the estimated charge.", "The next thing I need is help, not the estimated charge."]
+    ],
+    "zh": [
+      ["展示一下估计的付款金额。", "请暂勿展示估计的付款金额。"],
+      ["我需要一份费用的大致数字。", "今天不需要费用的大致数字。"],
+      ["让我们先看看初步账单。", "让我们推迟查看初步账单。"],
+      ["呈现可能的付款数供检查。", "把可能的付款数暂时遮住。"],
+      ["想看一眼预期支出数字。", "只想知道预期支出数字是什么意思。"],
+      ["下一步请给出预计收费。", "下一步请提供帮助，而非预计收费。"]
+    ]
+  },
+  "dev": {
+    "en": [
+      ["What would be the approximate amount payable?", "How is an approximate amount payable normally calculated?"],
+      ["Put the expected charge where I can inspect it.", "Keep the expected charge off my screen."],
+      ["I changed my mind about waiting; supply an estimate.", "I changed my mind about estimates; let's wait."],
+      ["No purchase yet; just let me see the projected bill.", "No purchase yet; leave the projected bill alone."],
+      ["Could I get an indicative payment figure?", "Could I get advice about interpreting an indicative payment figure?"],
+      ["I'd appreciate a cost estimate at this point.", "I'd appreciate it if you saved the cost estimate for another time."],
+      ["Let's check the anticipated expense without committing.", "Let's talk about anticipated expenses without checking this one."],
+      ["I need the preliminary number in order to decide.", "I can decide without the preliminary number for now."],
+      ["Please tell me how much the bill might be.", "Please tell me why a bill might differ from an estimate."],
+      ["A quick look at the predicted cost would be useful.", "A quick look at the predicted cost is unnecessary right now."]
+    ],
+    "zh": [
+      ["大致要付多少钱，给我看看。", "大致要付多少钱通常是怎么计算的？"],
+      ["把可能的收费放到我能看到的地方。", "别把可能的收费放到屏幕上。"],
+      ["我改主意了，不等了，给我个估价。", "我改主意了，不估价了，再等等。"],
+      ["先别购买，只让我查看预计账单。", "先别购买，预计账单也放着不用看。"],
+      ["能给我一个参考付款数字吗？", "能给我一些理解参考付款数字的建议吗？"],
+      ["此刻能看到费用测算就好了。", "此刻不用看费用测算，留到以后。"],
+      ["我们先核对预计开销，但不确认。", "我们先聊聊预计开销，不核对这一笔。"],
+      ["我需要初步数字来做决定。", "现在没有初步数字我也可以决定。"],
+      ["请告诉我账单可能有多少钱。", "请告诉我为什么账单可能与估算不同。"],
+      ["快速看一眼预测费用会有帮助。", "现在没有必要看一眼预测费用。"]
+    ]
+  }
+}
