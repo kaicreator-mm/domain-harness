@@ -1,0 +1,164 @@
+{
+  "commonContract": {
+    "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+    "required": "exact reusable recipes and boundaries, original Q/adoption obligations retained",
+    "role": "DM1",
+    "scopeId": "r58.b01.recipe-and-boundary/v1",
+    "scopePairs": [
+      {
+        "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+        "scopeId": "r5.1.dm1.set-ranking/v1"
+      },
+      {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "scopeId": "r5.1.dm1.tabular-risk/v1"
+      },
+      {
+        "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+        "scopeId": "r5.1.dm1.temporal-risk/v1"
+      },
+      {
+        "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+        "scopeId": "r5.1.dm1.topology-dependency/v1"
+      },
+      {
+        "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+        "scopeId": "r5.dm1.device-risk/v1"
+      },
+      {
+        "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+        "scopeId": "r5.dm1.evidence-choice/v1"
+      },
+      {
+        "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+        "scopeId": "r5.dm1.inventory-quantity/v1"
+      },
+      {
+        "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+        "scopeId": "r5.dm1.relation-candidate/v1"
+      },
+      {
+        "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+        "scopeId": "workshop.forecast-evidence-policy/v1"
+      }
+    ],
+    "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939"
+  },
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.1.dm1.set-ranking/v1"
+      },
+      {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.1.dm1.tabular-risk/v1"
+      },
+      {
+        "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.1.dm1.temporal-risk/v1"
+      },
+      {
+        "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.1.dm1.topology-dependency/v1"
+      },
+      {
+        "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.dm1.device-risk/v1"
+      },
+      {
+        "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.dm1.evidence-choice/v1"
+      },
+      {
+        "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.dm1.inventory-quantity/v1"
+      },
+      {
+        "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "r5.dm1.relation-candidate/v1"
+      },
+      {
+        "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "candidate-dispositions",
+        "required": true,
+        "scopeId": "workshop.forecast-evidence-policy/v1"
+      },
+      {
+        "contractDigest": "e112480f0fbf1addd9c3771c2ad6977b1acf55509a0520a2035db48b49e2a18d",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "recipe-and-boundary",
+        "required": true,
+        "scopeId": "r58.b01.recipe-and-boundary/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "570710fa310b97d9a607b87213630b6b6bb45d5f6963b6c883bbcc2feffaef6f",
+    "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+    "unitId": "B01"
+  },
+  "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+  "reviewReceipt": {
+    "comment": 7673765470,
+    "exactHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+    "issue": 1847,
+    "pr": 1855,
+    "reviewer": "kaicreator-mm",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "APPROVE_EXACT_MANIFEST"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "sourcePins": [
+    {
+      "blob": "2621fcb3f0daa9062ca22fa3c1cdf71a9bf9bacb",
+      "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "path": "examples/evolution/decision-model/r5-br02-scopes.json"
+    },
+    {
+      "blob": "5a4ee852434c9fd20307e81510113988054ea997",
+      "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "path": "examples/evolution/decision-model/r4-m01-task-scopes.json"
+    },
+    {
+      "blob": "81663a8986e597ec36aa9d762a9cd673d73b68f5",
+      "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "path": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json"
+    },
+    {
+      "blob": "de7cf54a672dbcabc699300cccb8cb4a002d18db",
+      "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "path": "examples/evolution/decision-model/r5_1-scoped-family-evidence-reconciliation.json"
+    },
+    {
+      "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+      "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+    }
+  ],
+  "status": "FROZEN_APPROVED_EXACT"
+}

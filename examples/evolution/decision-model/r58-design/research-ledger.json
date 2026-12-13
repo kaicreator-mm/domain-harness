@@ -1,36 +1,46 @@
 {
-  "schema": "dh-r58-research-ledger/v1",
+  "acceptedArtifact": 2,
+  "acceptedNegative": 0,
+  "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
-  "delivered": 1,
+  "delivered": 2,
   "denominator": 11,
-  "acceptedArtifact": 1,
-  "acceptedPositive": 0,
-  "acceptedNegative": 0,
-  "terminalIncomplete": 0,
-  "pending": 10,
-  "units": {
-    "A01": {
-      "state": "DELIVERED_ARTIFACT",
-      "receiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
-    }
+  "dispatch": false,
+  "eligibleForOwnManifest": [
+    "E03"
+  ],
+  "experience": {
+    "id": "R58-E01-CLOSE-02",
+    "lesson": "Combined review may approve manifests and accept complete artifacts independently. Persist exact frozen manifest and all active receipts; release E03 only to own manifest preparation, A02 still gates E02. Approval is not actual asset admission."
   },
   "legacy": {
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
     "complete": 47,
     "terminal": 48,
-    "total": 68,
-    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6"
+    "total": 68
   },
-  "eligibleForOwnManifest": [
-    "A02",
-    "B01",
-    "E01"
-  ],
-  "dispatch": false,
+  "pending": 9,
   "production": false,
   "release": false,
-  "experience": {
-    "id": "R58-A01-CLOSE-01",
-    "lesson": "Independent review is not ledger mutation: publish exact approved manifest and all active reviewed item receipts atomically, read back before one unit credit or releasing artifact dependencies. Inherit exact verified evidence without repeating broad inventory; missing admission and custody remain independent obligations."
+  "schema": "dh-r58-research-ledger/v1",
+  "terminalIncomplete": 0,
+  "units": {
+    "A01": {
+      "receiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+      "state": "DELIVERED_ARTIFACT"
+    },
+    "A02": {
+      "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+      "state": "MANIFEST_FROZEN_DELIVERY_PENDING"
+    },
+    "B01": {
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "state": "MANIFEST_FROZEN_DELIVERY_PENDING"
+    },
+    "E01": {
+      "receiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+      "state": "DELIVERED_ARTIFACT"
+    }
   }
 }

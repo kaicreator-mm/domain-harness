@@ -1,0 +1,71 @@
+{
+  "contract": {
+    "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+    "limits": [
+      "train-only verification",
+      "no independent-reference content",
+      "no model calls",
+      "no production qualification"
+    ],
+    "purpose": "registry and purpose-specific reuse verification, not new fit",
+    "required": [
+      "registry",
+      "admission-control",
+      "custody-and-gaps"
+    ],
+    "role": "COMMON",
+    "scopeId": "r58.a02.registry-and-admission/v1",
+    "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+    "unitId": "A02"
+  },
+  "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "registry",
+        "required": true,
+        "scopeId": "r58.a02.registry-and-admission/v1"
+      },
+      {
+        "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "admission-control",
+        "required": true,
+        "scopeId": "r58.a02.registry-and-admission/v1"
+      },
+      {
+        "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+        "evidenceClass": "ACTUAL",
+        "itemId": "existing-asset-reuse",
+        "required": true,
+        "scopeId": "r5.1.dm1.tabular-risk/v1"
+      },
+      {
+        "contractDigest": "5111074bed7648fceec6b0bfc1e70028b9a9c5a6e851bb7ac482bee45bfe7623",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "custody-and-gaps",
+        "required": true,
+        "scopeId": "r58.a02.registry-and-admission/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "664189b99d504dd4e02896ab073b11b08034770527bd678405e158698f84c73b",
+    "sourceHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+    "unitId": "A02"
+  },
+  "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+  "registryCandidateDigest": "c9d3ec39b02b069545ea59c6eddd636a8e9990bf247efa5772711abeed28ce45",
+  "reviewReceipt": {
+    "comment": 7673765470,
+    "exactHead": "cf5e69d2ed5da4d1e45ab45c5ebf3b8ef3eb173f",
+    "issue": 1847,
+    "pr": 1855,
+    "reviewer": "kaicreator-mm",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "APPROVE_EXACT_MANIFEST"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "status": "FROZEN_APPROVED_EXACT"
+}

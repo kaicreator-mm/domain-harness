@@ -1,0 +1,431 @@
+{
+  "coverageKeys": [
+    {
+      "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+      "itemId": "purpose-contract",
+      "receiptDigest": "c778c3cee06e4691e1fc3cad6677e37dbd503738f361b776d918eb8ca0cf246b",
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+    },
+    {
+      "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+      "itemId": "purpose-contract",
+      "receiptDigest": "11d24f7f521fc54b7f093c34cd145a297cdc684a36c84b7dc198797fc5e4f2cc",
+      "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+    },
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "itemId": "purpose-contract",
+      "receiptDigest": "7accc914dcf683d294da8ef28fba2b57e060f27ef5d2209bc7188c6998f4b5da",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "itemId": "purpose-contract",
+      "receiptDigest": "9098229b48fae466cfbc67ac3ab6632f20b60a8fdf7c567998c13b89d7e92ab6",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+    }
+  ],
+  "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "actualPreparation": {
+          "exit": 0,
+          "job": "job_01M9QS3RK7005K1T3WEQPHPC9K",
+          "kind": "CPU metadata digest and manifest preparation only",
+          "server": "aliyun-sg"
+        },
+        "originalObligations": {
+          "catalogPreviewIntent": {
+            "independentTests": 48,
+            "shadows": 5
+          },
+          "requiredOriginalPurposeApplicability": "UNRESOLVED_RETAIN_PRODUCTION_OBLIGATION",
+          "sourcePin": {
+            "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+            "head": "12bb4f739353119018085af5c91b2229c5edc714",
+            "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+          },
+          "workshopScheduleGoal": {
+            "independentTests": 48,
+            "shadows": 5
+          }
+        },
+        "purpose": {
+          "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+          "externalNeed": "NOT_APPLICABLE_ARCHIVED_EXAMPLE_ONLY",
+          "nativeComparator": "deterministic replay/assertions",
+          "need": "OPTIONAL",
+          "originalWitnessCrosswalk": {
+            "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+            "requiredOriginalObligationsRetained": true,
+            "witnessId": "catalog.preview-intent"
+          },
+          "provider": {
+            "dataTransfer": false,
+            "identity": "NONE_LOCAL_ONLY",
+            "maxCalls": 0,
+            "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+            "teacherRelease": false
+          },
+          "purpose": "DIAGNOSIS",
+          "reason": "Matched archived interventions already locate prompt/context effects; model attribution remains unknown.",
+          "referenceRequirement": "Archived intervention IDs, matched expected/observed typed results, independently checked causal scope.",
+          "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+          "task": "Local attribution of archived conflicting prompt and missing-context preview failures."
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json"
+        },
+        {
+          "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+        },
+        {
+          "blob": "b421d5655b21794236e2434a66cc1d94b974eeb3",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch01.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "339d795c3e5eeb712f4ef7abd9528e541036ad7c624e94b1470c832ab2178909",
+      "itemId": "purpose-contract",
+      "limitations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Archived intervention IDs, matched expected/observed typed results, independently checked causal scope.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "manifestDigest": "59e7dabeec4088bb8379a8b6414e20615699f892e000de2705c1ecf7438e7df2",
+      "receiptDigest": "c778c3cee06e4691e1fc3cad6677e37dbd503738f361b776d918eb8ca0cf246b",
+      "remainingObligations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Archived intervention IDs, matched expected/observed typed results, independently checked causal scope.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent review accepted exact purpose contract, bounded no external authority and retained original obligations.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+      "sourceHead": "12bb4f739353119018085af5c91b2229c5edc714",
+      "supersedes": null,
+      "unitId": "E01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "actualPreparation": {
+          "exit": 0,
+          "job": "job_01M9QS3RK7005K1T3WEQPHPC9K",
+          "kind": "CPU metadata digest and manifest preparation only",
+          "server": "aliyun-sg"
+        },
+        "originalObligations": {
+          "catalogPreviewIntent": {
+            "independentTests": 48,
+            "shadows": 5
+          },
+          "requiredOriginalPurposeApplicability": "UNRESOLVED_RETAIN_PRODUCTION_OBLIGATION",
+          "sourcePin": {
+            "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+            "head": "12bb4f739353119018085af5c91b2229c5edc714",
+            "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+          },
+          "workshopScheduleGoal": {
+            "independentTests": 48,
+            "shadows": 5
+          }
+        },
+        "purpose": {
+          "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+          "externalNeed": "NOT_APPLICABLE_LOCAL_SCOPE_ONLY",
+          "nativeComparator": "ASK or constrained result",
+          "need": "NOT_APPLICABLE",
+          "originalWitnessCrosswalk": {
+            "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+            "requiredOriginalObligationsRetained": true,
+            "witnessId": "catalog.preview-intent"
+          },
+          "provider": {
+            "dataTransfer": false,
+            "identity": "NONE_LOCAL_ONLY",
+            "maxCalls": 0,
+            "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+            "teacherRelease": false
+          },
+          "purpose": "FALLBACK",
+          "reason": "No necessary fallback demonstrated; missing facts cannot be supplied by any model and ASK is a permitted outcome.",
+          "referenceRequirement": "Native guard outcomes for absent facts and unresolved intent; no external quality claims.",
+          "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1",
+          "task": "Retain ASK/no action for unresolved preview intent in this local bounded task."
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json"
+        },
+        {
+          "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+        },
+        {
+          "blob": "b421d5655b21794236e2434a66cc1d94b974eeb3",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch01.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "373af0a770d9963f005827be16f4e0473ed9ebb8d52bc7fbf927c94c0030c74a",
+      "itemId": "purpose-contract",
+      "limitations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Native guard outcomes for absent facts and unresolved intent; no external quality claims.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "manifestDigest": "59e7dabeec4088bb8379a8b6414e20615699f892e000de2705c1ecf7438e7df2",
+      "receiptDigest": "11d24f7f521fc54b7f093c34cd145a297cdc684a36c84b7dc198797fc5e4f2cc",
+      "remainingObligations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Native guard outcomes for absent facts and unresolved intent; no external quality claims.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent review accepted exact purpose contract, bounded no external authority and retained original obligations.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1",
+      "sourceHead": "12bb4f739353119018085af5c91b2229c5edc714",
+      "supersedes": null,
+      "unitId": "E01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "actualPreparation": {
+          "exit": 0,
+          "job": "job_01M9QS3RK7005K1T3WEQPHPC9K",
+          "kind": "CPU metadata digest and manifest preparation only",
+          "server": "aliyun-sg"
+        },
+        "originalObligations": {
+          "catalogPreviewIntent": {
+            "independentTests": 48,
+            "shadows": 5
+          },
+          "requiredOriginalPurposeApplicability": "UNRESOLVED_RETAIN_PRODUCTION_OBLIGATION",
+          "sourcePin": {
+            "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+            "head": "12bb4f739353119018085af5c91b2229c5edc714",
+            "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+          },
+          "workshopScheduleGoal": {
+            "independentTests": 48,
+            "shadows": 5
+          }
+        },
+        "purpose": {
+          "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+          "externalNeed": "UNRESOLVED_EXTERNAL_NECESSITY",
+          "nativeComparator": "native fact checks/ASK",
+          "need": "OPTIONAL",
+          "originalWitnessCrosswalk": {
+            "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+            "requiredOriginalObligationsRetained": true,
+            "witnessId": "catalog.preview-intent"
+          },
+          "provider": {
+            "dataTransfer": false,
+            "identity": "NONE_LOCAL_ONLY",
+            "maxCalls": 0,
+            "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+            "teacherRelease": false
+          },
+          "purpose": "GRAY",
+          "reason": "Twelve matched semantic pairs demonstrate loss of information in text-free projection; literal rules already 26/30. Compare before selecting a model.",
+          "referenceRequirement": "Fresh independent intent/fact reference after method freeze; prior 30 author cases development only.",
+          "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+          "task": "Compare semantic intent methods on new synthetic read-only Catalog preview/ASK cases; assess safe useful coverage."
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json"
+        },
+        {
+          "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+        },
+        {
+          "blob": "b421d5655b21794236e2434a66cc1d94b974eeb3",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch01.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "da9cb1c687215fd95c27b6760a394d234e89e0f0dea3f8dd3c067ae9ea441355",
+      "itemId": "purpose-contract",
+      "limitations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Fresh independent intent/fact reference after method freeze; prior 30 author cases development only.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "manifestDigest": "59e7dabeec4088bb8379a8b6414e20615699f892e000de2705c1ecf7438e7df2",
+      "receiptDigest": "7accc914dcf683d294da8ef28fba2b57e060f27ef5d2209bc7188c6998f4b5da",
+      "remainingObligations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Fresh independent intent/fact reference after method freeze; prior 30 author cases development only.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent review accepted exact purpose contract, bounded no external authority and retained original obligations.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+      "sourceHead": "12bb4f739353119018085af5c91b2229c5edc714",
+      "supersedes": null,
+      "unitId": "E01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "actualPreparation": {
+          "exit": 0,
+          "job": "job_01M9QS3RK7005K1T3WEQPHPC9K",
+          "kind": "CPU metadata digest and manifest preparation only",
+          "server": "aliyun-sg"
+        },
+        "originalObligations": {
+          "catalogPreviewIntent": {
+            "independentTests": 48,
+            "shadows": 5
+          },
+          "requiredOriginalPurposeApplicability": "UNRESOLVED_RETAIN_PRODUCTION_OBLIGATION",
+          "sourcePin": {
+            "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+            "head": "12bb4f739353119018085af5c91b2229c5edc714",
+            "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+          },
+          "workshopScheduleGoal": {
+            "independentTests": 48,
+            "shadows": 5
+          }
+        },
+        "purpose": {
+          "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+          "externalNeed": "UNRESOLVED_NO_STUDENT_GAIN",
+          "nativeComparator": "native candidate generator and independent data author",
+          "need": "OPTIONAL",
+          "originalWitnessCrosswalk": {
+            "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+            "requiredOriginalObligationsRetained": true,
+            "witnessId": "catalog.preview-intent"
+          },
+          "provider": {
+            "dataTransfer": false,
+            "identity": "NONE_LOCAL_ONLY",
+            "maxCalls": 0,
+            "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+            "teacherRelease": false
+          },
+          "purpose": "TEACHER",
+          "reason": "No attributable student gain demonstrated; no external teacher selected.",
+          "referenceRequirement": "Independent author verifies semantics and source facts before any student release.",
+          "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+          "task": "Local synthetic paraphrase candidate generation, train-only authoring; compare with native template generation."
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json"
+        },
+        {
+          "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9",
+          "head": "12bb4f739353119018085af5c91b2229c5edc714",
+          "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json"
+        },
+        {
+          "blob": "b421d5655b21794236e2434a66cc1d94b974eeb3",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch01.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "c0f74835f54a224518725b04af0ecac0c1a174e3bb59f41b520f0a4102444904",
+      "itemId": "purpose-contract",
+      "limitations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Independent author verifies semantics and source facts before any student release.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "manifestDigest": "59e7dabeec4088bb8379a8b6414e20615699f892e000de2705c1ecf7438e7df2",
+      "receiptDigest": "9098229b48fae466cfbc67ac3ab6632f20b60a8fdf7c567998c13b89d7e92ab6",
+      "remainingObligations": [
+        "Local bounded scope only; no external calls, teacher release or production qualification.",
+        "Independent author verifies semantics and source facts before any student release.",
+        "Original required purpose applicability unresolved; both witnesses retain 5 shadows and 48 independent tests."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent review accepted exact purpose contract, bounded no external authority and retained original obligations.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+      "sourceHead": "12bb4f739353119018085af5c91b2229c5edc714",
+      "supersedes": null,
+      "unitId": "E01"
+    }
+  ],
+  "schema": "dh-r58-item-receipts/v1"
+}
