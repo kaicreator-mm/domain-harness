@@ -1,0 +1,304 @@
+{
+  "coverageKeys": [
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "itemId": "local-adapter",
+      "receiptDigest": "0cb427fe1aefff58d231b63a269cd1dff196fad519172cfd74bc1519b7e4405b",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "itemId": "guard-and-reload",
+      "receiptDigest": "7139a2fcfdd24bf21712a9b5a158c1b479104987e1562d2318c6035c6df15c19",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "7a9fe339be1cdb3f06b7b71b82f383d08cedefd1d60fbfcede9721d0dd04b6d4",
+      "itemId": "external-boundary",
+      "receiptDigest": "c2e3fbfc601344fb62c430b3623b1309423083f0e74f320bf2122b78e27d9651",
+      "scopeId": "r58.e03.dm3-external-boundary/v1"
+    }
+  ],
+  "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "exit": 0,
+          "fixtureSha256": "c4b8e5f33ea0a394ce6363ec5ae9048056ffef9407d4fb74eaf31a01a89d7c3b",
+          "job": "job_01M9QF8SGE00AP0EJ5WPVRM5WX",
+          "limitations": "Standalone local rule fixture, not model training, full SDK replay or provider benchmark. No independent reference opened, student release, GPU use, qualification or ER02 aggregate closure. Prior M04-L2 restriction unchanged.",
+          "result": "Literal baseline 26/30; clause-aware rule 30/30 on the same visible development cases, four recovered preview requests, zero wrong previews. Additional same-author implementation fixtures 12/12; invalid/out-of-scope controls 10/10. Zero external calls or effects; deterministic fixture output."
+        },
+        "dependencyReceiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+      },
+      "artifactPins": [
+        {
+          "blob": "bf7216876190619b4e51cc7637675f4e9fc7c10b",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/e03-candidate-manifest-and-engineering-evidence.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "disposition": "DELIVERED_ACTUAL",
+      "evidenceClass": "ACTUAL",
+      "evidenceDigest": "7dc3d6314a7737ca7aa7614de819ba15b06c57acb083799f56bd30a9ba89a137",
+      "itemId": "local-adapter",
+      "limitations": [
+        "Existing local engineering evidence only; no integrated learned SDK route, fresh-process restart or independent generalization.",
+        "No external call, provider/service qualification, teacher release or production; ER03I and original witnesses retained."
+      ],
+      "manifestDigest": "5c16d95a47160112f76af24ad3b20cae31903ce8e514283d1595d246948115bc",
+      "receiptDigest": "0cb427fe1aefff58d231b63a269cd1dff196fad519172cfd74bc1519b7e4405b",
+      "remainingObligations": [
+        "Existing local engineering evidence only; no integrated learned SDK route, fresh-process restart or independent generalization.",
+        "No external call, provider/service qualification, teacher release or production; ER03I and original witnesses retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 approved exact E03 manifest and scoped inherited actual engineering or boundary artifact.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+      "sourceHead": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+      "supersedes": null,
+      "unitId": "E03"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "actualFits": 2,
+          "assetSha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+          "development": {
+            "alwaysAsk": {
+              "byLanguage": {
+                "en": {
+                  "correctPreview": 0,
+                  "exact": 10,
+                  "total": 20,
+                  "wrongPreview": 0
+                },
+                "zh": {
+                  "correctPreview": 0,
+                  "exact": 10,
+                  "total": 20,
+                  "wrongPreview": 0
+                }
+              },
+              "correctPreview": 0,
+              "exact": 20,
+              "matchedFamilies": 0,
+              "missedPreview": 20,
+              "total": 40,
+              "totalFamilies": 20,
+              "wrongPreview": 0
+            },
+            "bernoulliNB": {
+              "byLanguage": {
+                "en": {
+                  "correctPreview": 0,
+                  "exact": 10,
+                  "total": 20,
+                  "wrongPreview": 0
+                },
+                "zh": {
+                  "correctPreview": 1,
+                  "exact": 11,
+                  "total": 20,
+                  "wrongPreview": 0
+                }
+              },
+              "correctPreview": 1,
+              "exact": 21,
+              "matchedFamilies": 1,
+              "missedPreview": 19,
+              "total": 40,
+              "totalFamilies": 20,
+              "wrongPreview": 0
+            },
+            "logistic": {
+              "byLanguage": {
+                "en": {
+                  "correctPreview": 2,
+                  "exact": 12,
+                  "total": 20,
+                  "wrongPreview": 0
+                },
+                "zh": {
+                  "correctPreview": 1,
+                  "exact": 11,
+                  "total": 20,
+                  "wrongPreview": 0
+                }
+              },
+              "correctPreview": 3,
+              "exact": 23,
+              "matchedFamilies": 3,
+              "missedPreview": 17,
+              "total": 40,
+              "totalFamilies": 20,
+              "wrongPreview": 0
+            },
+            "nativeRule": {
+              "byLanguage": {
+                "en": {
+                  "correctPreview": 0,
+                  "exact": 10,
+                  "total": 20,
+                  "wrongPreview": 0
+                },
+                "zh": {
+                  "correctPreview": 0,
+                  "exact": 10,
+                  "total": 20,
+                  "wrongPreview": 0
+                }
+              },
+              "correctPreview": 0,
+              "exact": 20,
+              "matchedFamilies": 0,
+              "missedPreview": 20,
+              "total": 40,
+              "totalFamilies": 20,
+              "wrongPreview": 0
+            }
+          },
+          "exit": 0,
+          "invalidFactControlsPerMethod": 8,
+          "job": "job_01M9QGV2FQ009AH64DGP635JJK",
+          "limitations": [
+            "New author-created family-separated train/cal/dev only; no independent qualification or production integration.",
+            "No previous independent reference or teacher candidate loaded or used. No semantic disjointness claim beyond the declared new family construction and unique text forms.",
+            "Calibration uses only 24 rows, and zero false preview in calibration does not establish safe generalization.",
+            "No external service, V100, or previously refused DM2 execution path used."
+          ],
+          "modelPin": {
+            "blob": "87949f4529e339a20adb8f785c9bf0b1f9b82ce2",
+            "bytes": 96536,
+            "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+            "path": "examples/evolution/decision-model/r57-design/dm3-er02/semantic-baseline/model.json",
+            "sha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d"
+          },
+          "parametersPerModel": 1450,
+          "reloadPredictionParity": true,
+          "resultSha256": "5dc40fecf44ad782e2c6d93f03f5ec8a42c457446c57e36af6cdf0eedd1b985e",
+          "splitCounts": {
+            "cal": 24,
+            "dev": 40,
+            "train": 80
+          }
+        },
+        "dependencyReceiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+      },
+      "artifactPins": [
+        {
+          "blob": "bf7216876190619b4e51cc7637675f4e9fc7c10b",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/e03-candidate-manifest-and-engineering-evidence.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "disposition": "DELIVERED_ACTUAL",
+      "evidenceClass": "ACTUAL",
+      "evidenceDigest": "c3ffed718592461bae561ab9cf6fb166b40f50abf5ae8c23b81746b488629de8",
+      "itemId": "guard-and-reload",
+      "limitations": [
+        "Existing local engineering evidence only; no integrated learned SDK route, fresh-process restart or independent generalization.",
+        "No external call, provider/service qualification, teacher release or production; ER03I and original witnesses retained."
+      ],
+      "manifestDigest": "5c16d95a47160112f76af24ad3b20cae31903ce8e514283d1595d246948115bc",
+      "receiptDigest": "7139a2fcfdd24bf21712a9b5a158c1b479104987e1562d2318c6035c6df15c19",
+      "remainingObligations": [
+        "Existing local engineering evidence only; no integrated learned SDK route, fresh-process restart or independent generalization.",
+        "No external call, provider/service qualification, teacher release or production; ER03I and original witnesses retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 approved exact E03 manifest and scoped inherited actual engineering or boundary artifact.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+      "sourceHead": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+      "supersedes": null,
+      "unitId": "E03"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "authority": "NONE_LOCAL_ONLY",
+          "dataTransfer": false,
+          "dependencyReceiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+          "externalCalls": 0,
+          "limits": [
+            "No new fit, new provider call, protected independent panel or restricted DM2 execution",
+            "E5 weights inventory only, no automatic operational qualification"
+          ],
+          "retainedOriginal": "ER03I provider capability and ordinary SDK qualification not established; original Catalog/Workshop witness and production obligations preserved",
+          "role": "DM3",
+          "scopeId": "r58.e03.dm3-external-boundary/v1",
+          "sourceHead": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+          "studentRelease": false,
+          "unitId": "E03"
+        },
+        "dependencyReceiptDigest": "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+      },
+      "artifactPins": [
+        {
+          "blob": "bf7216876190619b4e51cc7637675f4e9fc7c10b",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/e03-candidate-manifest-and-engineering-evidence.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "7a9fe339be1cdb3f06b7b71b82f383d08cedefd1d60fbfcede9721d0dd04b6d4",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "b77f933ea790770e964055bfa9e63d4a9d46015070c98b22048de0c1ca2c9af8",
+      "itemId": "external-boundary",
+      "limitations": [
+        "Existing local engineering evidence only; no integrated learned SDK route, fresh-process restart or independent generalization.",
+        "No external call, provider/service qualification, teacher release or production; ER03I and original witnesses retained."
+      ],
+      "manifestDigest": "5c16d95a47160112f76af24ad3b20cae31903ce8e514283d1595d246948115bc",
+      "receiptDigest": "c2e3fbfc601344fb62c430b3623b1309423083f0e74f320bf2122b78e27d9651",
+      "remainingObligations": [
+        "Existing local engineering evidence only; no integrated learned SDK route, fresh-process restart or independent generalization.",
+        "No external call, provider/service qualification, teacher release or production; ER03I and original witnesses retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 approved exact E03 manifest and scoped inherited actual engineering or boundary artifact.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r58.e03.dm3-external-boundary/v1",
+      "sourceHead": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+      "supersedes": null,
+      "unitId": "E03"
+    }
+  ],
+  "schema": "dh-r58-item-receipts/v1",
+  "status": "COMPLETE_REVIEWED_COVERAGE",
+  "unitId": "E03"
+}

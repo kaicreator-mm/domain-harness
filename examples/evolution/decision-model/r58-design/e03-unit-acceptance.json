@@ -1,0 +1,32 @@
+{
+  "activeItemReceiptDigests": [
+    "0cb427fe1aefff58d231b63a269cd1dff196fad519172cfd74bc1519b7e4405b",
+    "7139a2fcfdd24bf21712a9b5a158c1b479104987e1562d2318c6035c6df15c19",
+    "c2e3fbfc601344fb62c430b3623b1309423083f0e74f320bf2122b78e27d9651"
+  ],
+  "coverageDigest": "a6944fdd8fc51102481b2658d137fe2454472042df2a4a7cefc1546e02522a75",
+  "dependencyReceiptDigests": [
+    "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+  ],
+  "disposition": "DELIVERED_ARTIFACT",
+  "manifestDigest": "5c16d95a47160112f76af24ad3b20cae31903ce8e514283d1595d246948115bc",
+  "receiptDigest": "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
+  "reviewReceipt": {
+    "comment": 7674907404,
+    "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+    "issue": 1847,
+    "pr": 1855,
+    "reviewer": "kaicreator-mm",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-unit-acceptance/v1",
+  "unitExitChecklist": {
+    "activeLeavesComplete": true,
+    "allRequiredItemsReviewed": true,
+    "authorityAndOriginalObligationsRetained": true,
+    "exactSourceAndContentIdentity": true,
+    "typedDependencyVerified": true
+  },
+  "unitId": "E03"
+}

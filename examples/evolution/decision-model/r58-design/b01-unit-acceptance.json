@@ -1,0 +1,39 @@
+{
+  "activeItemReceiptDigests": [
+    "6a57a46a7386eb4c30a17335a8459674541b7294b7a50aabe7ca1fc85c034493",
+    "2a7655b7a508097970669334c6d4e37db7e7583e6b5135e41f2b32d1cfa4da2c",
+    "afacbe7359a6c88531eff10ebe8016cf1ace835ea3a57a31279e8e7b8bf639bf",
+    "ac0145f43ef84915ea61bbcdc9aafa4902df6133f3424836568efe03efbf7d9d",
+    "357f80b95dd151876654f17ef9a05a1afa99c41937f197dbd120fdb2b01c8971",
+    "e9eebf53bf74f95bcb8ea75f5b73633524fba5ac54eeaaecd5cf5716ac39f882",
+    "bf5d370827c051285f4d80a38cfe445b54ec8d879e81003eba47d5949b0cd3c6",
+    "248ce718372301f9622f54dee7c1c7a2414fd9388a38d665aad374fa57b08b22",
+    "2ca6064c43c0ab8e700ba54e5f2a777f2c5c9939adbce0bdfb91d20b25377f9a",
+    "32e6006b1be468a6ee5264bcb4d4cb0f7c86e73595b05f620e794492018be909"
+  ],
+  "coverageDigest": "f40277775764cf437d67f644dcef54b2dd04f4deadb99469991d1ebfec54f6a7",
+  "dependencyReceiptDigests": [
+    "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+  ],
+  "disposition": "DELIVERED_ARTIFACT",
+  "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+  "receiptDigest": "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+  "reviewReceipt": {
+    "comment": 7674907404,
+    "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+    "issue": 1847,
+    "pr": 1855,
+    "reviewer": "kaicreator-mm",
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-unit-acceptance/v1",
+  "unitExitChecklist": {
+    "activeLeavesComplete": true,
+    "allRequiredItemsReviewed": true,
+    "authorityAndOriginalObligationsRetained": true,
+    "exactSourceAndContentIdentity": true,
+    "typedDependencyVerified": true
+  },
+  "unitId": "B01"
+}

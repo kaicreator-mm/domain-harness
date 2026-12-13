@@ -1,6 +1,30 @@
 {
   "coverageKeys": [
     {
+      "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "6a57a46a7386eb4c30a17335a8459674541b7294b7a50aabe7ca1fc85c034493",
+      "scopeId": "r5.1.dm1.set-ranking/v1"
+    },
+    {
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "2a7655b7a508097970669334c6d4e37db7e7583e6b5135e41f2b32d1cfa4da2c",
+      "scopeId": "r5.1.dm1.tabular-risk/v1"
+    },
+    {
+      "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "afacbe7359a6c88531eff10ebe8016cf1ace835ea3a57a31279e8e7b8bf639bf",
+      "scopeId": "r5.1.dm1.temporal-risk/v1"
+    },
+    {
+      "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "ac0145f43ef84915ea61bbcdc9aafa4902df6133f3424836568efe03efbf7d9d",
+      "scopeId": "r5.1.dm1.topology-dependency/v1"
+    },
+    {
       "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
       "itemId": "candidate-dispositions",
       "receiptDigest": "357f80b95dd151876654f17ef9a05a1afa99c41937f197dbd120fdb2b01c8971",
@@ -29,13 +53,336 @@
       "itemId": "candidate-dispositions",
       "receiptDigest": "2ca6064c43c0ab8e700ba54e5f2a777f2c5c9939adbce0bdfb91d20b25377f9a",
       "scopeId": "workshop.forecast-evidence-policy/v1"
+    },
+    {
+      "contractDigest": "e112480f0fbf1addd9c3771c2ad6977b1acf55509a0520a2035db48b49e2a18d",
+      "itemId": "recipe-and-boundary",
+      "receiptDigest": "32e6006b1be468a6ee5264bcb4d4cb0f7c86e73595b05f620e794492018be909",
+      "scopeId": "r58.b01.recipe-and-boundary/v1"
     }
   ],
-  "experience": {
-    "id": "R58-B01-PARTIAL-09",
-    "lesson": "Persist explicitly independently accepted item leaves after freeze even while remaining delta review is pending. Do not mutate unit ledger or release dependencies until all required items and unit acceptance exist; avoid re-review of immutable accepted leaves."
-  },
   "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "boundary": "Bounded unordered eligible sets; explicit context control; no arbitrary ranking extrapolation.",
+          "comparators": [
+            "context-mlp"
+          ],
+          "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+          "coveragePass": 16,
+          "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+          "models": 6,
+          "panels": 18,
+          "positiveUtilityPanels": [],
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "recipes": 3,
+          "resourcePairs": 12,
+          "routes": [
+            "deep_sets",
+            "mlp"
+          ],
+          "scopeId": "r5.1.dm1.set-ranking/v1"
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "d808186c13de735b995c9e19e70eaedd35d8fd0c",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-frozen-manifest.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "4d7f278464c31abb87920778cbc0788551808000",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "3ab0b193065d681c987c80b6b34297fd30ee13c9f468d39977f64c506b90904f",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "6a57a46a7386eb4c30a17335a8459674541b7294b7a50aabe7ca1fc85c034493",
+      "remainingObligations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 accepted exact outstanding B01 item, P2 closed.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.1.dm1.set-ranking/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "boundary": "Normalized structured outcomes and legal action costs; interaction logistic + native cost strong; no real safety claim.",
+          "comparators": [
+            "interaction-logistic"
+          ],
+          "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+          "coveragePass": 60,
+          "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+          "models": 20,
+          "panels": 60,
+          "positiveUtilityPanels": [],
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "recipes": 10,
+          "resourcePairs": 20,
+          "routes": [
+            "gbdt",
+            "linear",
+            "mlp",
+            "rf",
+            "tree"
+          ],
+          "scopeId": "r5.1.dm1.tabular-risk/v1"
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "d808186c13de735b995c9e19e70eaedd35d8fd0c",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-frozen-manifest.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "4d7f278464c31abb87920778cbc0788551808000",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "d74f289d15fde872235be71f4b53624a78df77cf3623695e9a2aad0360772779",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "2a7655b7a508097970669334c6d4e37db7e7583e6b5135e41f2b32d1cfa4da2c",
+      "remainingObligations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 accepted exact outstanding B01 item, P2 closed.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "boundary": "Causal visible prefix; GRU 24-family shape stratum only, not original/mechanism; no future input.",
+          "comparators": [
+            "full-linear",
+            "statistics-linear"
+          ],
+          "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+          "coveragePass": 10,
+          "decision": "RETAIN_SCOPE_LIMITED_RESEARCH_POSITIVE_NO_DEPLOYMENT",
+          "models": 4,
+          "panels": 12,
+          "positiveUtilityPanels": [
+            {
+              "asset": {
+                "blob": "31053997eb947aacb91a50ea3fe6dd17a19f8091",
+                "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+                "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-01-24.json",
+                "sha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f"
+              },
+              "families": 24,
+              "panel": {
+                "comparator": "full-linear",
+                "coveragePass": true,
+                "expectedLoss": 1.9938946585227444,
+                "n": 80,
+                "realizedLoss": 2.2,
+                "stratum": "shape",
+                "utilityPass": true,
+                "workflowCalls": 160
+              },
+              "recipe": "temporal-risk-01",
+              "route": "gru"
+            }
+          ],
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "recipes": 2,
+          "resourcePairs": 8,
+          "routes": [
+            "gru",
+            "tcn"
+          ],
+          "scopeId": "r5.1.dm1.temporal-risk/v1"
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "d808186c13de735b995c9e19e70eaedd35d8fd0c",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-frozen-manifest.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "4d7f278464c31abb87920778cbc0788551808000",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "83b63a9eb2111df311d2bfb9baf03cea5a981ffd0aaad6ce075500eb7f4fd38c",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "afacbe7359a6c88531eff10ebe8016cf1ace835ea3a57a31279e8e7b8bf639bf",
+      "remainingObligations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 accepted exact outstanding B01 item, P2 closed.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.1.dm1.temporal-risk/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "boundary": "Registered bounded graph, legal mask, relabel/permutation guard, explicit distinct two-hop comparator.",
+          "comparators": [
+            "two-hop-bin-shrink"
+          ],
+          "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+          "coveragePass": 6,
+          "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+          "models": 2,
+          "panels": 6,
+          "positiveUtilityPanels": [],
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "recipes": 1,
+          "resourcePairs": 4,
+          "routes": [
+            "gnn"
+          ],
+          "scopeId": "r5.1.dm1.topology-dependency/v1"
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "d808186c13de735b995c9e19e70eaedd35d8fd0c",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-frozen-manifest.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "4d7f278464c31abb87920778cbc0788551808000",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "5e243753469b509455b9f8383c5dfe1c41678c598072f54cae8ea36ca18c50d9",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "ac0145f43ef84915ea61bbcdc9aafa4902df6133f3424836568efe03efbf7d9d",
+      "remainingObligations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 accepted exact outstanding B01 item, P2 closed.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.1.dm1.topology-dependency/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
     {
       "actualEvidenceOrExplicitNoUse": {
         "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
@@ -543,48 +890,198 @@
       "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
       "supersedes": null,
       "unitId": "B01"
-    }
-  ],
-  "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
-  "partialCoverageDigest": "d5cc18aafdeb82e4c37827d3321b84db80f9090b465820adf574760cd1de0419",
-  "pendingItems": [
-    {
-      "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
-      "evidenceClass": "DISPOSITION",
-      "itemId": "candidate-dispositions",
-      "required": true,
-      "scopeId": "r5.1.dm1.set-ranking/v1"
     },
     {
-      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
-      "evidenceClass": "DISPOSITION",
-      "itemId": "candidate-dispositions",
-      "required": true,
-      "scopeId": "r5.1.dm1.tabular-risk/v1"
-    },
-    {
-      "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
-      "evidenceClass": "DISPOSITION",
-      "itemId": "candidate-dispositions",
-      "required": true,
-      "scopeId": "r5.1.dm1.temporal-risk/v1"
-    },
-    {
-      "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
-      "evidenceClass": "DISPOSITION",
-      "itemId": "candidate-dispositions",
-      "required": true,
-      "scopeId": "r5.1.dm1.topology-dependency/v1"
-    },
-    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "acceptedD112": {
+            "blob": "d01e770c6dd62f3332bc5be23c9501de4ffc0bd7",
+            "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+            "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m114-d1-12-acceptance.json"
+          },
+          "commands": {
+            "plan": "python r5_1-generation-core/registered_entry.py plan --root . --data <exact-authorized-reference-metadata>",
+            "query": "node r5_1-boundary-catalog/r52-lookup.mjs --gaps",
+            "verify": "python r5_1-generation-core/registered_entry.py verify --root . --data <exact-authorized-reference-metadata>",
+            "workflow": "runRegistered({root,registrationPath,request:{mode:'RESEARCH_ONLY',scopeId,recipe,families,candidateDigest},visible,executeNative})",
+            "workflowEntry": "r5_1-generation-core/registered_workflow.mjs",
+            "workflowGuard": "Pinned catalog, registration, asset, receipt, native visible/mask, frozen ASK offset; zero effects; no user-supplied model path or offset. Only authorized applicable input; no protected reference reads."
+          },
+          "currentConsumer": {
+            "blob": "a10c8feaa8e19fc1fb20c4ec670011f49c433fc6",
+            "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+            "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-lookup.mjs"
+          },
+          "entryPins": [
+            {
+              "blob": "c52a6d252c1d27d33b449e08bba9f04c3f64bce4",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py"
+            },
+            {
+              "blob": "4c4b62755f574eac9b6b852778acfaf626b79b2c",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5_1-generation-core/registered_workflow.mjs"
+            },
+            {
+              "blob": "7a6ec166c05d8c6793f33dfe5ff9ad4c6064e274",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5_1-generation-core/domain_plan.mjs"
+            },
+            {
+              "blob": "eff25b9d4c85eae7af68c1f11c7ab913062ba11a",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5_1-generation-core/README.md"
+            },
+            {
+              "blob": "b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r4-small-dm1/forecast-workflow.mjs"
+            },
+            {
+              "blob": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r4-small-dm1/linear.json"
+            },
+            {
+              "blob": "1f1c2ca1a90d292f19551ef58dfd714bf061099a",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5-dm1-portfolio-workflow.mjs"
+            },
+            {
+              "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5-dm1-models.mjs"
+            },
+            {
+              "blob": "2829a5283b1e1f694314e723f629be23c2b4e1c7",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5-dm1-br04a-train.mjs"
+            },
+            {
+              "blob": "94c1997aa01af85d786568bd1c449561f3175515",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5-dm1-br04b-train.mjs"
+            },
+            {
+              "blob": "a7065dc1f17921f6acc9418f8d291f9ee95be8cc",
+              "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+              "path": "examples/evolution/decision-model/r5-br03-simulator.mjs"
+            }
+          ],
+          "legacyRoutes": [
+            {
+              "boundary": "Exact frozen linear-28 additive simulator only; native binding, max2 evidence/1 solver, no effects; actual business witness not met.",
+              "decision": "FROZEN_SCOPED_SIMULATOR_ONLY",
+              "entry": "r4-small-dm1/forecast-workflow.mjs: loadPolicyFile + forecastWorkflow(initial,measurement,solver,choose)",
+              "route": "linear-28",
+              "scopeId": "workshop.forecast-evidence-policy/v1"
+            },
+            {
+              "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection.",
+              "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+              "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+              "route": "cost-mlp",
+              "scopeId": "r5.dm1.relation-candidate/v1"
+            },
+            {
+              "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection.",
+              "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+              "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+              "route": "train-frequency-risk-native-cost",
+              "scopeId": "r5.dm1.device-risk/v1"
+            },
+            {
+              "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection.",
+              "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+              "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+              "route": "train-category-residual-native-optimizer",
+              "scopeId": "r5.dm1.inventory-quantity/v1"
+            },
+            {
+              "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection.",
+              "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+              "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+              "route": "train-joint-belief-native-dp",
+              "scopeId": "r5.dm1.evidence-choice/v1"
+            }
+          ],
+          "limits": [
+            "No new fit, independent score, product Q, adoption or release; actual invocation inherited from historical accepted receipts, not rerun.",
+            "No data admission or authorization inferred from this index."
+          ],
+          "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+          "registeredBatches": {
+            "blob": "26a96c2c2149822df69e5551be89c8b7bfd8a3d0",
+            "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+            "path": "examples/evolution/decision-model/r5_1-generation-core/registered-batches.json"
+          },
+          "remaining": [
+            "M05-B",
+            "M04-QB",
+            "M06-B",
+            "M07",
+            "Workshop original business witness",
+            "Relation Q",
+            "original P02/P06 and P07 source limitations; preserve scoped D1-12 acceptance"
+          ],
+          "schema": "dh-r58-b01-recipe-and-boundary/v1",
+          "sourceHead": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+        },
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb"
+      },
+      "artifactPins": [
+        {
+          "blob": "d808186c13de735b995c9e19e70eaedd35d8fd0c",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-frozen-manifest.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "4d7f278464c31abb87920778cbc0788551808000",
+          "head": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+          "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
       "contractDigest": "e112480f0fbf1addd9c3771c2ad6977b1acf55509a0520a2035db48b49e2a18d",
+      "disposition": "DELIVERED_ARTIFACT",
       "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "72540d7fd05350f07cf63e34897d728efd929072f84c7e2b3bb891aa5bf2f033",
       "itemId": "recipe-and-boundary",
-      "required": true,
-      "scopeId": "r58.b01.recipe-and-boundary/v1"
+      "limitations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "32e6006b1be468a6ee5264bcb4d4cb0f7c86e73595b05f620e794492018be909",
+      "remainingObligations": [
+        "Scoped research disposition and historical executable recipe; no new model run or automatic selection.",
+        "M05-B/M04-QB/M06-B/M07, original Workshop business witness, Relation Q, original P02/P06/P07 and adoption retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7674907404,
+        "exactHead": "dbf67d08e2bbc1104bdd1834ee8b4481d56e103c",
+        "issue": 1847,
+        "pr": 1855,
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED"
+      },
+      "reviewedReason": "Independent #1847/7674907404 accepted exact outstanding B01 item, P2 closed.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r58.b01.recipe-and-boundary/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
     }
   ],
   "schema": "dh-r58-item-receipts/v1",
-  "status": "PARTIAL_REVIEWED_INHERITANCE_NO_UNIT_CREDIT",
+  "status": "COMPLETE_REVIEWED_COVERAGE",
   "unitId": "B01"
 }
