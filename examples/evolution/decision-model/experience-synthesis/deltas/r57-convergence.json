@@ -265,6 +265,32 @@
         "historical source receipt mismatch",
         "matched quality evidence absent"
       ]
+    },
+    {
+      "id": "R57-09",
+      "version": "R5.7",
+      "topic": "直接复用资产的来源重叠检查与样本独立性边界",
+      "trigger": "M04-L2冻结开发输入和报告与历史直接复用适配器训练、校准、开发数据需要区分，不能以不同文件名或族ID替代来源检查",
+      "observedEvidenceSummary": "Gateway job_01M9PY8TKQ00C4BJARDX3T1JZB EXIT0：6份实际归档fit/cal/dev文件共762行，全部SHA256匹配历史收据；64请求、96报告与各自对应资产来源原文、NFKC+casefold+空白归一、报告前缀去除及标点不敏感比较均无匹配。请求64个归一唯一文本，报告49个归一唯一文本（47行超出唯一数），96个recordKey/kind组合唯一。仅重核当前input/source两份冻结SHA，未打开reference或独立评价集。",
+      "method": "从直接复用模型的精确历史收据定位实际fit/cal/dev档案，先核验内容哈希再做分模态文本比较；分别报告记录数、唯一文本数、族数和重复数；对报告正文去除确定性包装做补充诊断。不能以不同族ID或零字符串重叠断言语义或来源族独立。",
+      "applicability": "直接复用typed head/LoRA及evidence LoRA时的开发数据卫生检查，离线文本分析。",
+      "contraindications": "只覆盖两个直接资产档案及对应模态；不覆盖整个基模语料、其他训练资产、语义近重复、跨档案族谱或独立测试资格。报告重复并非已证实泄漏，不能将记录视为独立观测。",
+      "action": "保留当前冻结开发集不改写；只继承本次限定精确文本比对结果。完整来源族审计及实际模型资格仍未完成；不解除已有真实执行HOLD，不用重复模拟实验充当能力进展。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "40398046fbd12b9b7e094923988404b9c3610bbd",
+          "path": "examples/evolution/decision-model/r57-design/m04-l2/direct-asset-source-overlap.json",
+          "sha256": "981a0133848c0669980c1c4453d411f1a97920e9fced6f9c8907767e59983e91"
+        }
+      ],
+      "issueEvidenceIds": [],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "direct asset or archive hash changed",
+        "development text or normalization changed",
+        "source/family independence requirement changed"
+      ]
     }
   ]
 }
