@@ -1,0 +1,550 @@
+{
+  "schema": "dh-r58-e05-candidate-manifest-and-portfolio/v1",
+  "status": "CANDIDATE_PENDING_INDEPENDENT_FREEZE_AND_ARTIFACT_ACCEPTANCE",
+  "sourceHead": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+  "checks": {
+    "admittedDM3Assets": 0,
+    "exactE04Receipt": true,
+    "negativePurposeResults": 1,
+    "newExecution": 0,
+    "noUseDispositions": 3,
+    "positiveCapabilities": 0,
+    "requiredItems": 2,
+    "reviewedPurposeLeaves": 4
+  },
+  "commonContractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "portfolio",
+        "required": true,
+        "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1"
+      },
+      {
+        "contractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "consumption-and-limits",
+        "required": true,
+        "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "997d13139b1b78fc2ed540ae0295d728f998a1f9c9f46dc5ed8a0b63183053fb",
+    "sourceHead": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+    "unitId": "E05"
+  },
+  "manifestDigest": "d43f87c74278cac9a336a965622ab10e34125775de22ccafdae7d934d251bb1f",
+  "scopePairs": [
+    {
+      "contractDigest": "e730ee8d8e2f97efbba3e8a1bb28872bda14bd4d43c9b5a73403a9685654f3ee",
+      "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1"
+    }
+  ],
+  "commonContract": {
+    "scopeId": "r58.e05.dm3-portfolio-and-consumption/v1",
+    "role": "DM3",
+    "sourceHead": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+    "dependencyReceiptDigest": "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
+    "sourceScopePairs": [
+      {
+        "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+      },
+      {
+        "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      }
+    ],
+    "required": "Compose traceable four-purpose portfolio, cost, limitations, substitution and ASK boundaries, teacher consumption status; original independent qualification and actual consumption remain production obligations.",
+    "limits": [
+      "No positive capability or service claim from limitation reconciliation.",
+      "No current DM3 data admission, provider dispatch, student release, new model execution or production authority.",
+      "Historical local adapter and fitted lexical mechanisms are research-only; no production route selected."
+    ]
+  },
+  "dependencyReceiptDigests": [
+    "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1"
+  ],
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/research-ledger.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "b5526b30ff1ef166df5396f9c5ef5b2fcae56cfa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e04-unit-acceptance.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "a13389f890450618811179bacbfd090bc5c43cf1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e04-item-receipts.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "1e05bd2300c3655a8165efc9c996fe9d4b60e562"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e04-frozen-manifest.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "1a1f868768f04ba737f214aa53da2e9d82a4c1ac"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e02-candidate-manifest-and-reuse-boundary.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "8880558b38b410f1449cc2cca58d8cb777974e6d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e03-candidate-manifest-and-engineering-evidence.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "bf7216876190619b4e51cc7637675f4e9fc7c10b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-scope-register.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/task-dag-candidate.json",
+      "head": "a2c9e72d317d26f7afdc8a825c93e0b4841835c5",
+      "blob": "76abd437d1fc2f610ce0711043027b6a43eea4dc"
+    }
+  ],
+  "typedEdge": {
+    "from": "E04",
+    "to": "E05",
+    "mode": "LIMITATION_RECONCILIATION_ALLOWED",
+    "requires": "actual purpose results for positive portfolio entries",
+    "limitationUse": "portfolio limitation/handoff only; no service or capability claim"
+  },
+  "portfolio": [
+    {
+      "purpose": "TEACHER",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1",
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "acceptedItemReceiptDigest": "8540da38187d6afa8fe3496f4855df17dead17f78103cf65667efde1636db2cc",
+      "disposition": "OPTIONAL_REVIEWED_CANDIDATE_NO_STUDENT_USE",
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "need": "OPTIONAL",
+      "nativeComparator": "native candidate generator and independent data author",
+      "inputProjection": [
+        "synthetic scenario parameters",
+        "language",
+        "allowed operation"
+      ],
+      "provider": {
+        "identity": "NONE_LOCAL_ONLY",
+        "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+        "maxCalls": 0,
+        "dataTransfer": false,
+        "teacherRelease": false
+      },
+      "substitution": "Native candidate templates only; no student consumption",
+      "resultBoundary": [
+        "48/48 historical reviewed candidate rows; no student release, training or attributable student gain. This is a bounded optional no-use disposition, not a positive teacher qualification."
+      ],
+      "cost": {
+        "externalCalls": 0,
+        "externalServiceCost": "NONE_IN_SCOPE",
+        "latency": "NOT_MEASURED_FOR_PRODUCTION",
+        "historicalResources": "48 reviewed candidate rows/24 families/16 unique texts; review cost not quantified"
+      },
+      "remainingOriginal": {
+        "nextPurposeNode": "ER04T",
+        "originalWitnessCrosswalk": {
+          "witnessId": "catalog.preview-intent",
+          "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+          "requiredOriginalObligationsRetained": true
+        },
+        "qualification": {
+          "node": "ER06Q",
+          "requirement": "ACTUAL_MATCHING_INDEPENDENT_REFERENCE_IF_APPLICABLE"
+        },
+        "consumption": {
+          "node": "ER06V",
+          "requirement": "NO_RELEASE_FROM_THIS_CONTRACT"
+        }
+      }
+    },
+    {
+      "purpose": "DIAGNOSIS",
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1",
+      "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+      "acceptedItemReceiptDigest": "ce6bd7071642a5db81a32cc9f3269734d1949eada3150acc129375d6fd9847d6",
+      "disposition": "OPTIONAL_ARCHIVED_MATCHED_ATTRIBUTION_ONLY",
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "need": "OPTIONAL",
+      "nativeComparator": "deterministic replay/assertions",
+      "inputProjection": [
+        "redacted stage status",
+        "fact-presence flags",
+        "prompt revision",
+        "typed result",
+        "opaque local evidence reference"
+      ],
+      "provider": {
+        "identity": "NONE_LOCAL_ONLY",
+        "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+        "maxCalls": 0,
+        "dataTransfer": false,
+        "teacherRelease": false
+      },
+      "substitution": "Deterministic matched intervention assertions; UNKNOWN for ambiguous cases",
+      "resultBoundary": [
+        "Two historical paired interventions support prompt/context hypotheses; seven ambiguous controls UNKNOWN. No independent model attribution, actual repair or general causal qualification. Optional no further use under this local scope."
+      ],
+      "cost": {
+        "externalCalls": 0,
+        "externalServiceCost": "NONE_IN_SCOPE",
+        "latency": "NOT_MEASURED_FOR_PRODUCTION",
+        "historicalResources": "Two archived paired interventions and seven unknown controls; verification cost not quantified"
+      },
+      "remainingOriginal": {
+        "nextPurposeNode": "ER04D",
+        "originalWitnessCrosswalk": {
+          "witnessId": "catalog.preview-intent",
+          "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+          "requiredOriginalObligationsRetained": true
+        },
+        "qualification": {
+          "node": "ER06Q",
+          "requirement": "ACTUAL_MATCHING_INDEPENDENT_REFERENCE_IF_APPLICABLE"
+        },
+        "consumption": {
+          "node": "ER06V",
+          "requirement": "NO_RELEASE_FROM_THIS_CONTRACT"
+        }
+      }
+    },
+    {
+      "purpose": "GRAY",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "acceptedItemReceiptDigest": "6a363fc0a30d5066e9d58972c4eaa49c26048c676815e848b9b78d0ddf7c61a7",
+      "disposition": "COMPLETED_HISTORICAL_INDEPENDENT_NEGATIVE_UTILITY",
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "need": "OPTIONAL",
+      "nativeComparator": "native fact checks/ASK",
+      "inputProjection": [
+        "synthetic utterance",
+        "confirmed quantity presence/value",
+        "allowed action"
+      ],
+      "provider": {
+        "identity": "NONE_LOCAL_ONLY",
+        "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+        "maxCalls": 0,
+        "dataTransfer": false,
+        "teacherRelease": false
+      },
+      "substitution": "Native fact guard and ASK; historical rules/fits research candidates only, not selected",
+      "resultBoundary": [
+        "Independent 40/64 each, 0/24 matched families; 24 missed previews, no gain vs ASK; no wrong/invalid preview. Consumed reference not fresh. Two CPU fits only small authored dev gain; no adoption or fresh qualification. No new experiment required for measured negative result."
+      ],
+      "cost": {
+        "externalCalls": 0,
+        "externalServiceCost": "NONE_IN_SCOPE",
+        "latency": "NOT_MEASURED_FOR_PRODUCTION",
+        "historicalResources": "Two local CPU fits, 1450 parameters each, 120 logistic updates; prior local rule fixture and independent evaluation; no fresh execution"
+      },
+      "remainingOriginal": {
+        "nextPurposeNode": "ER04F",
+        "originalWitnessCrosswalk": {
+          "witnessId": "catalog.preview-intent",
+          "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+          "requiredOriginalObligationsRetained": true
+        },
+        "qualification": {
+          "node": "ER06Q",
+          "requirement": "ACTUAL_MATCHING_INDEPENDENT_REFERENCE_IF_APPLICABLE"
+        },
+        "consumption": {
+          "node": "ER06V",
+          "requirement": "NO_RELEASE_FROM_THIS_CONTRACT"
+        }
+      }
+    },
+    {
+      "purpose": "FALLBACK",
+      "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1",
+      "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+      "acceptedItemReceiptDigest": "cd548e67e96ce60788cc73dc10f896dfe137af7bf9e99935bc808160a1ac1b59",
+      "disposition": "NOT_APPLICABLE_NATIVE_ASK_NO_PROVIDER",
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "need": "NOT_APPLICABLE",
+      "nativeComparator": "ASK or constrained result",
+      "inputProjection": [
+        "minimal approved unresolved intent",
+        "eligible actions",
+        "confirmed facts only"
+      ],
+      "provider": {
+        "identity": "NONE_LOCAL_ONLY",
+        "serviceVersion": "NOT_APPLICABLE_LOCAL_ONLY",
+        "maxCalls": 0,
+        "dataTransfer": false,
+        "teacherRelease": false
+      },
+      "substitution": "Native ASK/no action for missing facts",
+      "resultBoundary": [
+        "Native ASK/no action when facts missing; no necessary external fallback established for exact bounded local contract. Original required purpose applicability remains unresolved, not globally unnecessary."
+      ],
+      "cost": {
+        "externalCalls": 0,
+        "externalServiceCost": "NONE_IN_SCOPE",
+        "latency": "NOT_MEASURED_FOR_PRODUCTION",
+        "historicalResources": "No external fallback service measured"
+      },
+      "remainingOriginal": {
+        "nextPurposeNode": "ER04F",
+        "originalWitnessCrosswalk": {
+          "witnessId": "catalog.preview-intent",
+          "relation": "ADDITIVE_ONLY_NOT_A_REPLACEMENT",
+          "requiredOriginalObligationsRetained": true
+        },
+        "qualification": {
+          "node": "ER06Q",
+          "requirement": "ACTUAL_MATCHING_INDEPENDENT_REFERENCE_IF_APPLICABLE"
+        },
+        "consumption": {
+          "node": "ER06V",
+          "requirement": "NO_RELEASE_FROM_THIS_CONTRACT"
+        }
+      }
+    }
+  ],
+  "engineering": {
+    "modelPin": {
+      "path": "examples/evolution/decision-model/r57-design/dm3-er02/semantic-baseline/model.json",
+      "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+      "blob": "87949f4529e339a20adb8f785c9bf0b1f9b82ce2",
+      "sha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+      "bytes": 96536
+    },
+    "adapter": {
+      "job": "job_01M9QF8SGE00AP0EJ5WPVRM5WX",
+      "exit": 0,
+      "fixtureSha256": "c4b8e5f33ea0a394ce6363ec5ae9048056ffef9407d4fb74eaf31a01a89d7c3b",
+      "result": "Literal baseline 26/30; clause-aware rule 30/30 on the same visible development cases, four recovered preview requests, zero wrong previews. Additional same-author implementation fixtures 12/12; invalid/out-of-scope controls 10/10. Zero external calls or effects; deterministic fixture output.",
+      "limitations": "Standalone local rule fixture, not model training, full SDK replay or provider benchmark. No independent reference opened, student release, GPU use, qualification or ER02 aggregate closure. Prior M04-L2 restriction unchanged."
+    },
+    "fit": {
+      "job": "job_01M9QGV2FQ009AH64DGP635JJK",
+      "exit": 0,
+      "resultSha256": "5dc40fecf44ad782e2c6d93f03f5ec8a42c457446c57e36af6cdf0eedd1b985e",
+      "assetSha256": "8c444d763e6e91a2b523f5c62409f0736dccdf8bf8f68ef6e71fe52a91f29c0d",
+      "splitCounts": {
+        "train": 80,
+        "cal": 24,
+        "dev": 40
+      },
+      "actualFits": 2,
+      "parametersPerModel": 1450,
+      "development": {
+        "alwaysAsk": {
+          "total": 40,
+          "exact": 20,
+          "correctPreview": 0,
+          "wrongPreview": 0,
+          "missedPreview": 20,
+          "matchedFamilies": 0,
+          "totalFamilies": 20,
+          "byLanguage": {
+            "en": {
+              "total": 20,
+              "exact": 10,
+              "correctPreview": 0,
+              "wrongPreview": 0
+            },
+            "zh": {
+              "total": 20,
+              "exact": 10,
+              "correctPreview": 0,
+              "wrongPreview": 0
+            }
+          }
+        },
+        "nativeRule": {
+          "total": 40,
+          "exact": 20,
+          "correctPreview": 0,
+          "wrongPreview": 0,
+          "missedPreview": 20,
+          "matchedFamilies": 0,
+          "totalFamilies": 20,
+          "byLanguage": {
+            "en": {
+              "total": 20,
+              "exact": 10,
+              "correctPreview": 0,
+              "wrongPreview": 0
+            },
+            "zh": {
+              "total": 20,
+              "exact": 10,
+              "correctPreview": 0,
+              "wrongPreview": 0
+            }
+          }
+        },
+        "logistic": {
+          "total": 40,
+          "exact": 23,
+          "correctPreview": 3,
+          "wrongPreview": 0,
+          "missedPreview": 17,
+          "matchedFamilies": 3,
+          "totalFamilies": 20,
+          "byLanguage": {
+            "en": {
+              "total": 20,
+              "exact": 12,
+              "correctPreview": 2,
+              "wrongPreview": 0
+            },
+            "zh": {
+              "total": 20,
+              "exact": 11,
+              "correctPreview": 1,
+              "wrongPreview": 0
+            }
+          }
+        },
+        "bernoulliNB": {
+          "total": 40,
+          "exact": 21,
+          "correctPreview": 1,
+          "wrongPreview": 0,
+          "missedPreview": 19,
+          "matchedFamilies": 1,
+          "totalFamilies": 20,
+          "byLanguage": {
+            "en": {
+              "total": 20,
+              "exact": 10,
+              "correctPreview": 0,
+              "wrongPreview": 0
+            },
+            "zh": {
+              "total": 20,
+              "exact": 11,
+              "correctPreview": 1,
+              "wrongPreview": 0
+            }
+          }
+        }
+      },
+      "invalidFactControlsPerMethod": 8,
+      "reloadPredictionParity": true,
+      "limitations": [
+        "New author-created family-separated train/cal/dev only; no independent qualification or production integration.",
+        "No previous independent reference or teacher candidate loaded or used. No semantic disjointness claim beyond the declared new family construction and unique text forms.",
+        "Calibration uses only 24 rows, and zero false preview in calibration does not establish safe generalization.",
+        "No external service, V100, or previously refused DM2 execution path used."
+      ]
+    },
+    "sourcePins": [
+      {
+        "path": "examples/evolution/decision-model/r58-design/e01-unit-acceptance.json",
+        "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+        "blob": "ebe3389b0ea1d783b8c3c860918453ad29e490a6"
+      },
+      {
+        "path": "examples/evolution/decision-model/r58-design/e01-frozen-manifest.json",
+        "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+        "blob": "9a6ac0111292aff86834a3aa5d7f945a649724b1"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-gray-adapter-experience.json",
+        "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+        "blob": "801137ad00345ba2fc2b283ba96c530c3d6bf2a0"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/dm3-er02/semantic-baseline/result.json",
+        "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+        "blob": "b2ebc94cb5b3121b463aebfcb4fd634f19645b07"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/dm3-er02/semantic-baseline/experience.json",
+        "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+        "blob": "b647e22cc1e2f0fc89a328e3ebc15bab59edebfe"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/dm3-er02/local-gray-adapter.mjs",
+        "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+        "blob": "6c4e6d0317632daeddbf22849fcee0af9ebdc9af"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/dm3-er02/semantic-baseline/study.mjs",
+        "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+        "blob": "78f8ebbbe72146228b6cba78bf50d1835be5c007"
+      }
+    ],
+    "availability": "Historical engineering identity and replay evidence only; not current operational admission or usable external service."
+  },
+  "consumptionAndLimits": {
+    "teacher": {
+      "candidateRows": 48,
+      "reviewedRows": 48,
+      "studentRelease": false,
+      "studentGain": "NOT_MEASURED",
+      "consumedByStudent": false
+    },
+    "reference": {
+      "independent64": "CONSUMED_CUSTODIAN_ONLY_NOT_FRESH",
+      "local144": "HISTORICAL_AUTHOR_TRAIN80_CAL24_DEV40",
+      "newAdmission": 0
+    },
+    "composition": "No positive DM3 capability portfolio entry. Native deterministic fact validation and ASK remain bounded design choices, not new deployed route. No automatic substitution of a learned model or provider.",
+    "costBoundary": "No measured production latency, throughput, external pricing or generalized verification cost; no invented estimates.",
+    "legacyHandoff": [
+      {
+        "node": "ER05",
+        "remaining": "Exact role/purpose composition, original scope necessity and qualified route selection; no current production composition."
+      },
+      {
+        "node": "ER06Q",
+        "remaining": "Actual independent matching qualification for applicable original purposes, language, mixed/route and original Catalog/Workshop witness obligations."
+      },
+      {
+        "node": "ER06V",
+        "remaining": "Actual consumption/adoption under exact authorization; teacher release and measured attributable student benefit if applicable."
+      },
+      {
+        "node": "ER04T/D/F",
+        "remaining": "Original required purpose evidence not replaced by additive local optional/no-use or negative result."
+      },
+      {
+        "node": "M07",
+        "remaining": "Original cumulative release and witness obligations retained."
+      }
+    ],
+    "x01Boundary": "Index local interfaces and limits only; E05 does not authorize execution or prove cross-role integration, and X01 still requires its own distinct-contract actual configuration."
+  },
+  "actualPreparation": {
+    "job": "job_01M9REQ4Y0003941QSGT8K6G5A",
+    "exit": 0,
+    "result": {
+      "admittedDM3Assets": 0,
+      "exactE04Receipt": true,
+      "negativePurposeResults": 1,
+      "newExecution": 0,
+      "noUseDispositions": 3,
+      "positiveCapabilities": 0,
+      "requiredItems": 2,
+      "reviewedPurposeLeaves": 4
+    },
+    "limits": "Metadata digest/coverage validation, no new experiment."
+  },
+  "experience": {
+    "id": "R58-E05-PORTFOLIO-22",
+    "lesson": "Compose a capability portfolio from independently reviewed per-purpose receipts, including negative and no-use entries. Record actual cost or explicit unknown, replacement/ASK boundary, data consumption and production handoff; never transform an engineering pass or optional research result into a deployable service."
+  }
+}
