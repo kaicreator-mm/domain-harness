@@ -1,0 +1,135 @@
+{
+  "schema": "dh-r58-b01-recipe-and-boundary/v1",
+  "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+  "sourceHead": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+  "entryPins": [
+    {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py",
+      "blob": "c52a6d252c1d27d33b449e08bba9f04c3f64bce4",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/registered_workflow.mjs",
+      "blob": "4c4b62755f574eac9b6b852778acfaf626b79b2c",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/domain_plan.mjs",
+      "blob": "7a6ec166c05d8c6793f33dfe5ff9ad4c6064e274",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5_1-generation-core/README.md",
+      "blob": "eff25b9d4c85eae7af68c1f11c7ab913062ba11a",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r4-small-dm1/forecast-workflow.mjs",
+      "blob": "b3608524ce2aaf1d5ea1595c2ba17827dcf1fc23",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r4-small-dm1/linear.json",
+      "blob": "51b3123c58ed49183b8d584ca85d30ee1911109a",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-dm1-portfolio-workflow.mjs",
+      "blob": "1f1c2ca1a90d292f19551ef58dfd714bf061099a",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-dm1-models.mjs",
+      "blob": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-dm1-br04a-train.mjs",
+      "blob": "2829a5283b1e1f694314e723f629be23c2b4e1c7",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-dm1-br04b-train.mjs",
+      "blob": "94c1997aa01af85d786568bd1c449561f3175515",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-br03-simulator.mjs",
+      "blob": "a7065dc1f17921f6acc9418f8d291f9ee95be8cc",
+      "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec"
+    }
+  ],
+  "currentConsumer": {
+    "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-lookup.mjs",
+    "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+    "blob": "a10c8feaa8e19fc1fb20c4ec670011f49c433fc6"
+  },
+  "acceptedD112": {
+    "path": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m114-d1-12-acceptance.json",
+    "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+    "blob": "d01e770c6dd62f3332bc5be23c9501de4ffc0bd7"
+  },
+  "registeredBatches": {
+    "path": "examples/evolution/decision-model/r5_1-generation-core/registered-batches.json",
+    "head": "a78d4bd4f1de35a932dc097661ae3228428f2cec",
+    "blob": "26a96c2c2149822df69e5551be89c8b7bfd8a3d0"
+  },
+  "commands": {
+    "query": "node r5_1-boundary-catalog/r52-lookup.mjs --gaps",
+    "plan": "python r5_1-generation-core/registered_entry.py plan --root . --data <exact-authorized-reference-metadata>",
+    "verify": "python r5_1-generation-core/registered_entry.py verify --root . --data <exact-authorized-reference-metadata>",
+    "workflow": "runRegistered({root,registrationPath,request:{mode:'RESEARCH_ONLY',scopeId,recipe,families,candidateDigest},visible,executeNative})",
+    "workflowEntry": "r5_1-generation-core/registered_workflow.mjs",
+    "workflowGuard": "Pinned catalog, registration, asset, receipt, native visible/mask, frozen ASK offset; zero effects; no user-supplied model path or offset. Only authorized applicable input; no protected reference reads."
+  },
+  "legacyRoutes": [
+    {
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "route": "linear-28",
+      "decision": "FROZEN_SCOPED_SIMULATOR_ONLY",
+      "entry": "r4-small-dm1/forecast-workflow.mjs: loadPolicyFile + forecastWorkflow(initial,measurement,solver,choose)",
+      "boundary": "Exact frozen linear-28 additive simulator only; native binding, max2 evidence/1 solver, no effects; actual business witness not met."
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "route": "cost-mlp",
+      "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+      "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+      "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection."
+    },
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "route": "train-frequency-risk-native-cost",
+      "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+      "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+      "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection."
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "train-category-residual-native-optimizer",
+      "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+      "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+      "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection."
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "train-joint-belief-native-dp",
+      "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+      "entry": "r5-dm1-portfolio-workflow.mjs: projection, resolve, requestFor, portfolioWorkflow",
+      "boundary": "Historical research/native route only; native legality and actual returned evidence; no learned deployment selection."
+    }
+  ],
+  "remaining": [
+    "M05-B",
+    "M04-QB",
+    "M06-B",
+    "M07",
+    "Workshop original business witness",
+    "Relation Q",
+    "original P02/P06 and P07 source limitations; preserve scoped D1-12 acceptance"
+  ],
+  "limits": [
+    "No new fit, independent score, product Q, adoption or release; actual invocation inherited from historical accepted receipts, not rerun.",
+    "No data admission or authorization inferred from this index."
+  ]
+}
