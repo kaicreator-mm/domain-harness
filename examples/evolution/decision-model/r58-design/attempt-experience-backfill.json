@@ -18,7 +18,7 @@
   },
   "historicalEventCount": 38,
   "historicalReferencedJobCount": 39,
-  "currentActualJobCount": 3,
+  "currentActualJobCount": 4,
   "events": [
     {
       "eventId": "issue-1847-7671544057",
@@ -1384,6 +1384,15 @@
       "lesson": [
         "Read back persisted acceptance before advancing ledger; research artifact credit is not model quality or execution admission."
       ]
+    },
+    {
+      "jobId": "job_01M9RGA5E2002SFG0HW16KKFG0",
+      "status": "SUCCEEDED",
+      "result": "Three dependency receipt identities and three frozen-design required item templates verified; X01 candidate manifest created, zero actual configuration runs and no dispatch.",
+      "lesson": [
+        "Separate interface index and actual distinct-contract verification; verify real eligibility before configuration execution. Limitation edges cannot turn historical handoff into execution permission."
+      ],
+      "manifestDigest": "1a176d30541983202093719271a21c6fb458f6568bbaa51a73a2627be1b5577e"
     }
   ],
   "inheritedEvidencePointers": [
