@@ -1,0 +1,536 @@
+{
+  "schema": "dh-r58-historical-source-context-experience/v1",
+  "sourceHead": "3c339d2dc2a9ada1c6d5ef6e96410c1fa8db8526",
+  "batch": "R58-POST-CLOSE-RECOVERY-38A",
+  "priorCoverage": {
+    "directStatusContext": 57,
+    "sourceReported": 916,
+    "referenceOnly": 229
+  },
+  "evidenceTier": "SOURCE_REPORTED_CONTEXT_AND_INDIVIDUAL_LESSON_RAW_GATEWAY_STATUS_UNVERIFIED",
+  "records": [
+    {
+      "jobId": "job_01M97ZYXJG00K5QEKG09NH8R5K",
+      "source": [
+        1857,
+        7478898225
+      ],
+      "outcome": "EXIT0_NEGATIVE_REPORTED",
+      "observation": "Qwen D1/D2 0/5 each vs native5/5; all10 hit160-token cap.",
+      "lesson": "Preserve strong native sufficiency; distinguish cap/projection confounds from intrinsic model limits."
+    },
+    {
+      "jobId": "job_01M986F7VG00047GR0F87Q2VVS",
+      "source": [
+        1857,
+        7481634055
+      ],
+      "outcome": "RUNNING_REPORTED_REPORTED",
+      "observation": "Granite Q4 partial354082816/5347917952 bytes; full hash pending.",
+      "lesson": "Acquire resumably; verify whole weight before leasing GPU."
+    },
+    {
+      "jobId": "job_01M98BDAE80016KF76SQD1E418",
+      "source": [
+        1857,
+        7484270960
+      ],
+      "outcome": "PARTIAL_LATER_INCOMPLETE_REPORTED",
+      "observation": "MC01 attempt2 44.91% checkpoint; subsequent M156 reports incomplete response.",
+      "lesson": "Retain verified prefix; do not equate active download with acquisition."
+    },
+    {
+      "jobId": "job_01M98BF9M200M3YE8AJ0KC22QS",
+      "source": [
+        1857,
+        7483980122
+      ],
+      "outcome": "RUNNING_BUILD_REPORTED_REPORTED",
+      "observation": "SM70 CMake configured,48% build at cut; later M155 static build pass.",
+      "lesson": "Static build and actual GPU execution require separate evidence."
+    },
+    {
+      "jobId": "job_01M98D8V3200NCKHEFFTD98NV8",
+      "source": [
+        1857,
+        7484604138
+      ],
+      "outcome": "RUNNING_REPORTED_REPORTED",
+      "observation": "Last MC01 attempt3 prefix rehash,73.73% bytes at cut.",
+      "lesson": "Bound retries and verify final SHA before any actual inference."
+    },
+    {
+      "jobId": "job_01M98J1A5K00Y0GJQZH29VX4FX",
+      "source": [
+        1857,
+        7487002530
+      ],
+      "outcome": "READBACK_PASS_REPORTED",
+      "observation": "2.12MB neutral GGUF adapter verified via blob API after raw Contents failed.",
+      "lesson": "Use exact tree/blob identity for binary assets; head-only LoRA not full QLoRA."
+    },
+    {
+      "jobId": "job_01M98JPHV0002QGEPQRT704YTK",
+      "source": [
+        1857,
+        7487385963
+      ],
+      "outcome": "READBACK_PASS_REPORTED",
+      "observation": "Domain GGUF adapter blob/tree verified;21 text files;96 head updates historical.",
+      "lesson": "Bind adapter to actual compiler/train receipt; CE improvement not autoregressive quality."
+    },
+    {
+      "jobId": "job_01M98SBPET009N2CSVCWSBFB53",
+      "source": [
+        1847,
+        7490792557
+      ],
+      "outcome": "EXIT1_SCORER_AFTER_GPU_REPORTED",
+      "observation": "Native GPU groups passed; CPU scorer prefix variable shadowed; later CPU repair verified80 hashes.",
+      "lesson": "Reuse valid raw captures; Q8_1 forward/STE evidence not exact CUDA backward."
+    },
+    {
+      "jobId": "job_01M98XF0AJ00ATHEG1BAYCNVY9",
+      "source": [
+        1847,
+        7492847014
+      ],
+      "outcome": "SSH_TIMEOUT_REPORTED",
+      "observation": "First V100 SSH banner exchange timeout.",
+      "lesson": "Transport failure is not model/runtime failure; retain unexecuted audit."
+    },
+    {
+      "jobId": "job_01M98XFZGA00931MCP2G1GP7H1",
+      "source": [
+        1847,
+        7492847014
+      ],
+      "outcome": "SSH_TIMEOUT_REPORTED",
+      "observation": "Second V100 SSH banner timeout.",
+      "lesson": "Bound transport recovery; distinguish repeated connection attempts."
+    },
+    {
+      "jobId": "job_01M98XKFGH00Z5KQ4BF1XSEXYP",
+      "source": [
+        1847,
+        7492847014
+      ],
+      "outcome": "BLOCKED_RUNTIME_SYNTAX_REPORTED",
+      "observation": "Fallback SDK99/99 built but Node24 strip-only parameter property syntax blocked audit.",
+      "lesson": "Check actual language/runtime compatibility before audit; build pass is insufficient."
+    },
+    {
+      "jobId": "job_01M990F7N300T27RYNZWJMZFJ6",
+      "source": [
+        1847,
+        7494022659
+      ],
+      "outcome": "EXIT0_STATIC_PROBE_REPORTED",
+      "observation": "One of two fixed config/SM70 source probes; no GPU.",
+      "lesson": "Derive model-specific architecture/runtime profile from pinned source, not actual residency."
+    },
+    {
+      "jobId": "job_01M9938BJ600NE57V3D7QHMK71",
+      "source": [
+        1847,
+        7495560796
+      ],
+      "outcome": "PARTIAL_REPORTED_REPORTED",
+      "observation": "2B SHA verified1561318368 bytes; Gemma671088640/6975879296; later recovery records EXIT255.",
+      "lesson": "Keep each model's acquisition state separate and preserve verified checkpoints."
+    },
+    {
+      "jobId": "job_01M99ZZGQH00545FDZ5AV8B9M5",
+      "source": [
+        1847,
+        7506431677
+      ],
+      "outcome": "RUNNING_REPORTED_REPORTED",
+      "observation": "Gemma attempt2 after verified671088640 prefix;805306368 observed.",
+      "lesson": "Retain unsealed tail separately and conservatively charge prior network/wall use."
+    },
+    {
+      "jobId": "job_01M9A1EC2300TFPRG8Q6CAZR6C",
+      "source": [
+        1857,
+        7506922634
+      ],
+      "outcome": "STATUS_RUNNING_REPORTED",
+      "observation": "Gemma PID active,3019898880/6975879296 bytes third attempt.",
+      "lesson": "Status snapshot is not complete acquisition; no duplicate download."
+    },
+    {
+      "jobId": "job_01M9A2313A00XF8HH4XKT0G3CG",
+      "source": [
+        1857,
+        7507101443
+      ],
+      "outcome": "STATUS_PARTIAL_REPORTED",
+      "observation": "Gemma partial5435817984 bytes last checkpoint.",
+      "lesson": "Maintain monotonic durable verified-prefix accounting."
+    },
+    {
+      "jobId": "job_01M9A2AAK600392E0FJ6FADT8A",
+      "source": [
+        1857,
+        7507179552
+      ],
+      "outcome": "STATUS_PARTIAL_REPORTED",
+      "observation": "Gemma6308233216 bytes, full hash pending, network12613023872/15GB.",
+      "lesson": "Keep acquisition limits and payload integrity separate from adapter planner results."
+    },
+    {
+      "jobId": "job_01M9A2TVCR00C9CFTBKHDA6TW3",
+      "source": [
+        1857,
+        7507409968
+      ],
+      "outcome": "FULL_SHA_READBACK_REPORTED",
+      "observation": "Gemma6975879296 bytes full SHA verified after3 attempts.",
+      "lesson": "Only full exact hash upgrades acquisition; GGUF inventory still not inference."
+    },
+    {
+      "jobId": "job_01M9A9Y6AM006TQFVKM8ZVWKBY",
+      "source": [
+        1857,
+        7510087014
+      ],
+      "outcome": "EXIT255_TRANSPORT_REPORTED",
+      "observation": "First V100 banner failure, no remote execution.",
+      "lesson": "Do not charge GPU attempt or infer availability from failed SSH."
+    },
+    {
+      "jobId": "job_01M9A9Z4QN0046BP1GA7GV4D2N",
+      "source": [
+        1857,
+        7510087014
+      ],
+      "outcome": "EXIT255_TRANSPORT_REPORTED",
+      "observation": "Second V100 banner failure, no command.",
+      "lesson": "Retain second failure; offline compiler tests do not replace native capture."
+    },
+    {
+      "jobId": "job_01M9AEV09600X6GR1BVFWFKG8B",
+      "source": [
+        1857,
+        7512003944
+      ],
+      "outcome": "STAGED_NOT_FIT_REPORTED",
+      "observation": "Gemma last-FFN-down rank4 neutral CPU fit source staged; no terminal fit receipt here.",
+      "lesson": "Choose geometry based on actual tied-output limitation; staging does not grant fit success."
+    },
+    {
+      "jobId": "job_01M9AFRYBK00TDG41W0ZXC6YN5",
+      "source": [
+        1857,
+        7512489709
+      ],
+      "outcome": "STAGED_SIGNAL_PANEL_REPORTED",
+      "observation": "Six neutral codebook rows staged; capture and signal gate prospective.",
+      "lesson": "Opaque codebook signal is technical only; train signal preflight before fit, no cal selection."
+    },
+    {
+      "jobId": "job_01M9APHD260035EW4TEHHXGQ27",
+      "source": [
+        1857,
+        7515453723
+      ],
+      "outcome": "AST_PASS_REPORTED_REPORTED",
+      "observation": "Native reload source staged and AST passed.",
+      "lesson": "Syntax check is not actual native delta/zero-scale parity."
+    },
+    {
+      "jobId": "job_01M9AV9H0M003WH8QFJQ02V93S",
+      "source": [
+        1857,
+        7517513834
+      ],
+      "outcome": "SNAPSHOT_AVAILABLE_REPORTED",
+      "observation": "Both locks appeared available, not reservation.",
+      "lesson": "Read-only availability is not atomic admission."
+    },
+    {
+      "jobId": "job_01M9AXKSD500E8X7VKRKDQAWYD",
+      "source": [
+        1857,
+        7518629995
+      ],
+      "outcome": "READBACK_PASS_REPORTED",
+      "observation": "8/8 raw files from BOS mismatch after actual 2B load.",
+      "lesson": "Preserve actual failed-load receipt; profile-specific BOS policy needed."
+    },
+    {
+      "jobId": "job_01M9AXPDHQ007N50GP3JW9XEHK",
+      "source": [
+        1857,
+        7518629995
+      ],
+      "outcome": "SNAPSHOT_BUSY_REPORTED",
+      "observation": "Shared lease busy after CPU correction.",
+      "lesson": "Correction pass does not authorize immediate GPU retry."
+    },
+    {
+      "jobId": "job_01M9BAZ008007FJEZ52196BAV6",
+      "source": [
+        1857,
+        7525159602
+      ],
+      "outcome": "SUMMARY_FAILED_REPORTED",
+      "observation": "Tests and SDK preview receipts emitted, relative require summary failed.",
+      "lesson": "Repair reader only, retain 28 executions/44 previews/99 mutations; no rerun."
+    },
+    {
+      "jobId": "job_01M9BR0X5600NFFVBBXTAGBXSC",
+      "source": [
+        1857,
+        7531479599
+      ],
+      "outcome": "CPU_BUILD_FAILURE_REPORTED",
+      "observation": "First offline tokenizer CPU build failure, later resolved.",
+      "lesson": "Separate compiler/wrapper failure from model artifact compatibility."
+    },
+    {
+      "jobId": "job_01M9BR1M9300DE1TKND5QPSMDJ",
+      "source": [
+        1857,
+        7531479599
+      ],
+      "outcome": "CPU_BUILD_FAILURE_REPORTED",
+      "observation": "Second build failure before successful vocab-only probe; detailed cause unspecified.",
+      "lesson": "Preserve distinct failures; do not invent individual root causes."
+    },
+    {
+      "jobId": "job_01M9BV0KFP002SNZD0ZGWW29M2",
+      "source": [
+        1857,
+        7532766539
+      ],
+      "outcome": "EMPTY_SCAN_REPORTED",
+      "observation": "Four FIX directories but initial file scan empty; B002 not delivered.",
+      "lesson": "Folder existence is not package delivery or verified bytes."
+    },
+    {
+      "jobId": "job_01M9BVD4KM00A0H2QD42JTHZSK",
+      "source": [
+        1857,
+        7532947915
+      ],
+      "outcome": "STRICT_REJECTION_REPORTED",
+      "observation": "63-character source SHA vs64 actual; manifest binding defects.",
+      "lesson": "Repair source hash/manifest without regenerating data; revised labels not admitted."
+    },
+    {
+      "jobId": "job_01M9C2VPA0007XSZ1D64S2C4PZ",
+      "source": [
+        1857,
+        7535887793
+      ],
+      "outcome": "PARTIAL_REPLAY_REPORTED",
+      "observation": "11 domains/5500 native matches, Workshop incomplete at cut.",
+      "lesson": "Count only actual completed scopes, not expected total."
+    },
+    {
+      "jobId": "job_01M9C9AHQD00Y606QPS5YPFEE7",
+      "source": [
+        1857,
+        7538055169
+      ],
+      "outcome": "PRELEASE_DENIAL_REPORTED",
+      "observation": "Gemma blocked before load, zero calls/exposure.",
+      "lesson": "No GPU credit for prelease denial; preserve frozen protocol."
+    },
+    {
+      "jobId": "job_01M9C9SFSD00C99FVWF5ZVKJ4B",
+      "source": [
+        1857,
+        7538133460
+      ],
+      "outcome": "STATUS_IDLE_REPORTED",
+      "observation": "0MiB and no matching holders observed.",
+      "lesson": "Idle snapshot is not an acquired lock."
+    },
+    {
+      "jobId": "job_01M9C9WZJ300Q2D9MH5FGBJZDH",
+      "source": [
+        1857,
+        7538212106
+      ],
+      "outcome": "PRELEASE_DENIAL_REPORTED",
+      "observation": "Second denial before load, zero calls/exposures.",
+      "lesson": "Retain repeat denial; no score without model receipt."
+    },
+    {
+      "jobId": "job_01M9CAJ70600NZCV9DA3910TE4",
+      "source": [
+        1857,
+        7538380653
+      ],
+      "outcome": "PARTIAL_STATUS_NONZERO_REPORTED",
+      "observation": "GPU0MiB/0%, no matching holder, overall command nonzero due QA path missing.",
+      "lesson": "Distinguish status observations from unrelated nonzero QA subcommand."
+    },
+    {
+      "jobId": "job_01M9CAMVH9008T9E0Z89T06Y7M",
+      "source": [
+        1857,
+        7538452987
+      ],
+      "outcome": "PRELEASE_DENIAL_REPORTED",
+      "observation": "Third EAGAIN before load, failing lock unidentified.",
+      "lesson": "Atomic admission cannot be inferred from GPU idle; avoid blind scheduling loops."
+    },
+    {
+      "jobId": "job_01M9CAPAGH00QEAVY9Y5EACKKQ",
+      "source": [
+        1857,
+        7538638552
+      ],
+      "outcome": "EXIT0_REPORTED",
+      "observation": "Previously partial B002/B003 completed remaining3000 matches,700 MILP calls; cumulative12000/12000.",
+      "lesson": "Reuse ongoing job and terminal receipts; avoid duplicate dispatch."
+    },
+    {
+      "jobId": "job_01M9CBCQDK00FZ1ZGM8GBSWEMG",
+      "source": [
+        1857,
+        7538638552
+      ],
+      "outcome": "STATUS_CONFLICT_REPORTED",
+      "observation": "Other project process/global holder active despite GPU0MiB.",
+      "lesson": "Separate physical utilization from actual ownership; no unapproved termination."
+    },
+    {
+      "jobId": "job_01M9CBH8NZ00N1BGPRB6CQGKYE",
+      "source": [
+        1857,
+        7538679243
+      ],
+      "outcome": "STATUS_IDLE_REPORTED",
+      "observation": "0MiB/0%, no compute or matching lock holder.",
+      "lesson": "Read-only snapshot still does not establish reservation."
+    },
+    {
+      "jobId": "job_01M9CBJ4SM00SF88K69MCYAZRG",
+      "source": [
+        1857,
+        7538705438
+      ],
+      "outcome": "PRELEASE_DENIAL_REPORTED",
+      "observation": "Fourth EAGAIN, zero actual attempts, no journal.",
+      "lesson": "Preserve denial and account only actual model loads."
+    },
+    {
+      "jobId": "job_01M9CCR08P00SKAY0589ZBZ3KW",
+      "source": [
+        1857,
+        7539086281
+      ],
+      "outcome": "TEST_PASS_REPORTED",
+      "observation": "Corrected ordinary exclusion gate passed20/20 after ignore-previous wording test failed.",
+      "lesson": "Explicit negative scope must remain distinct from positive obligations and unknowns."
+    },
+    {
+      "jobId": "job_01M9CG69TZ00KG9K8E5CMQT4ZD",
+      "source": [
+        1857,
+        7540150971
+      ],
+      "outcome": "NO_DELIVERY_OBSERVED_REPORTED",
+      "observation": "TRAIN-QA-01 directory not found.",
+      "lesson": "No new assignment/slots solely because return absent; preserve existing hold."
+    },
+    {
+      "jobId": "job_01M9CGQ35F00P65Y55AC7H9FY9",
+      "source": [
+        1857,
+        7540314182
+      ],
+      "outcome": "NO_DELIVERY_OBSERVED_REPORTED",
+      "observation": "Annotation output directory not found.",
+      "lesson": "Keep source span interface semantic UNVERIFIED; do not infer delivery."
+    },
+    {
+      "jobId": "job_01M9CH9DJ500W3WY2DQZY6E37S",
+      "source": [
+        1857,
+        7540507176
+      ],
+      "outcome": "NO_DELIVERY_OBSERVED_REPORTED",
+      "observation": "TRAIN-QA-01 absent at claim-interface check.",
+      "lesson": "Synthetic roundtrips not actual model output or supervision."
+    },
+    {
+      "jobId": "job_01M9CHHN5X00MHH7FR3GVN2BJ2",
+      "source": [
+        1857,
+        7540599718
+      ],
+      "outcome": "NO_DELIVERY_OBSERVED_REPORTED",
+      "observation": "QA return absent after actual diagnostic34 responses,7 invalid.",
+      "lesson": "Keep source-only annotation separate from historical model outputs; grammar not cross-field consistency."
+    },
+    {
+      "jobId": "job_01M9CKR6PH007Q1N1ZTG09GFE6",
+      "source": [
+        1857,
+        7541275731
+      ],
+      "outcome": "NO_DELIVERY_OBSERVED_REPORTED",
+      "observation": "QA directory absent after ordered-polarity diagnostic.",
+      "lesson": "Structural binding27→34 does not establish semantic superiority; no new slots."
+    },
+    {
+      "jobId": "job_01M9CM1GE200PM89BTYME703BH",
+      "source": [
+        1857,
+        7541348910
+      ],
+      "outcome": "NO_DELIVERY_OBSERVED_REPORTED",
+      "observation": "QA directory absent during construction of provisional polarity candidates.",
+      "lesson": "Preserve independent source review; provisional contrasts not admitted labels."
+    },
+    {
+      "jobId": "job_01M9CNCA4E00ENQGCBXRJR2FKW",
+      "source": [
+        1857,
+        7541752816
+      ],
+      "outcome": "RETROSPECTIVE_PASS_REPORTED",
+      "observation": "240 claim vectors/866 spans/32 conflicts exact,24 new NONE candidates unsealed.",
+      "lesson": "Rules authored after seeing sources not independent generalization; retain NO_FIT_NOW."
+    },
+    {
+      "jobId": "job_01M9CNZZK900G5391YXJ6N6DVP",
+      "source": [
+        1857,
+        7541977417
+      ],
+      "outcome": "DELIVERY_FOUND_REPORTED",
+      "observation": "TRAIN-QA-01 finally found; later audit92 families/184 cases/978 spans.",
+      "lesson": "Discover exact existing return without duplicate assignment; structural match not semantic admission."
+    }
+  ],
+  "reconciliation": {
+    "newlyRecovered": 50,
+    "directStatusContext": 57,
+    "sourceReported": 966,
+    "referenceOnly": 179
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-38-A1",
+      "status": "SUCCEEDED",
+      "observation": "Live head and 1202-reference partition reconciled:973 recovered,229 pending; selected first100.",
+      "lesson": "Choose unique known IDs before sourcing; preserve final research ledger."
+    },
+    {
+      "attemptId": "R58-38-A2",
+      "status": "SUCCEEDED",
+      "observation": "Read bounded historical comment projections in four source groups, first50 individual IDs confirmed in exact comment text.",
+      "lesson": "Use staged evidence batches, keep snapshot/partial/transport and model-result dispositions distinct."
+    }
+  ],
+  "limits": [
+    "No raw Gateway status recheck, new fit, new admission or release. Source-reported stage and outcome only. Unknown unreferenced/expired logs remain."
+  ]
+}
