@@ -1,0 +1,213 @@
+{
+  "schema": "dh-r58-historical-source-context-experience/v1",
+  "sourceHead": "62e60ca48fc09e8cd7cc328f82f80b34699a6b05",
+  "priorCoverage": {
+    "directStatusContext": 57,
+    "sourceReported": 748,
+    "referenceOnly": 397
+  },
+  "evidenceTier": "SOURCE_REPORTED_CONTEXT_AND_INDIVIDUAL_LESSON_RAW_GATEWAY_STATUS_UNVERIFIED",
+  "records": [
+    {
+      "jobId": "job_01M92E91KF005RA2Y90ARZD52A",
+      "source": [
+        1847,
+        7433462297
+      ],
+      "outcome": "TECHNICAL_PASS",
+      "observation": "SDK/solver author fixture, strict TS and Node22.12 passed; makespans 10/7.",
+      "lesson": "Separate real native calls, fixture model and confirmation; technical integration does not qualify a tuned model."
+    },
+    {
+      "jobId": "job_01M92EFKME006ZSZJYDDDXWSAA",
+      "source": [
+        1847,
+        7433462297
+      ],
+      "outcome": "MODEL_FIT_FAILED",
+      "observation": "FP16 completed planned loop but 0/3 optimizer updates, scaler 65536→8192, no changed checkpoint.",
+      "lesson": "Gate on actual successful updates, finite parameters and checkpoint change rather than completed loops."
+    },
+    {
+      "jobId": "job_01M92ETX0X00CY61FPMECE4PDT",
+      "source": [
+        1847,
+        7433571372
+      ],
+      "outcome": "TRANSPORT_TIMEOUT",
+      "observation": "Read-only jump host probe timed out, no output.",
+      "lesson": "Unavailable telemetry is unknown, not idle GPU; avoid inferring resource status or launching on missing evidence."
+    },
+    {
+      "jobId": "job_01M92F709C00F021FJ4612332X",
+      "source": [
+        1847,
+        7433727787
+      ],
+      "outcome": "READBACK_PASS",
+      "observation": "Exact Git commit/tree readback PASS.",
+      "lesson": "Bind independent data seal to exact immutable Git identity before consumption."
+    },
+    {
+      "jobId": "job_01M92FHRDV003WQSYSDK83NWR4",
+      "source": [
+        1847,
+        7433727787
+      ],
+      "outcome": "REFERENCE_SELF_CHECK_FAILED",
+      "observation": "New schedule fixture infeasible within existing downtime; no seal created.",
+      "lesson": "Validate independent fixture feasibility before sealing; correct before observing model outcomes."
+    },
+    {
+      "jobId": "job_01M92H8S7Q00AJFHS2JQP41KM3",
+      "source": [
+        1847,
+        7434133839
+      ],
+      "outcome": "DEPENDENCY_BLOCKED",
+      "observation": "Default mirror resolution failed on temporary jump host.",
+      "lesson": "Reuse pinned persistent model environment rather than adding unreliable dependency installs on relay."
+    },
+    {
+      "jobId": "job_01M92H9CA000HDS4BEKDRHBBY2",
+      "source": [
+        1847,
+        7434133839
+      ],
+      "outcome": "DEPENDENCY_TIMEOUT",
+      "observation": "HTTPS PyPI timeout, no environment modification.",
+      "lesson": "Separate mirror DNS failure from direct transport timeout; defer to pinned local environment."
+    },
+    {
+      "jobId": "job_01M92JA93V00D8T8D060T38GKV",
+      "source": [
+        1847,
+        7434621371
+      ],
+      "outcome": "RESOURCE_OBSERVATION",
+      "observation": "Initial V100 probe 0 MiB/0%, no compute processes, original environment intact.",
+      "lesson": "GPU observation is point-in-time; verify again before actual dispatch and retain immutable base."
+    },
+    {
+      "jobId": "job_01M92JCARM00EZY9MRWJAXVMED",
+      "source": [
+        1847,
+        7434621371
+      ],
+      "outcome": "TRANSFER_TIMEOUT",
+      "observation": "File staging timed out after data/source and partial Node transfer.",
+      "lesson": "Partial transfers are not installed runtimes; resume or use verified direct package downloads."
+    },
+    {
+      "jobId": "job_01M92JWZGP00S98R662HYNGM8B",
+      "source": [
+        1847,
+        7434621371
+      ],
+      "outcome": "SUMMARY_FAILED_AFTER_RUN",
+      "observation": "Summary glob included concurrent calibration-policy JSON without trace; actual panels later verified.",
+      "lesson": "Use typed explicit input manifest, isolate summaries from concurrent unrelated JSON; retain original nonzero result."
+    },
+    {
+      "jobId": "job_01M92MJCWA00K97A6Z369ADKSC",
+      "source": [
+        1847,
+        7434920532
+      ],
+      "outcome": "RESOURCE_BUSY",
+      "observation": "V100 probe 5821 MiB and other process.",
+      "lesson": "Continue CPU-only limited-thread work without interfering with occupied GPU."
+    },
+    {
+      "jobId": "job_01M92N24S500ZZEQ81XANKGB2K",
+      "source": [
+        1847,
+        7434920532
+      ],
+      "outcome": "READBACK_PASS",
+      "observation": "Exact intake/projection evidence readback.",
+      "lesson": "Pin source receipt digests before comparing successor profiles; do not treat proposals as training labels."
+    },
+    {
+      "jobId": "job_01M92PC8RB00ZEENQSMRZY9DZ3",
+      "source": [
+        1847,
+        7435339553
+      ],
+      "outcome": "RESOURCE_BUSY",
+      "observation": "Initial GPU busy before R3.",
+      "lesson": "Do CPU preparation while busy; resource probe is not a failed training experiment."
+    },
+    {
+      "jobId": "job_01M92QFN7C00PY9M1JJP4M0NF2",
+      "source": [
+        1847,
+        7435455330
+      ],
+      "outcome": "READBACK_PASS",
+      "observation": "Development screen/preparation evidence readback, 7/7 files over two commits.",
+      "lesson": "A verified development screen can remain NOT_READY; do not turn evidence persistence into model qualification."
+    }
+  ],
+  "reconciliation": {
+    "newlyRecovered": 14,
+    "directStatusContext": 57,
+    "sourceReported": 762,
+    "referenceOnly": 383
+  },
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-01.json",
+      "blob": "dae8e46c621c3afacfe3fe892ed675188c41f70a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-02.json",
+      "blob": "51905a9b47efeb0d2969ef51539d12c9038575fb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-03.json",
+      "blob": "ca469fd4789b805bef1f0525d62404ae80fad02d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-04.json",
+      "blob": "55c5862e6e479cd622cb0b1fa15cabdd8c2e5baf"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-05.json",
+      "blob": "f96fc6c9086dcbbd9c723ff384aa91416cbd8fa2"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-06.json",
+      "blob": "9b2b00a7844aa92d16d2b898547d993291e3b6ab"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-success-attempts-01.json",
+      "blob": "f48ff55d711c1ca5d43a1bcd7822dfc83b1175ca"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-failed-attempts-01.json",
+      "blob": "982d2b747120b021d6a3bc3528c860052a6b0ecb"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-reference-01.json",
+      "blob": "a96972c919a1cbbdb8bbaa8cb3cf4012ecfdb990"
+    }
+  ],
+  "currentAttempts": [
+    {
+      "attemptId": "R58-EARLY-CONTEXT-RECOVERY-30A",
+      "status": "CORRECTED",
+      "observation": "Initial exclusion parser read object jobId only; compact array source rows omitted, giving false 845 pending.",
+      "lesson": "Support both historical object and row-array layouts and enforce 805 exclusion IDs before writing."
+    },
+    {
+      "attemptId": "R58-EARLY-CONTEXT-RECOVERY-30B",
+      "status": "SUCCEEDED",
+      "observation": "Read exact source comments and individually classify recovered reference-only jobs, excluding all previous tiers.",
+      "lesson": "Distinguish source-reported operation outcome from raw job status; never reclassify resource or transport attempts as model failure."
+    }
+  ],
+  "limits": [
+    "No raw Gateway status or protected data accessed. No new experiment, adoption, production qualification or DAG credit. Unknown unreferenced local logs remain."
+  ]
+}
