@@ -1,0 +1,13 @@
+{
+  "id": "R57-DM3-06",
+  "status": "CANONICAL_ADDITIVE_SCOPE_INTEGRATION_AND_NATIVE_CANDIDATE_PREPARATION",
+  "sourceHead": "ac4819d1ea561aa4acc518dd05da72e94e3ecc4a",
+  "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+  "validationJob": "job_01M9Q7H6T70006JBJ24KY7M8AT",
+  "preparationRegressionJob": "job_01M9Q7J7YJ00RA66QWE3MMX5RF",
+  "exit": 0,
+  "result": {"localScopeIdentities": 4, "localPreparation": 3, "boundedNoUse": 1, "readbackNegativeFixtures": 40, "inheritedContractNegativeFixtures": 40, "r57Checks": 96, "candidateRows": 48, "scenarioFamilies": 24, "uniqueTexts": 16, "structuralFactConsistency": 48, "visibleDevExactTextOverlap": 0},
+  "candidateSha256": "778432565e55b5412ff5b51fd8998a07d31cb64238cfaf6da25658e6afcd2a39",
+  "method": "Bind the additive scope to canonical DAG, registry and actual predecessor receipt bytes before local preparation; preserve all unrelated states. Generate native paired intent templates with identical facts and track unique language forms separately from scenario counts. Candidate generation, independent verification, student release and measured training gain are different stages.",
+  "limitations": "Only native train-candidate preparation; no independent semantic seal, student release, model fit, provider calls, heldout access, GPU or qualification. Exact overlap comparison limited to prior visible 30-case diagnostic. Original ER02 aggregate and required witness applicability remain open. M04-L2 restriction unchanged."
+}
