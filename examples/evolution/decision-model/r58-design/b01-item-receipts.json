@@ -1,0 +1,590 @@
+{
+  "coverageKeys": [
+    {
+      "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "357f80b95dd151876654f17ef9a05a1afa99c41937f197dbd120fdb2b01c8971",
+      "scopeId": "r5.dm1.device-risk/v1"
+    },
+    {
+      "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "e9eebf53bf74f95bcb8ea75f5b73633524fba5ac54eeaaecd5cf5716ac39f882",
+      "scopeId": "r5.dm1.evidence-choice/v1"
+    },
+    {
+      "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "bf5d370827c051285f4d80a38cfe445b54ec8d879e81003eba47d5949b0cd3c6",
+      "scopeId": "r5.dm1.inventory-quantity/v1"
+    },
+    {
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "248ce718372301f9622f54dee7c1c7a2414fd9388a38d665aad374fa57b08b22",
+      "scopeId": "r5.dm1.relation-candidate/v1"
+    },
+    {
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "itemId": "candidate-dispositions",
+      "receiptDigest": "2ca6064c43c0ab8e700ba54e5f2a777f2c5c9939adbce0bdfb91d20b25377f9a",
+      "scopeId": "workshop.forecast-evidence-policy/v1"
+    }
+  ],
+  "experience": {
+    "id": "R58-B01-PARTIAL-09",
+    "lesson": "Persist explicitly independently accepted item leaves after freeze even while remaining delta review is pending. Do not mutate unit ledger or release dependencies until all required items and unit acceptance exist; avoid re-review of immutable accepted leaves."
+  },
+  "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+        "reviewedPriorDisposition": {
+          "reason": "Known unsafe handled natively. Statistical cost control reaches oracle mean on dev; learning not needed. No real safety claims.",
+          "route": "train-frequency-risk-native-cost",
+          "scopeId": "r5.dm1.device-risk/v1",
+          "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+        },
+        "scopeClarification": {
+          "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+          "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+          "evidence": {
+            "reviewComment": 7673765470,
+            "sourcePin": {
+              "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+              "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+              "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+            }
+          },
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "reason": "Known unsafe handled natively. Statistical cost control reaches oracle mean on dev; learning not needed. No real safety claims.",
+          "route": "train-frequency-risk-native-cost",
+          "scopeId": "r5.dm1.device-risk/v1",
+          "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "dc3ed5ab9ef2ae6a9191ad1e9bff59856dee9032",
+          "head": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch02.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "26eb4ae015e4d60035c242c45a2c5db72d9dbfc4d7ae5df44385edfeda96cb42",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Bounded historical research disposition only; native sufficient or no realized learned gain in this scope.",
+        "Original Q/adoption obligations retained; no generalization or production qualification."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "357f80b95dd151876654f17ef9a05a1afa99c41937f197dbd120fdb2b01c8971",
+      "remainingObligations": [
+        "Bounded historical research disposition only; native sufficient or no realized learned gain in this scope.",
+        "Original Q/adoption obligations retained; no generalization or production qualification."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+        "issue": 1847,
+        "itemDecision": "ACCEPT_INHERITED_DISPOSITION",
+        "pr": 1855,
+        "prComment": 7673766270,
+        "reviewedReason": "Explicit five-scope inherited evidence acceptance within combined review; overall manifest verdict remains APPROVE_EXACT_MANIFEST, no B01 unit acceptance.",
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "APPROVE_EXACT_MANIFEST"
+      },
+      "reviewedReason": "Inherit five explicitly accepted existing dispositions after exact manifest freeze; workshop scoped Q clarification retained without production credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.dm1.device-risk/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+        "reviewedPriorDisposition": {
+          "reason": "Finite belief DP and MLP same dev actions; native cheap nearly equal loss. Native if overhead dominates; no learned gain. Actual returned evidence only; two read/cost units maximum.",
+          "route": "train-joint-belief-native-dp",
+          "scopeId": "r5.dm1.evidence-choice/v1",
+          "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+        },
+        "scopeClarification": {
+          "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+          "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+          "evidence": {
+            "reviewComment": 7673765470,
+            "sourcePin": {
+              "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+              "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+              "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+            }
+          },
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "reason": "Finite belief DP and MLP same dev actions; native cheap nearly equal loss. Native if overhead dominates; no learned gain. Actual returned evidence only; two read/cost units maximum.",
+          "route": "train-joint-belief-native-dp",
+          "scopeId": "r5.dm1.evidence-choice/v1",
+          "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "dc3ed5ab9ef2ae6a9191ad1e9bff59856dee9032",
+          "head": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch02.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "e981aaf89cf4fc0837694508f215f9eb75930d2839e995d22d282f1ea0b1217f",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Bounded historical research disposition only; native sufficient or no realized learned gain in this scope.",
+        "Original Q/adoption obligations retained; no generalization or production qualification."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "e9eebf53bf74f95bcb8ea75f5b73633524fba5ac54eeaaecd5cf5716ac39f882",
+      "remainingObligations": [
+        "Bounded historical research disposition only; native sufficient or no realized learned gain in this scope.",
+        "Original Q/adoption obligations retained; no generalization or production qualification."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+        "issue": 1847,
+        "itemDecision": "ACCEPT_INHERITED_DISPOSITION",
+        "pr": 1855,
+        "prComment": 7673766270,
+        "reviewedReason": "Explicit five-scope inherited evidence acceptance within combined review; overall manifest verdict remains APPROVE_EXACT_MANIFEST, no B01 unit acceptance.",
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "APPROVE_EXACT_MANIFEST"
+      },
+      "reviewedReason": "Inherit five explicitly accepted existing dispositions after exact manifest freeze; workshop scoped Q clarification retained without production credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+        "reviewedPriorDisposition": {
+          "reason": "Demand+optimizer coverage/cost tradeoff, no positive utility. ASK synthetic defer cost not procurement fulfillment; validate economics. Reject all-ASK cost-linear.",
+          "route": "train-category-residual-native-optimizer",
+          "scopeId": "r5.dm1.inventory-quantity/v1",
+          "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+        },
+        "scopeClarification": {
+          "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+          "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+          "evidence": {
+            "reviewComment": 7673765470,
+            "sourcePin": {
+              "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+              "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+              "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+            }
+          },
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "reason": "Demand+optimizer coverage/cost tradeoff, no positive utility. ASK synthetic defer cost not procurement fulfillment; validate economics. Reject all-ASK cost-linear.",
+          "route": "train-category-residual-native-optimizer",
+          "scopeId": "r5.dm1.inventory-quantity/v1",
+          "status": "DETERMINISTIC_SUFFICIENT_OR_NEGATIVE_LEARNED_UTILITY_NO_LEARNED_DEPLOYMENT_SELECTED"
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "dc3ed5ab9ef2ae6a9191ad1e9bff59856dee9032",
+          "head": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch02.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "74f1dc2fe5371c0d332eb105b0899d7af203fb3e12b5a564279cc005ee345a7c",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Bounded historical research disposition only; native sufficient or no realized learned gain in this scope.",
+        "Original Q/adoption obligations retained; no generalization or production qualification."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "bf5d370827c051285f4d80a38cfe445b54ec8d879e81003eba47d5949b0cd3c6",
+      "remainingObligations": [
+        "Bounded historical research disposition only; native sufficient or no realized learned gain in this scope.",
+        "Original Q/adoption obligations retained; no generalization or production qualification."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+        "issue": 1847,
+        "itemDecision": "ACCEPT_INHERITED_DISPOSITION",
+        "pr": 1855,
+        "prComment": 7673766270,
+        "reviewedReason": "Explicit five-scope inherited evidence acceptance within combined review; overall manifest verdict remains APPROVE_EXACT_MANIFEST, no B01 unit acceptance.",
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "APPROVE_EXACT_MANIFEST"
+      },
+      "reviewedReason": "Inherit five explicitly accepted existing dispositions after exact manifest freeze; workshop scoped Q clarification retained without production credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+        "reviewedPriorDisposition": {
+          "route": "cost-mlp",
+          "scopeId": "r5.dm1.relation-candidate/v1",
+          "status": "TECHNICAL_PARITY_NO_REALIZED_GAIN_NOT_SELECTED"
+        },
+        "scopeClarification": {
+          "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+          "decision": "NO_LEARNED_DEPLOYMENT_SELECTED",
+          "evidence": {
+            "exactTargetCalls": 400,
+            "identity": {
+              "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+              "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+              "developmentEvidence": {
+                "priorResearchRuntime": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928",
+                "receipt": "e63fa50e2d1894b909bb3ee4c8b994762062f954088f5f08f3dedb76008c6b23",
+                "summary": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443"
+              },
+              "files": [
+                {
+                  "bytes": 11697,
+                  "path": "r5-dm1-models.mjs",
+                  "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb"
+                },
+                {
+                  "bytes": 5107,
+                  "path": "r5-dm1-br04a-train.mjs",
+                  "sha256": "f79926976df8de6296e1dc568f672d3637636baa2799c5a29d87fb9d4c8dc817"
+                },
+                {
+                  "bytes": 5318,
+                  "path": "r5-dm1-br04b-train.mjs",
+                  "sha256": "eb67dab9770e599f9e8869e002d893181b4cec1c897da7d979d41918b86da36f"
+                },
+                {
+                  "bytes": 170320,
+                  "path": "r5-dm1-br04a-candidates.json",
+                  "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908"
+                },
+                {
+                  "bytes": 141111,
+                  "path": "r5-dm1-br04b-candidates.json",
+                  "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293"
+                },
+                {
+                  "bytes": 10653,
+                  "path": "r5-br03-simulator.mjs",
+                  "sha256": "464d8729fc3b28610610292ce585ffb1e2a4202b91cb224d8e83de4b1ef0f895"
+                },
+                {
+                  "bytes": 61043,
+                  "path": "r5-dm1-br05-portfolio.json",
+                  "sha256": "51f63926c962739fc8622329bc755e28214fff5e61fff45fa125dbd0ce3579ad"
+                },
+                {
+                  "bytes": 7365,
+                  "path": "r5-dm1-portfolio-workflow.mjs",
+                  "sha256": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955"
+                }
+              ],
+              "mode": "DEV_ONLY",
+              "projectionSchemaAdapterDigest": "72c0ab66bfe7978e691a8d3afb28df81c3a4362b7525788a84531c8035cbbdff",
+              "qualificationPrerequisite": "Actual matching development adapter/route bridge, then independent qualification; no assumed transfer from research runner.",
+              "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+              "role": "DM1",
+              "route": "cost-mlp",
+              "routeManifest": {
+                "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+                "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+                "guard": "ordinary Workflow + native sim legal mask, zero effects, opaque ID only; synthetic scope; no production",
+                "mode": "DEV_ONLY",
+                "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+                "role": "DM1",
+                "route": "cost-mlp",
+                "scopeId": "r5.dm1.relation-candidate/v1",
+                "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+                "workflow": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955"
+              },
+              "routeManifestDigest": "61641d6dd3707dffd3c16fa391852e0b46b98601691e35126df76f64fe359930",
+              "runtimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+              "scopeId": "r5.dm1.relation-candidate/v1",
+              "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b"
+            },
+            "realized": "cal worse / dev tied",
+            "reviewComment": 7463168734
+          },
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "route": "cost-mlp",
+          "scopeId": "r5.dm1.relation-candidate/v1",
+          "status": "TECHNICAL_PARITY_NO_REALIZED_GAIN_NOT_SELECTED"
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "dc3ed5ab9ef2ae6a9191ad1e9bff59856dee9032",
+          "head": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch02.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "febc2412d38044ebb9a5db2e3b5ec701bc34c7af8c0b8fa96d1070468bc78b3b",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Actual M106 target 400 calls; realized cal worse/dev tied; no learned deployment selection; Relation product Q pending.",
+        "No adoption or production qualification."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "248ce718372301f9622f54dee7c1c7a2414fd9388a38d665aad374fa57b08b22",
+      "remainingObligations": [
+        "Actual M106 target 400 calls; realized cal worse/dev tied; no learned deployment selection; Relation product Q pending.",
+        "No adoption or production qualification."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+        "issue": 1847,
+        "itemDecision": "ACCEPT_INHERITED_DISPOSITION",
+        "pr": 1855,
+        "prComment": 7673766270,
+        "reviewedReason": "Explicit five-scope inherited evidence acceptance within combined review; overall manifest verdict remains APPROVE_EXACT_MANIFEST, no B01 unit acceptance.",
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "APPROVE_EXACT_MANIFEST"
+      },
+      "reviewedReason": "Inherit five explicitly accepted existing dispositions after exact manifest freeze; workshop scoped Q clarification retained without production credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+        "reviewedPriorDisposition": {
+          "route": "linear-28",
+          "scopeId": "workshop.forecast-evidence-policy/v1",
+          "status": "DEPLOYMENT_PINNED_SCOPED_SIMULATOR_ONLY_PENDING_INDEPENDENT_Q"
+        },
+        "scopeClarification": {
+          "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+          "decision": "FROZEN_SCOPED_SIMULATOR_ONLY",
+          "evidence": {
+            "identity": {
+              "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+              "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+              "developmentEvidenceDigest": "e39935b66fb14c297f19782e3cc49a236f0b8360db3751fbd2606e1c3ebcb90b",
+              "files": [
+                {
+                  "bytes": 553,
+                  "path": "r4-small-dm1/linear.json",
+                  "sha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1"
+                },
+                {
+                  "bytes": 3631,
+                  "path": "r4-small-dm1/forecast-workflow.mjs",
+                  "sha256": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9"
+                },
+                {
+                  "bytes": 13297,
+                  "path": "r4-small-dm1/structured-forecast-baseline.mjs",
+                  "sha256": "9e2e684a00a88385331f185bbef10ec1d459478fdc00e4003ce93c45447150bb"
+                },
+                {
+                  "bytes": 2371,
+                  "path": "r4-small-dm1/structured-feature-runtime.mjs",
+                  "sha256": "aa8ab07173f69af107693144ff273ecb927fe0e62ad8462ed5597b736155677e"
+                }
+              ],
+              "projectionSchemaAdapterDigest": "a255653732d7fe468c3e2b3d50906b681158de62c52424eaaab1a6237a6d33f6",
+              "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+              "role": "DM1",
+              "routeManifest": {
+                "candidateDigest": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+                "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+                "guard": "native candidate binding and exact schedule; max2 evidence,1 solver; no effects",
+                "mode": "DEV_ONLY_HYPOTHETICAL_SIMULATOR",
+                "referenceSealDigest": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+                "role": "DM1",
+                "route": "linear-28",
+                "scopeId": "workshop.forecast-evidence-policy/v1",
+                "solver": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+                "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+                "workflow": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9"
+              },
+              "routeManifestDigest": "1b28cb46a7fa48301856a7d9d705ff1fcc5c7862d1e5733bb064eb726d5600c7",
+              "runtimeRepresentationDigest": "9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a",
+              "scopeId": "workshop.forecast-evidence-policy/v1",
+              "thresholdPolicyDigest": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d"
+            },
+            "reviewComment": 7457117090
+          },
+          "qualification": "NOT_QUALIFIED_FOR_PRODUCTION",
+          "route": "linear-28",
+          "scopeId": "workshop.forecast-evidence-policy/v1",
+          "status": "SCOPED_SIMULATOR_Q_PASS_52_WORLDS_ORIGINAL_BUSINESS_Q_BLOCKED"
+        }
+      },
+      "artifactPins": [
+        {
+          "blob": "dc3ed5ab9ef2ae6a9191ad1e9bff59856dee9032",
+          "head": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+          "path": "examples/evolution/decision-model/r58-design/successor-preparation-batch02.json"
+        },
+        {
+          "blob": "35d48c1e96fc7990f6d034054fdf724418ec6841",
+          "head": "65b0c67e3954617dbe1718548339aa2f35dd3031",
+          "path": "examples/evolution/decision-model/r58-design/b01-disposition-delta.json"
+        },
+        {
+          "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+          "head": "59170d60407afbed049e58b7125506d3cfd6e939",
+          "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "3fb1259f3063b3881b9c9b9b9f4c3e04a9853cd8ce72e010bdd5e2657b43a795",
+      "itemId": "candidate-dispositions",
+      "limitations": [
+        "Frozen additive simulator only; scoped 52-world simulator Q pass does not satisfy original business witness or production Q.",
+        "Original M05-B/M04-QB/M06-B/M07 and adoption retained."
+      ],
+      "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+      "receiptDigest": "2ca6064c43c0ab8e700ba54e5f2a777f2c5c9939adbce0bdfb91d20b25377f9a",
+      "remainingObligations": [
+        "Frozen additive simulator only; scoped 52-world simulator Q pass does not satisfy original business witness or production Q.",
+        "Original M05-B/M04-QB/M06-B/M07 and adoption retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7673765470,
+        "exactHead": "adf47c2dec911e2029cff220de0a0d9374604dc1",
+        "issue": 1847,
+        "itemDecision": "ACCEPT_INHERITED_DISPOSITION",
+        "pr": 1855,
+        "prComment": 7673766270,
+        "reviewedReason": "Explicit five-scope inherited evidence acceptance within combined review; overall manifest verdict remains APPROVE_EXACT_MANIFEST, no B01 unit acceptance.",
+        "reviewer": "kaicreator-mm",
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "APPROVE_EXACT_MANIFEST"
+      },
+      "reviewedReason": "Inherit five explicitly accepted existing dispositions after exact manifest freeze; workshop scoped Q clarification retained without production credit.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "sourceHead": "59170d60407afbed049e58b7125506d3cfd6e939",
+      "supersedes": null,
+      "unitId": "B01"
+    }
+  ],
+  "manifestDigest": "f6b254f02ddd6a0ac876ecb49a356fd590eed9bdc948b61acff4bd165e3f1291",
+  "partialCoverageDigest": "d5cc18aafdeb82e4c37827d3321b84db80f9090b465820adf574760cd1de0419",
+  "pendingItems": [
+    {
+      "contractDigest": "8c638ea08c70651da6abfb4578edae48b1fa325d07d6e5b0acac9ae5fcf0ab72",
+      "evidenceClass": "DISPOSITION",
+      "itemId": "candidate-dispositions",
+      "required": true,
+      "scopeId": "r5.1.dm1.set-ranking/v1"
+    },
+    {
+      "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+      "evidenceClass": "DISPOSITION",
+      "itemId": "candidate-dispositions",
+      "required": true,
+      "scopeId": "r5.1.dm1.tabular-risk/v1"
+    },
+    {
+      "contractDigest": "03768e43d8f692ab4a28f774d4b93468ee0adda372e08242062c661c11a2f3d9",
+      "evidenceClass": "DISPOSITION",
+      "itemId": "candidate-dispositions",
+      "required": true,
+      "scopeId": "r5.1.dm1.temporal-risk/v1"
+    },
+    {
+      "contractDigest": "07a7547a127cad87d686a4f507b9d41e1de9fcd4d651f0462b5cf6989fc0a0e9",
+      "evidenceClass": "DISPOSITION",
+      "itemId": "candidate-dispositions",
+      "required": true,
+      "scopeId": "r5.1.dm1.topology-dependency/v1"
+    },
+    {
+      "contractDigest": "e112480f0fbf1addd9c3771c2ad6977b1acf55509a0520a2035db48b49e2a18d",
+      "evidenceClass": "ARTIFACT",
+      "itemId": "recipe-and-boundary",
+      "required": true,
+      "scopeId": "r58.b01.recipe-and-boundary/v1"
+    }
+  ],
+  "schema": "dh-r58-item-receipts/v1",
+  "status": "PARTIAL_REVIEWED_INHERITANCE_NO_UNIT_CREDIT",
+  "unitId": "B01"
+}
