@@ -1,0 +1,80 @@
+{
+  "commonContract": {
+    "dependencyReceiptDigests": [
+      "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+      "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599"
+    ],
+    "limits": [
+      "A02 exact grant is DM1 train-only verification; no DM3 asset admission.",
+      "No raw reference or candidate payload read, new fit, new data generation, teacher release, provider call or production qualification."
+    ],
+    "required": "Reconcile teacher candidate and consumed reference provenance, scope-specific rights, gaps and reuse restrictions. No teacher release or fresh independence inferred.",
+    "role": "DM3",
+    "scopeId": "r58.e02.dm3-admission-and-gaps/v1",
+    "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+    "sourceScopePairs": [
+      {
+        "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+      },
+      {
+        "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      }
+    ]
+  },
+  "commonContractDigest": "bf321b14cc8d9d95f348498e036b97054e49a95d9ec9b00011febe14d8deb751",
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "teacher-review-reuse",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "reference-history",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "bf321b14cc8d9d95f348498e036b97054e49a95d9ec9b00011febe14d8deb751",
+        "evidenceClass": "ARTIFACT",
+        "itemId": "admission-and-gaps",
+        "required": true,
+        "scopeId": "r58.e02.dm3-admission-and-gaps/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "74e0a03f62e27e502155371bf02ca996eac1e879464a819cfab29abd37de0ab9",
+    "sourceHead": "659c11451e39fc0c7d423d1875fbde51a50eee78",
+    "unitId": "E02"
+  },
+  "manifestDigest": "4feeda8f306309911ee7ad26385793892a8c32386410add43eaa9e62a1823d53",
+  "reviewReceipt": {
+    "comment": 7677480962,
+    "exactHead": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "sourcePin": {
+    "blob": "8880558b38b410f1449cc2cca58d8cb777974e6d",
+    "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+    "path": "examples/evolution/decision-model/r58-design/e02-candidate-manifest-and-reuse-boundary.json"
+  },
+  "status": "FROZEN_APPROVED_EXACT"
+}

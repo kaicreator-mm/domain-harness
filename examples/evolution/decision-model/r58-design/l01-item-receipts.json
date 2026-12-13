@@ -1,0 +1,706 @@
+{
+  "coverageKeys": [
+    {
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "itemId": "fit-reload-comparison",
+      "receiptDigest": "0807d4f46946ffdb54008bf2ff55a566e7cd6ac0664850890e52a3e910ba1598",
+      "scopeId": "catalog.grounded-budget-advisory/v1"
+    },
+    {
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "itemId": "full-loop-boundary",
+      "receiptDigest": "459664ebbe682432c36fd885a9454ba02777b8ecbddc9f364978b06db383ce94",
+      "scopeId": "catalog.grounded-budget-advisory/v1"
+    },
+    {
+      "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+      "itemId": "fit-reload-comparison",
+      "receiptDigest": "59e6c7c0bef9a13fbb8157a283ce824c6442a25bb09467650f42c2f0609bf7b3",
+      "scopeId": "r5.2.dm2.catalog-compact-advisory/v1"
+    },
+    {
+      "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+      "itemId": "full-loop-boundary",
+      "receiptDigest": "dc151524f72448f99450e45f310d5721e97657ebb6ecd221d954eaf1d9c8e68a",
+      "scopeId": "r5.2.dm2.catalog-compact-advisory/v1"
+    }
+  ],
+  "items": [
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "development": {
+            "counts": {
+              "base": {
+                "cases": 16,
+                "correctAsk": 0,
+                "correctCallSet": 0,
+                "effects": 0,
+                "expectedAsk": 2,
+                "factsMatch": 0,
+                "focusMatch": 0,
+                "nativeCalls": 0,
+                "necessaryGate": 0,
+                "postJson": 0,
+                "postSchemaAndFocus": 0,
+                "proposalFocusDistribution": {
+                  "UNSPECIFIED": 16
+                },
+                "proposalJson": 6,
+                "validExpectedAction": 0
+              },
+              "tuned": {
+                "cases": 16,
+                "correctAsk": 0,
+                "correctCallSet": 8,
+                "effects": 0,
+                "expectedAsk": 2,
+                "factsMatch": 8,
+                "focusMatch": 4,
+                "nativeCalls": 18,
+                "necessaryGate": 0,
+                "postJson": 8,
+                "postSchemaAndFocus": 2,
+                "proposalFocusDistribution": {
+                  "feasibility": 16
+                },
+                "proposalJson": 16,
+                "validExpectedAction": 14
+              }
+            },
+            "independentTest": "NOT_READ_NOT_RUN",
+            "observedFailure": "Focus collapse, missing calls, missed ASK, unsupported generated amounts. Read-only guard validated binding but not semantic intent; post text is untrusted and must not be adopted.",
+            "scoreCorrection": "Invalid proposals with empty call sets/facts must not count as exact calls/facts; valid expected action and host status required. Necessary gate is not semantic qualification.",
+            "sourceReceiptSha256": "5e9314bca792226691ccab77b23342362e27a383a343200d0ac8b8d447f10de1",
+            "status": "DEVELOPMENT_NEGATIVE_RESULT_NOT_QUALIFIED"
+          },
+          "disposition": "ACTUAL_HISTORICAL_FIT_RELOAD_NEGATIVE_DEVELOPMENT_NOT_QUALIFIED",
+          "full": {
+            "adapterSha256": "9a103c8d15034445d5e74511dd593ef71278b7903acb049407624514d964d859",
+            "architecture": "frozen FP32 body and LM head, rank16 residual on final hidden state (not backbone LoRA)",
+            "base": {
+              "meanTargetLoss": 1.6980726608032388,
+              "tokenAccuracy": 0.7215189873417721,
+              "tokens": 7505
+            },
+            "independentTest": "NOT_READ_NOT_RUN",
+            "parameters": 49152,
+            "quality": "NOT_QUALIFIED",
+            "reloadMaxAbs": 0,
+            "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+            "runnerSha256": "a23c0673a99a59b350d1d2d16dc40e30a030e4fc3cc95345a617b4a64061e79d",
+            "selectedRows": 120,
+            "status": "ACTUAL_DOMAIN_TRAIN_FULL_NOT_QUALIFIED",
+            "trainSha256": "21b566234ecce89574bad3d10d1a0c3beb4173416ee0146ed31a4910287b881b",
+            "tuned": {
+              "meanTargetLoss": 0.17449177511748074,
+              "tokenAccuracy": 0.9554963357761492,
+              "tokens": 7505
+            },
+            "updates": 894
+          },
+          "fullLoopBoundary": "Actual old proposal and native calls documented; necessary gate zero of16, missing complete valid semantic/result-consumption chain, no production claim. Verify applicability and exact fit-to-dev association before credit.",
+          "native": {
+            "counts": {
+              "abstain": 16,
+              "actionMatch": 2,
+              "callSetMatch": 2,
+              "cases": 16,
+              "correctAsk": 2,
+              "correctExplicitAsk": 0,
+              "effects": 0,
+              "expectedAsk": 2,
+              "factsMatch": 2,
+              "families": 8,
+              "focusMatch": 2,
+              "nativeCalls": 0,
+              "nativeOutputs": 0,
+              "necessaryStructural": 2,
+              "uniqueVisibleInputs": 8
+            },
+            "limits": [
+              "Original fixed development partition only, already known; no new model, no candidate selection or formal affected reference.",
+              "M117 preexisting same-information policy frozen; output binding uses original native contract. No gold focus/call set or future results passed to chooser.",
+              "Native abstention and explicit semantic ASK reported separately. Structural match is not full semantic/business pass. Native templates do not guarantee all original semantic requirements.",
+              "No adjustment to M117 thresholds or rules from this development evaluation; no product Q or LR04A release."
+            ],
+            "scopeId": "catalog.grounded-budget-advisory/v1",
+            "semanticGate": "NOT_ESTIMABLE",
+            "status": "ACTUAL_ORIGINAL_DEVELOPMENT_NATIVE_COMPARATOR_NOT_QUALIFIED"
+          },
+          "subset": {
+            "adapterSha256": "7c118b7a668dde07f4ef7194ba5e42d6bb3c610315e275d49622683cfe62ed58",
+            "architecture": "frozen FP32 body and LM head, rank16 residual on final hidden state (not backbone LoRA)",
+            "base": {
+              "meanTargetLoss": 1.7169407532581127,
+              "tokenAccuracy": 0.7166427546628408,
+              "tokens": 1394
+            },
+            "independentTest": "NOT_READ_NOT_RUN",
+            "parameters": 49152,
+            "quality": "NOT_QUALIFIED",
+            "reloadMaxAbs": 0,
+            "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+            "runnerSha256": "920716cd3f7af768362cb28c91bc4033029e19bf9ce61367207fcbc09f54cd0f",
+            "selectedRows": 22,
+            "status": "ACTUAL_DOMAIN_TRAIN_SUBSET_NOT_QUALIFIED",
+            "trainSha256": "21b566234ecce89574bad3d10d1a0c3beb4173416ee0146ed31a4910287b881b",
+            "tuned": {
+              "meanTargetLoss": 0.42977467525103685,
+              "tokenAccuracy": 0.9074605451936872,
+              "tokens": 1394
+            },
+            "updates": 168
+          }
+        },
+        "dependencyReceiptDigests": [
+          "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "05d904e99d96850603eec7d48914f3fd329eac3f",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "path": "examples/evolution/decision-model/r58-design/l01-candidate-manifest-and-handoff.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "disposition": "DELIVERED_ACTUAL",
+      "evidenceClass": "ACTUAL",
+      "evidenceDigest": "585942375ad6813522de632305fd3f86efe1b0bc85d812a77eea279549509a25",
+      "itemId": "fit-reload-comparison",
+      "limitations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+      "receiptDigest": "0807d4f46946ffdb54008bf2ff55a566e7cd6ac0664850890e52a3e910ba1598",
+      "remainingObligations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "reviewReceipt": {
+        "comment": 7677460584,
+        "exactHead": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_ACTUAL_HISTORICAL_NEGATIVE_COMPARISON"
+      },
+      "reviewedReason": "Exact independent review #1847/7677460584 accepts this inherited item after exact manifest freeze.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "catalog.grounded-budget-advisory/v1",
+      "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb",
+      "supersedes": null,
+      "unitId": "L01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "development": {
+            "counts": {
+              "base": {
+                "cases": 16,
+                "correctAsk": 0,
+                "correctCallSet": 0,
+                "effects": 0,
+                "expectedAsk": 2,
+                "factsMatch": 0,
+                "focusMatch": 0,
+                "nativeCalls": 0,
+                "necessaryGate": 0,
+                "postJson": 0,
+                "postSchemaAndFocus": 0,
+                "proposalFocusDistribution": {
+                  "UNSPECIFIED": 16
+                },
+                "proposalJson": 6,
+                "validExpectedAction": 0
+              },
+              "tuned": {
+                "cases": 16,
+                "correctAsk": 0,
+                "correctCallSet": 8,
+                "effects": 0,
+                "expectedAsk": 2,
+                "factsMatch": 8,
+                "focusMatch": 4,
+                "nativeCalls": 18,
+                "necessaryGate": 0,
+                "postJson": 8,
+                "postSchemaAndFocus": 2,
+                "proposalFocusDistribution": {
+                  "feasibility": 16
+                },
+                "proposalJson": 16,
+                "validExpectedAction": 14
+              }
+            },
+            "independentTest": "NOT_READ_NOT_RUN",
+            "observedFailure": "Focus collapse, missing calls, missed ASK, unsupported generated amounts. Read-only guard validated binding but not semantic intent; post text is untrusted and must not be adopted.",
+            "scoreCorrection": "Invalid proposals with empty call sets/facts must not count as exact calls/facts; valid expected action and host status required. Necessary gate is not semantic qualification.",
+            "sourceReceiptSha256": "5e9314bca792226691ccab77b23342362e27a383a343200d0ac8b8d447f10de1",
+            "status": "DEVELOPMENT_NEGATIVE_RESULT_NOT_QUALIFIED"
+          },
+          "disposition": "ACTUAL_HISTORICAL_FIT_RELOAD_NEGATIVE_DEVELOPMENT_NOT_QUALIFIED",
+          "full": {
+            "adapterSha256": "9a103c8d15034445d5e74511dd593ef71278b7903acb049407624514d964d859",
+            "architecture": "frozen FP32 body and LM head, rank16 residual on final hidden state (not backbone LoRA)",
+            "base": {
+              "meanTargetLoss": 1.6980726608032388,
+              "tokenAccuracy": 0.7215189873417721,
+              "tokens": 7505
+            },
+            "independentTest": "NOT_READ_NOT_RUN",
+            "parameters": 49152,
+            "quality": "NOT_QUALIFIED",
+            "reloadMaxAbs": 0,
+            "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+            "runnerSha256": "a23c0673a99a59b350d1d2d16dc40e30a030e4fc3cc95345a617b4a64061e79d",
+            "selectedRows": 120,
+            "status": "ACTUAL_DOMAIN_TRAIN_FULL_NOT_QUALIFIED",
+            "trainSha256": "21b566234ecce89574bad3d10d1a0c3beb4173416ee0146ed31a4910287b881b",
+            "tuned": {
+              "meanTargetLoss": 0.17449177511748074,
+              "tokenAccuracy": 0.9554963357761492,
+              "tokens": 7505
+            },
+            "updates": 894
+          },
+          "fullLoopBoundary": "Actual old proposal and native calls documented; necessary gate zero of16, missing complete valid semantic/result-consumption chain, no production claim. Verify applicability and exact fit-to-dev association before credit.",
+          "native": {
+            "counts": {
+              "abstain": 16,
+              "actionMatch": 2,
+              "callSetMatch": 2,
+              "cases": 16,
+              "correctAsk": 2,
+              "correctExplicitAsk": 0,
+              "effects": 0,
+              "expectedAsk": 2,
+              "factsMatch": 2,
+              "families": 8,
+              "focusMatch": 2,
+              "nativeCalls": 0,
+              "nativeOutputs": 0,
+              "necessaryStructural": 2,
+              "uniqueVisibleInputs": 8
+            },
+            "limits": [
+              "Original fixed development partition only, already known; no new model, no candidate selection or formal affected reference.",
+              "M117 preexisting same-information policy frozen; output binding uses original native contract. No gold focus/call set or future results passed to chooser.",
+              "Native abstention and explicit semantic ASK reported separately. Structural match is not full semantic/business pass. Native templates do not guarantee all original semantic requirements.",
+              "No adjustment to M117 thresholds or rules from this development evaluation; no product Q or LR04A release."
+            ],
+            "scopeId": "catalog.grounded-budget-advisory/v1",
+            "semanticGate": "NOT_ESTIMABLE",
+            "status": "ACTUAL_ORIGINAL_DEVELOPMENT_NATIVE_COMPARATOR_NOT_QUALIFIED"
+          },
+          "subset": {
+            "adapterSha256": "7c118b7a668dde07f4ef7194ba5e42d6bb3c610315e275d49622683cfe62ed58",
+            "architecture": "frozen FP32 body and LM head, rank16 residual on final hidden state (not backbone LoRA)",
+            "base": {
+              "meanTargetLoss": 1.7169407532581127,
+              "tokenAccuracy": 0.7166427546628408,
+              "tokens": 1394
+            },
+            "independentTest": "NOT_READ_NOT_RUN",
+            "parameters": 49152,
+            "quality": "NOT_QUALIFIED",
+            "reloadMaxAbs": 0,
+            "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+            "runnerSha256": "920716cd3f7af768362cb28c91bc4033029e19bf9ce61367207fcbc09f54cd0f",
+            "selectedRows": 22,
+            "status": "ACTUAL_DOMAIN_TRAIN_SUBSET_NOT_QUALIFIED",
+            "trainSha256": "21b566234ecce89574bad3d10d1a0c3beb4173416ee0146ed31a4910287b881b",
+            "tuned": {
+              "meanTargetLoss": 0.42977467525103685,
+              "tokenAccuracy": 0.9074605451936872,
+              "tokens": 1394
+            },
+            "updates": 168
+          }
+        },
+        "dependencyReceiptDigests": [
+          "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "05d904e99d96850603eec7d48914f3fd329eac3f",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "path": "examples/evolution/decision-model/r58-design/l01-candidate-manifest-and-handoff.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "585942375ad6813522de632305fd3f86efe1b0bc85d812a77eea279549509a25",
+      "itemId": "full-loop-boundary",
+      "limitations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+      "receiptDigest": "459664ebbe682432c36fd885a9454ba02777b8ecbddc9f364978b06db383ce94",
+      "remainingObligations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "reviewReceipt": {
+        "comment": 7677460584,
+        "exactHead": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_DISPOSITION_ACTUAL_NEGATIVE"
+      },
+      "reviewedReason": "Exact independent review #1847/7677460584 accepts this inherited item after exact manifest freeze.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "catalog.grounded-budget-advisory/v1",
+      "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb",
+      "supersedes": null,
+      "unitId": "L01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "arms": [
+            {
+              "actualModelPostGenerations": 42,
+              "actualModelProposals": 24,
+              "actualUniqueNativeCalls": 70,
+              "comparison": {
+                "adapted": {
+                  "semantic": 1,
+                  "structural": 10
+                },
+                "context": {
+                  "semantic": 6,
+                  "structural": 8
+                },
+                "native": {
+                  "semantic": 4,
+                  "structural": 8
+                },
+                "zero": {
+                  "semantic": 0,
+                  "structural": 8
+                }
+              },
+              "effects": 0,
+              "exit": 0,
+              "fit": {
+                "actualUpdates": 60,
+                "adapterSha256": "36ee3231feaa516a20a9fe56e0db4995d2c98f5286f6cb10f3aedda97bd90b4f",
+                "baseUnchanged": true,
+                "generationReloadParity": true,
+                "lossAfter": 0.49312001305886266,
+                "lossBefore": 1.352973275902596,
+                "recipeSha256": "66a81fabe3935d1a6034a506a73c3e3ee9ea702bf5aed3fb3d6d3cd7005eddd8",
+                "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+                "reloadMaxAbs": 0,
+                "rows": 120,
+                "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+                "trainableParameters": 24576
+              },
+              "id": "M129",
+              "job": "job_01M97EKESW00MQD08X7WJ6PNME",
+              "limits": [
+                "Self-authored known cal/dev, paired price worlds; no independent test or product qualification.",
+                "Single fitted route on Olmicro; does not establish cross-foundation suitability.",
+                "Torch fallback due to missing FLA acceleration; runtime timing not production qualification."
+              ],
+              "model": "Olmicro",
+              "source": {
+                "blob": "e61ed227cebed15e4bc9c983f5a6236743d3f5f1",
+                "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+                "path": "examples/evolution/decision-model/r52-dm2-compact/m129-fit-evaluation-execution.json"
+              },
+              "status": "ACTUAL_FROZEN_FIRST_FIT_AND_CAL_DEV_COMPLETE_NEGATIVE_QUALITY_LR04B_OPEN"
+            },
+            {
+              "actualModelPostGenerations": 32,
+              "actualModelProposals": 24,
+              "actualUniqueNativeCalls": 54,
+              "comparison": {
+                "context": {
+                  "semantic": 12,
+                  "structure": 14
+                },
+                "fit-context": {
+                  "semantic": 9,
+                  "structure": 12
+                },
+                "fit-zero": {
+                  "semantic": 0,
+                  "structure": 6
+                },
+                "zero": {
+                  "semantic": 0,
+                  "structure": 4
+                }
+              },
+              "effects": 0,
+              "exit": 0,
+              "fit": {
+                "actualUpdates": 60,
+                "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+                "baseUnchanged": true,
+                "generationReloadParity": true,
+                "lossAfter": 1.132937225523744,
+                "lossBefore": 2.960263233970513,
+                "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+                "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+                "reloadMaxAbs": 0,
+                "rows": 120,
+                "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+                "trainableParameters": 196608
+              },
+              "id": "M132",
+              "job": "job_01M97HBMH900RFDJNFJYVS62MD",
+              "limits": [
+                "Last-block MLP only, 120 training stages, one recipe; cannot infer all internal LoRA fails.",
+                "Reload parity measured on one training-row control, actual evaluation uses loaded artifact. Known development only, implementer semantic review; no final independent test.",
+                "Structured ASK is not user-facing clarification text. No model adoption or Q."
+              ],
+              "model": "Qwen3 historical alternate",
+              "source": {
+                "blob": "d2b22f313a6a830c50f7a3b0a02f0327e2c9669f",
+                "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+                "path": "examples/evolution/decision-model/r52-dm2-compact/m132-qwen-fit-execution.json"
+              },
+              "status": "ACTUAL_QWEN_INTERNAL_LORA_COMPLETE_NEGATIVE_INCREMENTAL_QUALITY"
+            }
+          ],
+          "association": "Historical compact study M129/M132; exact scope association and inheritance to current role require focused review; not new data admission.",
+          "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+          "disposition": "HISTORICAL_NEGATIVE_INCREMENTAL_QUALITY_NO_AUTOMATIC_SELECTION",
+          "roleBoundary": "Historical generation/tool continuation is not a grant to DM2 generation under R5.8; current DM2 role semantic encoding/classification only. Original complete workflow obligations remain.",
+          "scopeId": "r5.2.dm2.catalog-compact-advisory/v1"
+        },
+        "dependencyReceiptDigests": [
+          "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "05d904e99d96850603eec7d48914f3fd329eac3f",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "path": "examples/evolution/decision-model/r58-design/l01-candidate-manifest-and-handoff.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+      "disposition": "DELIVERED_ACTUAL",
+      "evidenceClass": "ACTUAL",
+      "evidenceDigest": "6e29d2c4ed730da7f2b66b8c148af1a356918304692990d011246e2f62bb9a8c",
+      "itemId": "fit-reload-comparison",
+      "limitations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+      "receiptDigest": "59e6c7c0bef9a13fbb8157a283ce824c6442a25bb09467650f42c2f0609bf7b3",
+      "remainingObligations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "reviewReceipt": {
+        "comment": 7677460584,
+        "exactHead": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_ACTUAL_HISTORICAL_NEGATIVE_COMPARISON"
+      },
+      "reviewedReason": "Exact independent review #1847/7677460584 accepts this inherited item after exact manifest freeze.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+      "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb",
+      "supersedes": null,
+      "unitId": "L01"
+    },
+    {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "arms": [
+            {
+              "actualModelPostGenerations": 42,
+              "actualModelProposals": 24,
+              "actualUniqueNativeCalls": 70,
+              "comparison": {
+                "adapted": {
+                  "semantic": 1,
+                  "structural": 10
+                },
+                "context": {
+                  "semantic": 6,
+                  "structural": 8
+                },
+                "native": {
+                  "semantic": 4,
+                  "structural": 8
+                },
+                "zero": {
+                  "semantic": 0,
+                  "structural": 8
+                }
+              },
+              "effects": 0,
+              "exit": 0,
+              "fit": {
+                "actualUpdates": 60,
+                "adapterSha256": "36ee3231feaa516a20a9fe56e0db4995d2c98f5286f6cb10f3aedda97bd90b4f",
+                "baseUnchanged": true,
+                "generationReloadParity": true,
+                "lossAfter": 0.49312001305886266,
+                "lossBefore": 1.352973275902596,
+                "recipeSha256": "66a81fabe3935d1a6034a506a73c3e3ee9ea702bf5aed3fb3d6d3cd7005eddd8",
+                "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+                "reloadMaxAbs": 0,
+                "rows": 120,
+                "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+                "trainableParameters": 24576
+              },
+              "id": "M129",
+              "job": "job_01M97EKESW00MQD08X7WJ6PNME",
+              "limits": [
+                "Self-authored known cal/dev, paired price worlds; no independent test or product qualification.",
+                "Single fitted route on Olmicro; does not establish cross-foundation suitability.",
+                "Torch fallback due to missing FLA acceleration; runtime timing not production qualification."
+              ],
+              "model": "Olmicro",
+              "source": {
+                "blob": "e61ed227cebed15e4bc9c983f5a6236743d3f5f1",
+                "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+                "path": "examples/evolution/decision-model/r52-dm2-compact/m129-fit-evaluation-execution.json"
+              },
+              "status": "ACTUAL_FROZEN_FIRST_FIT_AND_CAL_DEV_COMPLETE_NEGATIVE_QUALITY_LR04B_OPEN"
+            },
+            {
+              "actualModelPostGenerations": 32,
+              "actualModelProposals": 24,
+              "actualUniqueNativeCalls": 54,
+              "comparison": {
+                "context": {
+                  "semantic": 12,
+                  "structure": 14
+                },
+                "fit-context": {
+                  "semantic": 9,
+                  "structure": 12
+                },
+                "fit-zero": {
+                  "semantic": 0,
+                  "structure": 6
+                },
+                "zero": {
+                  "semantic": 0,
+                  "structure": 4
+                }
+              },
+              "effects": 0,
+              "exit": 0,
+              "fit": {
+                "actualUpdates": 60,
+                "adapterSha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+                "baseUnchanged": true,
+                "generationReloadParity": true,
+                "lossAfter": 1.132937225523744,
+                "lossBefore": 2.960263233970513,
+                "recipeSha256": "92e91b664952510e4a81cfe7848cccccc14eb16de06228e5f69bf9314070c187",
+                "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+                "reloadMaxAbs": 0,
+                "rows": 120,
+                "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+                "trainableParameters": 196608
+              },
+              "id": "M132",
+              "job": "job_01M97HBMH900RFDJNFJYVS62MD",
+              "limits": [
+                "Last-block MLP only, 120 training stages, one recipe; cannot infer all internal LoRA fails.",
+                "Reload parity measured on one training-row control, actual evaluation uses loaded artifact. Known development only, implementer semantic review; no final independent test.",
+                "Structured ASK is not user-facing clarification text. No model adoption or Q."
+              ],
+              "model": "Qwen3 historical alternate",
+              "source": {
+                "blob": "d2b22f313a6a830c50f7a3b0a02f0327e2c9669f",
+                "head": "bf9aec24e6eb37ad2c25d9eda1e5aa1c3c1880fb",
+                "path": "examples/evolution/decision-model/r52-dm2-compact/m132-qwen-fit-execution.json"
+              },
+              "status": "ACTUAL_QWEN_INTERNAL_LORA_COMPLETE_NEGATIVE_INCREMENTAL_QUALITY"
+            }
+          ],
+          "association": "Historical compact study M129/M132; exact scope association and inheritance to current role require focused review; not new data admission.",
+          "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+          "disposition": "HISTORICAL_NEGATIVE_INCREMENTAL_QUALITY_NO_AUTOMATIC_SELECTION",
+          "roleBoundary": "Historical generation/tool continuation is not a grant to DM2 generation under R5.8; current DM2 role semantic encoding/classification only. Original complete workflow obligations remain.",
+          "scopeId": "r5.2.dm2.catalog-compact-advisory/v1"
+        },
+        "dependencyReceiptDigests": [
+          "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "05d904e99d96850603eec7d48914f3fd329eac3f",
+          "head": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+          "path": "examples/evolution/decision-model/r58-design/l01-candidate-manifest-and-handoff.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
+      "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+      "disposition": "DELIVERED_ARTIFACT",
+      "evidenceClass": "DISPOSITION",
+      "evidenceDigest": "6e29d2c4ed730da7f2b66b8c148af1a356918304692990d011246e2f62bb9a8c",
+      "itemId": "full-loop-boundary",
+      "limitations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+      "receiptDigest": "dc151524f72448f99450e45f310d5721e97657ebb6ecd221d954eaf1d9c8e68a",
+      "remainingObligations": [
+        "Historical known development negative comparison only; no qualified full loop, independent Q or new execution.",
+        "Current DM2 semantic encoding/classification only; original M04-L2/M05-L/M04-QL/M06-L/M07, original witnesses, language and applicable C/X retained. Restricted report metadata only."
+      ],
+      "reviewReceipt": {
+        "comment": 7677460584,
+        "exactHead": "cc20a3e7148a3edb09c73de0b2b36d22df0c182f",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_DISPOSITION_ACTUAL_NEGATIVE"
+      },
+      "reviewedReason": "Exact independent review #1847/7677460584 accepts this inherited item after exact manifest freeze.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+      "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb",
+      "supersedes": null,
+      "unitId": "L01"
+    }
+  ],
+  "pendingItems": [
+    {
+      "contractDigest": "baf1c7e33348351a4b0181cda61920093b61dd342956501190511031ec285e34",
+      "evidenceClass": "ARTIFACT",
+      "itemId": "recipe-and-handoff",
+      "required": true,
+      "scopeId": "r58.l01.dm2-recipe-and-handoff/v1"
+    }
+  ],
+  "schema": "dh-r58-item-receipts/v1",
+  "status": "PARTIAL_REVIEWED_INHERITANCE_NO_UNIT_CREDIT",
+  "unitId": "L01"
+}
