@@ -1,23 +1,20 @@
 {
-  "acceptedArtifact": 7,
+  "acceptedArtifact": 8,
   "acceptedNegative": 0,
   "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
   "conditionalNext": {
-    "E05": "Own manifest/portfolio reconciliation only; no automatic service or execution authority",
     "L01": "One P1 reusable recipe artifact independent delta pending",
-    "X01": "Requires L01/E05"
+    "X01": "Requires L01 closure; E05 limitation handoff delivered"
   },
-  "delivered": 7,
+  "delivered": 8,
   "denominator": 11,
   "dispatch": false,
-  "eligibleForOwnManifest": [
-    "E05"
-  ],
+  "eligibleForOwnManifest": [],
   "experience": {
-    "id": "R58-E04-CLOSE-21",
-    "lesson": "Count the reviewed four-purpose artifact once after exact active-leaf and dependency readback; a negative gray result and three no-use dispositions are not positive model qualifications. Release only the portfolio reconciliation dependency."
+    "id": "R58-E05-CLOSE-23",
+    "lesson": "Count a reviewed portfolio and consumption handoff once after exact receipt readback. A limitation reconciliation edge supports an index and documented boundaries, not execution or positive capability. Keep the last unsatisfied dependency explicit."
   },
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -25,7 +22,7 @@
     "terminal": 48,
     "total": 68
   },
-  "pending": 4,
+  "pending": 3,
   "production": false,
   "release": false,
   "schema": "dh-r58-research-ledger/v1",
@@ -64,6 +61,10 @@
     },
     "E04": {
       "receiptDigest": "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
+      "state": "DELIVERED_ARTIFACT"
+    },
+    "E05": {
+      "receiptDigest": "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c",
       "state": "DELIVERED_ARTIFACT"
     },
     "L01": {
