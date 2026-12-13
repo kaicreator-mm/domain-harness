@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r58-a02-actual-verification-delta/v1",
+  "status": "ACTUAL_TRAIN_EXPORT_VERIFIED_ALTERNATE_IMPLEMENTATION_PENDING_REVIEW_NOT_ADMITTED",
+  "sourceHead": "1c0066c18e1e6a0b5e94231d3adb311c133b7304",
+  "manifestDigest": "8262e961ff3e686f2c36f12723ca323ae3010721efd0be59b945e852f3adbc7c",
+  "sourceBlob": "508656b7850c0bb8188bf1b235e67698a501e947",
+  "sourceCommitOrDriveId": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+  "sourcePath": "examples/evolution/decision-model/r5_1-d1-05-independent/tabular-risk/train-export.json",
+  "byteLength": 189830,
+  "byteSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+  "scopeId": "r5.1.dm1.tabular-risk/v1",
+  "contractDigest": "416262def6b099c67a95f3f3db944c177a97be0429f725d2ec0cc3bd388a337c",
+  "split": "train",
+  "purpose": "TRAIN_ONLY_REUSE_VERIFICATION",
+  "reviewComment": 7673765470,
+  "dependencyReceiptDigest": "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+  "registryCandidateDigest": "c9d3ec39b02b069545ea59c6eddd636a8e9990bf247efa5772711abeed28ce45",
+  "verification": {
+    "execution": "actual Code Mode JavaScript over exact released Git text, SHA256 known-vector tests and raw row canonical consumption digest",
+    "families": 48,
+    "counts": {
+      "binaryOutcome": {
+        "total": 224,
+        "prefix": 112,
+        "unique": 224
+      },
+      "costRegression": {
+        "total": 648,
+        "prefix": 324,
+        "unique": 648
+      }
+    },
+    "consumptionDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+    "protectedSplitsRead": false,
+    "newFit": false,
+    "crossSplitEvidence": "historical custodian attestation only",
+    "githubBlobIdentity": "508656b7850c0bb8188bf1b235e67698a501e947",
+    "pythonPinnedVerifierExecuted": false
+  },
+  "transportFailure": "Gateway execute_command stdin limit 65536 characters; 189830-byte source exceeds limit; request rejected before job created. Do not split payload or claim Python verifier execution.",
+  "admissionStatus": "VERIFIED_PENDING_AUTHENTICATED_ADMISSION_AND_REVIEW",
+  "experience": {
+    "id": "R58-A02-VERIFY-04",
+    "lesson": "Check transport size before dispatch; use actual exact released source for bounded verification without bulk transfer, preserve alternate implementation and nonadmission limits; independent acceptance required for alternate verification."
+  }
+}
