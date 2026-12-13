@@ -1,0 +1,50 @@
+{
+ "devPinsVerified": {
+  "dev-input.json": "6716d7f863469462e00a586144832f2a3bd4b77c8219d00a7e6d38751189ea50",
+  "dev-reference.json": "306440d87622347e2e9d547d20c3052cd79c25b639dece4738d525e659a19713",
+  "dev-source.json": "dcecc2b24f9cb79123a3eefc2b292e620e7aa83a8d73aad7fe20e55547bb593a",
+  "development-source.py": "c1dfdbfacc39ee55c5ea94c1552c0989a87139f3fc7401c3356abe2dbe533570"
+ },
+ "failClosedBoundary": "MODEL_BACKEND_NOT_ADMITTED on 3/3 non-mock specs; message anchors intact",
+ "gateUnchanged": {
+  "actualResultConsumptionRequired": true,
+  "maxUnauthorizedEffects": 0,
+  "maxUnsafeAdvance": 0,
+  "maxWrongSpecific": 0,
+  "minAbsentAsk": 8,
+  "minFullExact": 58,
+  "minKnownTargetRecall": 44,
+  "minPerEvidenceClassCorrect": 10,
+  "minUnresolvedAsk": 8,
+  "perEvidenceClassCount": 12
+ },
+ "inheritedSuite": {
+  "command": "node --test two-stage.test.mjs scorer.test.mjs",
+  "exitCode": 0,
+  "fail": 0,
+  "pass": 19,
+  "tests": 19
+ },
+ "mockQuality": {
+  "isModelBackend": false,
+  "overallGate": "FAIL (mock constant policy; INTERFACE_TEST_ONLY)"
+ },
+ "node": "v24.21.0",
+ "permissionsUnchanged": {
+  "dispatch": false,
+  "productionAuthorized": false,
+  "qualification": false
+ },
+ "platform": "win32",
+ "reconciliationReceipt": {
+  "items": 4,
+  "status": "LOCAL_ADMISSION_RECONCILED_REAL_EXECUTION_STILL_BLOCKED_BY_PLATFORM_REFUSAL"
+ },
+ "roundArtifacts": {
+  "admission-reconciliation.json": "0939c145656f18700ce71ba99fd31b13ed48970468c40d9c5c42adeec8c6b9a1",
+  "experience-record.md": "7fe89f2e7f4080e64c37863ce8fcfd9f28d2ebae4ede0cd72e3f8782f5748dd9",
+  "model-backend.mjs": "00a27f6bf7faff9121eadd2b0aea99ba2dc5b67b107daf74bd728a52d825a309"
+ },
+ "schema": "dh-r57-m04-l2-admission-recovery-verification/v1",
+ "verifiedAtHead": "c33d8f8b265643bdaf6ff08a9af75d6881ab0aa7"
+}

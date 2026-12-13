@@ -55,3 +55,54 @@ every pass.
 - Real-model execution of this runner: blocked until the above admission
   receipt exists; the runner is ready to bind a real backend behind
   `createModelBackend` once admitted.
+
+> **Superseded 2026-12-13** by the owner five-point reconciliation and the
+> round below: the ledger item is no longer a global blocker and the M04-QL
+> panel is downstream, not an M04-L2 prerequisite. List kept for history.
+
+## Update — local admission reconciliation round (R5.7, 2026-12-13)
+
+Dispatch `DH_V01110_R5_7_M04_L2_LOCAL_ADMISSION_RECOVERY`, verified on base
+`c33d8f8b` (19/19 interface+scorer tests re-confirmed green before any edit).
+See `admission-reconciliation.json` for the full receipt.
+
+What actually changed:
+
+1. `model-backend.mjs` admission message and header comment now state the
+   post-reconciliation basis: owner-authorized receipt binding (i) the
+   legitimate platform review/permission outcome for the refused operation
+   class (or an owner-directed bounded incomplete disposition) and (ii) a
+   validated permitted execution path. Fail-closed behavior is byte-identical
+   — `MODEL_BACKEND_NOT_ADMITTED` still throws for every non-mock spec
+   including self-asserted receipts, and both interface-test message anchors
+   ("must not be retried or bypassed", "16-dimension") still hold, so 19/19
+   stays green without touching the tests.
+2. `admission-reconciliation.json` records the item-by-item disposition of
+   `scope-proposal.missingAdmission` and the formal recovery basis for the
+   platform refusal. `scope-proposal.json` and `blocker-classification.json`
+   are deliberately untouched as historical evidence — the receipt carries
+   the deltas instead of rewriting frozen artifacts.
+
+Method card (candidate for a future synthesis round):
+
+6. **Admission contracts must track owner reconciliations, or fail-closed
+   messages misstate the gate.** After #1847/7659578230 removed the
+   compulsory ledger reconstruction, the backend's error text still demanded
+   "the exact 16-dimension cumulative spent/cap ledger" — a requirement that
+   no longer exists. A future legitimate admission would have bounced against
+   a stale precondition. The fix is text-only at the same boundary: keep the
+   throw, the code, and the test anchors; update the stated reason; record
+   the delta in an append-only receipt instead of editing frozen proposals.
+   Distinguish global blockers (reconciled away) from operation-specific
+   restrictions (retained: the refusal itself, per-operation measurements,
+   the fail-closed boundary).
+
+Remaining state after this round:
+
+- The one remaining hard blocker is unchanged: the platform security refusal
+  on the two-stage execution attempt. Only two legitimate resolution paths
+  exist (platform review/permission, or owner-directed bounded incomplete
+  disposition retaining NOT_PASS/NOT_RUN). Nothing else gates real
+  pinned-bundle execution on top of it.
+- 19/19 tests green, mock quality result FAIL (interface only), gates,
+  isolation, and permissions unchanged.

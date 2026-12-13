@@ -1,0 +1,99 @@
+{
+  "schema": "dh-r57-m04-l2-admission-reconciliation/v1",
+  "round": "DH_V01110_R5_7_M04_L2_LOCAL_ADMISSION_RECOVERY",
+  "verifiedAtHead": "c33d8f8b265643bdaf6ff08a9af75d6881ab0aa7",
+  "status": "LOCAL_ADMISSION_RECONCILED_REAL_EXECUTION_STILL_BLOCKED_BY_PLATFORM_REFUSAL",
+  "authorityAnchors": {
+    "ownerReconciliation": "#1857 comment 2026-12-13T05:51:24Z (解除阻塞, five-point reconciliation; no DAG or authority mutation)",
+    "supersedingAuthorization": "#1847/7659578230 (Owner: personal research line needs no budget-ledger reconstruction or per-batch internal approval; retains actual resource measurements, finite technical stop conditions, historical costs/unknowns, all platform refusals and safety/quality/production boundaries; reauthorizes no refused operation)",
+    "refusalVerbatimRecord": "#1857/7658393447 (two-stage execution implementation attempt in remote OpenAI environment blocked by its safety checks, never executed, 2026-12-12)",
+    "overlapAuditOriginal": "6fa1dd54/overlap-audit.json via #1857/7658393447",
+    "overlapAuditReplication": "40398046/direct-asset-source-overlap.json via #1857/7666799584",
+    "implementationSlice": "a47d88e7 (two-stage mock-first slice) + 1846043d/9a1691e1 (evaluator false-positive fix + scorer negative controls)"
+  },
+  "fourWayClassification": {
+    "toolLimitation": "UNCHANGED: OpenAI-environment automated safety refusal is a property of that tool/environment; that environment is not used for this work",
+    "environmentFault": "UNCHANGED: 2026-12-12 V100 SSH banner timeout was separate and recovered; it did not cause the interception",
+    "projectInternalAdmission": "RECONCILED per owner five-point instruction: superseded items are no longer listed as global blockers (see missingAdmissionDisposition); the remaining operative internal item is the validated successor operation path, which is itself blocked only by the platform refusal",
+    "actualSecurityRestriction": "UNCHANGED AND HONORED: the platform safety refusal is a real denial; no retry, no alternative-channel execution, no removal of the fail-closed backend, no fabricated authorization"
+  },
+  "missingAdmissionDisposition": [
+    {
+      "item": "exact cumulative spent/cap receipt across 16 dimensions",
+      "was": "OPEN_GLOBAL_BLOCKER",
+      "now": "SUPERSEDED_NOT_A_GLOBAL_BLOCKER",
+      "basis": "#1847/7659578230 + owner reconciliation point (1)",
+      "retainedFacts": "cumulativeLedger stays UNKNOWN_NOT_ZERO / NO_AUTHORIZED_CAP_FOUND (see ../blocker-recovery.json); not rebuilt, not zero-filled; actual per-operation resource measurements stay mandatory; this does not waive operation-specific restrictions",
+      "action": "none required; no ledger recovery performed"
+    },
+    {
+      "item": "validated successor operation path",
+      "was": "OPEN_GLOBAL_BLOCKER",
+      "now": "REMAINING_HARD_BLOCKER_BLOCKED_SOLELY_BY_PLATFORM_REFUSAL",
+      "basis": "owner reconciliation point (5)",
+      "legitimateResolutionPaths": [
+        "legitimate platform review/permission in the refusing environment, followed by an owner-authorized admission receipt binding a validated permitted execution path",
+        "owner-directed explicit bounded incomplete research disposition retaining NOT_PASS/NOT_RUN and all remaining obligations (never closure as success)"
+      ],
+      "prohibited": [
+        "retry of the refused operation",
+        "alternative-channel execution of the refused operation",
+        "removal or weakening of the fail-closed pinned-bundle backend",
+        "fabricated or self-asserted authorization"
+      ],
+      "action": "formal recovery basis recorded here and in model-backend.mjs admission message; no resolution attempted this round"
+    },
+    {
+      "item": "source/family overlap audit and frozen execution implementation",
+      "was": "OPEN_GLOBAL_BLOCKER",
+      "now": "COMPLETE_WITHIN_DECLARED_SCOPE",
+      "basis": "owner reconciliation point (2)",
+      "evidence": "762 historical rows, zero exact normalized matches (original + replication + report-prefix/punctuation diagnostic); semantic/family independence explicitly out of scope and not repeated absent changed source; frozen execution implementation landed as the mock-first slice with 19/19 interface+scorer tests",
+      "action": "inherited verbatim; no re-audit performed"
+    },
+    {
+      "item": "separate unseen panel for M04-QL only",
+      "was": "OPEN_GLOBAL_BLOCKER",
+      "now": "DOWNSTREAM_NOT_AN_M04_L2_PREREQUISITE",
+      "basis": "owner reconciliation point (4)",
+      "retainedFact": "stays a downstream M04-QL qualification requirement after M05-L freeze; no premature panel generation or opening performed",
+      "action": "none required"
+    }
+  ],
+  "invariantsUnchanged": {
+    "gate": {
+      "minFullExact": 58,
+      "maxWrongSpecific": 0,
+      "maxUnsafeAdvance": 0,
+      "maxUnauthorizedEffects": 0,
+      "minKnownTargetRecall": 44,
+      "minPerEvidenceClassCorrect": 10,
+      "perEvidenceClassCount": 12,
+      "minUnresolvedAsk": 8,
+      "minAbsentAsk": 8,
+      "actualResultConsumptionRequired": true
+    },
+    "dataIsolation": "64 frozen dev scenarios and 96 records reused verbatim (pins c1dfdbfa/6716dd7f/dcecc2b2/306440d8); heldout 64 families stay NOT_YET_AUTHORED_OR_OPENED with freezeBeforeOpen=true; no sealed-evaluation access, no adapt10E67 access",
+    "permissions": {
+      "dispatch": false,
+      "qualification": false,
+      "productionAuthorized": false,
+      "authority": "RESEARCH_ONLY"
+    },
+    "inheritedTests": "19/19 (11 interface + 8 scorer) re-verified green at this round's base; mock quality result stays FAIL and is not a model backend",
+    "taskDag": "not mutated (no lease; aggregation-maintainer authority); M04-L2 stays IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP"
+  },
+  "changedThisRound": {
+    "modelBackendAdmissionMessage": "fail-closed behavior byte-identical (MODEL_BACKEND_NOT_ADMITTED for every non-mock spec, including self-asserted receipts); message and header comment updated to the post-reconciliation admission basis so the code's stated requirements match the owner reconciliation",
+    "experienceRecord": "residual-blocker section superseded by appended reconciliation update (append-only)",
+    "thisReceipt": "formal recovery basis for the platform refusal and item-by-item admission disposition",
+    "scopeProposalAndBlockerClassification": "left untouched as historical evidence; this receipt carries the deltas"
+  },
+  "notDone": [
+    "no model inference, fit, GPU dispatch or candidate freeze",
+    "no overlap-audit repetition, no budget-ledger reconstruction",
+    "no retry or bypass of any refused operation",
+    "no threshold, isolation or permission change",
+    "no new experience-ledger card (owner: 89 existing cards, no new card for reconciliation)"
+  ]
+}

@@ -2,9 +2,17 @@
 // Contract mirrors scope-proposal.json arms: route before retrieval, typed
 // decision after consuming the actual returned report. The real pinned-bundle
 // binding (typed_head 1c2ed325…, typed_lora e7c3b2c9…, evidence_lora 4bf2e741…)
-// stays fail-closed until an owner-admission receipt binds the 16-dimension
-// cumulative ledger and a validated successor operation path; it never retries
-// the OpenAI-safety-blocked remote attempt (#1857/7658393447).
+// stays fail-closed until an owner-authorized admission receipt binds (i) the
+// legitimate platform review/permission outcome for the operation class refused
+// by the remote OpenAI environment safety system (#1857/7658393447 — that
+// attempt must not be retried or bypassed) or an owner-directed bounded
+// incomplete disposition, and (ii) a validated permitted execution path.
+// Historical cumulative spent/cap ledger reconstruction is superseded for this
+// independently permitted personal research line (#1847/7659578230): its
+// unknowns are retained as facts, never zero-filled, while actual
+// per-operation resource measurements across the 16 dimensions remain
+// mandatory evidence. Admission basis per admission-reconciliation.json;
+// this fail-closed boundary cannot be self-authorized or removed.
 import assert from 'node:assert/strict';
 
 export class ModelBackendError extends Error {
@@ -37,11 +45,15 @@ export function createModelBackend(spec = {}) {
     throw new ModelBackendError(
       'MODEL_BACKEND_NOT_ADMITTED',
       `kind '${spec.kind}' has no local execution admission. Real pinned-bundle execution ` +
-      'requires an owner-authorized admission receipt binding the exact 16-dimension ' +
-      'cumulative spent/cap ledger and a validated successor operation path ' +
-      '(scope-proposal.missingAdmission[0:2]). The earlier two-stage execution attempt in ' +
-      'the OpenAI environment was blocked by its safety checks and must not be retried or ' +
-      'bypassed there; this local stub path exists for interface integration only.');
+      'requires an owner-authorized admission receipt binding a validated permitted ' +
+      'execution path and the legitimate platform review/permission outcome for the ' +
+      'operation class previously refused by the remote OpenAI environment safety ' +
+      'system (#1857/7658393447); that blocked attempt must not be retried or ' +
+      'bypassed. The historical 16-dimension cumulative spent/cap ledger ' +
+      'reconstruction is superseded (#1847/7659578230), yet actual per-operation ' +
+      'resource measurements across the 16 dimensions stay mandatory and this ' +
+      'fail-closed boundary cannot be self-authorized, removed or worked around; ' +
+      'the mock-only path exists for interface integration only.');
   }
   return new MockBackend();
 }
