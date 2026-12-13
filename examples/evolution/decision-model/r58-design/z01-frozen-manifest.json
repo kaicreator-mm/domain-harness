@@ -1,0 +1,75 @@
+{
+  "schema": "dh-r58-frozen-manifest/v1",
+  "status": "FROZEN_APPROVED_EXACT",
+  "manifest": {
+    "schema": "dh-r58-unit-manifest/v1",
+    "unitId": "Z01",
+    "sourceHead": "09184cee6042b7c1619f94dd32c0c196c6630086",
+    "scopeSetDigest": "3dd54f7333c31a72acd8e088a498aae817fc3744eb5d4949d8a28860f94ff2a2",
+    "items": [
+      {
+        "itemId": "cumulative-dossier",
+        "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+        "contractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7",
+        "evidenceClass": "ARTIFACT",
+        "required": true
+      },
+      {
+        "itemId": "independent-final-review",
+        "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+        "contractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7",
+        "evidenceClass": "ARTIFACT",
+        "required": true
+      }
+    ]
+  },
+  "manifestDigest": "0a3b790bda0da7c1eb31fbfd2068ea30bc0bd29d7e176fd991c07b1b3db8b551",
+  "commonContract": {
+    "role": "INTEGRATION",
+    "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+    "sourceHead": "09184cee6042b7c1619f94dd32c0c196c6630086",
+    "dependencyReceiptDigests": [
+      "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+      "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0"
+    ],
+    "allTenUnitReceiptDigests": [
+      "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+      "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480",
+      "aa32e2d50574329cef1a3dd1bf1081da00d00e0e008918f100d331db3ea7f7f1",
+      "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+      "113503754f7925563ed62501634140dc8afd2bb4e851423a598e5594c14de599",
+      "75cf02fc53eedd627c1ddd9c92743da3a6e75874dcb73b0d0f0c34e781633ca1",
+      "a8296f2b7c1fab845cf2af9b6b16d8e5198a7b4175255e626f8fffea68becdfd",
+      "38b0ab298452ed7f8c1fae370d2cdd1dd020f230ad82464199d2080aa64ff8a1",
+      "ec689b70031f39e495dc1d929aae9509f8fbe11d998234a24e8426409d4c8e2c",
+      "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0"
+    ],
+    "canonicalLegacyBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "required": "完整资产目录、11单位结果及未完成清单、原68节点义务完整映射，独立累计审查与Owner裁决；研究关闭不发布、不生产合格。",
+    "limits": [
+      "All ten prior units delivered as research artifacts only; no legacy credit or production/release.",
+      "Independent cumulative review and explicit Owner disposition required; Z01 remains pending until valid final receipt.",
+      "Experience recovery incomplete: 359 reference-only and 786 source-reported pending raw verification where available; unknown local/unreferenced/out-of-retention logs remain."
+    ]
+  },
+  "commonContractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7",
+  "scopePairs": [
+    {
+      "scopeId": "r58.z01.cumulative-research-and-production-handoff/v1",
+      "contractDigest": "d65e0ae0a2c17a358af58aa7b5dbfaddb673e5720bea3d578b0e589fd9a868b7"
+    }
+  ],
+  "reviewReceipt": {
+    "comment": 7680258421,
+    "exactHead": "fb83a87da899f415f429f3f707dd50e42536859e",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "APPROVE_EXACT_MANIFEST"
+  },
+  "sourcePin": {
+    "path": "examples/evolution/decision-model/r58-design/z01-candidate-manifest-and-dossier.json",
+    "head": "fb83a87da899f415f429f3f707dd50e42536859e",
+    "blob": "6b3dbb117e3c5046d896e4d2d89c761ec1b2481a"
+  }
+}

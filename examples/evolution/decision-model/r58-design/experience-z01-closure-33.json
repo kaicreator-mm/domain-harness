@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r58-attempt-experience/v1",
+  "id": "R58-Z01-CLOSE-33",
+  "role": "CONTROLLER_AUTHORIZED_RECEIPT_PERSISTENCE",
+  "review": {
+    "issue": 1847,
+    "comment": 7680258421,
+    "pr": 1855,
+    "prReview": 6322166026,
+    "exactHead": "fb83a87da899f415f429f3f707dd50e42536859e",
+    "issueBodySHA256": "eb73c5f610d9aae86687e3d1141ccddbb6659282520acdfb060d52f4276612c7",
+    "prReviewBodySHA256": "0df27ea3b4b0d556811fab46b214ef7350b6cc04c9b139ca483825477f0b6be4",
+    "verdict": "ACCEPT_SCOPED",
+    "itemAcceptance": "2/2",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "ownerDisposition": {
+    "disposition": "ACCEPT_SCOPED_RESEARCH_CLOSEOUT",
+    "issue": 1847,
+    "comment": 7680521570,
+    "role": "OWNER_DISPOSITION_RELAY",
+    "exactReviewHead": "fb83a87da899f415f429f3f707dd50e42536859e",
+    "manifestDigest": "0a3b790bda0da7c1eb31fbfd2068ea30bc0bd29d7e176fd991c07b1b3db8b551",
+    "bodySHA256": "5a41231437a15c2d4a971d7626c37d50901c33d158a41e07600d40b737e30e33",
+    "production": false,
+    "adoption": false,
+    "release": false
+  },
+  "attempts": [
+    {
+      "attempt": "verify-owner-and-independent-review",
+      "outcome": "SUCCEEDED",
+      "lesson": "Owner disposition is separate from independent acceptance; bind exact issue and PR review body digests."
+    },
+    {
+      "attempt": "construct-exact-z01-receipts",
+      "outcome": "SUCCEEDED",
+      "lesson": "Retain the independently reviewed candidate unchanged; bind two leaves and all ten prior units, preserve experience and original obligation limits. Do not advance ledger until persisted receipts are read back."
+    }
+  ],
+  "newExecution": 0,
+  "production": false,
+  "release": false
+}
