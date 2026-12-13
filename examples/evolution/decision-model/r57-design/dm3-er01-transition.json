@@ -1,0 +1,36 @@
+{
+  "schema": "dh-r57-er01-transition/v1",
+  "status": "COMPLETE_SCOPED_PUBLIC_RESEARCH_ONLY",
+  "ownerDirection": "CONTINUE_R5_7",
+  "independentReview": {"issue": 1858, "comment": 7628082816, "verdict": "ACCEPT_SCOPED"},
+  "priorHead": "eef4df2edc3dc67701c21e190bb2304ed87dcd72",
+  "priorCanonicalBlob": "0e53d387e80092d7b9ffd6c31b0ec802abc3322a",
+  "canonicalBlob": "a3585d8e1e30b6d9a5f366126c1e44fe6ee31954",
+  "verification": {
+    "candidateTestJob": "job_01M9PZNVV3008T3GS81JSNBN2A",
+    "finalRegressionJob": "job_01M9PZQ76R00G4H53FP3W559XD",
+    "exit": 0,
+    "r57Checks": 96,
+    "r56PreuseFixtures": 73,
+    "r56PreparationFixtures": 23,
+    "r56ActivationProjection": "PASS",
+    "historicalResearchConsumerChecks": 17,
+    "unrelatedHistoricalNumericSerializationPreserved": true,
+    "staticEdges": 114,
+    "conditionalEdges": 2,
+    "productionFrontierUnchanged": true
+  },
+  "progress": {"complete": 47, "terminal": 48, "nodes": 68, "dm2Complete": 12, "dm2Terminal": 13, "dm2Nodes": 17},
+  "next": {"node": "ER02", "preparationEligible": true, "actualExecutionAuthorized": false},
+  "experience": {
+    "id": "R57-DM3-02",
+    "method": "Close an independently accepted research node with a minimal byte-preserving canonical delta; update read-only exact pin and run legacy and current regressions. Preserve original numeric evidence serialization; full JSON reserialization is not an acceptable unrelated change.",
+    "boundary": "Public research eligibility is neither operational qualification nor provider authority. Historical production frontier, account/data rights, P2 evidence limitations, and existing DM2 refusal remain unchanged."
+  },
+  "newProviderCalls": 0,
+  "newFitUpdates": 0,
+  "gpuDispatch": false,
+  "dispatch": false,
+  "qualification": false,
+  "productionAuthorized": false
+}

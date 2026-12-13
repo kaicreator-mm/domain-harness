@@ -7,7 +7,9 @@ OWNER=#1847/7657610518
 REVIEW=PR1874/6314691174 ACCEPT_SCOPED_DESIGN P0=0 P1=0 P2=2
 FREEZE=a2ef9b1d63b1ca79c2008038b8f2ee5acae598f9
 
-Research progress 46/68 COMPLETE, DM2 12/17; 47/68 terminal, DM2 13/17 including optional negative M03-LA. LR04B/LR05 closed research only, four remaining DM2 research nodes M04-L2 -> M05-L -> M04-QL -> M06-L. Original production frontier/gates retained unchanged. Exact R5.7 read-only consumer separates research progress from all production/dispatch authority; legacy R5.6 preuse rejects successor. No new operation authorized. P2-01 numeric scope contract required before actual workflow/fit. Historical ADAPT10/E67 and #1859 unchanged. See [review design](DomainHarness_v0.11.10_TASK_DAG_R5_7_DM2_REVIEW.md) and [freeze](DomainHarness_v0.11.10_R5_7_DM2_FREEZE.md).
+Research progress 47/68 COMPLETE, DM2 12/17; 48/68 terminal, DM2 13/17 including optional negative M03-LA. LR04B/LR05 closed research only, four remaining DM2 research nodes M04-L2 -> M05-L -> M04-QL -> M06-L. Original production frontier/gates retained unchanged. Exact R5.7 read-only consumer separates research progress from all production/dispatch authority; legacy R5.6 preuse rejects successor. No new operation authorized. P2-01 numeric scope contract required before actual workflow/fit. Historical ADAPT10/E67 and #1859 unchanged. See [review design](DomainHarness_v0.11.10_TASK_DAG_R5_7_DM2_REVIEW.md) and [freeze](DomainHarness_v0.11.10_R5_7_DM2_FREEZE.md).
+
+DM3 ER01: independently accepted public research only (#1858/7628082816), exact reviewed assets integrated at eef4df2; ER02 contract preparation eligible, actual provider execution unauthorized. Original provider rights, P2 source limitations, Gemini exclusion, DM2 holds and production gates unchanged.
 
 ---
 

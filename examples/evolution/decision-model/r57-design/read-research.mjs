@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 // Exact canonical pin. A subsequent legitimate state transition must update this pin with its tests.
-const pin='0e53d387e80092d7b9ffd6c31b0ec802abc3322a';
+const pin='a3585d8e1e30b6d9a5f366126c1e44fe6ee31954';
 export const activeBlob=pin;
 const blocked=reason=>({status:'HOLD',reason,authority:'NONE',dispatch:false,qualification:false,adopt:false});
 const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');

@@ -2646,7 +2646,7 @@
       ],
       "priority": "P0",
       "kind": "research",
-      "status": "IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA",
+      "status": "COMPLETE_SCOPED_PUBLIC_RESEARCH_ONLY",
       "deliverable": "教师/诊断/灰度/兜底技术与服务选项",
       "exitEvidence": "复用E01–E07等已适用证据，检索公开能力/接口/版本/许可/数据政策/费用、可验证性，按用途建候选矩阵；不指定唯一供应商，不自动接入或调用。公开文献及已获准历史证据仅按原scope引用。",
       "reuseFrom": [
@@ -2664,6 +2664,17 @@
         "verified": 8,
         "newProviderCalls": 0,
         "qualification": "NOT_VALIDATED"
+      },
+      "r5_7IndependentRoleClosure": {
+        "authority": "RESEARCH_ONLY",
+        "reviewedHead": "972f3ae2f41bae032dd88f73dc75170b75dff7ce",
+        "reviewComment": 7628082816,
+        "integrationHead": "eef4df2edc3dc67701c21e190bb2304ed87dcd72",
+        "integrationReceipt": "examples/evolution/decision-model/r57-design/dm3-er01-integration.json",
+        "priorStatus": "IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA",
+        "dispatch": false,
+        "qualification": false,
+        "productionAuthorized": false
       }
     },
     {
@@ -30656,9 +30667,9 @@
       "proposedDM2Complete": 12,
       "proposedTerminal": 47,
       "proposedDM2Terminal": 13,
-      "currentComplete": 46,
+      "currentComplete": 47,
       "currentDM2Complete": 12,
-      "currentTerminal": 47,
+      "currentTerminal": 48,
       "currentDM2Terminal": 13
     },
     "next": [
@@ -30713,9 +30724,9 @@
         "M06-L"
       ],
       "dispatch": false,
-      "complete": 46,
+      "complete": 47,
       "dm2Complete": 12,
-      "terminal": 47,
+      "terminal": 48,
       "dm2Terminal": 13
     },
     "productionFrontier": "UNCHANGED_HISTORICAL_FRONTIER_NO_R57_AUTHORITY",
@@ -30747,5 +30758,24 @@
       "productionAdoption": false,
       "precedence": "Supersedes only compulsory internal historical budget reconstruction and routine internal budget approval for separately permitted personal research. No authorization, cap reset, retry, override or alteration of existing applicable restrictions. Historical receipts/proposals and read-only guards remain evidence, not dispatch authority."
     }
+  },
+  "r5_7IndependentRoleProgress": {
+    "status": "ER01_PUBLIC_RESEARCH_COMPLETE",
+    "completed": [
+      "ER01"
+    ],
+    "readyContractPreparation": [
+      "ER02"
+    ],
+    "authority": "NONE",
+    "dispatch": false,
+    "qualification": false,
+    "productionAuthorized": false,
+    "priorHead": "eef4df2edc3dc67701c21e190bb2304ed87dcd72",
+    "priorCanonicalBlob": "0e53d387e80092d7b9ffd6c31b0ec802abc3322a",
+    "reviewComment": 7628082816,
+    "ownerDirection": "CONTINUE_R5_7",
+    "p2Retained": true,
+    "geminiDeveloperApiExcluded": true
   }
 }
