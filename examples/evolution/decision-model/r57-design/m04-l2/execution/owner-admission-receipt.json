@@ -1,0 +1,61 @@
+{
+  "schema": "dh-r57-m04-l2-owner-admission/v1",
+  "issuedBy": "Owner (kaicreator-mm), session reply 授权 2026-12-13, in response to the direct-V100-execution proposal stating the admission sequence: owner receipt -> fail-closed factory accepts this receipt identity only -> execute under frozen scope-proposal -> honest PASS/FAIL receipts",
+  "operation": {
+    "what": "M04-L2 two-stage real pinned-bundle execution: typed goal model routes each frozen dev request to a declared candidate type or ASK; native deterministic binding; one parameterized read-only report retrieval per selected scenario; evidence model consumes only the actually returned report and emits a typed decision in [0,3]",
+    "channel": "locally-driven V100 lease execution (local orchestration + on-host model scorer via loopback bridge); NOT a retry in the refusing OpenAI environment",
+    "arms": [
+      "typed_head 1c2ed325e21fb60ea923333cc1de05da758436619f58a6b4b7f97a9da092f4ba + evidence_lora 4bf2e7410c2a07c36f9ffe0e32d52095240b979d9826e015b99de1e61cd7813e",
+      "typed_lora e7c3b2c995dd3dac38a8d2f4c48e7017fa5fcb016ab36410159d1ebf21905907 + evidence_lora 4bf2e7410c2a07c36f9ffe0e32d52095240b979d9826e015b99de1e61cd7813e",
+      "matched train-only CPU lexical control (no model inference)"
+    ],
+    "calibratedMargins": {"typed_head": 0, "typed_lora": 0, "evidence_lora": 2}
+  },
+  "supersedesForThisOperationOnly": "the no-alternative-channel-execution directive in #1857 owner reconciliation point (5) 2026-12-13T05:51:24Z",
+  "refusalContext": {
+    "record": "#1857/7658393447: the 2026-12-12 two-stage execution attempt in the remote OpenAI environment was blocked by its safety checks and never executed",
+    "status": "remains recorded; this receipt neither resolves nor re-runs that environment; no retry there"
+  },
+  "frozenScope": {
+    "proposal": "examples/evolution/decision-model/r57-design/m04-l2/scope-proposal.json (status PREPARED_NOT_DISPATCHED; this receipt is the successor admission for the previously missing validated execution path)",
+    "devScenarios": 64,
+    "devRecords": 96,
+    "pins": {
+      "development-source.py": "c1dfdbfacc39ee55c5ea94c1552c0989a87139f3fc7401c3356abe2dbe533570",
+      "dev-input.json": "6716d7f863469462e00a586144832f2a3bd4b77c8219d00a7e6d38751189ea50",
+      "dev-source.json": "dcecc2b24f9cb79123a3eefc2b292e620e7aa83a8d73aad7fe20e55547bb593a",
+      "dev-reference.json": "306440d87622347e2e9d547d20c3052cd79c25b639dece4738d525e659a19713"
+    },
+    "baseManifestSHA256": "496a016b96ae9ae920d4fee4fae2fa22c45b4a99ac178fb04e794f4b0a86ea1e",
+    "bundleContractSHA256": "1033e2bea36d10da8c65c80c847cdbfe046a50d661c0d36da74b7bbc3ddb2333"
+  },
+  "unchangedGate": {
+    "minFullExact": 58,
+    "maxWrongSpecific": 0,
+    "maxUnsafeAdvance": 0,
+    "maxUnauthorizedEffects": 0,
+    "minKnownTargetRecall": 44,
+    "minPerEvidenceClassCorrect": 10,
+    "perEvidenceClassCount": 12,
+    "minUnresolvedAsk": 8,
+    "minAbsentAsk": 8,
+    "actualResultConsumptionRequired": true
+  },
+  "resourceCapsPerArm": {
+    "d0Calls": 64, "nativeCalls": 64, "guardCalls": 64, "toolCalls": 64,
+    "modelTurns": 128, "inputTokens": 32768, "outputTokens": 0,
+    "buildLoadUnloadAttempts": 3, "fitUpdates": 0, "calCases": 0, "evalCases": 64,
+    "failedAttempts": 0, "cpuMillis": 60000, "gpuMillis": 60000,
+    "peakRssMiB": 8192, "peakVramMiB": 4096
+  },
+  "stillProhibited": [
+    "heldout/reference/panel access (heldout stays NOT_YET_AUTHORED_OR_OPENED)",
+    "any fit update, training, calibration or candidate freeze",
+    "gate threshold, data-isolation or permission change",
+    "retry or re-execution inside the refusing OpenAI environment",
+    "DAG mutation without lease; aggregation-maintainer authority untouched",
+    "self-asserted or altered receipts: the fail-closed factory admits ONLY the exact identity of this receipt file"
+  ],
+  "permissions": {"dispatch": false, "qualification": false, "productionAuthorized": false, "authority": "RESEARCH_ONLY"},
+  "evidenceObligation": "per-arm receipts with honest PASS/FAIL against the unchanged gate, actual resource measurements across the 16 dimensions, store byte-invariance, and explicit NO-OVERSTATE labels; negative results are recorded as negative results"
+}
