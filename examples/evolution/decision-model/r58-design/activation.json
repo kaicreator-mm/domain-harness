@@ -1,0 +1,81 @@
+{
+  "schema": "dh-r58-ads-activation/v1",
+  "status": "FROZEN_RESEARCH_OVERLAY_ACTIVATION_ON_IMPLEMENTATION_INTEGRATION",
+  "adsVersion": "4.18.0",
+  "ownerConfirmation": "#1847/7672027053",
+  "acceptedDesignHead": "4f33ccd692036627dd286c7497c2b8a4b87fe754",
+  "freezePreparationHead": "c1f5fc81f11ae5c08f3e613d78170dcc7b196bc6",
+  "review": {
+    "issue1847": 7671961875,
+    "pr1875": 7671962353,
+    "verdict": "ACCEPT_SCOPED_DESIGN",
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "stages": [
+    "PRODUCT",
+    "L2",
+    "TASK_DAG"
+  ],
+  "pins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/task-dag-candidate.json",
+      "blob": "76abd437d1fc2f610ce0711043027b6a43eea4dc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/PRODUCT_L2_DELTA.md",
+      "blob": "786e6797b01bdecfb60dc572d3081f020f00ccda"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/check_design.py",
+      "blob": "0a6f2323cc135d8c1afb6cfa8f4374946d8cc2ae"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/self-check-receipt.json",
+      "blob": "9c4e16f772da540cc8072dd1bf38b6a9057ef3de"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/check_review_delta.py",
+      "blob": "277c394971f96800ad5cd81970114182f2b03986"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/review-delta-receipt.json",
+      "blob": "40d83ffa5cd1392b955becb0282b617cbc1ada87"
+    },
+    {
+      "path": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+      "blob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6"
+    }
+  ],
+  "legacy": {
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "completed": 47,
+    "terminal": 48,
+    "total": 68,
+    "unchanged": true
+  },
+  "research": {
+    "activeOnIntegration": true,
+    "units": 11,
+    "edges": 16,
+    "itemTemplates": 33,
+    "delivered": 0,
+    "terminalIncomplete": 0,
+    "pending": 11,
+    "first": "A01",
+    "nextAfterAcceptedA01": [
+      "A02",
+      "B01",
+      "E01"
+    ],
+    "unitAcceptance": "exact accepted proposal; no automatic credit"
+  },
+  "implementation": "Activate only when this exact receipt and reviewed files are read back on implementation/v0.11.10-decision-model; no production permission or automatic dispatch. Runtime authentication remains implementation obligation.",
+  "dispatch": false,
+  "qualification": false,
+  "production": false,
+  "release": false,
+  "holdsUnchanged": true,
+  "experience": "R58-ACTIVATION-01"
+}
