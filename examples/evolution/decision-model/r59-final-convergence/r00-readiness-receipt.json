@@ -1,0 +1,491 @@
+{
+  "schema": "dh-v01110-r59-r00-readiness-receipt/v1",
+  "status": "DELIVERED_SCOPED_PREPARATION_INTERNAL_NOT_PRODUCT_QUALIFICATION",
+  "activationHead": "9acb7810b65389676fb6688f4e1882253ed6305c",
+  "activationBlob": "d2dc0ed49d4cdf8f6add40fdc896645382203242",
+  "designBlob": "6f7361fabc86219237d9ca5db031f4fc7ea5e3fe",
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/z01-candidate-manifest-and-dossier.json",
+      "blob": "6b3dbb117e3c5046d896e4d2d89c761ec1b2481a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a01-git-tree-index.json",
+      "blob": "0ec4d3e165109dcbd0d155fc0bc196b5ef136abc"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/a02-registry.json",
+      "blob": "1524d9dbb73ac98af0a883fff2867e5ed27cae56"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/b01-recipe-and-boundary.json",
+      "blob": "4d7f278464c31abb87920778cbc0788551808000"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json",
+      "blob": "5f5e19ea792c6d72eb30ee3f11e326d09127296c"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/e05-candidate-manifest-and-portfolio.json",
+      "blob": "16064a55708dabca4f8bb59c612afa5bd5a2bb4b"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/x01-toolchain-and-legacy-handoff.json",
+      "blob": "42662af6dd62016d32a1541ab72b495ae48772fa"
+    },
+    {
+      "path": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+      "blob": "5a4ee852434c9fd20307e81510113988054ea997"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-dm1-target-preparation-receipt.json",
+      "blob": "def1b6c8c36299d62c4255b7ec8df6a78f2e87cd"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-relation-node22/m106-exact-target-summary.json",
+      "blob": "58786c6c9d83d64ddca4b5fdab18ed518e82f79d"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-er02-prep-draft.json",
+      "blob": "6c200d8a8d96bc115ec037adcfa2e6926f840376"
+    },
+    {
+      "path": "examples/evolution/decision-model/r4-dm2-domain/catalog-dev-host.mjs",
+      "blob": "f7d3d25fb7291b2bfef4e5d05b71d2e48deef135"
+    },
+    {
+      "path": "examples/evolution/decision-model/workshop-decision.ts",
+      "blob": "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39"
+    },
+    {
+      "path": "examples/native-domain-app/combined/catalog-reasoning.ts",
+      "blob": "170d1b7c95e654ef75fc193f67d6005b3071707c"
+    },
+    {
+      "path": "examples/qualification/workshop/README.md",
+      "blob": "53b6a8ca0e942d81ca5feac72d754e5de9811de0"
+    },
+    {
+      "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json",
+      "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/l01-registered-scope-and-fit-crosswalk.json",
+      "blob": "c6342caaf971159efd6ceaed226cdbc7a346560a"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+      "blob": "662fff1c176a291bca3f1623a885186537525000"
+    }
+  ],
+  "checks": {
+    "pinCount": 18,
+    "allMatch": true,
+    "treeUntruncated": true,
+    "originalTotal": 68,
+    "originalComplete": 47,
+    "terminal": 48,
+    "noncompleteMapped": 21,
+    "researchDelivered": 11,
+    "researchTotal": 11
+  },
+  "remainingObligations": [
+    {
+      "id": "M04-L2",
+      "role": "DM2",
+      "priorStatus": "IN_PROGRESS_R57_FULL_SIMULATED_MODEL_RESULT_LOOP",
+      "depends": [
+        "M03-L2"
+      ],
+      "ownerUnit": "A02",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M03-LA",
+      "role": "DM2",
+      "priorStatus": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE",
+      "depends": [
+        "M02-LA",
+        "M03-L2"
+      ],
+      "ownerUnit": "A02",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "PRESERVE_OPTIONAL_NEGATIVE_TERMINAL_NOT_QUALIFIED"
+    },
+    {
+      "id": "M04-C",
+      "role": "INTEGRATION",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "ownerUnit": "B01",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M04-X",
+      "role": "INTEGRATION",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "ownerUnit": "B01",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M04-T",
+      "role": "INTEGRATION",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "ownerUnit": "C01",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M05-B",
+      "role": "DM1",
+      "priorStatus": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_EXACT_CAL_DEV_BRIDGE_PASS_PRODUCT_Q_PENDING",
+      "depends": [
+        "M04-B2"
+      ],
+      "ownerUnit": "A01",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M05-L",
+      "role": "DM2",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-L2"
+      ],
+      "ownerUnit": "A02",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M04-QB",
+      "role": "DM1",
+      "priorStatus": "IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED",
+      "depends": [
+        "M05-B"
+      ],
+      "ownerUnit": "A01",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M04-QL",
+      "role": "DM2",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M05-L"
+      ],
+      "ownerUnit": "A02",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M06-B",
+      "role": "DM1",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-QB"
+      ],
+      "ownerUnit": "A01",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M06-L",
+      "role": "DM2",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M04-QL"
+      ],
+      "ownerUnit": "A02",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "M07",
+      "role": "INTEGRATION",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "M06-B",
+        "M06-L",
+        "M04-X",
+        "M04-C",
+        "M04-T",
+        "BR05",
+        "LR05",
+        "ER06V",
+        "D1-12"
+      ],
+      "ownerUnit": "Z01",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER02",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER01"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER03D",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER02"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER03I",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER02"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER04T",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER03D",
+        "ER03I"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER04D",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER03D",
+        "ER03I"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER04F",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER03D",
+        "ER03I"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER05",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER04T",
+        "ER04D",
+        "ER04F"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER06Q",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER05"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    },
+    {
+      "id": "ER06V",
+      "role": "DM3",
+      "priorStatus": "PENDING_DEPENDENCIES",
+      "depends": [
+        "ER06Q"
+      ],
+      "ownerUnit": "A03",
+      "exitContract": "exact original node exitEvidence and gatePolicy at pinned legacy DAG blob; no replacement",
+      "accounting": "OPEN_UNTIL_VALID_ORIGINAL_RECEIPT_OR_EXPLICIT_REVIEWED_SCOPE_CHANGE"
+    }
+  ],
+  "originalWitnesses": [
+    {
+      "id": "catalog.preview-intent",
+      "shadowIds": [
+        "C-model-preview",
+        "C-model-other",
+        "C-model-ambiguous",
+        "C-native",
+        "C-stale"
+      ],
+      "independentTestCount": 48
+    },
+    {
+      "id": "workshop.schedule-goal",
+      "shadowIds": [
+        "W-model-current",
+        "W-model-what-if",
+        "W-model-ambiguous",
+        "W-no-confirm",
+        "W-native"
+      ],
+      "independentTestCount": 48
+    }
+  ],
+  "originalReference": {
+    "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+    "manifest": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+    "policy": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+    "access": "custodian-only; metadata only, no payload read"
+  },
+  "scopeReadiness": [
+    {
+      "id": "A01",
+      "scope": "workshop.forecast-evidence-policy/v1",
+      "contract": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "candidate": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "reference": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+      "threshold": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+      "runtime": "9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a",
+      "boundary": "Existing pinned additive simulator candidate only; original Workshop actual business witness separate; current Q/adoption not established.",
+      "next": "Authenticate prior exact M05-B and applicable candidate identity; source availability/authority for original Workshop witness; independent Q on appropriate reference then exact authorized adoption; no repeat of accepted simulator experiment."
+    },
+    {
+      "id": "A01",
+      "scope": "r5.dm1.relation-candidate/v1",
+      "contract": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "candidate": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "reference": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "boundary": "Actual cal/dev target bridge M106, negative/tied utility; no learned deployment selected. Device-risk/inventory/evidence-choice also no learned deployment selected.",
+      "next": "Reuse negative disposition; no new research or selection unless necessary for actual required scope."
+    },
+    {
+      "id": "A02",
+      "scope": "catalog.grounded-budget-advisory/v1",
+      "contract": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "candidate": "UNRESOLVED_NO_ADMITTED_EXACT_PRODUCTION_CANDIDATE",
+      "boundary": "Existing Catalog read-only tool source confirmed; historical restricted execution metadata only; no original full loop established. Mixed requirement UNRESOLVED.",
+      "next": "Use existing ModelElement/BookCatalogElement interface; identify exact legally reusable candidate/asset and reference/authority first; M04-L2 actual proposal/guard/real call/actual result consumption, native/base/tuned; C/X before affected M05/Q/adoption."
+    },
+    {
+      "id": "A02",
+      "scope": "r5.2.dm2.catalog-compact-advisory/v1",
+      "contract": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+      "boundary": "Historical actual fit/reload and negative development comparison; typed-goal/factorized/packed/shared-base methods historical only. 12 R55 plans and 13 R56 receipt-local scopes not canonical registered production roster.",
+      "next": "Retain negative and recipes; do not train/replay unadmitted source; exact scope eligibility and mandatory language/retention only."
+    },
+    {
+      "id": "A03",
+      "scope": "ER02 four purpose contracts",
+      "boundary": "Historical local Catalog teacher/diagnosis optional no-use, gray actual negative, fallback local NOT_APPLICABLE; do not extrapolate to original required scope. Original applicability UNRESOLVED. No external authority inferred.",
+      "next": "Register purpose/need/authority per original Catalog/Workshop actual residual; local reference and adapter preparation ER03D/I only after applicable ER02 receipt; exact optional dispositions or actual required evidence."
+    },
+    {
+      "id": "B01",
+      "scope": "affected C/X",
+      "boundary": "Workshop additive standalone historical explicit N/A; Catalog grounded-budget mixed UNRESOLVED; no blanket no-use, existing runtime route identity not production.",
+      "next": "Resolve mixed/route predicate for exact selected scopes; use applicable actual M04-B2/L2 dev receipts and native guarded prequalification shadows. No dependency on aggregate A01/A02 completion."
+    },
+    {
+      "id": "B02",
+      "scope": "catalog.preview-intent / workshop.schedule-goal",
+      "boundary": "10 original shadow IDs, 48+48 independent tests retained; both original candidate/Q/adoption/actual-result pins not filled in historical crosswalk; no authorized adoption receipt available in reviewed sources.",
+      "next": "Prepare read-only crosswalk; collect actual future task/result/feedback/rollback only after exact role adoption; M07 subdeliverable not extra original credit."
+    },
+    {
+      "id": "C01",
+      "scope": "M04-T third distinct contract",
+      "boundary": "X01 index and historical configuration not original method gate; no generic compiler change.",
+      "next": "Prepare minimal existing executable template and distinct appropriate contract with independent reference; actual M04-B2/L2 development receipts and M07 post-adoption method update."
+    },
+    {
+      "id": "Z01",
+      "scope": "M07",
+      "boundary": "All 20 remaining noncomplete mandatory/conditional original nodes plus optional M03-LA disposition remain; no release.",
+      "next": "Join actual required Q/adoption/business/tool/feedback/rollback/teacher/third-contract/regression/exact Woodpecker CI and independent final review; separate Owner release authority."
+    }
+  ],
+  "authority": {
+    "data": "A02 exact tabular-risk train-only reuse verification asset only, fitAuthorized=false; Catalog/Gemini candidates and unregistered/mismatched data quarantined; no protected references read",
+    "provider": "No new authority inferred; local-only exact previous dispositions",
+    "execution": "Owner permits R5.9 work, not blanket data admission or external calls; only scope steps with actual matching evidence and existing authority"
+  },
+  "experience": [
+    {
+      "attemptId": "R59-ACTIVATION-02",
+      "scopeId": "activation",
+      "intent": "Read back integrated exact freeze",
+      "inputIdentity": "9acb7810b65389676fb6688f4e1882253ed6305c",
+      "actualOutcome": "Live PR head and 5 frozen pins, both activation/ledger blobs matched complete tree.",
+      "evidence": "baa5545a3b8a153382bce67907431fc6043de406",
+      "limitations": "No runtime test.",
+      "lesson": "Ref lease and readback distinguish proposed activation from effective activation.",
+      "reuseDecision": "Activate R00."
+    },
+    {
+      "attemptId": "R59-R00-01",
+      "scopeId": "all remaining obligations",
+      "intent": "Reconcile inherited exact asset index, reference identities and actual code entry points",
+      "inputIdentity": "9acb7810b65389676fb6688f4e1882253ed6305c",
+      "actualOutcome": "18 exact source pins matched; verified original witness crosswalk and identified missing authority/actual qualification. Catalog source uses native guarded planIn/verifyCurrent; Workshop source remains read-only goal selection and separate synthetic fixture.",
+      "evidence": [
+        "6b3dbb117e3c5046d896e4d2d89c761ec1b2481a",
+        "0ec4d3e165109dcbd0d155fc0bc196b5ef136abc",
+        "1524d9dbb73ac98af0a883fff2867e5ed27cae56",
+        "4d7f278464c31abb87920778cbc0788551808000",
+        "5f5e19ea792c6d72eb30ee3f11e326d09127296c",
+        "16064a55708dabca4f8bb59c612afa5bd5a2bb4b",
+        "42662af6dd62016d32a1541ab72b495ae48772fa",
+        "5a4ee852434c9fd20307e81510113988054ea997",
+        "def1b6c8c36299d62c4255b7ec8df6a78f2e87cd",
+        "58786c6c9d83d64ddca4b5fdab18ed518e82f79d",
+        "6c200d8a8d96bc115ec037adcfa2e6926f840376",
+        "f7d3d25fb7291b2bfef4e5d05b71d2e48deef135",
+        "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39",
+        "170d1b7c95e654ef75fc193f67d6005b3071707c",
+        "53b6a8ca0e942d81ca5feac72d754e5de9811de0",
+        "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+        "c6342caaf971159efd6ceaed226cdbc7a346560a",
+        "662fff1c176a291bca3f1623a885186537525000"
+      ],
+      "limitations": "Source metadata and selected source read, not payload/weights/runtime/CI verification. Large combined read response truncated, recovered with bounded focused reads. Unknown business source availability remains explicitly blocked.",
+      "lesson": "Separate historical source existence from executable permission and business proof; don't rerun simulator or negative compact training to force qualification.",
+      "reuseDecision": "Open scoped preparation for A01/A02/A03/B01/B02/C01; no actual blocked steps or adoption released."
+    }
+  ],
+  "production": false,
+  "qualification": false,
+  "adoption": false,
+  "release": false
+}

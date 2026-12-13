@@ -5,38 +5,39 @@
   "units": [
     {
       "id": "R00",
-      "status": "READY_ON_ACTIVATION_READBACK"
+      "status": "DELIVERED_SCOPED_PREPARATION_INTERNAL",
+      "receiptBlob": "0c3beb75c29198881364a566ce6755890913b2c9"
     },
     {
       "id": "A01",
-      "status": "PENDING_DEPENDENCIES"
+      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
     },
     {
       "id": "A02",
-      "status": "PENDING_DEPENDENCIES"
+      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
     },
     {
       "id": "A03",
-      "status": "PENDING_DEPENDENCIES"
+      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
     },
     {
       "id": "B01",
-      "status": "PENDING_DEPENDENCIES"
+      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
     },
     {
       "id": "B02",
-      "status": "PENDING_DEPENDENCIES"
+      "status": "PREPARATION_READY_ACTUAL_CONSUMPTION_BLOCKED_PENDING_ADOPTION"
     },
     {
       "id": "C01",
-      "status": "PENDING_DEPENDENCIES"
+      "status": "SCOPED_PREPARATION_READY_ORIGINAL_GATES_APPLY"
     },
     {
       "id": "Z01",
       "status": "PENDING_DEPENDENCIES"
     }
   ],
-  "delivered": 0,
+  "delivered": 1,
   "denominator": 8,
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -52,5 +53,6 @@
   "production": false,
   "qualification": false,
   "adoption": false,
-  "release": false
+  "release": false,
+  "note": "R00 is scoped preparation, not independent product qualification; all original nodes unchanged. No actual work released absent exact stage authority."
 }
