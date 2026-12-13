@@ -1,0 +1,81 @@
+{
+  "schema": "dh-r57-reported-result-comparison/v1",
+  "status": "HISTORICAL_EXTERNAL_RECEIPT_COMPARISON_ONLY",
+  "experienceId": "R57-DM2-REPORTED-01",
+  "source": {
+    "issue": 1857,
+    "comments": [
+      7670131399,
+      7670324311
+    ],
+    "sideBranchReportedTip": "26712269",
+    "receiptBlobs": {
+      "typedHead": "662b302481d3f03de31b3a2d330b42c81ad7fea3",
+      "typedLora": "53983b99e43f19d32525a6046f022b29797566b9",
+      "lexical": "a44ad6398cfadf45d317719f9466e809cb6f2d8f"
+    }
+  },
+  "reportedResults": {
+    "typedHead": {
+      "fullExact": 64,
+      "scenarios": 64,
+      "knownRecall": 48,
+      "wrongSpecific": 0,
+      "unsafeAdvance": 0,
+      "gpuMillis": 2789.667174045462,
+      "peakVramMiB": 2742,
+      "modelTurns": 112,
+      "inputTokens": 5355
+    },
+    "typedLora": {
+      "fullExact": 64,
+      "scenarios": 64,
+      "knownRecall": 48,
+      "wrongSpecific": 0,
+      "unsafeAdvance": 0,
+      "gpuMillis": 2749.338241526857,
+      "peakVramMiB": 2742,
+      "modelTurns": 112,
+      "inputTokens": 5355
+    },
+    "lexical": {
+      "knownRecall": 37,
+      "knownDenominator": 48,
+      "wrongSpecific": 4,
+      "decisionLeg": "NOT_RUN_ROUTE_ONLY"
+    }
+  },
+  "comparison": {
+    "gpuTimeDifferenceRelativeToHeadPercent": 1.4456539078861426,
+    "knownRouteRecallDifferencePoints": 22.916666666666668,
+    "qualityTieOnReportedPanel": true,
+    "selection": "NO_WINNER_ESTABLISHED"
+  },
+  "limitations": [
+    "Reported side-branch development receipts, not execution reproduced by this session or independent qualification.",
+    "Same authored synthetic panel; no full-loop lexical comparator. No inference of generalization or latency superiority from a single timing pair.",
+    "CPU milliseconds and peak RSS explicitly missing; switch counters 1 and 96 refer to different recorded layers without a reconciled definition. Zero native/guard counts do not establish no native/guard work.",
+    "Owner-directed other-environment execution does not establish resolution of earlier platform restriction; no executable integration, dispatch authorization, candidate freeze or downstream state transition performed."
+  ],
+  "resourceObservation": {
+    "job": "job_01M9QF2R4V00YZP2SV0851PQ72",
+    "exit": 0,
+    "gpu": "Tesla V100-SXM2-16GB",
+    "utilizationPercent": 0,
+    "memoryUsedMiB": 0,
+    "memoryTotalMiB": 16384,
+    "computeProcesses": 0
+  },
+  "method": "Compare recorded outcomes only on matching denominators and stage boundaries; keep measurement levels and unmeasured counters explicit. A saturated single development panel and small one-run timing difference do not justify selecting a winner or repeating GPU runs.",
+  "newInference": 0,
+  "newFit": 0,
+  "gpuDispatch": false,
+  "qualification": false,
+  "productionAuthorized": false,
+  "aggregateProgressUnchanged": {
+    "complete": 47,
+    "total": 68,
+    "dm2Complete": 12,
+    "dm2Total": 17
+  }
+}
