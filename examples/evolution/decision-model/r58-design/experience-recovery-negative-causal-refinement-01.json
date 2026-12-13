@@ -1,0 +1,450 @@
+{
+  "schema": "dh-r58-experience-negative-causal-refinement/v1",
+  "sourceHead": "50714f855d5f2f3729f75e0ddef5ee63525715f3",
+  "sourcePins": [
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-01.json",
+      "blob": "dae8e46c621c3afacfe3fe892ed675188c41f70a",
+      "head": "50714f855d5f2f3729f75e0ddef5ee63525715f3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-02.json",
+      "blob": "51905a9b47efeb0d2969ef51539d12c9038575fb",
+      "head": "50714f855d5f2f3729f75e0ddef5ee63525715f3"
+    },
+    {
+      "path": "examples/evolution/decision-model/r58-design/experience-recovery-source-reported-03.json",
+      "blob": "ca469fd4789b805bef1f0525d62404ae80fad02d",
+      "head": "50714f855d5f2f3729f75e0ddef5ee63525715f3"
+    }
+  ],
+  "records": [
+    {
+      "jobId": "job_01M9AXJAJ500B9ENC5H9EZFD7E",
+      "source": [
+        1847,
+        7518632230
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "correction PASS, actual GPU integration pending. Original dispatch 21d7b200502fef2604b40fb33c217b93a661f766/#1857/7518512956; 10/10 initial CPU tests. V100 job job_01M9AXJAJ500B9ENC5H9EZFD7E EXIT1 after actual 2B load, BOS policy mismatch before any generation; 1.240188838s, peak2175MiB, clean release 0, all 3 full model SHA unchanged; readback job",
+      "causeClass": "BOS_POLICY_MISMATCH",
+      "lesson": "Check exact tokenizer auto-BOS versus explicit template BOS before generation, not after a fit. Preserve clean unload and unchanged base identity.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "LOOKUP_NOT_FOUND"
+    },
+    {
+      "jobId": "job_01M9ATMRAK00J86HJVFF6FR1TV",
+      "source": [
+        1857,
+        7517267177
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "E57 attempt01 actual negative preserved at a04d2688679979a2994cc89fef3fc2c4127446e2 receipt f1d05647491cd785db14a13c01f5d7ba15e0c398. GPU job job_01M9ATMRAK00J86HJVFF6FR1TV EXIT1, TEMPLATE_BYTE_PARITY:T01, peak9459MiB/wall4.352572s, 0 MiB release, base SHA exact; zero not run. Readback 7/7. Pinned common/chat.cpp SHA d48cb80799e544df95bdb7465e19f96af2d280c454623b367ac8a",
+      "causeClass": "TEMPLATE_BYTE_PARITY",
+      "lesson": "Treat byte-parity failure as a template/runtime incompatibility; stop before semantic or zero-scale claims and keep exact pinned runtime source.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M98QVZ2900TB6FJ8Z2BKW0MS",
+      "source": [
+        1847,
+        7490071464
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": ".426012→.388994, peak9669MiB, 48.59s clean unload, actual adapter SHA256 715164e15a646cec1bee47c0e834d94e496413fc4e5fe788393e532cfdf4decd. Actual merged reload job_01M98QVZ2900TB6FJ8Z2BKW0MS EXIT1, zero-scale logits exact, merged train max logit error .142434 > frozen .1 (cal .061467), no merged business eval; failure preserved. 11 artifacts published as exact blobs in PR #1855, method/D",
+      "causeClass": "MERGED_RELOAD_PARITY",
+      "lesson": "Separate adapter fit from merged reload qualification. Zero-scale parity alone is insufficient; retain .142434 > .1 train-logit failure and do not infer merged business quality.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9AFTZ7A00B774PWFCRN1EPD",
+      "source": [
+        1857,
+        7512574358
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "; reused exact E43 binary, no build. Train-only signal: 4/4 first content targets non-top1 p<=.9, CE64 4.818831, 38/38 files verified, cal not used. Signal job job_01M9AFTZ7A00B774PWFCRN1EPD EXIT1 with successful-write stdout and existing-file assertion; cause unknown, retained original file and verified SHA by readback job",
+      "causeClass": "PERSISTENCE_ASSERTION_CAUSE_UNKNOWN",
+      "lesson": "Successful-write stdout and nonzero assertion can coexist; recover original file hash by readback before deciding whether to rerun. Cause remains unknown.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M98KCNTA00H34DZA10Z5QZPC",
+      "source": [
+        1847,
+        7487844800
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "11a TREE=338b583e37a70e9238867e72ac6e5455565e2fea. First frozen scope 5ca3fc247dc8081d5f7d0e07072af1c4b22ff837: actual8 unique native calls, 0 model calls, GPU job_01M98KCNTA00H34DZA10Z5QZPC EXIT1 stopped at text BOS mismatch, clean unload. Root cause verified in pinned runtime source: server strips explicit BOS and tokenizer adds it, local renders explicit BOS. Original budget1/1 preser",
+      "causeClass": "EXPLICIT_VS_AUTO_BOS",
+      "lesson": "Test native local/server BOS behavior on same pinned source before inference. Native calls are not model calls; preserve the original stopped attempt.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9D3ZSXB000PANVXE05BD1TR",
+      "source": [
+        1857,
+        7547540318
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "C5B4VAQDHAQ0P9: 8 rows/158 targets exact token parity,39/142 non-saturated interior tokens all8 rows/both groups,7.848s GPU/10391MiB peak/0MiB final. First fit job_01M9D3ZSXB000PANVXE05BD1TR failed base logit parity before updates (0). Train-only projection diagnostic",
+      "causeClass": "BASE_LOGIT_PARITY",
+      "lesson": "Require base logit parity before updates; zero updates means failed pre-fit compatibility rather than a trained-model result.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "LOOKUP_NOT_FOUND"
+    },
+    {
+      "jobId": "job_01M9AG4JVZ00PRCQHRKS1XZYY7",
+      "source": [
+        1857,
+        7514616260
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 255,
+      "observation": "E46 G12-A06 actual CPU fit recovery PASS (dispatch #1857/7512665865). Original job job_01M9AG4JVZ00PRCQHRKS1XZYY7 EXIT255 after remote connection closed, not a fit-negative result. Read-only recovery job",
+      "causeClass": "CONNECTION_LOST",
+      "lesson": "On SSH EXIT255 reconcile original CPU fit and durable receipt read-only before retry; do not classify a dropped connection as model failure.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M97VVCS100W5VJNGG8EVFM47",
+      "source": [
+        1856,
+        7477317264
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "b06e67ee267c GPU_PREFLIGHT_BLOB=f09b8b08fb807a6a038a76ee27920cd47b9882f9 PREFLIGHT_SHA256=b82a1b8b95468df6e21cc72e9fb58d12aa2148ed4c8b91a1938d22e683f0132f M134 job_01M97VVCS100W5VJNGG8EVFM47 EXIT1: CPT entered SFT but OOM with 15.34GiB allocated, no saved state/complete fit receipt, no formal update credit. Input sidecar gradient traverses frozen base; non-reentrant layer checkpointing p",
+      "causeClass": "GPU_OOM",
+      "lesson": "Account for total gradient and activation memory across CPT-to-SFT transition; no saved state or complete fit receipt means no formal update credit. Measure before selecting a revised configuration.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9A1GE0H00AM2Q8H3VD8RWJ9",
+      "source": [
+        1857,
+        7506922634
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "back, not activated. Existing acquisition-only and low-cost read-only scope only. Actual job job_01M9A1HBC800TTQQS5S826T89N EXIT0, prior pinned gguf-py attempt job_01M9A1GE0H00AM2Q8H3VD8RWJ9 EXIT1 missing numpy; no dependency install/change; standard-library GGUF v3 directory parser used, verifies unique names, quant block row alignment, aligned in-bounds non-overlapping tensor ranges, e",
+      "causeClass": "DEPENDENCY_MISSING",
+      "lesson": "Preflight optional parser dependencies; if absent, use a verified standard-library metadata parser without changing host dependencies for a metadata-only task.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9AG7V84002BMV6QPVFG8ACP",
+      "source": [
+        1857,
+        7512739014
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 255,
+      "observation": "ZYY7 started on V100 host, stdout verified exact fit.py SHA256; latest observed RUNNING, no step output or terminal fit receipt. Follow-up host read-only probe job_01M9AG7V84002BMV6QPVFG8ACP EXIT255 SSH reverse tunnel banner timeout; other recent host probes also timed out. Root cause unknown. Do not infer fit success/failure or launch duplicate, recover original job and durable attempt-",
+      "causeClass": "SSH_BANNER_TIMEOUT",
+      "lesson": "Distinguish failed read-only follow-up from original running fit; no duplicate dispatch, no inference of fit status; reconcile durable original.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9ATWCH6003A6KCYWKAZYND4",
+      "source": [
+        1847,
+        7517456183
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "0c398. Source common/chat.cpp removes explicit BOS when auto-BOS enabled; no saved raw response before original guard. Separate correction pre-lease denied job job_01M9ATWCH6003A6KCYWKAZYND4 EXIT1, shared lock busy despite idle snapshot, consumed zero GPU attempts; denial blob 1cf763c8bd5fa5b56593e3692f8e84e273e1b476. E58 actual CPU direct pinned libllama-common vocabulary-only path PASS",
+      "causeClass": "RESOURCE_ADMISSION_DENIED",
+      "lesson": "An idle GPU snapshot is not evidence of successful shared lock acquisition. Separate denied pre-lease from consumed GPU attempts.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9C3C8FZ00CCPA8EYKHXNZ6Y",
+      "source": [
+        1857,
+        7535985333
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "score. 25EN/25ZH, 10 strata x5, 20 train/stratum/language lineage strings. Initial review retrieval job job_01M9C3B94X00A5AWE46PDCC1BF EXIT1 and diagnostic job job_01M9C3C8FZ00CCPA8EYKHXNZ6Y EXIT1: GitHub contents API omitted content of large native receipt, not source mismatch. Final exact Git tree/blob retrieval independently verified SHA and all selected source rows; failures retained",
+      "causeClass": "LARGE_CONTENT_TRANSPORT",
+      "lesson": "A missing large Contents API body is a retrieval limitation, not a hash mismatch. Use exact tree/blob metadata for readback where permitted.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9AXYZFS007QN3NHZ18ZR1S0",
+      "source": [
+        1857,
+        7518727516
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "E62 pre-GPU fixture failure job job_01M9AXYZFS007QN3NHZ18ZR1S0 EXIT1, zero GPU attempts consumed; failure blob 2f1eae2fc11a734181417e3492151a1f31d5a632. Test now constructs explicit pending status independently of current dispatch. Production native adapter unch",
+      "causeClass": "FIXTURE_STATE_COUPLING",
+      "lesson": "Construct explicit pending status in test fixtures independently of current dispatch; count pre-GPU test failure separately.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9ACX7MQ00N5D8FW8P65ADYM",
+      "source": [
+        1857,
+        7511217816
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "G12-A03 pre-lease job_01M9ACX7MQ00N5D8FW8P65ADYM EXIT1 EAGAIN; no attempt dir or GPU work, not model failure. Read-only device query and both shared lock probe now pass; same staged source exact. Explicit scoped readmission c233c7537cebfa278e440928",
+      "causeClass": "PRELEASE_EAGAIN",
+      "lesson": "Record EAGAIN before attempt directory/GPU work as resource admission failure, not model failure; require fresh authorized resource state before retry.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9AEVVGE00RKTXKAAGMT0WNT",
+      "source": [
+        1857,
+        7512115502
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "E44 G12-A06 actual CPU fit negative (dispatch #1857/7512003944), job job_01M9AEVVGE00RKTXKAAGMT0WNT EXIT1, readback",
+      "causeClass": "CPU_FIT_NEGATIVE_CAUSE_NOT_IN_EXCERPT",
+      "lesson": "Preserve the actual CPU fit negative and its separate readback; recover exact failure metric and stage from original receipt before proposing a specific correction.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9C3B94X00A5AWE46PDCC1BF",
+      "source": [
+        1857,
+        7535985333
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "n or masked question collisions; no native execution or score. 25EN/25ZH, 10 strata x5, 20 train/stratum/language lineage strings. Initial review retrieval job job_01M9C3B94X00A5AWE46PDCC1BF EXIT1 and diagnostic job",
+      "causeClass": "LARGE_CONTENT_TRANSPORT",
+      "lesson": "Record initial retrieval failure separately from diagnostic retry; missing large receipt content does not establish source drift.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9ABM4BC004263004D8NJ2K6",
+      "source": [
+        1857,
+        7510716202
+      ],
+      "sourceReportedOutcome": "REPORTED_EXIT_NONZERO",
+      "exitCode": 1,
+      "observation": "ve error1.00365>.25, cosine-.041055<.95. Frozen SwiGLU and zero exact; residual prediction max3.8147e-6. Do not lower thresholds or infer model-wide no-go. Job job_01M9ABM4BC004263004D8NJ2K6 EXIT1, readback",
+      "causeClass": "NUMERICAL_GATE_FAILED",
+      "lesson": "Preserve relative error 1.00365 > .25 and cosine -.041055 < .95; exact frozen operator/zero checks do not override failed local approximation gate or imply model-wide no-go.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9B0SF9Q00ZD0EPDD6338PRD",
+      "source": [
+        1847,
+        7520100499
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "umer PASS. Claim #1857/7520020898. 19 records default-loaded in existing profile migration consumer; 15 model-bound + 4 shared protocol. Initial actual CPU job job_01M9B0SF9Q00ZD0EPDD6338PRD failed on CPU compiler vs GPU device identity; corrected and preserved negative. Final job",
+      "causeClass": "DEVICE_IDENTITY_MISMATCH",
+      "lesson": "Keep compiler identity and execution device identity distinct in profile-migration tests; validate declared CPU/GPU identity before invoking the consumer.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9FTCXQ7000QB15SJ4GA0ZMN",
+      "source": [
+        1857,
+        7584117659
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "1ca0d7448ebfbd5e9dbaf49f1cb15d4e45 after all heads and adapter freeze;108 coordinates/216 views/54 pairs/18 groups, six mechanisms, R/I/U36 each. GPU admission job_01M9FTCXQ7000QB15SJ4GA0ZMN failed before capture; other actual process11382MiB confirmed",
+      "causeClass": "GPU_BUSY_BEFORE_CAPTURE",
+      "lesson": "Record active competing process and failed admission before capture; do not report a failed model or completed capture.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "LOOKUP_NOT_FOUND"
+    },
+    {
+      "jobId": "job_01M9CCQH7F002FG14AE2G9TZQY",
+      "source": [
+        1857,
+        7539086281
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "exclusion gate separates exact negative scope statement from positive obligations; unknown/conflicting clauses hold, original question unchanged. Initial test job_01M9CCQH7F002FG14AE2G9TZQY failed on ignore-previous wording, corrected20/20",
+      "causeClass": "EXCLUSION_GATE_WORDING",
+      "lesson": "Include adversarial ignore-previous wording in deterministic scope tests; hold unknown/conflicting clauses and keep original question unchanged.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M92W0XH400G1ECX1RX5RGAFR",
+      "source": [
+        1847,
+        7436612668
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "N_ARCHITECTURE_EXPERIMENTS.md. ef8b128ba0e26d8ede270d94ca7c855ef5fb0596 adds train-only actual native signal diagnostic and N0/N1/L0/L1/optional NL plan; first job_01M92W0XH400G1ECX1RX5RGAFR failed before model work (hyphenated adapter import), corrected 7430393f792e6dfa38019e835e8d7a7ebf80db27, then actual V100 CPU",
+      "causeClass": "HYPHENATED_IMPORT",
+      "lesson": "Test module import and entrypoint syntax before model work; avoid hyphenated Python module import paths, keep failed preflight distinct from corrected execution.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M93X6XB9008C5C8DTTFSGCGC",
+      "source": [
+        1847,
+        7444620722
+      ],
+      "sourceReportedOutcome": "REPORTED_TIMED_OUT",
+      "exitCode": null,
+      "observation": "d limitation Inspected source of all51 builder fixture checks and recorded JSON check entries; initial attempt to execute exact checker via temporary aliyun-sg job_01M93X6XB9008C5C8DTTFSGCGC TIMED_OUT with no output, not counted as success. Instead actually ran an independent JavaScript reproduction of all51 named fixture predicates in this conversation's computation environment on exact",
+      "causeClass": "TEMP_BUILD_TIMEOUT",
+      "lesson": "No-output timed-out temporary build earns no execution credit; independent reproduction must be labeled as such, not attributed to the original job.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "LOOKUP_NOT_FOUND"
+    },
+    {
+      "jobId": "job_01M94FA2FG00QS5PSPQMFV20TJ",
+      "source": [
+        1856,
+        7449277296
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "ST=NOT_EXTRACTED_NOT_RUN PRODUCT_Q=NOT_ACCESSED CANDIDATE_REFIT=NONE MODEL_QUALITY=NOT_QUALIFIED RELEASE=NO ``` ## Execution and integrity Initial preparation job_01M94FA2FG00QS5PSPQMFV20TJ failed during GitHub Contents transport (no training or evaluation); retried exact train blob without replacing data. Preparation",
+      "causeClass": "CONTENTS_TRANSPORT_FAILURE",
+      "lesson": "Pin exact source blob on retry; preparation transport failure is not training/evaluation failure and must not trigger data replacement.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M95120X400GMVSTAJEWXQZDW",
+      "source": [
+        1856,
+        7453105477
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "dently added a preseal procurement coverage requirement to ensure actual positive purchase, Q0, and defer states (not a model qualification threshold). Revised job_01M95120X400GMVSTAJEWXQZDW failed this check, after exact original-law parity succeeded. Further revision execution request was blocked by tool safety checks, so not launched; no alternate execution of blocked operation. No fi",
+      "causeClass": "PRESEAL_COVERAGE_FAILURE",
+      "lesson": "Separate coverage criteria from model quality thresholds; preserve failed revised coverage and do not execute a blocked revision via alternate means.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M96HST0300QFTYERF0BXHF0F",
+      "source": [
+        1856,
+        7464705180
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "ile argument omitted by reviewer; job_01M96HXBQM00NAJA1H80XGR4X9 exit0 planner + independent probe PASS after supplying required fresh output argument. Earlier job_01M96HST0300QFTYERF0BXHF0F failed before tests because reviewer incorrectly required D1-12 status byte equality across expected pending-state transition; corrected only reviewer assertion, verified actual delta. No implementat",
+      "causeClass": "REVIEWER_ASSERTION_ERROR",
+      "lesson": "Expected pending-state transition may change bytes; compare intended fields and invariants, supply required output argument; distinguish reviewer error from implementation defect.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M9FKF0NV00K1C3PW82ASM6D6",
+      "source": [
+        1857,
+        7581041897
+      ],
+      "sourceReportedOutcome": "REPORTED_FAILED",
+      "exitCode": null,
+      "observation": "R5.5 ADAPT09 GPU physically idle, original216-call admission attempted job_01M9FKF0NV00K1C3PW82ASM6D6, failed LINKAGE_DRIFT at rt.assets before lease/base creation; 0 inference, 0 head fits, GPU final0. Actual audit",
+      "causeClass": "LINKAGE_DRIFT_PRE_GPU",
+      "lesson": "Validate rt.assets linkage against pinned contract before lease/base creation; preserve zero inference and zero fit count for failed admission.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    },
+    {
+      "jobId": "job_01M93NW74V00QPYYJJ13XQ17CH",
+      "source": [
+        1847,
+        7443086648
+      ],
+      "sourceReportedOutcome": "REPORTED_TIMED_OUT",
+      "exitCode": null,
+      "observation": "2。工具前决策与真实工具返回后内容严格分离，报价金额/绑定/摘要原生检查；仅临时构建，无跳板机部署/模型训练。同步更新角色架构、模板、DAG、经验及方法，写入任务 job_01M93Q2W5600TMSTPVTV60H8JG，最终 commit/readback 尚待确认（不得视为完成）。M03-LP 2.7B 获取 job_01M93NW74V00QPYYJJ13XQ17CH TIMED_OUT，V100 隧道",
+      "causeClass": "ACQUISITION_TIMEOUT",
+      "lesson": "Separate model acquisition timeout from quality or training outcome; confirm actual artifact availability and hash before use, preserve temporary host boundary.",
+      "evidenceTier": "SOURCE_REPORTED_ONLY",
+      "directRawStatus": "NOT_REVERIFIED"
+    }
+  ],
+  "currentAttempts": [
+    {
+      "attemptId": "R58-NEGATIVE-SOURCE-REFINEMENT-29",
+      "status": "SUCCEEDED_SOURCE_RECONCILIATION",
+      "observation": "27/27 unique reported nonzero/failed/timeout rows matched the first three pinned source parts; individual lesson refined, no original outcome changed.",
+      "lesson": "Prefer specific failure stage and observable invariant over category-only advice; mark unknown causes explicitly."
+    },
+    {
+      "attemptId": "R58-RAW-LOOKUP-job_01M9AXJAJ500B9ENC5H9EZFD7E",
+      "jobId": "job_01M9AXJAJ500B9ENC5H9EZFD7E",
+      "status": "LOOKUP_FAILED_NOT_FOUND",
+      "observation": "Gateway get_job returned not_found, no raw job status or output obtained.",
+      "lesson": "Retain source-reported evidence and lookup failure separately; missing job does not prove failure, success, deletion, or expiration."
+    },
+    {
+      "attemptId": "R58-RAW-LOOKUP-job_01M9D3ZSXB000PANVXE05BD1TR",
+      "jobId": "job_01M9D3ZSXB000PANVXE05BD1TR",
+      "status": "LOOKUP_FAILED_NOT_FOUND",
+      "observation": "Gateway get_job returned not_found, no raw job status or output obtained.",
+      "lesson": "Retain source-reported evidence and lookup failure separately; missing job does not prove failure, success, deletion, or expiration."
+    },
+    {
+      "attemptId": "R58-RAW-LOOKUP-job_01M9FTCXQ7000QB15SJ4GA0ZMN",
+      "jobId": "job_01M9FTCXQ7000QB15SJ4GA0ZMN",
+      "status": "LOOKUP_FAILED_NOT_FOUND",
+      "observation": "Gateway get_job returned not_found, no raw job status or output obtained.",
+      "lesson": "Retain source-reported evidence and lookup failure separately; missing job does not prove failure, success, deletion, or expiration."
+    },
+    {
+      "attemptId": "R58-RAW-LOOKUP-job_01M93X6XB9008C5C8DTTFSGCGC",
+      "jobId": "job_01M93X6XB9008C5C8DTTFSGCGC",
+      "status": "LOOKUP_FAILED_NOT_FOUND",
+      "observation": "Gateway get_job returned not_found, no raw job status or output obtained.",
+      "lesson": "Retain source-reported evidence and lookup failure separately; missing job does not prove failure, success, deletion, or expiration."
+    }
+  ],
+  "coverage": {
+    "originalReferenceSet": 1202,
+    "directStatusAndContext": 57,
+    "sourceReported": 748,
+    "referenceOnly": 397,
+    "negativeSourceReportedLessonsRefined": 27,
+    "rawLookupFailures": 4,
+    "newDirectStatus": 0
+  },
+  "limits": [
+    "No reruns, fit, model execution, protected payload, or research credit. No independent acceptance of X01 observed.",
+    "Source-reported and direct raw status tiers unchanged. Source-reported details derived from pinned excerpts, not raw log confirmation."
+  ]
+}
