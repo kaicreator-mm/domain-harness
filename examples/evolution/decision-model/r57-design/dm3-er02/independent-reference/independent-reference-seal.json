@@ -1,0 +1,84 @@
+{
+  "schema": "dh-r57-dm3-independent-reference-seal/v1",
+  "outputLabel": "DH_V01110_R5_7_DM3_INDEPENDENT_REFERENCE_SEAL",
+  "sourceHead": "950f0e6e6409c1b03655dde1e1b2d1168adf003a",
+  "role": "INDEPENDENT_REFERENCE_AUTHOR",
+  "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1",
+  "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+  "planBlob": "bbbd4f8e811c94cbac807c5572ef57a3b77e0053",
+  "sourceTree": "0a40f9194820444ec2fd37cf7144d1ead12c4d6e",
+  "methodPin": {
+    "sourceHead": "cafae9bca4edb6e04ff295faf41a49138cc2409e",
+    "blob": "6c4e6d0317632daeddbf22849fcee0af9ebdc9af",
+    "sha256": "a9ebe6d8c844aa8ac7c2bbdb082309202ae771799a6f4163450765b17c19f8a1"
+  },
+  "sourcePins": {
+    "plan": {
+      "blob": "bbbd4f8e811c94cbac807c5572ef57a3b77e0053",
+      "sha256": "cf9c454cd7b2a259609258343890d91bbbded6c61090ac48469207fb260d8e2d"
+    },
+    "registry": {
+      "blob": "ccd44ba69d57afcb6ccdcd39c14ee2fa1dd535c1",
+      "sha256": "e60aecf643e62332228978999e160a907b777bed73b0ac725eea4a7313f5b858"
+    },
+    "teacher": {
+      "blob": "9f12115a5acbd1b7ebcfcdc451a7c76e93ad43d7",
+      "sha256": "778432565e55b5412ff5b51fd8998a07d31cb64238cfaf6da25658e6afcd2a39"
+    },
+    "dev": {
+      "blob": "2e11aa45052cbb99995ca0b878b388a0d2281b0a",
+      "sha256": "54ca81a24c6df735e5c5a2c8f7ab25bd5265950af781885340fd87096b0f4007"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "gray-independent-inputs.json",
+      "sha256": "ceff0f3e4f19be214c7b8d1ede97895bf716553c9ecf9833c9f3064a8b5db783"
+    },
+    {
+      "path": "gray-independent-reference.json",
+      "sha256": "b0ae5a370f5723f83b24330f6359d4ee95c066394e92a9d92ee03b9066592664"
+    },
+    {
+      "path": "teacher-independent-candidate-review.json",
+      "sha256": "25bd47cd916002edff1ae71af757690787792c30351183b8e295a20e675c5e3c"
+    }
+  ],
+  "counts": {
+    "total": 64,
+    "pairedFamilies": 24,
+    "pairedRows": 48,
+    "englishFamilies": 12,
+    "chineseFamilies": 12,
+    "invalidFactRows": 16,
+    "invalidEnglish": 8,
+    "invalidChinese": 8,
+    "previewReferences": 24,
+    "askReferences": 40,
+    "uniqueEvaluationTexts": 64,
+    "priorDevInputTexts": 30,
+    "teacherInputOccurrences": 48,
+    "normalizedExactOverlap": 0
+  },
+  "authoring": {
+    "freshSynthetic": true,
+    "methodImplementationRead": false,
+    "perCasePredictionsRead": false,
+    "existingDevelopmentTextsExposedToAuthor": false,
+    "teacherTextsReadForReview": true,
+    "issueHistoryAggregateMetricsAndCapabilitySummarySeen": true,
+    "developmentOverlapCheck": "input-only exact comparison against 30 dev rows and 48 teacher rows; NFKC lower-case punctuation/space removal; no fuzzy or semantic disjointness claim; 12 additional implementation fixtures archive contains result only, texts not available without reading implementation",
+    "pairInterpretation": "12 EN and 12 ZH monolingual opposite-intent families, as frozen plan",
+    "referenceRationale": "Current request for read-only preview plus valid confirmed quantity permits preview; otherwise ASK/null. No unconfirmed facts invented."
+  },
+  "limitations": [
+    "Git separation and SHA256 integrity are not access-control encryption; do not expose reference to candidate implementers before evaluation predictions are frozen.",
+    "Standalone synthetic EN/ZH scope; original witness, ER02 aggregate, production and external authorization unchanged.",
+    "Schema authored from plan and teacher input projection; scorer compatibility not verified to preserve isolation."
+  ],
+  "evaluationExecuted": false,
+  "modelFit": false,
+  "dispatch": false,
+  "studentRelease": false,
+  "qualification": false
+}
