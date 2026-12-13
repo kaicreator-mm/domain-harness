@@ -1,0 +1,572 @@
+{
+  "schema": "dh-r58-success-attempt-recovery/v1",
+  "sourceHead": "87fd97cb11eaafe38c0c2bc830d19433eeb1450a",
+  "previousRemaining": 1180,
+  "records": [
+    {
+      "jobId": "job_01M9PZQY58002GV7VH7VW23677",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7667097684
+        ]
+      ],
+      "observation": "ER01 exact publication after final regression; public research-only scope.",
+      "lesson": "Publish only the reviewed byte-preserving delta; public research completion does not authorize provider execution.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9PZQ76R00G4H53FP3W559XD",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7667097684
+        ]
+      ],
+      "observation": "R57 96 checks, R56 73/23/activation and historical consumer17 passed; unrelated numeric reserialization rejected.",
+      "lesson": "Preserve canonical bytes outside the target scope; run regression separately from publish.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9PZDVF700JFPYFYFK2NXK4P",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1847,
+          7667041569
+        ],
+        [
+          1858,
+          7667041199
+        ]
+      ],
+      "observation": "CPU targeted regression on 28 ER01 public options passed.",
+      "lesson": "Use focused regression for public option inventory; no provider or quality claim.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9PY9M4B00PRSBANKJRY6H47",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7666799584
+        ]
+      ],
+      "observation": "Exact source-overlap audit commit/hash verified.",
+      "lesson": "Pin source audit and limits; source overlap alone cannot prove family independence.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9PY8TKQ00C4BJARDX3T1JZB",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7666799584
+        ]
+      ],
+      "observation": "Historical source audit: six fit/cal/dev files, 762 rows, six pins verified, zero specified content matches.",
+      "lesson": "Check exact and normalized overlap separately; do not infer complete family/source independence from zero text matches.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9P73PVZ00SV7CY6GTRWK8VQ",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7661441619
+        ]
+      ],
+      "observation": "Historical audit persisted and hash verified after failed wording assertion.",
+      "lesson": "Retain failed assertion separately; use precise zero backbone/LoRA updates wording.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9P72VH000FQ41211B7GZGAH",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7661441619
+        ]
+      ],
+      "observation": "Representation audit: six blobs/four receipt hashes/five scope identities; FP16 shared bundle and Q8/Q4 separate head identities.",
+      "lesson": "Do not transfer replay or quality across representations or different heads.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9P6B5JA00EV4BKWNYVP86NN",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7661257475
+        ]
+      ],
+      "observation": "Old scorer 1/8 versus corrected 8/8 on focused tests; thresholds unchanged.",
+      "lesson": "Count wrong-specific attempts even when final decision abstains; require nonvacuous family and consumption trace.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9P2JXDQ00KWYCJZVX4XGYAC",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7660306838
+        ]
+      ],
+      "observation": "12 matrix calibration comparison; Q4 RMSE11.3007% to10.8024%, output SSE reduced on synthetic arms.",
+      "lesson": "Optimize scale and codes against bounded matrix evidence; synthetic matrix gain is not downstream model quality.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9P11R0P00PCF5VBC8ZP5SZY",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7659823921
+        ]
+      ],
+      "observation": "SM70 packed kernel: 24 synthetic FP16 matmul cases, bit-exact tested outputs; Q4 median linear 2.97x, Q8 median1.53x.",
+      "lesson": "Measure packed kernels by shape and precision; retain Q8 regressions, no end-to-end throughput claim.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9P0PEZT00N1KNP9ZYZ1SWAY",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7659738313
+        ]
+      ],
+      "observation": "Four fresh CPU package construction processes; Q8/Q4 meta construct+assign about .044s vs34s; 290 exact bindings each.",
+      "lesson": "Prefer meta construction with strict materialization and reconstructed buffers; check RSS and fresh-process identity.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9P07W3W009FD0WH40YJRQ43",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7659592118
+        ]
+      ],
+      "observation": "R5.7 policy activation accounting delta and 93 checks passed.",
+      "lesson": "Keep resource-aware finite stops, historical limits and exact canonical activation; no unnecessary budget gate.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9NZGRVZ00HRJKB0C7CWACD6",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7659408586
+        ]
+      ],
+      "observation": "Methodology query regression 12/12,22.926s.",
+      "lesson": "Test retrieval separately from source validation; retrieval PASS not model qualification.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9NZG3RM00FQ3WD8BC33XK9D",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7659408586
+        ]
+      ],
+      "observation": "Methodology source/structure verification 82 cards,169 refs,73 docs,713 sections,659 DAG records,582 assets.",
+      "lesson": "Verify source pins and structural coverage rather than assuming a catalog is usable; retain unknowns.",
+      "evidence": "Gateway succeeded list matched in prior read-only scan pages8-11 plus exact issue receipt"
+    },
+    {
+      "jobId": "job_01M9QJRPFK0019RPE4408VNTQP",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1847,
+          7671412549
+        ]
+      ],
+      "observation": "rded receipts. Not new raw-corpus verification, do not sum initial again or claim independently qualified. No protected payload read. DM1 scope asset identity verification Gateway job_01M9QJRPFK0019RPE4408VNTQP EXIT0 at convergence HEAD: original workshop.forecast-evidence-policy/v1 source 4/4 byte length and SHA256 matches, 7 exact identity fields present, candidate pin matches, recorded standalone N/A applicability for BR05/C/X. Historical actual target reload and M106 400-call bridge retained; no new qualification or aggregate closure. Origi",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QJNQHK00VZDC3QPYF8CRFS",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1847,
+          7671412549
+        ]
+      ],
+      "observation": "cal DAG/gate mutation. Pause new144 DM3 dataset, no repeat E5 tuning, prioritize existing data/model/receipt reuse and explicit finite node exit. Gateway actual CPU metadata audit job_01M9QJNQHK00VZDC3QPYF8CRFS EXIT0: DAG acyclic68, complete47/terminal48, DM2 complete12, static-ready not complete M04-L2/M05-B/ER02. R5.5 initial5400; historical latest recorded cumulative37800 candidates including36000 fingerprinted train /18000 train families; audited14400; B001 actual replay6000 plus B002–006 actual replay26400, external admission0 in recorded ",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QJ6TDN00GCBYJVABP94M1S",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7671284957
+        ]
+      ],
+      "observation": "r and paired last-layer adapter implemented in isolated branch research/r57-dm3-pretrained-semantic-comparator commit58003a87d53c167b9f8a7945eb70fe992c647810. Actual V100-host CPU job_01M9QJ6TDN00GCBYJVABP94M1S EXIT0: all model/tokenizer/head/last-layer/threshold pins checked, 24 actual model calls on four unlabeled smoke inputs; 22 invalid request cases per method plus3 invalid options and2 simulated inference failures, zero invalid model calls, method switching and fresh model-load output parity, zero external calls/effects, elapsed6.30s, mea",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QHWC1000QA4B5BYVEJSBSX",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7671207492
+        ]
+      ],
+      "observation": "b2e50b7e8ddaa1f5a7950080ee3224ebbd6460d99f17be57d928bf3b846b3b38. R57-DM3-14 experience file commit757552ab61c037f2c9c6cfdac206528d255f0890. New local paired last-layer adaptation job_01M9QHWC1000QA4B5BYVEJSBSX EXIT0, code8a83f89eefc4de8d8f02c7d97fe8bda8f9a7c39e, result27ea0d913f791e2ec6584a206cf209b74436a888 SHA256 54726f8a4d7b9c367fde1f48f789d37b843d39b9c8a0039f8202ea8880dec01f, 1,774,849 trainable parameters, 30 actual updates, dev30/40 correct preview11/20 wrong1, cal24/24, EN wrong0 ZH wrong1, reload parity, invalid quantity predicate8. CP",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QHMCS500759CK7CC1EFEPA",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7671150179
+        ]
+      ],
+      "observation": "MLP heads, 120 steps each, matched train80/cal24/dev40, calibration-only threshold, exact family/language metrics, reload checks, invalid quantity controls. Staging actual Gateway job_01M9QHMCS500759CK7CC1EFEPA EXIT0, study SHA256 6841fc4051d8bf0f07b40321951be25028e64a917d65f06f8e8941313fbc6863, pairs SHA256 659c38a3c86247d4b7a23fad3805b6bee55d372c6baa1ec9005029174e374a48 verified; Python syntax compile passed. Direct public HF download on V100 host job_01M9QHHSRT00RDRG3A1K2GM2P1 EXIT1 TLS handshake timeout; ordinary connectivity recovery via a",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QHKFNG00QR2FQB2FFJ65QJ",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7671150179
+        ]
+      ],
+      "observation": "HF download on V100 host job_01M9QHHSRT00RDRG3A1K2GM2P1 EXIT1 TLS handshake timeout; ordinary connectivity recovery via approved temporary jump host (not policy refusal). Metadata job_01M9QHKFNG00QR2FQB2FFJ65QJ EXIT0 verified MIT and model intfloat/multilingual-e5-small revision 614241f622f53c4eeff9890bdc4f31cfecc418b3. Actual staging/download job_01M9QHM0NA00D1PMB7K2ZZ7RNZ RUNNING: seven files downloaded on jump, model SHA256 1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477 matches upstream LFS, transfer to V100 host in progres",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QFDF7Q00X0WQFZ4NAATQSK",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7670638600
+        ]
+      ],
+      "observation": "od pin and independent evaluation preparation completed. Active HEAD 950f0e6e6409c1b03655dde1e1b2d1168adf003a TREE 0a40f9194820444ec2fd37cf7144d1ead12c4d6e readback confirmed. CPU job_01M9QFDF7Q00X0WQFZ4NAATQSK EXIT0: existing native method blob6c4e6d03 and SHA256 a9ebe6d8c844aa8ac7c2bbdb082309202ae771799a6f4163450765b17c19f8a1 pinned; separate paired scorer with positive1/rejection10/metric mutation1 controls PASS. Proposed independent panel 64 cases, 24 matched families (12 EN/12 ZH),16 invalid-fact rows; authoring after method pin, no refere",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QF9C4C00EB3F8C1PJ7BWS8",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7670604028
+        ]
+      ],
+      "observation": "56 c4b8e5f33ea0a394ce6363ec5ae9048056ffef9407d4fb74eaf31a01a89d7c3b. Same-author tuned dev, not independent evaluation, actual model training or production SDK replay. Publication job_01M9QF9C4C00EB3F8C1PJ7BWS8 EXIT0, active HEAD cafae9bca4edb6e04ff295faf41a49138cc2409e readback confirmed. R57-DM3-08 experience committed. No new DM2 recovery; V100 read-only job_01M9QF6W4B00ND5JDW3FXHBAKY confirmed 0%,0/16384MiB and no compute processes, no reservation. ER02 aggregate and original applicability unchanged; research47/68 DM2 12/17. No new provider",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QF6W4B00ND5JDW3FXHBAKY",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7670604028
+        ]
+      ],
+      "observation": "job_01M9QF9C4C00EB3F8C1PJ7BWS8 EXIT0, active HEAD cafae9bca4edb6e04ff295faf41a49138cc2409e readback confirmed. R57-DM3-08 experience committed. No new DM2 recovery; V100 read-only job_01M9QF6W4B00ND5JDW3FXHBAKY confirmed 0%,0/16384MiB and no compute processes, no reservation. ER02 aggregate and original applicability unchanged; research47/68 DM2 12/17. No new provider calls, fit, GPU or qualification.",
+      "lesson": "Preserve the exact train/cal/dev boundary, actual updates, baseline and negative results; no cross-scope or independent-quality inference.",
+      "category": "MODEL",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9QF2R4V00YZP2SV0851PQ72",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1857,
+          7670558146
+        ]
+      ],
+      "observation": "nt route recall difference, not end-to-end comparison. CPU/RSS missing, switch counters differ by metering layer (1 vs96), no full resource-record claim. Read-only GPU observation job_01M9QF2R4V00YZP2SV0851PQ72 EXIT0: V100 0%,0/16384MiB,no compute process. No GPU reservation, repeat fit/inference, executable merge, prior restriction removal, candidate freeze or downstream closure. Experience R57-DM2-REPORTED-01 committed as non-executable comparison at 48fb709f875ffcf3501417537bb60cc587a69201, readback confirmed. Canonical research47/68 DM2 12/",
+      "lesson": "Preserve the exact train/cal/dev boundary, actual updates, baseline and negative results; no cross-scope or independent-quality inference.",
+      "category": "MODEL",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q82V1G007AH9NAH3SS2SJ7",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668924619
+        ]
+      ],
+      "observation": "HA256 42d1462c7861cfa7ed928d15f9d951aa6fe4058897e7dc78abd99212dc13db51, reproducible bytes. Local comparator, not independent evaluation or actual model replay/repair. Publication job_01M9Q82V1G007AH9NAH3SS2SJ7 EXIT0, active HEAD 9fe360256f414d58388d568a430e1a74fcf1d805 readback confirmed. R57-DM3-07 experience committed. ER02 aggregate and original applicability unchanged; M04-L2 prior restriction unchanged, no new provider/model calls, fit, GPU or qualification. Research47/68 DM2 12/17; 89 DM2 cards +7 DM3.",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q82AGP0069M3TXDQWTBCXZ",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668924619
+        ]
+      ],
+      "observation": "R5.7 ER02 DIAGNOSIS local evidence preparation completed, CPU job_01M9Q82AGP0069M3TXDQWTBCXZ EXIT0: exact historical source SHA, four published non-heldout rows, two matched intervention pairs; prompt-only correction qty1→3; restored confirmed quantity ASK→preview3. Seven ambiguous/altered controls UNKNOWN, zero unsupported model attribution, zero new repair claims. Result SHA256 42d1462c7861cfa7ed928d15f9d951aa6fe4058897e7dc78abd99212dc13db51, reproducible bytes. Local comparator, not independent evaluation or actua",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q7K4PJ00HDW9HNVVZMYB4C",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668816159
+        ]
+      ],
+      "observation": "8cfaf6da25658e6afcd2a39. Not independently verified data, no student release or actual training. Legacy regression all PASS, R57 checks96, original frontier unchanged. Publication job_01M9Q7K4PJ00HDW9HNVVZMYB4C EXIT0. R57-DM3-06 experience committed. Original ER02 aggregate remains pending, required scope applicability unresolved; no change of M04-L2 restriction, no new provider/model calls or GPU. Research47/68 DM2 12/17; 89 DM2 cards +6 DM3.",
+      "lesson": "Keep tested denominators and failure classes; fixture or regression PASS does not imply product qualification.",
+      "category": "TEST",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q7J7YJ00RA66QWE3MMX5RF",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668816159
+        ]
+      ],
+      "observation": "4KY7M8AT EXIT0: canonical DAG + registry + ER01 receipt bytes bound, three local-preparation valid, one bounded no-use, 40 new negative readback fixtures and inherited40 pass. CPU job_01M9Q7J7YJ00RA66QWE3MMX5RF EXIT0: 48 native train-only candidate rows/24 scenario families/16 distinct text forms, structural consistency48/48, zero normalized exact-text overlap with prior visible30 development cases, repeated bytes identical SHA256 778432565e55b5412ff5b51fd8998a07d31cb64238cfaf6da25658e6afcd2a39. Not independently verified data, no student relea",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q7H6T70006JBJ24KY7M8AT",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668816159
+        ]
+      ],
+      "observation": "Active HEAD 9f797ce71c7cd0ecfaf3efc833e6cccf6909924d TREE 9886aa1e683b499a1ddc7e85c88c77bcba148fde, canonical blob 2869ef5c1361c5aa9f520060cb3a512d276cdce6 readback confirmed. CPU job_01M9Q7H6T70006JBJ24KY7M8AT EXIT0: canonical DAG + registry + ER01 receipt bytes bound, three local-preparation valid, one bounded no-use, 40 new negative readback fixtures and inherited40 pass. CPU job_01M9Q7J7YJ00RA66QWE3MMX5RF EXIT0: 48 native train-only candidate rows/24 scenario families/16 distinct text forms, structural consistency48/48, zero normalized exac",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q7DH3A00HZGJ3BMBQVVJ11",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668776041
+        ]
+      ],
+      "observation": "plicability retained unresolved. No actual predecessor-evidence consumer, no dispatch admission, no canonical scope registry integration or ER02 aggregate closure yet. Publication job_01M9Q7DH3A00HZGJ3BMBQVVJ11 EXIT0, active HEAD ac4819d1ea561aa4acc518dd05da72e94e3ecc4a readback confirmed. R57-DM3-05 experience committed: digest integrity != registered membership; scope-specific optional/no-use not provider qualification. M04-L2 restriction unchanged, no repeat handoff, no model fit/GPU/provider calls. Research47/68 DM2 12/17; 89 DM2 cards +5 D",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q7CX9D00CKQ945GWER93TT",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668776041
+        ]
+      ],
+      "observation": "R5.7 ER02 additive local-only scope contracts recorded: actual CPU job_01M9Q7CX9D00CKQ945GWER93TT EXIT0, four exact scope identities with canonical digests, two source pins, local preparation classifications3, bounded no-use fallback1, negative fixtures40/40 including altered contract with recomputed digest; deterministic snapshot SHA256 e60aecf643e62332228978999e160a907b777bed73b0ac725eea4a7313f5b858. TEACHER/DIAGNOSIS/GRAY optional local preparation; FALLBACK no-use only within bounded local scope, original required wit",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q6NNVQ00PCCASQ6YW782T5",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668605956
+        ]
+      ],
+      "observation": "ot measured, DIAGNOSIS prior scoped no-call disposition unchanged. Reference is same-author and conservative ASK, no independent test, no full SDK replay or model fit. Publication job_01M9Q6NNVQ00PCCASQ6YW782T5 EXIT0, active HEAD 670d9245742f13dd5f1dfc59af350085af060955 readback confirmed. R57-DM3-04 experience committed. ER02 remains open, no registration or canonical closure. No new DM2 recovery, provider/model calls or GPU dispatch. Research47/68, DM2 12/17; 89 inherited DM2 cards +4 DM3.",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q6N0K200TF988BS532VWPZ",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7668605956
+        ]
+      ],
+      "observation": "R5.7 ER02 bounded semantic residual diagnostic, actual CPU job_01M9Q6N0K200TF988BS532VWPZ EXIT0, 30 newly authored development cases: 12 paired families (EN/ZH, equal structured facts with opposite preview intent), 6 invalid/missing facts. Text-free projection upper bound 18/30; facts-only exact18/30 wrongPreview12, always ASK exact18/30 wrongPreview0 missedPreview12, literal text rule exact26/30 wrongPreview0 missedPreview4 matchedFamilies8/12. Result bytes reproducible SHA256 54ca81a24c6df735e5c5a2c8f7ab25bd5265",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q245N300A03DPQB1BHETBF",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7667617229
+        ]
+      ],
+      "observation": "6 00c5196722369cccb3e1454a11428874d49c53060ce9d68d841ed77f4eb248ea. Not controlled provider comparison or full native SDK replay, no new provider call or student gain. Publication job_01M9Q245N300A03DPQB1BHETBF EXIT0, HEAD d4bbdd5b13197ea1631ca588b41eb5b476c5c3c6 readback confirmed after transient stale PR readback. R57-DM3-03 experience committed. Proposals remain unregistered with actual residual applicability, language/mixed and route/rights unknown; ER02 aggregate open. Owner personal V100 and routine research no additional project approval",
+      "lesson": "Keep exact source, artifact, process and representation identity; technical replay is not new semantic qualification.",
+      "category": "RELOAD_REPLAY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    },
+    {
+      "jobId": "job_01M9Q23KTM00FZMZHRJM9JPBG9",
+      "status": "succeeded",
+      "exitCode": 0,
+      "sourceRefs": [
+        [
+          1858,
+          7667617229
+        ]
+      ],
+      "observation": "R5.7 ER02 contract preparation: actual local CPU job_01M9Q23KTM00FZMZHRJM9JPBG9 EXIT0, five exact source blobs, four proposed Catalog preview purpose contracts (teacher/diagnosis/gray/fallback), 7 candidate options each, deterministic comparator on four published non-heldout historical development interventions 4/4 expected typed outcomes, 7 invalid/missing quantity inputs ASK, archived provider 2 PASS/1 REJECT/1 SAFE_ASK; reproducible proposal bytes SHA256 00c5196722369cccb3e1454a11428874d49c53060ce9d68",
+      "lesson": "Pin the exact source and measured digest; do not infer byte identity or admission from a path.",
+      "category": "IDENTITY",
+      "evidence": "Gateway status directly observed; result context from exact issue; category-based reuse lesson, not independently re-audited raw output"
+    }
+  ],
+  "counts": {
+    "newRecords": 35,
+    "manuallyCurated": 14,
+    "sourceContextWithCategorizedLesson": 21,
+    "remainingReferenceOnly": 1145
+  },
+  "scan": {
+    "manualPriorPages": "8-11",
+    "additionalPages": [
+      {
+        "page": 1,
+        "count": 100,
+        "oldest": 1797157993
+      },
+      {
+        "page": 2,
+        "count": 100,
+        "oldest": 1797150776
+      },
+      {
+        "page": 3,
+        "count": 100,
+        "oldest": 1797144356
+      },
+      {
+        "page": 4,
+        "count": 100,
+        "oldest": 1797115680
+      }
+    ],
+    "resumeCursor": "job_01M9P725PX00AJ1FYQKK5F3DMY"
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-RECOVERY-SUCCESS-SCAN-02",
+      "status": "SUCCEEDED",
+      "observation": "Gateway successful job list reconciled with project issue references; no unrelated job output queried.",
+      "lesson": "Recover actual terminal status first, then use source-specific result and reuse boundary; do not infer experiment success from exit0."
+    },
+    {
+      "attemptId": "R58-RECOVERY-NONMATCHING-PAGE",
+      "status": "NO_MATCH",
+      "observation": "Additional first three pages returned zero new relevant project jobs; no records created.",
+      "lesson": "Use cursor checkpoints and known-ID exclusion; a scan with zero matches is evidence of scan coverage only."
+    }
+  ],
+  "limits": [
+    "Manual records summarize exact issue evidence; categorized records are traceable terminal status and contextual experience with a rule-based lesson, not a full raw-output audit.",
+    "Reference-only remainder excludes only these distinct recovered IDs. Historical local/unreferenced logs and missing raw outputs remain gaps. No new model runs or progress credit."
+  ]
+}
