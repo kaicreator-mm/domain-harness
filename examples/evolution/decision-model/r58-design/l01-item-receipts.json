@@ -23,6 +23,12 @@
       "itemId": "full-loop-boundary",
       "receiptDigest": "dc151524f72448f99450e45f310d5721e97657ebb6ecd221d954eaf1d9c8e68a",
       "scopeId": "r5.2.dm2.catalog-compact-advisory/v1"
+    },
+    {
+      "contractDigest": "baf1c7e33348351a4b0181cda61920093b61dd342956501190511031ec285e34",
+      "itemId": "recipe-and-handoff",
+      "receiptDigest": "ff378d5c7201e9146d9bfd9b34855e645a4bd8dc13636b99a85b61a63e11f73f",
+      "scopeId": "r58.l01.dm2-recipe-and-handoff/v1"
     }
   ],
   "items": [
@@ -689,18 +695,80 @@
       "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb",
       "supersedes": null,
       "unitId": "L01"
-    }
-  ],
-  "pendingItems": [
+    },
     {
+      "actualEvidenceOrExplicitNoUse": {
+        "acceptedEvidence": {
+          "artifactPin": {
+            "blob": "5f5e19ea792c6d72eb30ee3f11e326d09127296c",
+            "head": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+            "path": "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json"
+          },
+          "independentReview": 7679270150,
+          "p2": "Two semantic anchors corrected without changing original index.",
+          "productionHandoff": "Original obligations retained; no current execution admission.",
+          "receiptPinOccurrences": 4,
+          "recipes": [
+            "typed-goal",
+            "factorized-evidence",
+            "packed-encoder",
+            "shared-base"
+          ],
+          "sourcePinOccurrences": 39
+        },
+        "dependencyReceiptDigests": [
+          "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+          "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+        ]
+      },
+      "artifactPins": [
+        {
+          "blob": "5f5e19ea792c6d72eb30ee3f11e326d09127296c",
+          "head": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+          "path": "examples/evolution/decision-model/r58-design/l01-recipe-and-production-handoff.json"
+        }
+      ],
+      "capabilityVerdict": "NOT_QUALIFIED",
       "contractDigest": "baf1c7e33348351a4b0181cda61920093b61dd342956501190511031ec285e34",
+      "disposition": "DELIVERED_ARTIFACT",
       "evidenceClass": "ARTIFACT",
+      "evidenceDigest": "91434a8b27f1506ed5b579240457d993dbceb2bc35eab2307175daea70e9d56d",
       "itemId": "recipe-and-handoff",
-      "required": true,
-      "scopeId": "r58.l01.dm2-recipe-and-handoff/v1"
+      "limitations": [
+        "Only historical actual evidence inherited after independent review; no new execution/admission.",
+        "R55 plan blobs and R56 experiment contract summaries are not promoted to canonical registered scopes.",
+        "Historical proposal/generation evidence is retained as historical only; current DM2 semantic encoding/classification; DM0 binding and DM3 generation remain separate.",
+        "M04-L2 restricted branch metadata only; no execution or integration.",
+        "Original M04-L2/M05-L/M04-QL/M06-L/M04-C/M04-X/M07 and applicable language/witness, actual consumption and independent qualification obligations retained."
+      ],
+      "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+      "receiptDigest": "ff378d5c7201e9146d9bfd9b34855e645a4bd8dc13636b99a85b61a63e11f73f",
+      "remainingObligations": [
+        "Only historical actual evidence inherited after independent review; no new execution/admission.",
+        "R55 plan blobs and R56 experiment contract summaries are not promoted to canonical registered scopes.",
+        "Historical proposal/generation evidence is retained as historical only; current DM2 semantic encoding/classification; DM0 binding and DM3 generation remain separate.",
+        "M04-L2 restricted branch metadata only; no execution or integration.",
+        "Original M04-L2/M05-L/M04-QL/M06-L/M04-C/M04-X/M07 and applicable language/witness, actual consumption and independent qualification obligations retained."
+      ],
+      "reviewReceipt": {
+        "comment": 7679270150,
+        "exactHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+        "issue": 1847,
+        "pr": 1855,
+        "role": "INDEPENDENT_NON_IMPLEMENTER",
+        "verdict": "ACCEPT_SCOPED_FOCUSED_DELTA"
+      },
+      "reviewedReason": "Exact focused independent review 7679270150 closes P1 and P2 and authorizes fifth artifact leaf.",
+      "revision": 1,
+      "schema": "dh-r58-item-receipt/v1",
+      "scopeId": "r58.l01.dm2-recipe-and-handoff/v1",
+      "sourceHead": "23ff6b1d181c299ac4664b278c34450f535065eb",
+      "supersedes": null,
+      "unitId": "L01"
     }
   ],
+  "pendingItems": [],
   "schema": "dh-r58-item-receipts/v1",
-  "status": "PARTIAL_REVIEWED_INHERITANCE_NO_UNIT_CREDIT",
+  "status": "ALL_REQUIRED_ITEMS_REVIEWED",
   "unitId": "L01"
 }

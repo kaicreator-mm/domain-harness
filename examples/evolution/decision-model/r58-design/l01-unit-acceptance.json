@@ -1,0 +1,34 @@
+{
+  "activeItemReceiptDigests": [
+    "0807d4f46946ffdb54008bf2ff55a566e7cd6ac0664850890e52a3e910ba1598",
+    "459664ebbe682432c36fd885a9454ba02777b8ecbddc9f364978b06db383ce94",
+    "59e6c7c0bef9a13fbb8157a283ce824c6442a25bb09467650f42c2f0609bf7b3",
+    "dc151524f72448f99450e45f310d5721e97657ebb6ecd221d954eaf1d9c8e68a",
+    "ff378d5c7201e9146d9bfd9b34855e645a4bd8dc13636b99a85b61a63e11f73f"
+  ],
+  "coverageDigest": "a52607140b5ebd681ddd9e6afd4f3e5c3aca6cf824c64fd3bf4230f4667344af",
+  "dependencyReceiptDigests": [
+    "3b8c7de01b9f0fae25c927c2caabc90a527ae3cfef5ea29274b5b14f2488abcb",
+    "6dec758256a25b6015da8e7209cc728dd22c659fe8c1c669ad5d1a901725f480"
+  ],
+  "disposition": "DELIVERED_ARTIFACT",
+  "manifestDigest": "bae7eac387ffab720304b4dd4801cca7c87799f4aaaa5979d832757be59cfcc0",
+  "receiptDigest": "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+  "reviewReceipt": {
+    "comment": 7679270150,
+    "exactHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED_FOCUSED_DELTA"
+  },
+  "schema": "dh-r58-unit-acceptance/v1",
+  "unitExitChecklist": {
+    "activeLeavesComplete": true,
+    "allRequiredItemsReviewed": true,
+    "authorityAndOriginalObligationsRetained": true,
+    "exactSourceAndContentIdentity": true,
+    "typedDependencyVerified": true
+  },
+  "unitId": "L01"
+}
