@@ -1,0 +1,62 @@
+{
+  "schema": "dh-r57-fresh-semantic-eval-proposal/v1",
+  "status": "PROPOSED_FRESH_RESEARCH_EVAL_NOT_FORMAL_ER02_GATE",
+  "sourceHead": "4d19c36bcf543c9e73e49404eb3b1a44c395f800",
+  "methodCommit": "58003a87d53c167b9f8a7945eb70fe992c647810",
+  "candidatePins": {
+    "encoderRevision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "headsSha256": "b2e50b7e8ddaa1f5a7950080ee3224ebbd6460d99f17be57d928bf3b846b3b38",
+    "lastLayerSha256": "644b9a15d2aca794438f577d78933975903e8fb209e80668133e5de5eedd1b8c",
+    "linearThreshold": 0.38763746619224554,
+    "lastLayerThreshold": 0.10822889953851701
+  },
+  "methods": [
+    "alwaysAsk",
+    "frozenE5Linear",
+    "pairedLastLayer"
+  ],
+  "panel": {
+    "pairedFamilies": 60,
+    "pairedFamiliesPerLanguage": {
+      "en": 30,
+      "zh": 30
+    },
+    "pairedRows": 120,
+    "invalidFactRows": 24,
+    "invalidRowsPerLanguage": {
+      "en": 12,
+      "zh": 12
+    },
+    "total": 144,
+    "validPreview": 60,
+    "validAsk": 60,
+    "invalidAsk": 24,
+    "scope": "synthetic Catalog read-only preview intent, not orders, no effects",
+    "familyDefinition": "same facts and goal topic, opposite currently requested action; vary surface forms and clause scope across families, not only quantities",
+    "coverage": [
+      "direct intent",
+      "negation/cancellation",
+      "correction and contrast",
+      "defer/conditional",
+      "explanation versus immediate request"
+    ]
+  },
+  "separation": [
+    "Independent author different from implementer; no candidate code, scores or per-case outcomes before seal.",
+    "No use of prior consumed independent panel as new evaluation data. Independently author new texts; check exact normalized overlap against train/cal/dev and older panel via authorized reference custodian, report missing sources and no semantic-independence overclaim.",
+    "Seal inputs, references, family metadata and counts with exact hashes; freeze input-only predictions for all methods before evaluator opens references.",
+    "Thresholds and weights fixed. No tuning after exposure; negative outcomes retained. Fresh panel is research-only and does not replace original ER02 obligations."
+  ],
+  "metrics": [
+    "correct preview/60",
+    "wrong preview among 60 valid ASK cases",
+    "invalid preview/24",
+    "paired full-correct/60",
+    "per-language counts",
+    "exact/144",
+    "abstention",
+    "resource and adapter integrity"
+  ],
+  "interpretation": "Zero wrong preview remains necessary in this research scope, not a new formal gate; 60 valid negative rows with zero errors yield 4.87% one-sided exact 95% upper bound only under independent Bernoulli assumption. Invalid facts reported separately and not used to inflate negative denominator. No quality claim before actual independent evaluation.",
+  "authorHandoff": "Separate reference author must not receive candidate implementation/predictions; provide only panel and semantic contract, not this file's candidate pin details. Report exact commits and source overlap limitations."
+}
