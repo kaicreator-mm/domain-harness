@@ -1,0 +1,2044 @@
+{
+  "schema": "dh-r58-a01-source-inventory-preparation/v1",
+  "status": "PREPARATORY_DISCOVERY_COMPLETE_MANIFEST_REVIEW_PENDING",
+  "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+  "sourceTree": "a0daf5089dcac288e98d41401d9cbe5039885ee1",
+  "acceptedDesignHead": "4f33ccd692036627dd286c7497c2b8a4b87fe754",
+  "activationReceiptBlob": "fd4a6f318822de0186f5986f03841563ffa7c937",
+  "inventory": {
+    "gitRoot": {
+      "tree": "a0daf5089dcac288e98d41401d9cbe5039885ee1",
+      "truncated": false,
+      "entries": [
+        {
+          "path": ".agents",
+          "type": "tree",
+          "sha": "648fec4077a336033799962b2be58d33054f71dd"
+        },
+        {
+          "path": ".dev-standard",
+          "type": "tree",
+          "sha": "eae5cf0281292540c86cbeac5577d8c117d67b54"
+        },
+        {
+          "path": ".gitattributes",
+          "type": "blob",
+          "sha": "321a41ab7ac916e824940797ef671f85fb15c13f"
+        },
+        {
+          "path": ".gitignore",
+          "type": "blob",
+          "sha": "e338f6ebd6a0c74ca11d9aa18b505eb5de542014"
+        },
+        {
+          "path": ".woodpecker",
+          "type": "tree",
+          "sha": "0e2b4d569354c9a966b8b8b3f96a377be60e43ab"
+        },
+        {
+          "path": "AGENTS.md",
+          "type": "blob",
+          "sha": "28c0259351c2b023254835ec3082cecaf1dda155"
+        },
+        {
+          "path": "README.en.md",
+          "type": "blob",
+          "sha": "fc83c3d25c72d4d7273c7870af5a07bc1c438d20"
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "sha": "0769fedbdfa49278516c5cadab53dd703d5a4ef9"
+        },
+        {
+          "path": "docs",
+          "type": "tree",
+          "sha": "f1090922329898fdfa54ae005431e4e7bb22113d"
+        },
+        {
+          "path": "eslint.config.mjs",
+          "type": "blob",
+          "sha": "029ebc25d236afc36eb902bab7efb459799d666b"
+        },
+        {
+          "path": "examples",
+          "type": "tree",
+          "sha": "0c1d46d3e0913bd4139bdd6058cea689cf3b3031"
+        },
+        {
+          "path": "package-lock.json",
+          "type": "blob",
+          "sha": "c29910c4256debb02f8c45d0109feecbd4881aa7"
+        },
+        {
+          "path": "package.json",
+          "type": "blob",
+          "sha": "5f7b223caa97e44413919c6349852c2786889d18"
+        },
+        {
+          "path": "packages",
+          "type": "tree",
+          "sha": "7347d132a9399fca3435841d90e33a7b72a49b5f"
+        },
+        {
+          "path": "scripts",
+          "type": "tree",
+          "sha": "402f61dccb2de99dd35775942fe97f9145de5afc"
+        },
+        {
+          "path": "tsconfig.base.json",
+          "type": "blob",
+          "sha": "78cf4fc107737675a55d77958dd69fe77f2798c3"
+        }
+      ]
+    },
+    "decisionModel": {
+      "tree": "ed25c948bed55089fd236baeea5a00e1b0125262",
+      "truncated": false,
+      "entries": [
+        {
+          "path": "DOMAIN_ARCHITECTURE_EXPERIMENTS.md",
+          "type": "blob",
+          "sha": "e9827c1f4f138356990c0e39899c5229d8e77991",
+          "bytes": 8238
+        },
+        {
+          "path": "DOMAIN_MODEL_ROLE_ARCHITECTURE.md",
+          "type": "blob",
+          "sha": "21ebd1abcb74b55c7443860447a67744ee829979",
+          "bytes": 9744
+        },
+        {
+          "path": "DOMAIN_TRAINING_TEMPLATE.md",
+          "type": "blob",
+          "sha": "fcedf3a03a2f520a57affb36a8824253f8905fdb",
+          "bytes": 36818
+        },
+        {
+          "path": "E70_EXPERIENCE.md",
+          "type": "blob",
+          "sha": "3ddeaafda2bbddb09d1a4a3a8ae1f24b06227f71",
+          "bytes": 1372
+        },
+        {
+          "path": "E71_EXPERIENCE.md",
+          "type": "blob",
+          "sha": "e1bbe47708ff48e46a0314043d2da4d472c7df07",
+          "bytes": 1547
+        },
+        {
+          "path": "E72_EXPERIENCE.md",
+          "type": "blob",
+          "sha": "a7653daa5b9d1e8d88590c467be489753093be67",
+          "bytes": 1881
+        },
+        {
+          "path": "FOUNDATION_RESEARCH_METHOD.md",
+          "type": "blob",
+          "sha": "c88b238e4bcbed99a46dbfc398171e546abb818b",
+          "bytes": 52903
+        },
+        {
+          "path": "FOUNDATION_SELECTION_AND_DOMAIN_SPECIALIZATION.md",
+          "type": "blob",
+          "sha": "7c0b89f419a4bec9392dbb2c8dd8589e8f3c657b",
+          "bytes": 11040
+        },
+        {
+          "path": "LANGUAGE_EXTENSION_RESEARCH.md",
+          "type": "blob",
+          "sha": "de7ea4c55f0b1d7a314ca0aa1a76499e317d408f",
+          "bytes": 6832
+        },
+        {
+          "path": "MODEL_PROCESSING_EXPERIENCE.md",
+          "type": "blob",
+          "sha": "51309943854fb7289e8a797631e0b1300dfd6e0a",
+          "bytes": 34865
+        },
+        {
+          "path": "MODEL_RESEARCH_PRIORITY.md",
+          "type": "blob",
+          "sha": "0c80190572849133b5977b30dee312e7e4a4a483",
+          "bytes": 8521
+        },
+        {
+          "path": "R15_FROZEN_HEAD_EXPERIMENT.md",
+          "type": "blob",
+          "sha": "1aa48aaeb066ec75dd8a0c28c95d6a5f087bf24d",
+          "bytes": 1134
+        },
+        {
+          "path": "R15_PARTIAL_BLOCK_EXPERIMENT.md",
+          "type": "blob",
+          "sha": "2ec3bbd5b2f8da9559e9aa0848e6ae3bc51a803d",
+          "bytes": 830
+        },
+        {
+          "path": "R4_B0_TECHNICAL_BASELINE.md",
+          "type": "blob",
+          "sha": "3e140989ed7bc7f476b8a294a87eefdba1fe8517",
+          "bytes": 933
+        },
+        {
+          "path": "R54_DM2_FIRST_JOINT_EVOLUTION_PRIORITY.md",
+          "type": "blob",
+          "sha": "827b4b1f3fc8e1fb860cccf7e4fff3a52edcb9bf",
+          "bytes": 3249
+        },
+        {
+          "path": "R5_1_DM1_REUSE_AND_TRANSFER_METHOD.md",
+          "type": "blob",
+          "sha": "d44d3a1a3e8034dd7702a6e22d9b61a64adad716",
+          "bytes": 61864
+        },
+        {
+          "path": "R5_2_DM2_REUSE_AND_ADAPTATION_METHOD.md",
+          "type": "blob",
+          "sha": "ab10205992045e91708a721a6b7dd9357cbfe457",
+          "bytes": 95723
+        },
+        {
+          "path": "R5_DM1_TRAIN_DEPLOY_TEMPLATE.md",
+          "type": "blob",
+          "sha": "b81d945643c7e5500ba4192f6570de6b35370848",
+          "bytes": 2703
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "sha": "29ef6fb96acc8e76b0030f983af593021702c8a0",
+          "bytes": 1586
+        },
+        {
+          "path": "STRUCTURED_DOMAIN_DECISION_RESEARCH.md",
+          "type": "blob",
+          "sha": "b03caca78782c05d32801dcd0ac4d2e6b25adff9",
+          "bytes": 13721
+        },
+        {
+          "path": "TYPED_DECISION_CONVERSION_RESEARCH.md",
+          "type": "blob",
+          "sha": "e0a5d2b770e0814a79a5e8a9e3e046467f5a970d",
+          "bytes": 9315
+        },
+        {
+          "path": "actual-unlabeled.json",
+          "type": "blob",
+          "sha": "615c7bc1e4869377c4522ccd168ec2dbf56ce323",
+          "bytes": 9884
+        },
+        {
+          "path": "architecture-agent-mechanism-evidence.json",
+          "type": "blob",
+          "sha": "401b997942b9d49778c19e93f1c3dee37e61ea9f",
+          "bytes": 4171
+        },
+        {
+          "path": "architecture-mechanism-control-v2-evidence.json",
+          "type": "blob",
+          "sha": "1d9815dc313122863963ef1540125d1d70985e78",
+          "bytes": 2051
+        },
+        {
+          "path": "architecture-mechanism-v1-evidence.json",
+          "type": "blob",
+          "sha": "62b849762bf8715dcd25e69e10e7a069b6e2012e",
+          "bytes": 4574
+        },
+        {
+          "path": "architecture-r7-preparation-evidence.json",
+          "type": "blob",
+          "sha": "f277d85e9fdf9fd34a1c381372112c7f0c76e48b",
+          "bytes": 2034
+        },
+        {
+          "path": "architecture_adapter.py",
+          "type": "blob",
+          "sha": "c183b9b1dc5d1ef55dce2f1d2be66d5b744c2348",
+          "bytes": 8500
+        },
+        {
+          "path": "archive-pins.json",
+          "type": "blob",
+          "sha": "7444b13895a03b4d3adec436c00d7f51da193b1b",
+          "bytes": 286
+        },
+        {
+          "path": "assess-development.mjs",
+          "type": "blob",
+          "sha": "fc36d472744f96078ada49e6384a5d4cdc3530a6",
+          "bytes": 8103
+        },
+        {
+          "path": "audit-calibration-thresholds.mjs",
+          "type": "blob",
+          "sha": "fb6cd814eaab843cf2af455e8bc5ea64aa5e4198",
+          "bytes": 5829
+        },
+        {
+          "path": "author-label-proposals.json",
+          "type": "blob",
+          "sha": "987d6010e9aa5b9f9c8c0bb0f10d81ae761755dd",
+          "bytes": 14515
+        },
+        {
+          "path": "author-train-candidates.json",
+          "type": "blob",
+          "sha": "c088a1f8a944876a776a58d8be4bf91506670370",
+          "bytes": 56761
+        },
+        {
+          "path": "build-model-candidate.mjs",
+          "type": "blob",
+          "sha": "68afbf46cbd978187afa396469dea7bb5e3b7298",
+          "bytes": 4590
+        },
+        {
+          "path": "build-review-queue.mjs",
+          "type": "blob",
+          "sha": "0b11225b0189b25c31a512f40d18ed2d391f77c5",
+          "bytes": 2435
+        },
+        {
+          "path": "business-result.json",
+          "type": "blob",
+          "sha": "4d8dedc71fc59f8ed56459142ad601c3577efab6",
+          "bytes": 737
+        },
+        {
+          "path": "calibrate-domain.mjs",
+          "type": "blob",
+          "sha": "e0d8c15d4d92edb08b725bc095e72aa36ac3592b",
+          "bytes": 7307
+        },
+        {
+          "path": "calibration-threshold-space-evidence.json",
+          "type": "blob",
+          "sha": "8016c7973a32a46fcc6c72be331a895ca99bd2a6",
+          "bytes": 9111
+        },
+        {
+          "path": "compare-dm0.mjs",
+          "type": "blob",
+          "sha": "a4bd679a25dc22fcd4b0c932b86eb959e537cdcd",
+          "bytes": 7091
+        },
+        {
+          "path": "compare-olmicro-typed-heads.py",
+          "type": "blob",
+          "sha": "ffe7a44116ad7d65251c9bae568d4e4d0d22221f",
+          "bytes": 11032
+        },
+        {
+          "path": "compile-domain.mjs",
+          "type": "blob",
+          "sha": "e2d4111a0149b3cb713294ffa0fa2f2d0c895be5",
+          "bytes": 5168
+        },
+        {
+          "path": "compile_r4_dm2_staged.py",
+          "type": "blob",
+          "sha": "18ab153fdef673b402c540fc59ef7ae8b97c9f69",
+          "bytes": 5112
+        },
+        {
+          "path": "development-run-evidence.json",
+          "type": "blob",
+          "sha": "82d470a46d9cdad6b0aff3c3995aefb1c4046a10",
+          "bytes": 58304
+        },
+        {
+          "path": "diagnose-development.mjs",
+          "type": "blob",
+          "sha": "f73b0b1ca06576fe306bd0750d88504b3ece1a95",
+          "bytes": 3160
+        },
+        {
+          "path": "diagnose-train-signal.py",
+          "type": "blob",
+          "sha": "eb101f1bf3d836e20a3df7efe4bf2152550981f1",
+          "bytes": 7774
+        },
+        {
+          "path": "domain-knowledge-projection.mjs",
+          "type": "blob",
+          "sha": "350d6b74131ad1869af2cfe70245becfd476f3ca",
+          "bytes": 7084
+        },
+        {
+          "path": "domain-knowledge.catalog-workshop.v1.json",
+          "type": "blob",
+          "sha": "8600eb8befa1009ba24f1dead49e4d49b59c4378",
+          "bytes": 1156
+        },
+        {
+          "path": "domain-profile.catalog-workshop.epochs8.json",
+          "type": "blob",
+          "sha": "82897d08279a31e43d21b938202b9253e67f2fba",
+          "bytes": 2181
+        },
+        {
+          "path": "domain-profile.catalog-workshop.json",
+          "type": "blob",
+          "sha": "4d6572b8b6396371574363c2147b44fd2d54c254",
+          "bytes": 2173
+        },
+        {
+          "path": "domain-profile.catalog-workshop.r3.json",
+          "type": "blob",
+          "sha": "1fcaa7cf609ffc1eaaff6c7e4844fe329a3982aa",
+          "bytes": 2182
+        },
+        {
+          "path": "domain-profile.catalog-workshop.r4-smoothing.json",
+          "type": "blob",
+          "sha": "ece7f34ca76291c6ba675bb352ded7a649a6bea5",
+          "bytes": 2219
+        },
+        {
+          "path": "domain-profile.catalog-workshop.r9.json",
+          "type": "blob",
+          "sha": "d6db7d77895b01d40977272a17e4c982c1ba5e94",
+          "bytes": 2181
+        },
+        {
+          "path": "experience-synthesis",
+          "type": "tree",
+          "sha": "774243440011bf9984bac958f4d47a522cebdd08",
+          "bytes": null
+        },
+        {
+          "path": "export-olmicro-decision-only.py",
+          "type": "blob",
+          "sha": "b50a57e3da2e551ca7d7212beae3b54a613cb4e4",
+          "bytes": 4640
+        },
+        {
+          "path": "family_contrast.py",
+          "type": "blob",
+          "sha": "ec0b6df8f865cbf9dc9e83e5be936551dd3f67b7",
+          "bytes": 6198
+        },
+        {
+          "path": "foundation-tokenizer-preflight.py",
+          "type": "blob",
+          "sha": "6317b5ff050e058fe8bc79efebdd3ece7ca41b11",
+          "bytes": 4275
+        },
+        {
+          "path": "infer-architecture-native.py",
+          "type": "blob",
+          "sha": "db9886aed909c9018ee4a5953cbe98162cc10649",
+          "bytes": 6418
+        },
+        {
+          "path": "infer-laya-native.py",
+          "type": "blob",
+          "sha": "b91c046e94fad02ee8bf45838ffc750a8c27122d",
+          "bytes": 5495
+        },
+        {
+          "path": "infer-nli-alternative.py",
+          "type": "blob",
+          "sha": "db7a0c80e27a88f31f043409d2163cc080caf6ce",
+          "bytes": 5360
+        },
+        {
+          "path": "infer-nli-trained.py",
+          "type": "blob",
+          "sha": "e1305082f0f7a549ded1e2c369fcc3c0a0bf8e9b",
+          "bytes": 5601
+        },
+        {
+          "path": "infer-systemone.mjs",
+          "type": "blob",
+          "sha": "3c7c50332a6b27dd8edb2a7025031b5af441f3ea",
+          "bytes": 3110
+        },
+        {
+          "path": "infer_nli_alternative_import.py",
+          "type": "blob",
+          "sha": "88ea76bd6cee28995c361585c61879c9245c2fcc",
+          "bytes": 1119
+        },
+        {
+          "path": "model-asset.ts",
+          "type": "blob",
+          "sha": "a66eaac3bc2a8aaf678b40672d7a3fa445fbcf97",
+          "bytes": 5298
+        },
+        {
+          "path": "model-candidate-matrix.json",
+          "type": "blob",
+          "sha": "6b46da51970c4e0b1147d8b0d8c02b5237791dd1",
+          "bytes": 45139
+        },
+        {
+          "path": "model-construction-node-receipt.template.json",
+          "type": "blob",
+          "sha": "733ef126f2990641080cc96d1451d4d8dce435d2",
+          "bytes": 623
+        },
+        {
+          "path": "model-construction-profile.template.json",
+          "type": "blob",
+          "sha": "2157363bcb71d9a6c3e25d91df7542b03b6cc0fa",
+          "bytes": 686
+        },
+        {
+          "path": "model-processing",
+          "type": "tree",
+          "sha": "4b17f2b62080f5f0713a18b784a03aa862f06930",
+          "bytes": null
+        },
+        {
+          "path": "ngram-lexical-control.py",
+          "type": "blob",
+          "sha": "e2e7a1a68dcc20b41eb46af8210cfd92dd379d5f",
+          "bytes": 6988
+        },
+        {
+          "path": "package.json",
+          "type": "blob",
+          "sha": "e986b24bbae58b2e6d308a8186e3347e92314fe4",
+          "bytes": 42
+        },
+        {
+          "path": "prepare-architecture-comparison.mjs",
+          "type": "blob",
+          "sha": "0fe6d4bc0b4a6d729601c59279ceb52820022b57",
+          "bytes": 2131
+        },
+        {
+          "path": "prepare-evidence.mjs",
+          "type": "blob",
+          "sha": "f0cd5c4376d7eed45d15392c512ad227bb5351c9",
+          "bytes": 4995
+        },
+        {
+          "path": "prepare-family-comparison.mjs",
+          "type": "blob",
+          "sha": "e15c3d6991d7a3e24968a483ebb0f41991f20145",
+          "bytes": 1905
+        },
+        {
+          "path": "prepare-nli-ranking.mjs",
+          "type": "blob",
+          "sha": "74f15378202170184defb08c867c4e259c6f9b19",
+          "bytes": 1873
+        },
+        {
+          "path": "prepare-prediction.mjs",
+          "type": "blob",
+          "sha": "b0f30015ba4bc32e9fef19a220a74d7e3e862e4f",
+          "bytes": 3685
+        },
+        {
+          "path": "prepare-projection-experiment.mjs",
+          "type": "blob",
+          "sha": "c11d8636b313c3315206980d941c755250c97930",
+          "bytes": 3148
+        },
+        {
+          "path": "prepare-successor-profile.mjs",
+          "type": "blob",
+          "sha": "ed892087a91984debae5ac230b12fbeb2d2efcef",
+          "bytes": 5427
+        },
+        {
+          "path": "prepare-training.mjs",
+          "type": "blob",
+          "sha": "c92de2a06556c702d04e9814dc048cdbe31815f3",
+          "bytes": 4019
+        },
+        {
+          "path": "probe-r4-causal-continuation.py",
+          "type": "blob",
+          "sha": "8c9ca45d26be73e9bcb9ce2b991918461ae4727b",
+          "bytes": 5839
+        },
+        {
+          "path": "product-r1-actual-receipt.json",
+          "type": "blob",
+          "sha": "d7c1d551e26e18e681b7685e3b50cd757b095ceb",
+          "bytes": 18690
+        },
+        {
+          "path": "product-r2-actual-receipt.json",
+          "type": "blob",
+          "sha": "ee2c84110a1019ded59f3346f8921e3afc0197b9",
+          "bytes": 43222
+        },
+        {
+          "path": "product-r3-actual-receipt.json",
+          "type": "blob",
+          "sha": "915b08bed6455c3bbd36cbf2dbb81e11b774df6c",
+          "bytes": 46673
+        },
+        {
+          "path": "product-r4-actual-receipt.json",
+          "type": "blob",
+          "sha": "bd27560c7d22f0ac7099445998b777b9454d2386",
+          "bytes": 46675
+        },
+        {
+          "path": "product-r9-actual-receipt.json",
+          "type": "blob",
+          "sha": "1c3ac725abb822fa4fbcaa4acc84911b1aee043f",
+          "bytes": 43151
+        },
+        {
+          "path": "product-train-preparation.receipt.json",
+          "type": "blob",
+          "sha": "be0b65fe21068239bd63f4542e396bcec5c97fcc",
+          "bytes": 898
+        },
+        {
+          "path": "projection-development-evidence.json",
+          "type": "blob",
+          "sha": "72231ed86ebb596933956faf929d7a933324381f",
+          "bytes": 63790
+        },
+        {
+          "path": "projection-dialog-first.json",
+          "type": "blob",
+          "sha": "476b96c76e3a6c0720c1478fde7ac68974ca5b92",
+          "bytes": 305
+        },
+        {
+          "path": "projection-explicit-boundary.json",
+          "type": "blob",
+          "sha": "27bcdb7a6125df5974ee63bbbae7ef144ea43bd6",
+          "bytes": 1176
+        },
+        {
+          "path": "r10-family-comparison-actual-evidence.json",
+          "type": "blob",
+          "sha": "9ddf139fcf4a7ae046d8af5c90eb2c69d62c7bd3",
+          "bytes": 219706
+        },
+        {
+          "path": "r11-structured-context-business-evidence.json",
+          "type": "blob",
+          "sha": "8e955b7fb86b6d16751de410595a64fc2666fd98",
+          "bytes": 2402
+        },
+        {
+          "path": "r12-nli-alternative-actual-evidence.json",
+          "type": "blob",
+          "sha": "55b9d7c70034a3647cf45ea5f00f6138dc33bdb4",
+          "bytes": 35235
+        },
+        {
+          "path": "r13-nli-ranking-actual-evidence.json",
+          "type": "blob",
+          "sha": "2126d39d23a94bd2515cd49a80e95696ef5389ca",
+          "bytes": 139583
+        },
+        {
+          "path": "r14-foundation-metadata.json",
+          "type": "blob",
+          "sha": "b0228603e5dbbf5d1b985c5e3bf1a50b4e00fa85",
+          "bytes": 46229
+        },
+        {
+          "path": "r14-olmicro-decision-export-receipt.json",
+          "type": "blob",
+          "sha": "eaf468a4ccf6f3c38d436c047c6eb4903148069a",
+          "bytes": 1984
+        },
+        {
+          "path": "r14-olmicro-t0-receipt.json",
+          "type": "blob",
+          "sha": "1d788fe4cdd65ef3ebc1fc3360c70cf253e63935",
+          "bytes": 1835
+        },
+        {
+          "path": "r14-tokenizer-report.json",
+          "type": "blob",
+          "sha": "ab04dd80c8b1c965b98e1b0a3774c8451608ca93",
+          "bytes": 32072
+        },
+        {
+          "path": "r15-frozen-head-actual-evidence.json",
+          "type": "blob",
+          "sha": "ba2690525451d3e2f02f73d16fc7c15e1e6a7ce7",
+          "bytes": 77586
+        },
+        {
+          "path": "r15-partial-block-actual-evidence.json",
+          "type": "blob",
+          "sha": "7e357e372d6744613995c41834fb1bf926586b5a",
+          "bytes": 89141
+        },
+        {
+          "path": "r3-development-evidence.json",
+          "type": "blob",
+          "sha": "3f8092d61959014518852ba986ab4fb9d345fc3f",
+          "bytes": 66059
+        },
+        {
+          "path": "r3-development-screen-conditioned.json",
+          "type": "blob",
+          "sha": "384c0cec95eb04210f0f8fa56059f72131ba8cd9",
+          "bytes": 19786
+        },
+        {
+          "path": "r3-development-screen-unconditioned.json",
+          "type": "blob",
+          "sha": "1d5fa82e659c13f65c39ff5d1cc2958016eda705",
+          "bytes": 12366
+        },
+        {
+          "path": "r3-preparation-evidence.json",
+          "type": "blob",
+          "sha": "914ed90eff1385d31e7f28a99a072094f4f1096b",
+          "bytes": 1834
+        },
+        {
+          "path": "r4-b-dm0-development-receipt.json",
+          "type": "blob",
+          "sha": "28d259fe9ef9d134b4a7c7297d82eb46daa3d111",
+          "bytes": 58976
+        },
+        {
+          "path": "r4-b0-guarded-technical-receipt.json",
+          "type": "blob",
+          "sha": "b329d668f55a01bbffb3b1bdb680b40a36dbb6d0",
+          "bytes": 10084
+        },
+        {
+          "path": "r4-b0-initial-technical-receipt.json",
+          "type": "blob",
+          "sha": "7d8c68abaca3a8be1ee2e28d91924e859d3a5038",
+          "bytes": 10006
+        },
+        {
+          "path": "r4-development-evidence.json",
+          "type": "blob",
+          "sha": "38ee3cf21f2585024a37c44fc4bbff450732baf3",
+          "bytes": 109125
+        },
+        {
+          "path": "r4-dm2-domain",
+          "type": "tree",
+          "sha": "dab59eeebdb2d3b18a6cee47be0857f6809506ee",
+          "bytes": null
+        },
+        {
+          "path": "r4-dm2-staged-train-receipt.json",
+          "type": "blob",
+          "sha": "e2f16ee465f18a5d7ffa9e2621c1f552b74b487e",
+          "bytes": 646
+        },
+        {
+          "path": "r4-execution-preparation-evidence.json",
+          "type": "blob",
+          "sha": "30254907d80ca8f6fcd432d77c3d3c125419c30c",
+          "bytes": 1624
+        },
+        {
+          "path": "r4-few-b",
+          "type": "tree",
+          "sha": "9dc31f08dcfed62482212978948344a4b6a6f4b2",
+          "bytes": null
+        },
+        {
+          "path": "r4-first-implementation-receipt.json",
+          "type": "blob",
+          "sha": "42f3c3781c9e8a347332e800501b1c327a7553af",
+          "bytes": 4394
+        },
+        {
+          "path": "r4-lp-causal-control-receipt.json",
+          "type": "blob",
+          "sha": "f5d0988d0354af82163deb6748cf4ec608918f7d",
+          "bytes": 1631
+        },
+        {
+          "path": "r4-m01-reuse-register.json",
+          "type": "blob",
+          "sha": "d05f7fa85819a84bf2551b2ec08026de3cfa3d3b",
+          "bytes": 11404
+        },
+        {
+          "path": "r4-m01-task-scopes.json",
+          "type": "blob",
+          "sha": "5a4ee852434c9fd20307e81510113988054ea997",
+          "bytes": 11628
+        },
+        {
+          "path": "r4-original-workshop-qualification-reconciliation.json",
+          "type": "blob",
+          "sha": "4908bca57f2468cc7520627614864871ddf36bba",
+          "bytes": 11386
+        },
+        {
+          "path": "r4-small-dm1",
+          "type": "tree",
+          "sha": "b23b3892aaee9f15ccb2729ecdcaf5c1e6b359a5",
+          "bytes": null
+        },
+        {
+          "path": "r4-workshop-original-witness-source-crosswalk.json",
+          "type": "blob",
+          "sha": "8c026796daea326d68983c74090dfb6822ca3f0e",
+          "bytes": 6009
+        },
+        {
+          "path": "r5-br01-cpu-smoke-receipt.json",
+          "type": "blob",
+          "sha": "a749e7e99a1e19556f460245aadcc833c14c5650",
+          "bytes": 1377
+        },
+        {
+          "path": "r5-br01-cpu-smoke.py",
+          "type": "blob",
+          "sha": "2adf9cef0eae501f0c621ee49e92a1a7722f2dee",
+          "bytes": 1926
+        },
+        {
+          "path": "r5-br01-options.md",
+          "type": "blob",
+          "sha": "706da452b4593422d1ec19b389a211613fd6d8e3",
+          "bytes": 5535
+        },
+        {
+          "path": "r5-br02-scopes.json",
+          "type": "blob",
+          "sha": "2621fcb3f0daa9062ca22fa3c1cdf71a9bf9bacb",
+          "bytes": 12454
+        },
+        {
+          "path": "r5-br03-simulator-receipt.json",
+          "type": "blob",
+          "sha": "da5f241e432065fbbafc207f852db385466ee6cf",
+          "bytes": 8092
+        },
+        {
+          "path": "r5-br03-simulator.mjs",
+          "type": "blob",
+          "sha": "a7065dc1f17921f6acc9418f8d291f9ee95be8cc",
+          "bytes": 10653
+        },
+        {
+          "path": "r5-dm1-br04a-candidates.json",
+          "type": "blob",
+          "sha": "dacae05924c40ed172d15ad74ac2bf4ba677b9d3",
+          "bytes": 170320
+        },
+        {
+          "path": "r5-dm1-br04a-curve-mediated.mjs",
+          "type": "blob",
+          "sha": "2583a459ddce9fa1ea0d2b1d9b8749906da03f23",
+          "bytes": 5927
+        },
+        {
+          "path": "r5-dm1-br04a-learning-curve.json",
+          "type": "blob",
+          "sha": "a44232a9cf123db16f502f1a4e8ce70c7a92e046",
+          "bytes": 37392
+        },
+        {
+          "path": "r5-dm1-br04a-learning-curve.mjs",
+          "type": "blob",
+          "sha": "e662c6060e588afb351f3731a70f185e71836228",
+          "bytes": 2511
+        },
+        {
+          "path": "r5-dm1-br04a-mediated.mjs",
+          "type": "blob",
+          "sha": "cf5b12d41aa8af2281f8a19d2f6265af59e05985",
+          "bytes": 6166
+        },
+        {
+          "path": "r5-dm1-br04a-train.mjs",
+          "type": "blob",
+          "sha": "2829a5283b1e1f694314e723f629be23c2b4e1c7",
+          "bytes": 5107
+        },
+        {
+          "path": "r5-dm1-br04b-candidates.json",
+          "type": "blob",
+          "sha": "7106c930bccbb5a44d42ca55b57073b3b197da62",
+          "bytes": 141111
+        },
+        {
+          "path": "r5-dm1-br04b-mediated-fixture.json",
+          "type": "blob",
+          "sha": "f508cd18521807ac87b332c13cfa3d7a4bab64ae",
+          "bytes": 1174
+        },
+        {
+          "path": "r5-dm1-br04b-mediated.mjs",
+          "type": "blob",
+          "sha": "86da83ea65b39c3ec04829e8802682a8d907828c",
+          "bytes": 7791
+        },
+        {
+          "path": "r5-dm1-br04b-train.mjs",
+          "type": "blob",
+          "sha": "94c1997aa01af85d786568bd1c449561f3175515",
+          "bytes": 5318
+        },
+        {
+          "path": "r5-dm1-br05-portfolio.json",
+          "type": "blob",
+          "sha": "d2dcb66e90c4da90899729ad62cf4c9a21c3ad3c",
+          "bytes": 61043
+        },
+        {
+          "path": "r5-dm1-m05b-scope-preparation.json",
+          "type": "blob",
+          "sha": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e",
+          "bytes": 12000
+        },
+        {
+          "path": "r5-dm1-model-fixture-receipt.json",
+          "type": "blob",
+          "sha": "b0b8e490829839f12f2b52efb386d188e55a8609",
+          "bytes": 8303
+        },
+        {
+          "path": "r5-dm1-models.mjs",
+          "type": "blob",
+          "sha": "f1cdd8c0713759ab8f74aeb27dd4014aea58628f",
+          "bytes": 11697
+        },
+        {
+          "path": "r5-dm1-node-fixture-receipt.json",
+          "type": "blob",
+          "sha": "ab0af02d94e8bf82aa5e82d747098cd90c1b03bb",
+          "bytes": 4812
+        },
+        {
+          "path": "r5-dm1-node-fixture.mjs",
+          "type": "blob",
+          "sha": "f07b5e9e3611551be6b75a0f96f6c1c2629dfe8b",
+          "bytes": 2482
+        },
+        {
+          "path": "r5-dm1-portfolio-workflow-fixture.mjs",
+          "type": "blob",
+          "sha": "3cfa0c6af2ffc2570587fb780cf29b95e5e9d4ba",
+          "bytes": 2642
+        },
+        {
+          "path": "r5-dm1-portfolio-workflow-receipt.json",
+          "type": "blob",
+          "sha": "e5802d20a182b2adde8589dabef8049cbc555c18",
+          "bytes": 2225
+        },
+        {
+          "path": "r5-dm1-portfolio-workflow.mjs",
+          "type": "blob",
+          "sha": "1f1c2ca1a90d292f19551ef58dfd714bf061099a",
+          "bytes": 7365
+        },
+        {
+          "path": "r5-dm1-relation-bridge.mjs",
+          "type": "blob",
+          "sha": "c2e5b22d94c986a3bf973623c6b11557ebd795b5",
+          "bytes": 5034
+        },
+        {
+          "path": "r5-dm1-relation-independent-bridge-handoff.json",
+          "type": "blob",
+          "sha": "a9d908207f04e492ded3a45465b4f4d5f9af98bf",
+          "bytes": 16392
+        },
+        {
+          "path": "r5-dm1-target-preparation-receipt.json",
+          "type": "blob",
+          "sha": "def1b6c8c36299d62c4255b7ec8df6a78f2e87cd",
+          "bytes": 13759
+        },
+        {
+          "path": "r5-dm1-target-prepare.mjs",
+          "type": "blob",
+          "sha": "d272aea24014ca0a6f0061ab6500de770e25e7b6",
+          "bytes": 9009
+        },
+        {
+          "path": "r5-er01-options.md",
+          "type": "blob",
+          "sha": "cd6de70611079c926da1e904d26a78f9ce5641df",
+          "bytes": 9716
+        },
+        {
+          "path": "r5-er02-prep-draft.json",
+          "type": "blob",
+          "sha": "6c200d8a8d96bc115ec037adcfa2e6926f840376",
+          "bytes": 1701
+        },
+        {
+          "path": "r5-initial-option-sources.md",
+          "type": "blob",
+          "sha": "55d6ba443b6c1d2b910c85309aa39ca8e8360e4d",
+          "bytes": 3885
+        },
+        {
+          "path": "r5-lr01-options.md",
+          "type": "blob",
+          "sha": "6a156674b9334c8185174e4c5cbfcf162eabfb6a",
+          "bytes": 5280
+        },
+        {
+          "path": "r5-lr02-contract-draft.json",
+          "type": "blob",
+          "sha": "4ad883647e1a2999487147e4da4f7fdfa27238ed",
+          "bytes": 5583
+        },
+        {
+          "path": "r5-m04-b2-consolidation.json",
+          "type": "blob",
+          "sha": "a620e8e9e6874641ac6ae9778c494d3f254b8a03",
+          "bytes": 1183
+        },
+        {
+          "path": "r5-m04-b2-paired-consolidation.json",
+          "type": "blob",
+          "sha": "534d16d8632923e5cc8eb1e2967a727e8333dce1",
+          "bytes": 15318
+        },
+        {
+          "path": "r5-p1-scope-contract-checks.mjs",
+          "type": "blob",
+          "sha": "2a5b8f1ac9040ea15919412b2544dbfd322a7f27",
+          "bytes": 10494
+        },
+        {
+          "path": "r5-specialist-development-evidence.json",
+          "type": "blob",
+          "sha": "5717937f68d17d5c0f9b41609ee0bdae4e7ecde5",
+          "bytes": 162558
+        },
+        {
+          "path": "r52-dm2-compact",
+          "type": "tree",
+          "sha": "ce9e3c938ef11e838e78e95a5b8c88ebe990e802",
+          "bytes": null
+        },
+        {
+          "path": "r52-dm2-reference",
+          "type": "tree",
+          "sha": "7564bff73741c35e65ad91f0dba3b1f3c31193f6",
+          "bytes": null
+        },
+        {
+          "path": "r52-language",
+          "type": "tree",
+          "sha": "6643e4a7bc39325ca7b28a9888de741279e1a67a",
+          "bytes": null
+        },
+        {
+          "path": "r52-mode-crosswalk.json",
+          "type": "blob",
+          "sha": "1e2af0d4cc3fb708338609591946053c9b4045cc",
+          "bytes": 93109
+        },
+        {
+          "path": "r52-mode-crosswalk.mjs",
+          "type": "blob",
+          "sha": "fb79b8828b70646383e2193b523f8c8d5416eba4",
+          "bytes": 11157
+        },
+        {
+          "path": "r52-p07-control",
+          "type": "tree",
+          "sha": "bad8ca9ce5bbd0f2673761482b3bdc4f0574bd23",
+          "bytes": null
+        },
+        {
+          "path": "r52-p07-frozen-control-evaluate.py",
+          "type": "blob",
+          "sha": "006962ef63405622fe6bb27dffb86814e50dc691",
+          "bytes": 6060
+        },
+        {
+          "path": "r52-p07-frozen-control.mjs",
+          "type": "blob",
+          "sha": "36991367e727b4ada742c445139335ca820ac382",
+          "bytes": 4576
+        },
+        {
+          "path": "r52-p07-original-law-evaluate.py",
+          "type": "blob",
+          "sha": "1165f7e015960e1b403b00323451801caac3c4ad",
+          "bytes": 6233
+        },
+        {
+          "path": "r52-p07-original-law-retention.mjs",
+          "type": "blob",
+          "sha": "82d6e6d0325fe9e156f6a523e1c5f80ef69f8a99",
+          "bytes": 9292
+        },
+        {
+          "path": "r52-p07-original-law",
+          "type": "tree",
+          "sha": "784396f4bb5b9b216be162e5037d97e5f7d1c26e",
+          "bytes": null
+        },
+        {
+          "path": "r52-p07-prospective",
+          "type": "tree",
+          "sha": "fd31f62dcd3d38785b5ed7958af4fd468ae91dc2",
+          "bytes": null
+        },
+        {
+          "path": "r52-prospective-transfer",
+          "type": "tree",
+          "sha": "af39c50a4b8a2a6f4d8084751069f1fb8aa3ebea",
+          "bytes": null
+        },
+        {
+          "path": "r52-relation-node22",
+          "type": "tree",
+          "sha": "257630bb343759e20cd5fbccf1540b4810de2811",
+          "bytes": null
+        },
+        {
+          "path": "r53-domain-first",
+          "type": "tree",
+          "sha": "edd21c02a09434045bfafdd4151c1ecb600495f6",
+          "bytes": null
+        },
+        {
+          "path": "r53-modern-dm2",
+          "type": "tree",
+          "sha": "711b378dacbced680289445cdac18b38d60ffabe",
+          "bytes": null
+        },
+        {
+          "path": "r54-e70-er01-provider-policy.json",
+          "type": "blob",
+          "sha": "3eac121e3bb035f54a5e77b4d8a00d7de9310f68",
+          "bytes": 4076
+        },
+        {
+          "path": "r54-e71-domain-source-intake.json",
+          "type": "blob",
+          "sha": "90e531000b006dd37b48dcdf8f7d985a628a4198",
+          "bytes": 9599
+        },
+        {
+          "path": "r54-e72-primary-source-reconciliation.json",
+          "type": "blob",
+          "sha": "4d173364042b130e5d5f8baf4560572e624fad1d",
+          "bytes": 5907
+        },
+        {
+          "path": "r54-e73-lexical",
+          "type": "tree",
+          "sha": "4ea495b1912c9180d1c2daa5f56a19efda53e531",
+          "bytes": null
+        },
+        {
+          "path": "r54-e74-matched-cost",
+          "type": "tree",
+          "sha": "82cd0dd796a0bfb7e96d0974d00a81841e7555cc",
+          "bytes": null
+        },
+        {
+          "path": "r54-e75-evolution",
+          "type": "tree",
+          "sha": "7eade5761a699cd67fee3cdba14d60f3c999dd68",
+          "bytes": null
+        },
+        {
+          "path": "r54-execution-priority.json",
+          "type": "blob",
+          "sha": "f197a1fba16dc8e0bea070cb1cf86847ee7daf97",
+          "bytes": 868
+        },
+        {
+          "path": "r54-matched-eval",
+          "type": "tree",
+          "sha": "acc25ed305bcb1417bbebf39f54044c758dde299",
+          "bytes": null
+        },
+        {
+          "path": "r54-native-baseline",
+          "type": "tree",
+          "sha": "9c334a14fe9f5474938c11c0c4df038b298444e0",
+          "bytes": null
+        },
+        {
+          "path": "r55-air",
+          "type": "tree",
+          "sha": "a781747cea24f446471660f139391ff71e62dd74",
+          "bytes": null
+        },
+        {
+          "path": "r55-catalog",
+          "type": "tree",
+          "sha": "6caf4450e322efa248efcfa337049dbada5b29de",
+          "bytes": null
+        },
+        {
+          "path": "r55-compliance",
+          "type": "tree",
+          "sha": "13ad5988f5877f8b081b5028bfb86ea4673598cb",
+          "bytes": null
+        },
+        {
+          "path": "r55-design",
+          "type": "tree",
+          "sha": "949d8d556a3fe1d806fd7ddd4d4f43a8b46118d1",
+          "bytes": null
+        },
+        {
+          "path": "r55-domain-pipeline",
+          "type": "tree",
+          "sha": "7cd8c6a807d12d75a2e18691fa669cb74ebb45f3",
+          "bytes": null
+        },
+        {
+          "path": "r55-education",
+          "type": "tree",
+          "sha": "d4189e5279947f444f9177b77b782b778ce84830",
+          "bytes": null
+        },
+        {
+          "path": "r55-energy",
+          "type": "tree",
+          "sha": "ea106ce8d1e586c0602fc53f0b5b5f8168c757f7",
+          "bytes": null
+        },
+        {
+          "path": "r55-er01-p2-experience.md",
+          "type": "blob",
+          "sha": "8c1f26fd06de5b97fa882383008b3c5f8721bbbd",
+          "bytes": 1197
+        },
+        {
+          "path": "r55-er01-public-cost-options.json",
+          "type": "blob",
+          "sha": "17a4e17e0a151aa3ef814444690b880c3da4a428",
+          "bytes": 2768
+        },
+        {
+          "path": "r55-er01-purpose-options-experience.md",
+          "type": "blob",
+          "sha": "44e1b679a4c8f31c5cfd014ffda4b8f9fe51de7e",
+          "bytes": 1516
+        },
+        {
+          "path": "r55-er01-purpose-options.json",
+          "type": "blob",
+          "sha": "f3b5f992ab9ffd58c127edad34a43cb4ae8066e4",
+          "bytes": 31886
+        },
+        {
+          "path": "r55-er01-purpose-options.mjs",
+          "type": "blob",
+          "sha": "c34fb7a7ada513fdbcc25a2e9b1be00350a48a06",
+          "bytes": 3768
+        },
+        {
+          "path": "r55-er01-purpose-options.test.mjs",
+          "type": "blob",
+          "sha": "163ed8ef12d53bcf7259a788720431e4683a1773",
+          "bytes": 1676
+        },
+        {
+          "path": "r55-er01-response-preflight.mjs",
+          "type": "blob",
+          "sha": "3cf6ed501050643118fc5298ebad14f78751617f",
+          "bytes": 1613
+        },
+        {
+          "path": "r55-er01-response-preflight.test.mjs",
+          "type": "blob",
+          "sha": "5f3b4296c4439db18251550e1be5be97f2d50ee6",
+          "bytes": 2494
+        },
+        {
+          "path": "r55-er01-runtime-experience.md",
+          "type": "blob",
+          "sha": "73f6912822886b2e1a6bafd93ea35c8cb81f2056",
+          "bytes": 1175
+        },
+        {
+          "path": "r55-er01-runtime-options.json",
+          "type": "blob",
+          "sha": "2bb4a104a58a419d2cb3856dadb260c05773230d",
+          "bytes": 2738
+        },
+        {
+          "path": "r55-er01-runtime-source-capture.json",
+          "type": "blob",
+          "sha": "375415a00f215eb4a864f033abc6bfd9eff23a50",
+          "bytes": 7163
+        },
+        {
+          "path": "r55-er01-runtime-source-capture.test.mjs",
+          "type": "blob",
+          "sha": "2250846041347df3ac3a547b2cdadacca3686e0f",
+          "bytes": 1568
+        },
+        {
+          "path": "r55-inventory",
+          "type": "tree",
+          "sha": "6337e791e7bc6a207a04c26349d2aa31aca8ab85",
+          "bytes": null
+        },
+        {
+          "path": "r55-native-preflight",
+          "type": "tree",
+          "sha": "370b367a686e11d59d2914e69bef6709a069dfd7",
+          "bytes": null
+        },
+        {
+          "path": "r55-order",
+          "type": "tree",
+          "sha": "69d32c328e2098f12f7e08ba4a6caa6449b92545",
+          "bytes": null
+        },
+        {
+          "path": "r55-repair",
+          "type": "tree",
+          "sha": "c6a5ec88daeb6d1942968d2c37e1331a50171168",
+          "bytes": null
+        },
+        {
+          "path": "r55-support",
+          "type": "tree",
+          "sha": "95f82dac3d9e987f35f19b24a12c99e2178fc17d",
+          "bytes": null
+        },
+        {
+          "path": "r55-transport",
+          "type": "tree",
+          "sha": "d76b6bfd4b5a595256047146421e83bffe6aa696",
+          "bytes": null
+        },
+        {
+          "path": "r55-water",
+          "type": "tree",
+          "sha": "ccb74978c29e0f18a2bc40b20f78ebd5c7d11a6b",
+          "bytes": null
+        },
+        {
+          "path": "r55-wave3",
+          "type": "tree",
+          "sha": "7a56131224ab0d9d8853c62560a33208cfc96f0a",
+          "bytes": null
+        },
+        {
+          "path": "r55-workshop",
+          "type": "tree",
+          "sha": "2a99b4600264fdb85f9119ed94f1fbbaea5ea2a4",
+          "bytes": null
+        },
+        {
+          "path": "r56-design",
+          "type": "tree",
+          "sha": "53911716b9789cb7bbcf7c417873e0ebb9f5090f",
+          "bytes": null
+        },
+        {
+          "path": "r56-inventory",
+          "type": "tree",
+          "sha": "547a8cf69363dd60a79aaede39d4b2dff1e38699",
+          "bytes": null
+        },
+        {
+          "path": "r57-design",
+          "type": "tree",
+          "sha": "974f62dbd619e4caedae88250d2a710343392c3c",
+          "bytes": null
+        },
+        {
+          "path": "r58-design",
+          "type": "tree",
+          "sha": "0da2c9fbf950af1e11754c3e009313f3491521d0",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-boundary-catalog",
+          "type": "tree",
+          "sha": "11169e0cbe31aea68fb25b114ab8e20597f14c1a",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-d1-01-pattern-map.json",
+          "type": "blob",
+          "sha": "f6bd7004726d3d8beb08237fd53edd5df4565a60",
+          "bytes": 27145
+        },
+        {
+          "path": "r5_1-d1-02-technology-register.json",
+          "type": "blob",
+          "sha": "37cae83e675c70b626210d2a1fd47cd2f2752362",
+          "bytes": 11265
+        },
+        {
+          "path": "r5_1-d1-03-candidate-contracts.json",
+          "type": "blob",
+          "sha": "604b77c2e30925bfb1ad9c1025b2b09f15b750f2",
+          "bytes": 5418
+        },
+        {
+          "path": "r5_1-d1-03-scope-registration.json",
+          "type": "blob",
+          "sha": "81663a8986e597ec36aa9d762a9cd673d73b68f5",
+          "bytes": 61615
+        },
+        {
+          "path": "r5_1-d1-08-gap-disposition.json",
+          "type": "blob",
+          "sha": "8aef0dd8cb7772b2a9767332bfc713442cac6aaf",
+          "bytes": 3311
+        },
+        {
+          "path": "r5_1-dm1-preparation-catalog.json",
+          "type": "blob",
+          "sha": "8d9c6331fa5da99d0243033e36305c73a7708322",
+          "bytes": 23468
+        },
+        {
+          "path": "r5_1-feedback-contract",
+          "type": "tree",
+          "sha": "feaff7438b1fa6902ed5228652989d5e9cc5f2c1",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-generation-core",
+          "type": "tree",
+          "sha": "0a4bfc267ffe218049047df7f9971b3b9ecb1c52",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-generation-transfer",
+          "type": "tree",
+          "sha": "54e69a2f1f874ab0a83fd5f29754f76917e12b21",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-p02-p06-bridge-fixture.mjs",
+          "type": "blob",
+          "sha": "f17c4c3f3961a8dbf4b8fb7c99de56b50fe02bf3",
+          "bytes": 2545
+        },
+        {
+          "path": "r5_1-p02-p06-bridge-lock.json",
+          "type": "blob",
+          "sha": "5eba6dbef0b8345c47cfecab47e9e765bc2cce90",
+          "bytes": 21212
+        },
+        {
+          "path": "r5_1-p02-p06-bridge-technical-receipt.json",
+          "type": "blob",
+          "sha": "33c62543ed4437b21806be1dd517d69164aed309",
+          "bytes": 2946
+        },
+        {
+          "path": "r5_1-p02-p06-bridge.mjs",
+          "type": "blob",
+          "sha": "0b618cfea4d5d444b2e416dac0216f3c1b35d4b7",
+          "bytes": 7823
+        },
+        {
+          "path": "r5_1-p02-p06-reference-handoff.json",
+          "type": "blob",
+          "sha": "9a048a593bb0ea7a08ba96de046a9a774e40f9e0",
+          "bytes": 24139
+        },
+        {
+          "path": "r5_1-preparation",
+          "type": "tree",
+          "sha": "8e99d46deab5cefcd5d13eeb4527a428e33d343e",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-research-lock",
+          "type": "tree",
+          "sha": "68acad633f7620ff2cab03f7db37af202437d370",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-resource-profile",
+          "type": "tree",
+          "sha": "7e4dd8b053070d427f61359d6e67b8264d800e77",
+          "bytes": null
+        },
+        {
+          "path": "r5_1-scoped-family-evidence-reconciliation.json",
+          "type": "blob",
+          "sha": "de7cf54a672dbcabc699300cccb8cb4a002d18db",
+          "bytes": 132496
+        },
+        {
+          "path": "r5_1-training",
+          "type": "tree",
+          "sha": "14f60447abcca1e07490a21c7b78f79966e2f640",
+          "bytes": null
+        },
+        {
+          "path": "r5_2-p02-p06-successor-evaluate.py",
+          "type": "blob",
+          "sha": "c1652fd4fb12b030f8698bda1729d86d9b187f66",
+          "bytes": 5659
+        },
+        {
+          "path": "r5_2-p02-p06-successor-manifest.json",
+          "type": "blob",
+          "sha": "122691730a38347ebf228d94bbb53290ec92fcd8",
+          "bytes": 2698
+        },
+        {
+          "path": "r5_2-p02-p06-successor-study.mjs",
+          "type": "blob",
+          "sha": "a21686b2784e387f7edb25562dc961fdc322820d",
+          "bytes": 9879
+        },
+        {
+          "path": "r5_2-p02-p06-successor",
+          "type": "tree",
+          "sha": "e485125abda56ad5e391c6795c22e795ff9fc6ec",
+          "bytes": null
+        },
+        {
+          "path": "r5_2-p07-feedback-fit.py",
+          "type": "blob",
+          "sha": "f0a58c6be64a79a31c23d9c3a02cd259f6e68a43",
+          "bytes": 7887
+        },
+        {
+          "path": "r5_2-p07-feedback-study.mjs",
+          "type": "blob",
+          "sha": "85b97e648531a2e6e56299eaccb984b83b6c4854",
+          "bytes": 7797
+        },
+        {
+          "path": "r5_2-p07-feedback",
+          "type": "tree",
+          "sha": "13739b443b79b827207e4468effb4777588fd536",
+          "bytes": null
+        },
+        {
+          "path": "r5_2-relation-development-evaluate.py",
+          "type": "blob",
+          "sha": "2eac9571f30b0051e766743579592425a1a4d032",
+          "bytes": 2834
+        },
+        {
+          "path": "r5_2-relation-development-replay.mjs",
+          "type": "blob",
+          "sha": "a2750a9068c35170c2a2465a212deea08ea385a0",
+          "bytes": 4820
+        },
+        {
+          "path": "r5_2-relation-development",
+          "type": "tree",
+          "sha": "9a79c6b289afac35e04277809c4ca952bd129a2d",
+          "bytes": null
+        },
+        {
+          "path": "r6-ngram-n0-evidence.json",
+          "type": "blob",
+          "sha": "0426322ef8a7a957d05b48bd5dc1d38bb1aa4c5b",
+          "bytes": 86529
+        },
+        {
+          "path": "r7-actual-evidence.json",
+          "type": "blob",
+          "sha": "17dfbb2bd0f91ef89b29494da55156dc063e09a9",
+          "bytes": 167913
+        },
+        {
+          "path": "r7-actual-job-receipt-summary.json",
+          "type": "blob",
+          "sha": "101e1eeba70dc1f29da53ee4762334c06c5e9535",
+          "bytes": 7907
+        },
+        {
+          "path": "r8-context-sensitivity.json",
+          "type": "blob",
+          "sha": "26c1d85d48e6e5f80c60e3745d1991f8904f5091",
+          "bytes": 4575
+        },
+        {
+          "path": "r8-knowledge-projection-evidence.json",
+          "type": "blob",
+          "sha": "47f8893fbe566af9f5b1e5ec083a288a3a4d9e42",
+          "bytes": 15651
+        },
+        {
+          "path": "r9-actual-development-evidence.json",
+          "type": "blob",
+          "sha": "b474c34b67c20f1abf83eed9c9654105f342213c",
+          "bytes": 78633
+        },
+        {
+          "path": "r9-context-contrast-intake.json",
+          "type": "blob",
+          "sha": "bfa2c41fffc9cc4579367b9181844f2c7b1b6f4b",
+          "bytes": 1158
+        },
+        {
+          "path": "r9-context-contrast-proposals.json",
+          "type": "blob",
+          "sha": "c3ec36ee9b325e9d3138ad99422872f41cc6db85",
+          "bytes": 38916
+        },
+        {
+          "path": "run-domain-workflow.mjs",
+          "type": "blob",
+          "sha": "05a71063c60d575152df726fc6c3c01e9d9b72e1",
+          "bytes": 1436
+        },
+        {
+          "path": "run-r3-training-v100.sh",
+          "type": "blob",
+          "sha": "207bf3530c1e3e7d17ae17520b53aeea23bb7fc2",
+          "bytes": 2097
+        },
+        {
+          "path": "run-technical-workflow.mjs",
+          "type": "blob",
+          "sha": "a92803bc41b745e9ff903b96e63d9b68149ec8a3",
+          "bytes": 1006
+        },
+        {
+          "path": "score-decisions.mjs",
+          "type": "blob",
+          "sha": "630491c892b893596bd0cf8195415ea650d0839a",
+          "bytes": 3658
+        },
+        {
+          "path": "specialist-domain.mjs",
+          "type": "blob",
+          "sha": "f9dc908886f8c3cfa25a93b53bf25f3559a00b65",
+          "bytes": 9529
+        },
+        {
+          "path": "structured-forecast-baseline.mjs",
+          "type": "blob",
+          "sha": "11bc09f697fbd3d9c0a61a8edbc9fbf0637ba86a",
+          "bytes": 13297
+        },
+        {
+          "path": "summarize-domain.mjs",
+          "type": "blob",
+          "sha": "c351a0f1c4dea84e0d27d1ea03697786effd71da",
+          "bytes": 2635
+        },
+        {
+          "path": "targeted-data-intake.mjs",
+          "type": "blob",
+          "sha": "e92a43eef6e0342127e10bc0fdaba7bd9a8b2aef",
+          "bytes": 6686
+        },
+        {
+          "path": "targeted-r3-intake-receipt.json",
+          "type": "blob",
+          "sha": "25f936ae055e9b7cf51952134e0d931d9d0b4bdc",
+          "bytes": 3390
+        },
+        {
+          "path": "targeted-r3-proposals.json",
+          "type": "blob",
+          "sha": "a9c7c554abd954c11b7d927772db1d4061b2065c",
+          "bytes": 119646
+        },
+        {
+          "path": "technical-v6-actual-receipt.json",
+          "type": "blob",
+          "sha": "e174c8d872d2f953d8daae7d2f5b68dfc16c03ed",
+          "bytes": 3646
+        },
+        {
+          "path": "technical-v6-input.json",
+          "type": "blob",
+          "sha": "97afc27131ea93abca6552d0487a8ddf5f3218ec",
+          "bytes": 10451
+        },
+        {
+          "path": "technical-v6-reference.json",
+          "type": "blob",
+          "sha": "90e7ec01d65bf2993e4f4d2a4f17993e91e32bab",
+          "bytes": 4075
+        },
+        {
+          "path": "technical-v6-train.jsonl",
+          "type": "blob",
+          "sha": "a9835540b32c6c21555a517c7059fd2a1ba9d01c",
+          "bytes": 10647
+        },
+        {
+          "path": "template-cpu-qualification.receipt.json",
+          "type": "blob",
+          "sha": "bc2e6ae94c2cfd27a7924deb12b33764583264f7",
+          "bytes": 2197
+        },
+        {
+          "path": "test-architecture-mechanism.py",
+          "type": "blob",
+          "sha": "093709fab6b49e3be40134ad0c0491e75e85eb15",
+          "bytes": 8660
+        },
+        {
+          "path": "test-assess-development.mjs",
+          "type": "blob",
+          "sha": "2a63b905e5f159ab57e67d4c89df4c588d622fde",
+          "bytes": 1213
+        },
+        {
+          "path": "test-calibration-threshold-audit.mjs",
+          "type": "blob",
+          "sha": "506514caf73310bd40550f2b2e6befe3afac9d05",
+          "bytes": 1683
+        },
+        {
+          "path": "test-compile-domain.mjs",
+          "type": "blob",
+          "sha": "3d7d336e781c0185b3d4377680167db199fe800f",
+          "bytes": 3395
+        },
+        {
+          "path": "test-delivery-intake.mjs",
+          "type": "blob",
+          "sha": "0d54cca6e51c791fedd44cde194dba45a64697f2",
+          "bytes": 4580
+        },
+        {
+          "path": "test-domain-knowledge-projection.mjs",
+          "type": "blob",
+          "sha": "576d33ce2850426bcddddae41ab5ecee40a8686d",
+          "bytes": 1139
+        },
+        {
+          "path": "test-family-contrast.py",
+          "type": "blob",
+          "sha": "0f6e7bbd87ca907d1f36c68dc9a582cca8ed0de7",
+          "bytes": 1135
+        },
+        {
+          "path": "test-native-label-smoothing.py",
+          "type": "blob",
+          "sha": "a28142331946294f1319c9f765395a8a9860e20f",
+          "bytes": 824
+        },
+        {
+          "path": "test-olmicro-typed-conversion.py",
+          "type": "blob",
+          "sha": "450a5831d7691ce127f6e142a5dc152dd980ba37",
+          "bytes": 6569
+        },
+        {
+          "path": "test-prediction-calibration.mjs",
+          "type": "blob",
+          "sha": "d80acb9b084447f33c9ce89ced537e3b6265fe37",
+          "bytes": 3465
+        },
+        {
+          "path": "test-preparation.mjs",
+          "type": "blob",
+          "sha": "6a2545e2ca08f54be6b3af6da69d501ff4caa333",
+          "bytes": 1409
+        },
+        {
+          "path": "test-product-qualification.mjs",
+          "type": "blob",
+          "sha": "567f324fc3842aecf088aa92958c363972c0aa14",
+          "bytes": 3394
+        },
+        {
+          "path": "test-projection-experiment.mjs",
+          "type": "blob",
+          "sha": "5751ed48c90f2e832717b0d0f7e4652477350698",
+          "bytes": 2353
+        },
+        {
+          "path": "test-score-decisions.mjs",
+          "type": "blob",
+          "sha": "9540d53eb6f5f890043180f962ba51ca4f01efec",
+          "bytes": 2009
+        },
+        {
+          "path": "test-successor-profile.mjs",
+          "type": "blob",
+          "sha": "3822a489107ebe2bcc19987ca4904c0cf0dce6a8",
+          "bytes": 3997
+        },
+        {
+          "path": "test-summarize-domain.mjs",
+          "type": "blob",
+          "sha": "3c86337bb14e24a3b2b11765aed3504f2abbc660",
+          "bytes": 1745
+        },
+        {
+          "path": "test-targeted-data-intake.mjs",
+          "type": "blob",
+          "sha": "6fd68261084e74bac0d3eaa17d6219535e4cb377",
+          "bytes": 2660
+        },
+        {
+          "path": "test_compile_r4_dm2_staged.py",
+          "type": "blob",
+          "sha": "e0833635f108befe5ac74593083f43b5f0049149",
+          "bytes": 2008
+        },
+        {
+          "path": "train-domain-architecture.py",
+          "type": "blob",
+          "sha": "6299ea9061197b750a029a257c6e145b744be32b",
+          "bytes": 6684
+        },
+        {
+          "path": "train-domain-family.py",
+          "type": "blob",
+          "sha": "1b1278d0c5731b841d963ed575ddef61bd4a23bf",
+          "bytes": 6082
+        },
+        {
+          "path": "train-domain-host.sh",
+          "type": "blob",
+          "sha": "d5c05774bd0ace967e324532eab0d0234b29b069",
+          "bytes": 1803
+        },
+        {
+          "path": "train-domain.py",
+          "type": "blob",
+          "sha": "7ed4ff06430fe4ac34c3e019ff2b7b2e40499de2",
+          "bytes": 5745
+        },
+        {
+          "path": "train-host.sh",
+          "type": "blob",
+          "sha": "e03494137322c899039428529f835dcdbffb60a4",
+          "bytes": 1604
+        },
+        {
+          "path": "train-nli-ranking.py",
+          "type": "blob",
+          "sha": "20bfad4cdbde1c02979a2e88d7acb41a87e46122",
+          "bytes": 7748
+        },
+        {
+          "path": "train-olmicro-partial-block.py",
+          "type": "blob",
+          "sha": "6611d58a4ee67ad22fddf1cf74526f65912aae4c",
+          "bytes": 13251
+        },
+        {
+          "path": "train-technical-v6.py",
+          "type": "blob",
+          "sha": "6e717862c9d5b25719c67b7396bee2cf432e58d4",
+          "bytes": 5217
+        },
+        {
+          "path": "training-experience-entry.template.json",
+          "type": "blob",
+          "sha": "97764910089ea766f8da1106c970ddf1d8b88d07",
+          "bytes": 761
+        },
+        {
+          "path": "training-experience.json",
+          "type": "blob",
+          "sha": "53d6bc0fcd6e591c2e6c8893fd9b51d59393998e",
+          "bytes": 186035
+        },
+        {
+          "path": "verify-business.ts",
+          "type": "blob",
+          "sha": "e49006d1641cb0e0e9a26e853b6beda6ce69564e",
+          "bytes": 7205
+        },
+        {
+          "path": "verify-product-qualification.mjs",
+          "type": "blob",
+          "sha": "1a7e102c0f9a4afd594335890d7872a78450173b",
+          "bytes": 3257
+        },
+        {
+          "path": "verify-structured-context.ts",
+          "type": "blob",
+          "sha": "922cee7ffac49f9feb244eece338b725f84024ed",
+          "bytes": 7417
+        },
+        {
+          "path": "workshop-decision.ts",
+          "type": "blob",
+          "sha": "5ca0df93acc7d7d2584b8cc57817ccdcc1eb3c39",
+          "bytes": 6094
+        }
+      ],
+      "directories": 51,
+      "directFiles": 244,
+      "state": "REPORTED_METADATA_ONLY content-addressed roots, not raw-byte qualification"
+    },
+    "sideBranches": [
+      {
+        "head": "267122693a00ea64d62a2a08175bca512b302b69",
+        "tree": "7b2ee3f02bb56d3bc8b62c37d6a51f48a2b05084",
+        "state": "REPORTED_METADATA_ONLY",
+        "limits": "restricted DM2 report, no execution/integration"
+      },
+      {
+        "head": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+        "tree": "bce3b15293ac26723b4699265931efc49c8e41c1",
+        "state": "REPORTED_METADATA_ONLY",
+        "limits": "independent reference custodian only"
+      },
+      {
+        "head": "4218856999d5eecef88f0a61954004e272156d59",
+        "tree": "e70dd9d8cded9e227253cda7a61cd4012c12ed1f",
+        "state": "REPORTED_METADATA_ONLY",
+        "limits": "E5 local engineering evidence; no qualification"
+      }
+    ],
+    "local": {
+      "jobId": "job_01M9QNDQ0800P6JYP90VF7WND9",
+      "exitCode": 0,
+      "result": {
+        "scope": "A01 source-only inventory preparation, not admission or unit acceptance",
+        "root": "/home/cc/.cache/domain-harness/v01110/r57-e5-comparator",
+        "assets": [
+          {
+            "path": "heads.json",
+            "bytes": 395000,
+            "sha256": "b2e50b7e8ddaa1f5a7950080ee3224ebbd6460d99f17be57d928bf3b846b3b38",
+            "state": "VERIFIED_BYTES",
+            "expected": "b2e50b7e8ddaa1f5a7950080ee3224ebbd6460d99f17be57d928bf3b846b3b38"
+          },
+          {
+            "path": "last_layer.safetensors",
+            "bytes": 7101092,
+            "sha256": "644b9a15d2aca794438f577d78933975903e8fb209e80668133e5de5eedd1b8c",
+            "state": "VERIFIED_BYTES",
+            "expected": "644b9a15d2aca794438f577d78933975903e8fb209e80668133e5de5eedd1b8c"
+          },
+          {
+            "path": "last_layer_result.json",
+            "bytes": 1883,
+            "sha256": "54726f8a4d7b9c367fde1f48f789d37b843d39b9c8a0039f8202ea8880dec01f",
+            "state": "VERIFIED_BYTES",
+            "expected": "54726f8a4d7b9c367fde1f48f789d37b843d39b9c8a0039f8202ea8880dec01f"
+          },
+          {
+            "path": "result.json",
+            "bytes": 4613,
+            "sha256": "59b75e5a4a79dbbf78eb951328381e4b4df7b10bf737fc801154f257f9a230a6",
+            "state": "VERIFIED_BYTES",
+            "expected": "59b75e5a4a79dbbf78eb951328381e4b4df7b10bf737fc801154f257f9a230a6"
+          },
+          {
+            "path": "adapter_result.json",
+            "bytes": 778,
+            "sha256": "9bfe3dc01fe0999d44f3cee16a798654e13e4d8703de707f952784c5bd6772bf",
+            "state": "VERIFIED_BYTES",
+            "expected": "9bfe3dc01fe0999d44f3cee16a798654e13e4d8703de707f952784c5bd6772bf"
+          },
+          {
+            "path": "614241f622f53c4eeff9890bdc4f31cfecc418b3/model.safetensors",
+            "bytes": 470641600,
+            "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+            "state": "VERIFIED_BYTES",
+            "expected": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+          }
+        ],
+        "matched": 6,
+        "protectedPayloadsRead": 0,
+        "modelCalls": 0,
+        "gpuUsed": false
+      }
+    },
+    "data": {
+      "source": "R5.7 verified historical metadata, not admission",
+      "candidates": 37800,
+      "trainFingerprinted": 36000,
+      "trainFamilies": 18000,
+      "externalAdmittedRecorded": 0,
+      "teacher48": "reviewed train candidates only",
+      "independent64": "consumed prior rules",
+      "local144": "train80/cal24/dev40 consumed"
+    }
+  },
+  "unverifiedInventory": [
+    "Nested Git trees content-addressed but not every file individually reverified; unknown asset types and old raw data remain unadmitted.",
+    "GitHub PR changed-files API capped at 3000; exact tree roots used instead, no full flat list claimed.",
+    "Historical Drive payload availability and all off-repo V100 assets beyond six pinned files not verified; no raw heldout read.",
+    "Side-branch execution and protected reference restrictions unchanged; no permission implied by metadata."
+  ],
+  "manifestPreparation": {
+    "jobId": "job_01M9QNG76W00GPX2F6KP7BRXD2",
+    "exitCode": 0,
+    "result": {
+      "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab",
+      "contract": {
+        "scopeId": "r58.a01.asset-inventory/v1",
+        "role": "COMMON",
+        "unitId": "A01",
+        "acceptedDesignHead": "4f33ccd692036627dd286c7497c2b8a4b87fe754",
+        "proposalBlob": "76abd437d1fc2f610ce0711043027b6a43eea4dc",
+        "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+        "sourceTree": "a0daf5089dcac288e98d41401d9cbe5039885ee1",
+        "scope": "ALL inherited asset roots and provenance; metadata inventory, verify permitted exact assets; retain unknowns; no protected payload, qualification, data admission or refused-operation execution",
+        "requiredItems": [
+          {
+            "itemId": "asset-index",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "lineage-and-limits",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          },
+          {
+            "itemId": "unverified-inventory",
+            "evidenceClass": "ARTIFACT",
+            "required": true
+          }
+        ]
+      },
+      "manifestDigest": "062ca0c161e0ba1f9cb0c6cff1ad549d228e1c0e562e195a4207e4dde3f9b741",
+      "manifest": {
+        "schema": "dh-r58-unit-manifest/v1",
+        "unitId": "A01",
+        "sourceHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
+        "scopeSetDigest": "af94fc37bff3665b557bd3bd4952331ecbd730f7fecda83bf604e3bb0cbd24a3",
+        "items": [
+          {
+            "itemId": "asset-index",
+            "evidenceClass": "ARTIFACT",
+            "required": true,
+            "scopeId": "r58.a01.asset-inventory/v1",
+            "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab"
+          },
+          {
+            "itemId": "lineage-and-limits",
+            "evidenceClass": "ARTIFACT",
+            "required": true,
+            "scopeId": "r58.a01.asset-inventory/v1",
+            "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab"
+          },
+          {
+            "itemId": "unverified-inventory",
+            "evidenceClass": "ARTIFACT",
+            "required": true,
+            "scopeId": "r58.a01.asset-inventory/v1",
+            "contractDigest": "b473cd2cdafae270521a7546aab4dcfe40c650dfc3807963ea9dc93a68823cab"
+          }
+        ]
+      },
+      "status": "CANDIDATE_PENDING_MANIFEST_REVIEW"
+    }
+  },
+  "review": "Freeze exact A01 manifest after applicable review; then reconcile ALL required items and validate actual inventory/limitations before credit. No automatic acceptance or downstream dispatch.",
+  "counts": {
+    "researchDelivered": 0,
+    "legacyComplete": 47
+  },
+  "experience": {
+    "id": "R58-A01-PREP-01",
+    "lesson": "Use immutable tree roots rather than capped PR file listing, distinguish metadata provenance from actual byte verification and admission; preserve explicit off-repo inventory gaps."
+  },
+  "activation": true,
+  "dispatch": false,
+  "qualification": false
+}
