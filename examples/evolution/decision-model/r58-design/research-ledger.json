@@ -1,22 +1,21 @@
 {
-  "acceptedArtifact": 9,
+  "acceptedArtifact": 10,
   "acceptedNegative": 0,
   "acceptedPositive": 0,
   "activationHead": "0d58bb0e080fac7aca9c84c5fb97e3ec587d0ec1",
   "baseReviewHead": "97326d625a8869dc449d6676cd77e9cdc406e55c",
   "conditionalNext": {
-    "X01": "B01/L01/E05 delivered; limitation reconciliation only for L01/E05; own manifest and actual distinct-contract configuration required; no automatic execution",
-    "Z01": "Requires X01 delivery or explicit terminal-incomplete archive"
+    "Z01": "X01 delivered; own cumulative manifest and independent scoped acceptance required; no production or release."
   },
-  "delivered": 9,
+  "delivered": 10,
   "denominator": 11,
   "dispatch": false,
   "eligibleForOwnManifest": [
-    "X01"
+    "Z01"
   ],
   "experience": {
-    "id": "R58-L01-CLOSE-24",
-    "lesson": "Validate frozen manifest schema rather than assuming a scopePairs field; reconstruct exact distinct scope/contract pairs and compare digest. Preserve prior four leaves, append the accepted fifth, read back before changing ledger; no capability or execution grant."
+    "id": "R58-X01-CLOSE-31",
+    "lesson": "Persist independently approved exact manifest and all three leaves, validate readback before ledger credit. Actual historical configuration inheritance is not a new execution or capability qualification."
   },
   "legacy": {
     "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
@@ -24,7 +23,7 @@
     "terminal": 48,
     "total": 68
   },
-  "pending": 2,
+  "pending": 1,
   "production": false,
   "release": false,
   "schema": "dh-r58-research-ledger/v1",
@@ -71,6 +70,10 @@
     },
     "L01": {
       "receiptDigest": "5fd554c50504cfe5f2bf4718b118bf2ce3c29f1f94c23672ca6dfe53be36cf4b",
+      "state": "DELIVERED_ARTIFACT"
+    },
+    "X01": {
+      "receiptDigest": "c0654995814a8f01d711d37a84b29ebcc86f9105fe17e8dbfe4a939beb93d8e0",
       "state": "DELIVERED_ARTIFACT"
     }
   }
