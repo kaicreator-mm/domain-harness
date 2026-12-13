@@ -1,0 +1,281 @@
+{
+  "schema": "dh-r58-historical-source-context-experience/v1",
+  "sourceHead": "f44ba98259aa926d73c6cf412bf37902f68c16ce",
+  "priorCoverage": {
+    "directStatusContext": 57,
+    "sourceReported": 762,
+    "referenceOnly": 383
+  },
+  "evidenceTier": "SOURCE_REPORTED_CONTEXT_AND_INDIVIDUAL_LESSON_RAW_GATEWAY_STATUS_UNVERIFIED",
+  "records": [
+    {
+      "jobId": "job_01M92JCZPK00JMEP7J728NWXME",
+      "source": [
+        1847,
+        7434621371
+      ],
+      "outcome": "SOURCE_INSPECTION_REPORTED",
+      "observation": "Pinned native Agent.predict_batch source inspected; no raw exit reported.",
+      "lesson": "Inspect real inference implementation before claiming native execution; do not infer measured quality."
+    },
+    {
+      "jobId": "job_01M92JVM2M0094BDH4XVXDHV9C",
+      "source": [
+        1847,
+        7434621371
+      ],
+      "outcome": "SOURCE_INSPECTION_REPORTED",
+      "observation": "Second native source inspection paired with pinned infer-laya-native.py identity; raw status unknown.",
+      "lesson": "Bind implementation hash across source inspection and native runner; separate source inspection from request execution."
+    },
+    {
+      "jobId": "job_01M92KPSFE00KMQZ5HXXD5B812",
+      "source": [
+        1847,
+        7434621371
+      ],
+      "outcome": "ACTUAL_EVIDENCE_REPORTED",
+      "observation": "R2 evidence copied from V100, 12 panel hashes, per-contract/order metrics; development only.",
+      "lesson": "Store raw panel identities, error IDs and execution provenance instead of only aggregate score."
+    },
+    {
+      "jobId": "job_01M92PSFPX00QF789WFSVZENCX",
+      "source": [
+        1847,
+        7435339553
+      ],
+      "outcome": "REPORTED_EXIT_ZERO_NEGATIVE_ANALYSIS",
+      "observation": "13 validation errors, nine >=0.9 wrong and eight context-pair errors; NOT_QUALIFIED.",
+      "lesson": "High confidence does not imply correctness; analyze context and ambiguity separately; avoid unique causal claims."
+    },
+    {
+      "jobId": "job_01M92PY93W00RFYEXJNB3VCXQM",
+      "source": [
+        1847,
+        7435339553
+      ],
+      "outcome": "READBACK_REPORTED",
+      "observation": "R3 evidence readback, 13/13 file writes across four commits; exact CI unverified.",
+      "lesson": "File readback proves persistence, not independent qualification or CI."
+    },
+    {
+      "jobId": "job_01M92SW1HJ00BSH3ZPWKTP0ZK9",
+      "source": [
+        1847,
+        7436013664
+      ],
+      "outcome": "READBACK_REPORTED_NEGATIVE",
+      "observation": "R4 evidence 4/4 file readbacks, replacement rejected, R3 development-only.",
+      "lesson": "Archive failed replacement and retain prior candidate without promoting either to production."
+    },
+    {
+      "jobId": "job_01M92TXZZ2001BA10CPPH9NJNC",
+      "source": [
+        1847,
+        7436266839
+      ],
+      "outcome": "READBACK_REPORTED",
+      "observation": "Evidence receipt readback 4/4, cumulative 1568 development requests; GPU busy again at terminal.",
+      "lesson": "Separate cumulative development counts from independent qualification; distinguish other GPU work from current run."
+    },
+    {
+      "jobId": "job_01M92WHSM600G050F6FVTRF2P6",
+      "source": [
+        1847,
+        7436612668
+      ],
+      "outcome": "READBACK_REPORTED_NEGATIVE",
+      "observation": "R6 evidence 8/8 reads, lexical/fusion N0 rejected; neural ngram planned.",
+      "lesson": "Keep negative lexical result separate from unexecuted neural alternative."
+    },
+    {
+      "jobId": "job_01M92XJBX900Z2PMQ314951FHW",
+      "source": [
+        1847,
+        7436935184
+      ],
+      "outcome": "REPORTED_EXIT_ZERO_NEGATIVE_COMPARISON",
+      "observation": "Paired CPU inference/screen 896 requests; conditioned depth1 51/64, loop2 46/64, ngram48/64, unigram49/64.",
+      "lesson": "Compare depth/gram variants against same baseline; trained gate and feasible calibration do not establish improved validation."
+    },
+    {
+      "jobId": "job_01M92XXGX100N8AJM3XC7R1CD5",
+      "source": [
+        1847,
+        7436935184
+      ],
+      "outcome": "REPORTED_EXIT_255_TRANSPORT",
+      "observation": "SSH banner timeout during evidence aggregation after successful training/evaluation.",
+      "lesson": "Recover already-produced artifacts after connectivity returns; do not rerun completed model work."
+    },
+    {
+      "jobId": "job_01M92XYGPM00FP4R8X2QBP7MZQ",
+      "source": [
+        1847,
+        7436935184
+      ],
+      "outcome": "REPORTED_EXIT_255_TRANSPORT_RETRY",
+      "observation": "Connectivity retry also failed with banner timeout.",
+      "lesson": "Stop repeated connectivity retries from being interpreted as failed training or a reason for retraining."
+    },
+    {
+      "jobId": "job_01M92YDPC600F2Q2JWHCXD7826",
+      "source": [
+        1847,
+        7437119611
+      ],
+      "outcome": "READBACK_REPORTED",
+      "observation": "Recovered 896 traces, no truncation/collapse; FP32 weight deltas ~1.287–1.289 GB.",
+      "lesson": "Evidence recovery after transport failure preserves results; changed-weight delta is not automatically a compact adapter."
+    },
+    {
+      "jobId": "job_01M92YXKQE00WNPYYTEYZWVMF3",
+      "source": [
+        1847,
+        7437119611
+      ],
+      "outcome": "READBACK_REPORTED",
+      "observation": "13/13 evidence writes; R9 unlabeled intake passed, training not run.",
+      "lesson": "Keep unlabeled proposal admission distinct from training, novelty and sealed reference qualification."
+    },
+    {
+      "jobId": "job_01M93190GF00QE60ZDHHK1QD4H",
+      "source": [
+        1847,
+        7437676566
+      ],
+      "outcome": "REPORTED_EXIT_ZERO_NEGATIVE_COMPARISON",
+      "observation": "Paired native CPU eval 448 requests; CE30/64, contrast39/64 vs R3 51/64; local context improvement but overall regression.",
+      "lesson": "Report matched fixes and regressions, not just improved subcategory; reject global replacement when overall gate fails."
+    },
+    {
+      "jobId": "job_01M9327JVZ000T4YZRE2FBB5NY",
+      "source": [
+        1847,
+        7437950843
+      ],
+      "outcome": "METADATA_REPORTED",
+      "observation": "mDeBERTa-v3-base-mnli-xnli metadata/dependency check; pinned revision download separately reported.",
+      "lesson": "Pin revision and inventory before actual download; metadata is not model execution."
+    },
+    {
+      "jobId": "job_01M9335XY800JQ7500W3GKVTCH",
+      "source": [
+        1847,
+        7438142250
+      ],
+      "outcome": "HEADER_INVENTORY_REPORTED",
+      "observation": "Embedding share ~61.1% Laya, ~69.1% mDeBERTa; header/config inspection.",
+      "lesson": "Parameter distribution suggests token coverage/freezing/quantization experiments, not unconditional vocabulary removal."
+    },
+    {
+      "jobId": "job_01M935YZ8B003DMB1JFG16CC5M",
+      "source": [
+        1847,
+        7438832847
+      ],
+      "outcome": "REPORTED_EXIT_ZERO_SOURCE_SCAN",
+      "observation": "Paired source scan passed, exact runner and report pinned.",
+      "lesson": "Source-scan feasibility should precede model export; do not substitute it for language/domain quality."
+    },
+    {
+      "jobId": "job_01M93668EA00HJ1M6DEM68GXAE",
+      "source": [
+        1847,
+        7438832847
+      ],
+      "outcome": "READBACK_REPORTED",
+      "observation": "Actual source-scan report readback; download and weight checks recorded separately.",
+      "lesson": "Keep source scan/readback and downloaded model identity as separate evidence."
+    },
+    {
+      "jobId": "job_01M936ER7V002H3X9WM79PR97M",
+      "source": [
+        1847,
+        7438832847
+      ],
+      "outcome": "EXPORT_READBACK_REPORTED",
+      "observation": "Olmicro export receipt readback, decision-only and original LM variants preserved.",
+      "lesson": "Preserve original LM for CPT; narrow export feasibility is not model quality or general speed proof."
+    },
+    {
+      "jobId": "job_01M93MN9TF001QP06GSA789K1Z",
+      "source": [
+        1847,
+        7442611448
+      ],
+      "outcome": "REPORTED_TIMED_OUT_TRANSPORT",
+      "observation": "First B generation transport timeout after output existed; not counted as success; regeneration byte parity separately reported.",
+      "lesson": "Check durable output and deterministic regeneration separately; retain timed-out attempt and avoid upgrading its status."
+    },
+    {
+      "jobId": "job_01M93P2CXD003Z9G0TN30DQ9DB",
+      "source": [
+        1847,
+        7443086648
+      ],
+      "outcome": "READBACK_REPORTED",
+      "observation": "7/7 prior implementation file reads passed; later compiler work separate.",
+      "lesson": "Readback verifies prior commits; maintain separate execution receipts for later compilation."
+    },
+    {
+      "jobId": "job_01M93PXADH00ABR7YE03HEC9WY",
+      "source": [
+        1847,
+        7443086648
+      ],
+      "outcome": "TRANSPORT_FAILURE_REPORTED",
+      "observation": "V100 tunnel banner timeout; partial 2.7B weights unknown.",
+      "lesson": "Resume same pinned revision after checking partial bytes; do not claim full weights or repeat unrelated experiments."
+    },
+    {
+      "jobId": "job_01M93Q2W5600TMSTPVTV60H8JG",
+      "source": [
+        1847,
+        7443086648
+      ],
+      "outcome": "WRITE_PENDING_REPORTED",
+      "observation": "Role architecture, templates, DAG and experience write dispatched; final commit/readback pending at source time.",
+      "lesson": "Dispatch is not persistence; verify exact commit/readback before credit."
+    },
+    {
+      "jobId": "job_01M93QPM0700BJ8448BJDNZ0DN",
+      "source": [
+        1847,
+        7443246748
+      ],
+      "outcome": "WRITE_PENDING_REPORTED",
+      "observation": "M15 receipt commit in progress; narrow causal feasibility passed, broader feasibility not established.",
+      "lesson": "Keep pending commit status unknown until readback; distinguish narrow technical viability from full/LoRA/long-context/domain quality."
+    }
+  ],
+  "reconciliation": {
+    "newlyRecovered": 24,
+    "directStatusContext": 57,
+    "sourceReported": 786,
+    "referenceOnly": 359
+  },
+  "currentAttempts": [
+    {
+      "attemptId": "R58-EXPERIENCE-CONTEXT-SHAPE-31A",
+      "status": "FAILED",
+      "observation": "Shape inspection attempted JSON.stringify(undefined).slice on an empty historical array.",
+      "lesson": "Use null-safe previews; no data or receipt mutation before successful parsing."
+    },
+    {
+      "attemptId": "R58-EXPERIENCE-CONTEXT-SHAPE-31B",
+      "status": "SUCCEEDED",
+      "observation": "Null-safe schema inspection and mixed object/array dedupe recovered exact 24 source-linked contexts.",
+      "lesson": "Do not infer raw status from contextual mention; preserve pending and transport-only outcomes."
+    },
+    {
+      "attemptId": "R58-X01-LEDGER-READBACK-31",
+      "status": "SUCCEEDED",
+      "observation": "f44ba982 exact readback ledger blob 2a64c99e4e6ac6f25d22553fd7f49e3242279a9b delivered10/11.",
+      "lesson": "Formal credit only after exact validated receipt readback."
+    }
+  ],
+  "limits": [
+    "Raw Gateway status remains unverified for source-reported rows; local/unreferenced logs unknown. No new run or qualification."
+  ]
+}
