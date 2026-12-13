@@ -1,0 +1,366 @@
+{
+  "schema": "dh-v01110-r58-directed-convergence/v1",
+  "status": "DRAFT_NOT_ACTIVE",
+  "base": {
+    "head": "8ebea998ebfea3e2808738e5b6d1865ff5f90609",
+    "canonicalPath": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+    "canonicalBlob": "2869ef5c1361c5aa9f520060cb3a512d276cdce6",
+    "canonicalNodes": 68,
+    "staticEdges": 114,
+    "conditionalEdges": 2,
+    "complete": 47,
+    "terminal": 48,
+    "dm2Complete": 12,
+    "dm2Total": 17
+  },
+  "purpose": "Research delivery separated from product qualification; no authority or original contractual scope change.",
+  "roleBoundary": {
+    "DM0": "authoritative deterministic execution",
+    "DM1": "structured residual",
+    "DM2": "runtime semantic encoding/classification/typed decision; no mandatory generation",
+    "DM3": "open-ended generation, teacher/evolution/gray/fallback within applicable authority"
+  },
+  "tracks": {
+    "legacy": {
+      "source": "byte-identical active canonical R5.7",
+      "unchanged": [
+        "all 68 nodes and 116 edges",
+        "original hard dependencies",
+        "Catalog/Workshop 10 business shadows and 96 independent tests",
+        "required native/tool-result witness",
+        "conditional language/C/X",
+        "qualification/adoption/actual consumption",
+        "Woodpecker CI and final acceptance",
+        "all historical negative results, refusals and limits"
+      ],
+      "rule": "no research status unlocks legacy qualification, dispatch, adoption, release or M07; legacy progress only through unchanged original criteria"
+    },
+    "research": {
+      "units": [
+        {
+          "id": "A01",
+          "name": "资产与证据继承",
+          "role": "COMMON",
+          "depends": [],
+          "legacy": [],
+          "exit": "精确来源、内容哈希、使用记录与限制；跨分支资产只登记回执，未获准执行内容不得集成。",
+          "stop": "一轮元数据核对；未知资产标明缺口，不假造可用",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "A02",
+          "name": "数据复用与准入",
+          "role": "COMMON",
+          "depends": [
+            "A01"
+          ],
+          "legacy": [],
+          "exit": "统一目录和用途级准入实现，至少一个已许可现有训练/开发资产实际核验；分离独立参考保管。",
+          "stop": "一次存量复用批次；未准入数据隔离；无明确缺口不新建",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "B01",
+          "name": "DM1 可复用模型与边界",
+          "role": "DM1",
+          "depends": [
+            "A01"
+          ],
+          "legacy": [
+            "M05-B",
+            "M04-QB",
+            "M06-B"
+          ],
+          "exit": "继承精确目标资产和既有实际对照，形成冻结候选/不选用处置、可执行配方及适用边界；独立Q/采用义务交生产轨。",
+          "stop": "已有证据够则零重复实验；一个必要的工程缺口批次",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "L01",
+          "name": "DM2 实际模型与方法边界",
+          "role": "DM2",
+          "depends": [
+            "A01",
+            "A02"
+          ],
+          "legacy": [
+            "M04-L2",
+            "M05-L",
+            "M04-QL",
+            "M06-L"
+          ],
+          "exit": "记录已有实际训练/重载/对照、模型提议与结果消费证据范围；真实全环缺失或受限明确负结论/未完成交接，不把64/64报告当许可或合格。",
+          "stop": "优先继承；最多一个已许可且必要的补缺批次，原限制和预算不重置",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "E01",
+          "name": "DM3 用途与范围决策",
+          "role": "DM3",
+          "depends": [
+            "A01"
+          ],
+          "legacy": [
+            "ER02"
+          ],
+          "exit": "四类用途各给现有实际剩余任务、native comparator、范围/必要性/授权、明确可选或不适用理由；原必需用途未知列入生产义务，不称不需要。",
+          "stop": "一轮合同核对，不以新数据或模型成绩作合同前置",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "E02",
+          "name": "DM3 数据与独立参考复用",
+          "role": "DM3",
+          "depends": [
+            "A02",
+            "E01"
+          ],
+          "legacy": [
+            "ER03D"
+          ],
+          "exit": "继承已核定48教师候选及64独立参考的真实使用状态；验证现有数据适用性，未许可不发布；已消费集不充当新独立测试。",
+          "stop": "一次存量核定；只有确证覆盖缺口才提出新数据申请",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "E03",
+          "name": "DM3 本地适配与工程验证",
+          "role": "DM3",
+          "depends": [
+            "E01"
+          ],
+          "legacy": [
+            "ER03I"
+          ],
+          "exit": "复用已运行本地模型、输入guard、版本/失败/重载证据；外部服务能力未验证、原SDK义务仍保留。",
+          "stop": "已有工程证据核定；不重复训练或外部调用",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "E04",
+          "name": "DM3 四用途有限研究结果",
+          "role": "DM3",
+          "depends": [
+            "E02",
+            "E03"
+          ],
+          "legacy": [
+            "ER04T",
+            "ER04D",
+            "ER04F"
+          ],
+          "exit": "按四用途记录实际证据、负结果或未验证/不适用，禁止以无效实验冒充实际通过；缺必要独立参考记明不可完成。",
+          "stop": "每用途最多一个必要补缺批次，总共最多一个新的实验批次；已有失败不重调同面板",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "E05",
+          "name": "DM3 能力组合与交接",
+          "role": "DM3",
+          "depends": [
+            "E04"
+          ],
+          "legacy": [
+            "ER05",
+            "ER06Q",
+            "ER06V"
+          ],
+          "exit": "可追溯用途组合、成本、限制、替换/ASK边界与教师消费状态；独立资格/实际消费只归生产轨。",
+          "stop": "一次汇总，零重复实验",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "X01",
+          "name": "跨角色建设工具链",
+          "role": "INTEGRATION",
+          "depends": [
+            "B01",
+            "L01",
+            "E05"
+          ],
+          "legacy": [
+            "M04-C",
+            "M04-X",
+            "M04-T"
+          ],
+          "exit": "统一模型准备/数据准入/训练/校准/评价/导出/回执接口；现有实现索引与一项不同契约配置验证，不强制第三次训练；真实C/X/方法转移义务保留。",
+          "stop": "一次已许可配置/接口验证；已有证据精确匹配则复用",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        },
+        {
+          "id": "Z01",
+          "name": "累计研究交付与生产交接",
+          "role": "INTEGRATION",
+          "depends": [
+            "A02",
+            "X01"
+          ],
+          "legacy": [
+            "M07"
+          ],
+          "exit": "完整资产目录、11单位结果及未完成清单、原68节点义务完整映射，独立累计审查与Owner裁决；研究关闭不发布、不生产合格。",
+          "stop": "一次累计审核，重大缺陷才补正；未完成可封存不能算成功",
+          "status": "PENDING_REVIEW_NO_CREDIT"
+        }
+      ],
+      "denominator": 11,
+      "initial": {
+        "acceptedPositive": 0,
+        "acceptedNegative": 0,
+        "acceptedArtifact": 0,
+        "terminalIncomplete": 0,
+        "pending": 11
+      },
+      "rule": "fixed review-approved deliverable units, no weights or fractional points, no double counting legacy counts, scope receipt counted once per predetermined unit only after actual deliverable and review; no automatic migration credit",
+      "states": [
+        "PENDING",
+        "RUNNING",
+        "DELIVERED_ARTIFACT",
+        "DELIVERED_NEGATIVE",
+        "DELIVERED_POSITIVE",
+        "TERMINAL_INCOMPLETE",
+        "BLOCKED"
+      ],
+      "delivered": [
+        "DELIVERED_ARTIFACT",
+        "DELIVERED_NEGATIVE",
+        "DELIVERED_POSITIVE"
+      ],
+      "dependencyRule": "artifact-producing dependencies must provide exact required usable artifact; a terminal incomplete or negative outcome never satisfies a positive capability predicate; downstream reconciliation can consume a limitation receipt only where explicit research exit permits, cannot fabricate missing artifact; Z01 may seal an incomplete dossier, classified TERMINAL_INCOMPLETE if any required research exit unmet.",
+      "closureRule": "Research completion requires all 11 delivered and independent cumulative acceptance; incomplete archival is separate terminal outcome. Z01 final review checks remaining ten units; no self-cycle."
+    }
+  },
+  "accounting": {
+    "scopeKey": [
+      "unitId",
+      "scopeId",
+      "contractDigest",
+      "evidenceDigest",
+      "sourceHead"
+    ],
+    "receiptFields": [
+      "schema",
+      "unitId",
+      "scopeId",
+      "contractDigest",
+      "evidenceDigest",
+      "sourceHead",
+      "artifactPins",
+      "actualEvidenceOrExplicitNoUse",
+      "capabilityVerdict",
+      "disposition",
+      "remainingObligations",
+      "limitations",
+      "reviewReceipt"
+    ],
+    "dedupe": "one fixed unit contributes at most one delivered count; scope ledger shows separate accepted receipts, not arbitrary denominator expansion; immutable successor supersedes only affected receipt; conflicts HOLD; no credit before exact review",
+    "legacyProjection": "47/68 completed, 48/68 terminal; research overlay initially 0/11 until activation and migration review; never add 47+11",
+    "negative": "only completed predeclared experiment with actual evidence or verified existing artifact with explicitly applicable no-use disposition may be delivered negative/artifact. Missing execution, refused operation, unavailable reference, unverified claim -> BLOCKED/TERMINAL_INCOMPLETE, not negative success."
+  },
+  "data": {
+    "registryFields": [
+      "assetId",
+      "version",
+      "sha256",
+      "sourceCommitOrDriveId",
+      "sourceManifestDigest",
+      "rightsDisposition",
+      "scopeId",
+      "contractDigest",
+      "purpose",
+      "split",
+      "familyNamespace",
+      "lineage",
+      "consumptionHistory",
+      "referenceCustodian",
+      "admissionStatus",
+      "limitations"
+    ],
+    "states": [
+      "DISCOVERED",
+      "QUARANTINED",
+      "VERIFIED_BYTES",
+      "VERIFIED_SEMANTICS",
+      "ADMITTED_SCOPED",
+      "CONSUMED",
+      "RETIRED"
+    ],
+    "rule": "admission keyed by asset+version+scope+purpose+split; byte/semantic verification alone not admission; check provenance/rights, fact semantics, compatible schema, family split and actual consumption history; unknown blocks affected usage; no raw heldout reads by implementer; custodian-only evaluation; consumed dev never independent; previously used independent reference reuse only if exact predeclared protocol permits and no adaptive exposure; no automatic conversion of train to test",
+    "priority": [
+      "existing admitted matching split",
+      "existing candidate after scoped admission",
+      "explicit missing coverage and authorized increment"
+    ],
+    "knownInventory": {
+      "initial5400IncludedIn37800": true,
+      "cumulativeCandidate37800": 37800,
+      "trainFingerprintScreened": 36000,
+      "trainFamilies": 18000,
+      "externalAdmittedRecorded": 0,
+      "dm3Teacher48": "reviewed candidate only",
+      "dm3Independent64": "consumed prior rules; not new blind panel",
+      "dm3Local144": "80 train/24 cal/40 dev consumed",
+      "proposedNew144": "PAUSED"
+    },
+    "implementation": "one registry in monorepo, immutable references to durable weight/data store (GitHub metadata/code, Drive source, V100 persistent cache); never duplicate raw datasets by default"
+  },
+  "inheritance": {
+    "canonical": "all original bytes preserved",
+    "sourcePins": [
+      {
+        "path": "examples/evolution/decision-model/r57-design/implementation-convergence.json",
+        "head": "cd9bc298cb08d558962e02dbb2b290d162aad846"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/implementation-convergence-batch02.json",
+        "head": "8ebea998ebfea3e2808738e5b6d1865ff5f90609",
+        "blob": "28271926d3f84ff39d930308d4941b7e0d6875f9"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/reconciliation.json"
+      },
+      {
+        "path": "examples/evolution/decision-model/r57-design/recipes.json"
+      }
+    ],
+    "sideBranches": [
+      {
+        "head": "26712269",
+        "scope": "DM2 reported receipt only, restrictions unchanged"
+      },
+      {
+        "head": "55021ee5703d26f08d2ca1aa644f722cc9b51a23",
+        "scope": "DM3 independent seal, restricted reference custodian"
+      },
+      {
+        "head": "4218856999d5eecef88f0a61954004e272156d59",
+        "scope": "DM3 E5 engineering results, weights local, not qualified"
+      }
+    ],
+    "rule": "inventory all valid assets incl negative evidence and unresolved limits; exact pins, no forced reruns; full asset manifest is A01 deliverable, not claimed complete in design"
+  },
+  "execution": {
+    "gateway": "direct admitted script execution, CPU/GPU resource aware; existing technical limits preserved, no repeat refused operation or execution workaround; GPU release on finish, no idle reservation",
+    "newBatchPolicy": "at most one new actual gap-filling experiment batch per research unit unless explicit reviewed amendment; zero if inherited evidence adequate; technical fault retry only within existing allowed budget and legitimate permitted mechanism; no reset by new version; no unauthorized external calls",
+    "parallel": "A01 first, B01/E01 parallel, A02 independently; after dependencies L01/E02/E03; no global GPU lock for CPU tasks",
+    "stop": "finite exit or explicit incomplete receipt; preserve negative quality; no continual new models, new data or retries to obtain passing number"
+  },
+  "activation": {
+    "requires": [
+      "self-adversarial checks",
+      "independent exact-head design review",
+      "targeted P1 fixes if any",
+      "Owner confirmation",
+      "ADS affected Product/L2/Task DAG freeze and activation"
+    ],
+    "active": false,
+    "dispatch": false,
+    "qualification": false,
+    "production": false,
+    "release": false
+  },
+  "experience": {
+    "id": "R58-DESIGN-01",
+    "lesson": "Separate closed research deliverables from product obligations, inherit evidence by exact scope and identity, finite outcomes including incomplete without inventing progress."
+  }
+}
