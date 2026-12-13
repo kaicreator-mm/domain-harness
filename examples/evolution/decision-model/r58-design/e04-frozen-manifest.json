@@ -1,0 +1,72 @@
+{
+  "manifest": {
+    "items": [
+      {
+        "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "purpose-result",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+      },
+      {
+        "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "purpose-result",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+      },
+      {
+        "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "purpose-result",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+      },
+      {
+        "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+        "evidenceClass": "DISPOSITION",
+        "itemId": "purpose-result",
+        "required": true,
+        "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+      }
+    ],
+    "schema": "dh-r58-unit-manifest/v1",
+    "scopeSetDigest": "9ac25060547b277d3675cc3107fb27e785accfae1f3f33376e6a5704677190bd",
+    "sourceHead": "a8402f197c4956f0e6fb3ff87042e0a792747dba",
+    "unitId": "E04"
+  },
+  "manifestDigest": "3d84ab51d7feca928ab73dbcaa0738973944fd2898f072f51fb02aeeff3675c7",
+  "reviewReceipt": {
+    "comment": 7678705134,
+    "exactHead": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+    "issue": 1847,
+    "pr": 1855,
+    "role": "INDEPENDENT_NON_IMPLEMENTER",
+    "verdict": "ACCEPT_SCOPED"
+  },
+  "schema": "dh-r58-frozen-manifest/v1",
+  "scopePairs": [
+    {
+      "contractDigest": "8557b91932b635cc347f61e9d9ed797ad00eef8f4485d5cba2ed6928990dc63f",
+      "scopeId": "r57.dm3.catalog-preview.diagnosis.local-research/v1"
+    },
+    {
+      "contractDigest": "317db69a93f66d61954e5e0cbe3980e4f0b044ab16d59df37da14979aa0a4d5b",
+      "scopeId": "r57.dm3.catalog-preview.fallback.local-research/v1"
+    },
+    {
+      "contractDigest": "f5d44d97d33386dc64c1bf3f604ca6c4a715f9626d6b429cf3e1e6d8da7e47db",
+      "scopeId": "r57.dm3.catalog-preview.gray.local-research/v1"
+    },
+    {
+      "contractDigest": "b73624e2c834f97e11dd4c30e48a8a8e2bd356bc46c0121181a93739bddd24f6",
+      "scopeId": "r57.dm3.catalog-preview.teacher.local-research/v1"
+    }
+  ],
+  "sourcePin": {
+    "blob": "d1801f289c2a3158d783cef3658008a74990f3eb",
+    "head": "3d3bd726827680c67bd4ca9596a77a3e78e0872b",
+    "path": "examples/evolution/decision-model/r58-design/e04-candidate-manifest-and-purpose-results.json"
+  },
+  "status": "FROZEN_APPROVED_EXACT"
+}
