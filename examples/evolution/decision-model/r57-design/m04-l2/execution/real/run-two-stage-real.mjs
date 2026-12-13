@@ -124,6 +124,7 @@ export async function runRealArm({ arm, scorerUrl, scenarios, references, record
         measuredByScorer: switched,
         backend: backend.scorerMeasurements(),
         store: storeStats,
+        scorerStats,
       },
     };
   }

@@ -59,3 +59,32 @@ open GPU window; the gate evidence above is hash-pinned regardless.
 4. A measurement-complete re-run (runner now fetches `/stats`) is pending the
    next open window; the lease returned to mt-pruning-platform continuous
    batches after this run.
+
+## Measurement-complete re-run (v3, same day, later open window)
+
+Runner `/stats` capture fixed and executed; both arms re-passed the frozen
+gate identically (64/64 fullExact, overallGate TRUE). Full per-arm resource
+record, receipt hashes:
+
+- receipt-typed-head.json `d35a02c58248d704770cf4083ce7113144fbc81a66fda33eaa43f4b949f142fb`
+- receipt-typed-lora.json `e2dc39da256df61e4ec8a6ef9f9781bedd111246d2b7ebcf49ede19ddd8e28fa`
+
+| dimension | measured (per arm) | cap |
+|---|---|---|
+| toolCalls | 48 | 64 |
+| modelTurns | 112 | 128 |
+| inputTokens | 5355 | 32768 |
+| outputTokens | 0 (logit scoring, no generation) | 0 |
+| buildLoadUnloadAttempts | 3 | 3 |
+| fitUpdates | 0 | 0 |
+| calCases | 0 | 0 |
+| evalCases | 64 | 64 |
+| failedAttempts | 0 | 0 |
+| gpuMillis | 2789.7 / 2749.3 | 60000 |
+| peakVramMiB | 2742 | 4096 |
+| d0Calls/nativeCalls/guardCalls | 0 recorded by this slice (deterministic binding/guards inside runner; scorer-side counters only) | 64 |
+| cpuMillis/peakRssMiB | not captured (host-level process metering out of scope for this receipt) | 60000 / 8192 |
+
+These v3 receipts supersede the earlier pair as the canonical artifact
+record; the v1 pair (hashes above) is retained as the first successful
+execution evidence.

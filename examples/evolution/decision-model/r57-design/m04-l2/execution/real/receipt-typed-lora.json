@@ -15,7 +15,7 @@
  },
  "admissionReceiptSha256": "5e74e7231447099c45fec4897ae62b9e479e24d8322f5fdd94c2a3fb14f00920",
  "scorerEndpointKind": "loopback-model-scorer-v100-host",
- "startedAt": "2026-12-13T09:50:24.765Z",
+ "startedAt": "2026-12-13T10:10:02.578Z",
  "scenarios": 64,
  "guardViolations": 0,
  "toolCalls": 48,
@@ -110,6 +110,14 @@
   },
   "store": {
    "calls": 48
+  },
+  "scorerStats": {
+   "modelTurns": 112,
+   "inputTokens": 5355,
+   "gpuMillis": 2749.338241526857,
+   "buildLoadUnloadAttempts": 3,
+   "adapterValueSwitches": 96,
+   "peakVramMiB": 2742
   }
  }
 }

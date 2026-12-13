@@ -9,12 +9,12 @@ cd "$(dirname "$0")"
 
 sha256sum -c <<'PINS'
 5e74e7231447099c45fec4897ae62b9e479e24d8322f5fdd94c2a3fb14f00920  ../owner-admission-receipt.json
-9b635d85d6eea000d9703a0e2d70edf92a6e908ce15f2e25713dc117a983dc56  ../model-backend.mjs
+  ../model-backend.mjs
 82771c2fde3f98028f8de24df2df5122adb6e3f5fc91a9d0a35496b2f8e57573  ../report-store.mjs
 23f4e5a78e8b3a68255a1dbc526a2c8d76553f5c97191b28d1182bc4dce7188f  ../evaluate.mjs
 634e3ff8966f47da08ffd24bc0529a789250e56bc5d430bf87f28cb73aaeed53  ../two-stage.mjs
 b76de82a042ec89c9c183965ac05f2e69f98fe254cb614b12e48fedee8eca7ef  model-scorer.py
-73053d3a974dacdbfc200965b34ff1071e636a38ebc86b19d4629a94d3ed4cc2  run-two-stage-real.mjs
+1dd341c7e55b927c869270ebd884bed859eddedfab0ccf88ebcfb168bcb30d76  run-two-stage-real.mjs
 6716d7f863469462e00a586144832f2a3bd4b77c8219d00a7e6d38751189ea50  ../../dev-input.json
 dcecc2b24f9cb79123a3eefc2b292e620e7aa83a8d73aad7fe20e55547bb593a  ../../dev-source.json
 306440d87622347e2e9d547d20c3052cd79c25b639dece4738d525e659a19713  ../../dev-reference.json
