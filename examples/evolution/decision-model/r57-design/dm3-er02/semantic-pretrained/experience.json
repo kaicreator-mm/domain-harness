@@ -1,0 +1,44 @@
+{
+  "id": "R57-DM3-14",
+  "status": "ACTUAL_MATCHED_DEV_GAIN_WITH_FALSE_PREVIEW_REGRESSION_NOT_ADOPTED",
+  "sourceHead": "4d19c36bcf543c9e73e49404eb3b1a44c395f800",
+  "scriptCommit": "b3a930532ddea3693015c8b2627c330a8d2f265c",
+  "resultCommit": "28b9049bd406180f3d0ae700ceeaa8785b0b9c70",
+  "modelPreparationJob": "job_01M9QHM0NA00D1PMB7K2ZZ7RNZ",
+  "fitJob": "job_01M9QHN11E00S6135FSMB5QGX2",
+  "resultSha256": "59b75e5a4a79dbbf78eb951328381e4b4df7b10bf737fc801154f257f9a230a6",
+  "headsSha256": "b2e50b7e8ddaa1f5a7950080ee3224ebbd6460d99f17be57d928bf3b846b3b38",
+  "result": {
+    "matchedDev40": {
+      "lexicalLogistic": {
+        "exact": 23,
+        "correctPreview": 3,
+        "wrongPreview": 0
+      },
+      "e5Linear": {
+        "exact": 31,
+        "correctPreview": 13,
+        "wrongPreview": 2
+      },
+      "e5Mlp": {
+        "exact": 29,
+        "correctPreview": 13,
+        "wrongPreview": 4
+      }
+    },
+    "calBoth": {
+      "exact": 24,
+      "wrongPreview": 0
+    },
+    "encoderParameters": 117653760,
+    "cpuElapsedSeconds": 3.708518533036113,
+    "peakRssKiB": 1465648
+  },
+  "method": "Separate useful preview coverage from false-preview regression. Frozen multilingual pretrained representations improve observed coverage over lexical features; the 385-parameter linear head dominates the tested 12353-parameter MLP on this dev panel, not a general winner. Do not infer qualification from perfect small calibration, nor tune thresholds on consumed dev. Use paired opposite-intent adaptation and new independent evaluation after a method freeze.",
+  "limitations": "Same-author synthetic matched dev, no independent qualification, no confidence claim, no actual production SDK replay. Invalid quantity controls check the deterministic quantity predicate, not native end-to-end fact guard. Heads retained locally on V100 host; result and code archived in isolated Git branch. New experiment is a distinct local comparator, no DM2 restricted operation or teacher consumption.",
+  "next": {
+    "scriptCommit": "8a83f89eefc4de8d8f02c7d97fe8bda8f9a7c39e",
+    "job": "job_01M9QHWC1000QA4B5BYVEJSBSX",
+    "recipe": "last encoder layer plus linear head, fixed six epochs, pair loss; same dev exploratory only, fresh independent panel after freeze"
+  }
+}
