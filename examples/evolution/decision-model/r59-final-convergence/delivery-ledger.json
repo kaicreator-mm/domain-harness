@@ -10,21 +10,21 @@
     },
     {
       "id": "A01",
-      "status": "ACTUAL_STRUCTURED_MODEL_AND_NATIVE_SOLVER_DEV_PASS_SUCCESSOR_Q_PENDING",
+      "status": "READY_DIRECT_SCOPE_EVIDENCE_AND_ACTUAL_SUCCESSOR_QUALIFICATION",
       "receipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
     },
     {
       "id": "A02",
-      "status": "ACTUAL_NATIVE_TOOL_DEV_PASS_DM2_ACTUAL_RESULT_LOOP_PENDING",
+      "status": "READY_DIRECT_DATA_EVIDENCE_DM2_ACTUAL_LOOP_RESTRICTION_RETAINED",
       "receipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
     },
     {
       "id": "A03",
-      "status": "SIMULATED_PURPOSE_NECESSITY_PENDING_ACTUAL_SCOPE_EVIDENCE"
+      "status": "READY_DIRECT_PURPOSE_NECESSITY_AND_ACTUAL_SCOPE_EVIDENCE"
     },
     {
       "id": "B01",
-      "status": "ACTUAL_NATIVE_GUARD_DEV_PASS_EXACT_MIXED_ROUTE_RECEIPTS_PENDING",
+      "status": "READY_DIRECT_EXACT_MIXED_ROUTE_EVIDENCE_CHECK",
       "receipt": "examples/evolution/decision-model/r59-final-convergence/b01-native-guard-dev-receipt.json"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "id": "C01",
-      "status": "HISTORICAL_THIRD_CONTRACT_PREFLIGHT_PASS_INDEPENDENT_REFERENCE_REQUESTED"
+      "status": "READY_DIRECT_MAINTENANCE_PROFILE_REFERENCE_AND_ACTUAL_VALIDATION"
     },
     {
       "id": "Z01",
@@ -57,7 +57,7 @@
   "qualification": false,
   "adoption": false,
   "release": false,
-  "note": "R00 only delivered 1/8; inherited actual scoped development and B52 historical simulator subreceipt retained; batch metadata frozen, no new data grant, fit/Q/adoption. Original field deployment deferred, not passed.",
+  "note": "R00 1/8 only; Owner-approved scoped procedural amendment removes separate human/agent approval waits, retains all actual objective quality, isolation and platform constraints; no new qualification, fit or adoption claimed.",
   "simulatedWitnessAmendment": {
     "activation": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-activation.json",
     "acceptedDesignBlob": "a439487741a9f643ce42a24bb7d39225fca32528",
@@ -68,7 +68,7 @@
     "scopeIdentity": "PENDING_EXACT_CONTRACT_REFERENCE_THRESHOLD_AND_ADMISSION",
     "creditPolicy": "Separate successor engineering completion and deferred original field obligation; no design or preparation credit.",
     "independentReferenceWork": "#1847/7689900385",
-    "independentReferenceStatus": "BATCH_METADATA_FROZEN_PENDING_INDEPENDENT_CUSTODIAN",
+    "independentReferenceStatus": "DIRECT_EXECUTOR_ISOLATED_REFERENCE_EVIDENCE_CHECK_READY",
     "actualDevReceipt": "examples/evolution/decision-model/r59-final-convergence/simulated-witness-dev-receipt.json"
   },
   "existingDataFirst": {
@@ -80,9 +80,102 @@
     "scopeGrants": 0,
     "newFitAuthorized": false,
     "creditPolicy": "No original or successor completion credit from design, candidate inventory or data metadata.",
-    "reuseBatchStatus": "BATCH_FROZEN_METADATA_HANDOFF_PENDING_INDEPENDENT_CUSTODIAN_NOT_ADMISSION",
-    "eligibleUnusedRows": "UNKNOWN_PENDING_CUSTODIAN",
+    "reuseBatchStatus": "CUSTODIAN_RETURN_RECONCILED_DIRECT_EXECUTOR_TECHNICAL_CHECKS_READY",
+    "eligibleUnusedRows": "UNKNOWN_PENDING_DIRECT_TECHNICAL_CHECK",
     "measuredNewDataGap": "UNKNOWN",
     "historicalB52": "REUSE_EXACT_SIMULATOR_SUBRECEIPT_ONLY"
+  },
+  "researchFirstExecution": {
+    "activation": "docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_9_RESEARCH_FIRST_EXECUTION.json",
+    "owner": "#1847/7698021887",
+    "priorLedgerBlob": "601e52e402227748808c0f0e2ea3c15162d364e2",
+    "status": "OWNER_APPROVED_ACTIVE_ON_EXACT_READBACK",
+    "humanApprovalWait": "REMOVED_WITHIN_R59",
+    "dataIndependence": "RETAINED",
+    "directEvidenceBatch": [
+      {
+        "id": "EDF-CATALOG-SEM",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_OR_GAP_ONLY_REFERENCE",
+        "prior": "#1847/7697916466 row1",
+        "historical": {
+          "train": 40,
+          "cal": 12,
+          "val": 16,
+          "test": 48,
+          "families": 24
+        },
+        "remaining": "Register exact successor contract, check actual bytes/rights/lineage/exposure and eligible strata; same executor may prepare fresh gap-only synthetic reference in isolated evaluation path. Do not claim old test blind.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-WORKSHOP-SEM",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_OR_GAP_ONLY_REFERENCE",
+        "prior": "#1847/7697916466 row2",
+        "historical": {
+          "train": 40,
+          "cal": 12,
+          "val": 16,
+          "test": 48,
+          "families": 24
+        },
+        "remaining": "Same direct evidence check; preserve separate semantic contract, 48 cases and five shadows; B52 not a semantic substitute.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-WORKSHOP-B",
+        "state": "REUSE_EXACT_B52_SCOPED_RESULT_NOW",
+        "prior": "#1856/7457117090; #1847/7697916466 row3",
+        "historical": {
+          "worlds": 52,
+          "complete": 43,
+          "ask": 9
+        },
+        "knownIneligibleFresh": 52,
+        "remaining": "No B52 rerun. Exact candidate/representation and actual isolated successor business witness plus applicable quality/utility before adoption; consumed B52 cannot be fresh for changed candidate.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-CATALOG-L",
+        "state": "READY_EXECUTOR_EVIDENCE_CHECK_ACTUAL_DM2_PATH_RESTRICTION_RETAINED",
+        "prior": "#1847/7697916466 row4",
+        "historical": {
+          "test": 32,
+          "families": 16,
+          "actualCalls": 44
+        },
+        "remaining": "Exact contract/split/candidate evidence, permitted actual DM2 loop and original independent data gates, distinct 64 scenario R57 DEV gate. No rerun or alternative route for refused operation.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-C01",
+        "state": "REUSE_EXISTING_PROFILE_AND_PREFLIGHT_NOW",
+        "prior": "#1847/7697725600; #1847/7697916466 row5",
+        "historical": {
+          "baselineTests": 5,
+          "newTests": 5,
+          "developerFamilies": 6
+        },
+        "knownIneligibleFresh": 6,
+        "remaining": "Register exact maintenance.route contract/request projection and applicable reference; match existing eligible family or author only measured gap. No third GPU fit or generic compiler changes.",
+        "newEligible": null,
+        "newGrant": 0
+      },
+      {
+        "id": "EDF-B02",
+        "state": "READY_RESERVATION_EVIDENCE_CHECK_ACTUAL_CONSUMPTION_AFTER_ADOPTION",
+        "prior": "#1847/7697916466 row6",
+        "knownIneligibleTrainRows": 8400,
+        "knownIneligibleTrainFamilySlots": 4200,
+        "remaining": "Do not repurpose B005/B006 training data. Reserve eligible family-disjoint future worlds; execute only after actual scoped Q and sandbox adoption; verify actual feedback and rollback.",
+        "newEligible": null,
+        "newGrant": 0
+      }
+    ],
+    "finalGate": "ONE_VERSION_QUALITY_CHECK_AND_EXACT_CI_SEPARATE_OWNER_RELEASE",
+    "newGrant": 0
   }
 }
