@@ -196,5 +196,30 @@
     "requests": 384,
     "admittedRows": 0,
     "actualModelCalls": 0
+  },
+  "dm3Research": {
+    "status": "ACTUAL_DEEPSEEK_PILOT_AND_NATIVE_DIAGNOSIS_CONSUMER_DEV_PENDING_MODEL_SEMANTIC_EFFECT",
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "scope": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-only-scope.json",
+    "pilotReceipt": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-pilot-receipt.json",
+    "panel": "examples/evolution/decision-model/r59-final-convergence/dm3-deepseek-structured-panel.json",
+    "baselineReceipt": "examples/evolution/decision-model/r59-final-convergence/dm3-native-report-baseline-receipt.json",
+    "diagnosisReceipt": "examples/evolution/decision-model/r59-final-convergence/dm3-native-diagnosis-consumer-receipt.json",
+    "diagnosisReceiptBlob": "29a048748c708731732b0af8b0dfaa6edd73a309",
+    "sharedTrainCases": 36000,
+    "domains": 12,
+    "actualHistoricalNativeRowsConsumedForDiagnosis": 6000,
+    "distinctNativeReasons": 49,
+    "providerActualCases": 22,
+    "providerNewCasesThisAttempt": 0,
+    "providerDraftPublished": 0,
+    "preparedExpansionCases": 120,
+    "unsupportedPriorStatusRows": 148,
+    "actualModelQuality": "NOT_ESTABLISHED",
+    "teacherBenefit": "NOT_RUN",
+    "qualification": false,
+    "adoption": false,
+    "remaining": "Actual DeepSeek semantic generation/diagnosis evaluation on eligible scoped inputs and downstream useful consumption; prior blocked corrected inference not retried; native mapping and draft containment do not qualify DM3."
   }
 }
