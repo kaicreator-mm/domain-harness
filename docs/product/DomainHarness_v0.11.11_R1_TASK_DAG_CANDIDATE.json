@@ -1,0 +1,161 @@
+{
+  "schema": "dh-v01111-r1-task-dag-candidate/v1",
+  "status": "CANDIDATE_NOT_FROZEN_NOT_NATIVE",
+  "issue": 1848,
+  "ads": {
+    "version": "4.18.0",
+    "revision": "2c395c55569fe2edf3f4135f12d3d069e526d0b7"
+  },
+  "base": "2c183f5c41436f9d66708796cab246e54585647c",
+  "nodes": [
+    {
+      "id": "M00",
+      "dependsOn": [],
+      "concern": "reuse, ownership and actual SDK gaps",
+      "role": "Planner+Web/CPU inspection",
+      "deliverable": "Exact asset/contract inventory, component ownership/migration matrix, actual consumer baseline and gap receipts; select one vertical scope and independent reference",
+      "acceptance": [
+        "AC01",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "writeSet": [
+        "docs/product/v0.11.11 planning",
+        "reference evidence only"
+      ],
+      "stop": "No new SDK code without actual gap; no exposed panel as independent truth"
+    },
+    {
+      "id": "M01",
+      "dependsOn": [
+        "M00"
+      ],
+      "concern": "minimal formal SDK/Ext delivery",
+      "role": "Builder+Validator; CI",
+      "deliverable": "Reuse existing API if sufficient; only proven gaps implemented with focused regressions, clean packed consumers and dependency checks",
+      "acceptance": [
+        "AC01",
+        "AC02",
+        "AC08"
+      ],
+      "writeSet": [
+        "packages/domain-harness (gap only)",
+        "affected packages/ext-* (gap only)",
+        "affected tests"
+      ],
+      "stop": "NO_CHANGE valid with actual consumer evidence; no second runtime or external import"
+    },
+    {
+      "id": "M02",
+      "dependsOn": [
+        "M00"
+      ],
+      "concern": "ordinary Evolution Business and provider seams",
+      "role": "Builder+Validator; CPU/CLI",
+      "deliverable": "Common evidence→opportunity→candidate→validation→authorized version selection→feedback flow using existing SDK; isolated external adapters, no mandatory model/provider",
+      "acceptance": [
+        "AC02",
+        "AC05",
+        "AC07"
+      ],
+      "writeSet": [
+        "examples/evolution reference implementation",
+        "isolated simulator/forge adapters as needed"
+      ],
+      "stop": "Only use existing public APIs during parallel development; actual missing semantics go to M01"
+    },
+    {
+      "id": "M03",
+      "dependsOn": [
+        "M01",
+        "M02"
+      ],
+      "concern": "two actual evolution starting points",
+      "role": "Builder+Validator; existing Simulator/Forge/tools as eligible",
+      "deliverable": "Actual new capability from successful evidence and bounded existing-asset repair from diagnosed defect; same candidate lifecycle; independent matched native comparison and negative candidate",
+      "acceptance": [
+        "AC03",
+        "AC04",
+        "AC06",
+        "AC07"
+      ],
+      "writeSet": [
+        "reference growth and repair scope files; separate write sets"
+      ],
+      "stop": "Evidence insufficient = no adoption; required positive witnesses remain open"
+    },
+    {
+      "id": "M04",
+      "dependsOn": [
+        "M03"
+      ],
+      "concern": "actual new-input consumption and feedback",
+      "role": "Validator/actual public SDK consumer; CPU/CI",
+      "deliverable": "Both adopted scope candidates consumed in subsequent actual tasks, measured gain, future-run feedback and observed rollback to old version; reject incompatible candidate, retain authority boundaries",
+      "acceptance": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "writeSet": [
+        "reference integration and observed receipts"
+      ],
+      "stop": "No replay-only pass, no external-effect undo or production claims"
+    },
+    {
+      "id": "M05",
+      "dependsOn": [
+        "M04"
+      ],
+      "concern": "final SDK engineering and reference loop closure",
+      "role": "CI+independent non-implementer",
+      "deliverable": "Exact candidate regression/pack/install/actual consumer, all AC evidence, ownership handoff and experiences; remaining external research to owner repos, separate release authorization",
+      "acceptance": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "writeSet": [
+        "release evidence, migration registry, documentation"
+      ],
+      "stop": "No main/tag/npm/release without separate authorization"
+    }
+  ],
+  "edges": [
+    {
+      "from": "M00",
+      "to": "M01"
+    },
+    {
+      "from": "M00",
+      "to": "M02"
+    },
+    {
+      "from": "M01",
+      "to": "M03"
+    },
+    {
+      "from": "M02",
+      "to": "M03"
+    },
+    {
+      "from": "M03",
+      "to": "M04"
+    },
+    {
+      "from": "M04",
+      "to": "M05"
+    }
+  ],
+  "parallelism": "M01 and M02 on disjoint write sets after M00; M03 growth/repair subwork in parallel if independent; no artificial mandatory DM chain",
+  "activation": false,
+  "dispatch": false,
+  "release": false
+}
